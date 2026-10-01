@@ -1,0 +1,275 @@
+{
+  "dataset_id": "commercial_housing_multiview_reconstruction",
+  "coordinate_system": "IFC world coordinates in metres",
+  "task_input_policy": "Provide the seven PNG images and this file; do not provide the source IFC to reconstruction agents.",
+  "scale_calibration": "Scene bounds and camera positions are in metres so reconstructed geometry can be evaluated in the same coordinate system.",
+  "source_model": "commercial_housing.ifc",
+  "views": [
+    {
+      "image_file": "view_01_isometric_ne.png",
+      "world_coordinate_view": "isometric_ne",
+      "projection": "perspective",
+      "camera_position": [
+        180.12545940928578,
+        178.81630094676134,
+        212.3002227761406
+      ],
+      "focal_point": [
+        -1.8206016632079987,
+        -3.129760125732451,
+        27.0366
+      ],
+      "view_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "view_angle_degrees": 27.0,
+      "clipping_range": [
+        114.96856023342059,
+        421.55138752254214
+      ],
+      "scene_bounds": [
+        -39.1226724609375,
+        35.481469134521504,
+        -31.635989904785202,
+        25.3764696533203,
+        -1.12680000000001,
+        55.20000000000001
+      ],
+      "image_resolution_pixels": [
+        1400,
+        900
+      ],
+      "camera_convention": "Camera position and focal point use IFC world coordinates in metres."
+    },
+    {
+      "image_file": "view_02_positive_x.png",
+      "world_coordinate_view": "positive_x",
+      "projection": "perspective",
+      "camera_position": [
+        255.48998552587616,
+        -3.129760125732451,
+        57.9138704626901
+      ],
+      "focal_point": [
+        -1.8206016632079987,
+        -3.129760125732451,
+        27.0366
+      ],
+      "view_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "view_angle_degrees": 27.0,
+      "clipping_range": [
+        114.96856023342059,
+        421.55138752254214
+      ],
+      "scene_bounds": [
+        -39.1226724609375,
+        35.481469134521504,
+        -31.635989904785202,
+        25.3764696533203,
+        -1.12680000000001,
+        55.20000000000001
+      ],
+      "image_resolution_pixels": [
+        1400,
+        900
+      ],
+      "camera_convention": "Camera position and focal point use IFC world coordinates in metres."
+    },
+    {
+      "image_file": "view_03_negative_x.png",
+      "world_coordinate_view": "negative_x",
+      "projection": "perspective",
+      "camera_position": [
+        -259.13118885229215,
+        -3.129760125732451,
+        57.9138704626901
+      ],
+      "focal_point": [
+        -1.8206016632079987,
+        -3.129760125732451,
+        27.0366
+      ],
+      "view_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "view_angle_degrees": 27.0,
+      "clipping_range": [
+        114.96856023342059,
+        421.55138752254214
+      ],
+      "scene_bounds": [
+        -39.1226724609375,
+        35.481469134521504,
+        -31.635989904785202,
+        25.3764696533203,
+        -1.12680000000001,
+        55.20000000000001
+      ],
+      "image_resolution_pixels": [
+        1400,
+        900
+      ],
+      "camera_convention": "Camera position and focal point use IFC world coordinates in metres."
+    },
+    {
+      "image_file": "view_04_positive_y.png",
+      "world_coordinate_view": "positive_y",
+      "projection": "perspective",
+      "camera_position": [
+        -1.8206016632079987,
+        254.18082706335173,
+        57.9138704626901
+      ],
+      "focal_point": [
+        -1.8206016632079987,
+        -3.129760125732451,
+        27.0366
+      ],
+      "view_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "view_angle_degrees": 27.0,
+      "clipping_range": [
+        114.96856023342059,
+        421.55138752254214
+      ],
+      "scene_bounds": [
+        -39.1226724609375,
+        35.481469134521504,
+        -31.635989904785202,
+        25.3764696533203,
+        -1.12680000000001,
+        55.20000000000001
+      ],
+      "image_resolution_pixels": [
+        1400,
+        900
+      ],
+      "camera_convention": "Camera position and focal point use IFC world coordinates in metres."
+    },
+    {
+      "image_file": "view_05_negative_y.png",
+      "world_coordinate_view": "negative_y",
+      "projection": "perspective",
+      "camera_position": [
+        -1.8206016632079987,
+        -260.4403473148166,
+        57.9138704626901
+      ],
+      "focal_point": [
+        -1.8206016632079987,
+        -3.129760125732451,
+        27.0366
+      ],
+      "view_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "view_angle_degrees": 27.0,
+      "clipping_range": [
+        114.96856023342059,
+        421.55138752254214
+      ],
+      "scene_bounds": [
+        -39.1226724609375,
+        35.481469134521504,
+        -31.635989904785202,
+        25.3764696533203,
+        -1.12680000000001,
+        55.20000000000001
+      ],
+      "image_resolution_pixels": [
+        1400,
+        900
+      ],
+      "camera_convention": "Camera position and focal point use IFC world coordinates in metres."
+    },
+    {
+      "image_file": "view_06_top.png",
+      "world_coordinate_view": "top",
+      "projection": "perspective",
+      "camera_position": [
+        -1.8206016632079987,
+        -3.129760125732451,
+        284.3471871890842
+      ],
+      "focal_point": [
+        -1.8206016632079987,
+        -3.129760125732451,
+        27.0366
+      ],
+      "view_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "view_angle_degrees": 27.0,
+      "clipping_range": [
+        114.96856023342059,
+        421.55138752254214
+      ],
+      "scene_bounds": [
+        -39.1226724609375,
+        35.481469134521504,
+        -31.635989904785202,
+        25.3764696533203,
+        -1.12680000000001,
+        55.20000000000001
+      ],
+      "image_resolution_pixels": [
+        1400,
+        900
+      ],
+      "camera_convention": "Camera position and focal point use IFC world coordinates in metres."
+    },
+    {
+      "image_file": "view_07_isometric_sw.png",
+      "world_coordinate_view": "isometric_sw",
+      "projection": "perspective",
+      "camera_position": [
+        -183.7666627357018,
+        -185.07582119822624,
+        212.3002227761406
+      ],
+      "focal_point": [
+        -1.8206016632079987,
+        -3.129760125732451,
+        27.0366
+      ],
+      "view_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "view_angle_degrees": 27.0,
+      "clipping_range": [
+        114.96856023342059,
+        421.55138752254214
+      ],
+      "scene_bounds": [
+        -39.1226724609375,
+        35.481469134521504,
+        -31.635989904785202,
+        25.3764696533203,
+        -1.12680000000001,
+        55.20000000000001
+      ],
+      "image_resolution_pixels": [
+        1400,
+        900
+      ],
+      "camera_convention": "Camera position and focal point use IFC world coordinates in metres."
+    }
+  ]
+}

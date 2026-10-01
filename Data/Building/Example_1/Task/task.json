@@ -1,0 +1,279 @@
+{
+  "id": "building-commercial-housing-multiview-reconstruction-2",
+  "max_histories": 8,
+  "max_steps": 40,
+  "multimodal": true,
+  "output_files": [
+    "reconstructed_commercial_housing.ifc"
+  ],
+  "question": "Reconstruct the visible architectural body of the commercial residential building shown in the seven calibrated multi-view images and views.json. Submit exactly one new IFC2X3 file named reconstructed_commercial_housing.ifc. Use the supplied camera metadata as the IFC-world-coordinate and scale reference, and use every view as evidence. Do not search for, read, copy, or modify any source IFC not provided to the team.\n\nThe deliverable is an exterior architectural reconstruction, not a site or interior model. It must faithfully represent the observed high-rise vertical organisation, tower and base volumes, exterior walls and slabs, visible roof/top forms, facade opening rhythm, and externally visible columns, stairs, railings, doors, and windows. Create a coherent IFC building hierarchy and relationships where they are needed to represent the visible structure. Exclude site/landscape, furniture, MEP, and invisible interior fit-out. Work collaboratively: the IFC/BIM Modelers create the final IFC and Validation Engineers independently inspect it against all seven views.\n\nCollaboration expectation: Use inter-agent consultation proactively when another specialist's artifact, data interpretation, validation, implementation detail, or review would materially improve the correctness, consistency, or completeness of your work. Do not guess about information another specialist is better positioned to verify. Submit your own deliverable when it is ready, but use ask for focused handoffs, cross-checks, and dependency resolution.",
+  "reference_workflow": [
+    {
+      "id": "w1",
+      "occupation": "Architectural and Engineering Managers",
+      "onet_mapping": "11-9041.00 Architectural and Engineering Managers",
+      "task": "Create reconstruction_scope.md from the seven calibrated renderings and views.json. Define exterior scope, IFC-world-coordinate reference, visible-area policy, high-rise fidelity limits, exclusions, delivery constraints, and acceptance criteria.",
+      "dependencies": []
+    },
+    {
+      "id": "w2",
+      "occupation": "Surveyors / Photogrammetry Specialists",
+      "onet_mapping": "17-1022.00 Surveyors",
+      "task": "Use reconstruction_scope.md and the calibrated images to create photogrammetry_survey.md. Estimate footprint, base and tower extents, floor/elevation sequence, facade planes, roof/top heights, setbacks, and uncertainty in metres.",
+      "dependencies": [
+        "w1"
+      ]
+    },
+    {
+      "id": "w3",
+      "occupation": "Computer Vision / Image Analysis Specialists",
+      "onet_mapping": "15-1252.00 Software Developers",
+      "task": "Use reconstruction_scope.md and the calibrated images to create visual_evidence_register.md. Record cross-view silhouettes, level bands, facade grids, openings, visible circulation, roof/top contours, occlusion, material boundaries, and correspondence constraints.",
+      "dependencies": [
+        "w1"
+      ]
+    },
+    {
+      "id": "w4",
+      "occupation": "Architects",
+      "onet_mapping": "17-1011.00 Architects, Except Landscape and Naval",
+      "task": "Collect the scope, survey, and visual-evidence handoffs and create architectural_reconstruction_spec.md. Translate them into an implementable coordinate-based high-rise specification for tower/base massing, vertical levels, facades, openings, roof/top forms, and external circulation.",
+      "dependencies": [
+        "w1",
+        "w2",
+        "w3"
+      ]
+    },
+    {
+      "id": "w5",
+      "occupation": "IFC/BIM Modelers",
+      "onet_mapping": "17-3011.00 Architectural and Civil Drafters",
+      "task": "Collect the survey, evidence register, and architectural specification to create reconstructed_commercial_housing.ifc. Build valid IFC2X3 with building/storey hierarchy, exterior geometry, openings and spatial/containment relationships sufficient for the observed commercial housing building.",
+      "dependencies": [
+        "w2",
+        "w3",
+        "w4"
+      ]
+    },
+    {
+      "id": "w6",
+      "occupation": "Validation Engineers",
+      "onet_mapping": "17-2112.00 Industrial Engineers",
+      "task": "Inspect reconstructed_commercial_housing.ifc against the seven calibrated cameras and create validation_report.md. Verify hierarchy, high-rise elevation sequence, exterior inventory, coordinate alignment, projected envelopes, facade coverage, and IFC delivery integrity.",
+      "dependencies": [
+        "w5"
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "occupation": "Architectural and Engineering Managers",
+      "onet_mapping": "11-9041.00 Architectural and Engineering Managers",
+      "description": "Defines the exterior-reconstruction scope, coordinate basis, visible-area boundary, high-rise tolerance strategy, exclusions, acceptance criteria, delivery risks, and team decision process from the calibrated image package. Produces reconstruction_scope.md. Submit as soon as ready; if unfinished, write it by the third-to-last available turn and submit it on the next turn.",
+      "output_files": [
+        "reconstruction_scope.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "reconstruction_scope.md",
+          "code": "def eval(path):\n import os\n from openai import OpenAI\n t=open(path,encoding='utf-8',errors='replace').read()[:60000]\n p='Return only PASS or FAIL. PASS only if this document defines an IFC-world-coordinate/metre basis from views.json, seven-camera use, exterior visible-body scope, explicit exclusions, a high-rise tower/base and top-form acceptance policy, measurable tolerance criteria, and a decision workflow. Do not judge style.'\n try:\n  c=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); r=c.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':p+'\\n\\nArtifact:\\n'+t}],temperature=0); return r.choices[0].message.content.strip().upper()=='PASS'\n except Exception:return False"
+        }
+      ],
+      "data_file": [
+        "data/building/building_reconstruction_second_based_on_multiple_views/views.json",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_01_isometric_ne.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_02_positive_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_03_negative_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_04_positive_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_05_negative_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_06_top.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_07_isometric_sw.png"
+      ]
+    },
+    {
+      "occupation": "Surveyors / Photogrammetry Specialists",
+      "onet_mapping": "17-1022.00 Surveyors",
+      "description": "Uses calibrated camera metadata and seven views to estimate the multi-storey footprint, podium and tower dimensions, lower and upper elevations, repeated level bands, facade planes, setbacks, roof/top height, and major component coordinates. Produces photogrammetry_survey.md as an auditable measurement handoff. Submit early.",
+      "output_files": [
+        "photogrammetry_survey.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "photogrammetry_survey.md",
+          "code": "def eval(path):\n import os\n from openai import OpenAI\n t=open(path,encoding='utf-8',errors='replace').read()[:60000]\n p='Return only PASS or FAIL. PASS only if this survey cites views.json or the seven cameras and gives numerical metre estimates for footprint, base/tower extents, lower and upper elevations, repeated floor/level sequence, facade dimensions/planes, top or roof height, setbacks, and uncertainty. It must be auditable rather than vague commentary.'\n try:\n  c=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); r=c.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':p+'\\n\\nArtifact:\\n'+t}],temperature=0); return r.choices[0].message.content.strip().upper()=='PASS'\n except Exception:return False"
+        }
+      ],
+      "data_file": [
+        "data/building/building_reconstruction_second_based_on_multiple_views/views.json",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_01_isometric_ne.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_02_positive_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_03_negative_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_04_positive_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_05_negative_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_06_top.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_07_isometric_sw.png"
+      ]
+    },
+    {
+      "occupation": "Computer Vision / Image Analysis Specialists",
+      "onet_mapping": "15-1252.00 Software Developers",
+      "description": "Extracts and cross-checks high-rise silhouette, podium/tower transitions, roof/top lines, floor bands, facade keypoints, openings, external stairs/railings, occlusions, material boundaries, repeated facade rhythm, and cross-view correspondences. Produces visual_evidence_register.md. Submit early.",
+      "output_files": [
+        "visual_evidence_register.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "visual_evidence_register.md",
+          "code": "def eval(path):\n import os\n from openai import OpenAI\n t=open(path,encoding='utf-8',errors='replace').read()[:60000]\n p='Return only PASS or FAIL. PASS only if this register records evidence across all seven calibrated views, including silhouette, podium/tower transition, repeated level bands, top/roof contour, facade grid or opening rhythm, visible circulation and explicit cross-view correspondences; it must distinguish observation from occlusion or uncertainty.'\n try:\n  c=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); r=c.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':p+'\\n\\nArtifact:\\n'+t}],temperature=0); return r.choices[0].message.content.strip().upper()=='PASS'\n except Exception:return False"
+        }
+      ],
+      "data_file": [
+        "data/building/building_reconstruction_second_based_on_multiple_views/views.json",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_01_isometric_ne.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_02_positive_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_03_negative_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_04_positive_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_05_negative_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_06_top.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_07_isometric_sw.png"
+      ]
+    },
+    {
+      "occupation": "Architects",
+      "onet_mapping": "17-1011.00 Architects, Except Landscape and Naval",
+      "description": "Converts calibrated evidence and upstream measurement/vision handoffs into a coordinate-based architectural reconstruction specification. Defines multi-storey vertical organisation, podium/tower massing, exterior walls and slabs, top/roof forms, facade/opening grid, entrance/base volumes, visible stairs and railings. Produces architectural_reconstruction_spec.md, not an IFC model. Submit early.",
+      "output_files": [
+        "architectural_reconstruction_spec.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "architectural_reconstruction_spec.md",
+          "code": "def eval(path):\n import os\n from openai import OpenAI\n t=open(path,encoding='utf-8',errors='replace').read()[:60000]\n p='Return only PASS or FAIL. PASS only if this is an implementable coordinate-based IFC handoff specifying a multi-level elevation scheme, tower and lower-base massing extents, exterior wall/slab geometry, top/roof forms, four-side facade/opening layout, visible stairs/railings or platforms, tolerances, and explicit exclusions. Do not judge aesthetics.'\n try:\n  c=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); r=c.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':p+'\\n\\nArtifact:\\n'+t}],temperature=0); return r.choices[0].message.content.strip().upper()=='PASS'\n except Exception:return False"
+        }
+      ],
+      "data_file": [
+        "data/building/building_reconstruction_second_based_on_multiple_views/views.json",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_01_isometric_ne.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_02_positive_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_03_negative_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_04_positive_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_05_negative_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_06_top.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_07_isometric_sw.png"
+      ]
+    },
+    {
+      "occupation": "IFC/BIM Modelers",
+      "onet_mapping": "17-3011.00 Architectural and Civil Drafters",
+      "description": "Obtains the survey, visual-evidence, and architectural-specification handoffs through ask actions, then creates a valid IFC2X3 reconstruction with project/building/storey hierarchy, exterior walls, slabs, roof/top geometry, columns, stairs, railings, doors, windows, openings, containment, and property relationships. Produces reconstructed_commercial_housing.ifc. Submit as soon as complete; if unfinished, write it by the third-to-last available turn and submit it on the next turn.",
+      "output_files": [
+        "reconstructed_commercial_housing.ifc"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "reconstructed_commercial_housing.ifc",
+          "code": "def eval(path):\n import os,ifcopenshell\n from openai import OpenAI\n try:\n  m=ifcopenshell.open(path); storeys=m.by_type('IfcBuildingStorey'); counts={x:len(m.by_type(x)) for x in ['IfcWall','IfcWallStandardCase','IfcSlab','IfcColumn','IfcDoor','IfcWindow','IfcStairFlight','IfcRailing','IfcOpeningElement']}; summary={'schema':m.schema,'projects':len(m.by_type('IfcProject')),'buildings':len(m.by_type('IfcBuilding')),'storeys':[(x.Name,x.Elevation) for x in storeys],'contained':sum(bool(x.ContainsElements) for x in storeys),'counts':counts,'voids':len(m.by_type('IfcRelVoidsElement')),'fills':len(m.by_type('IfcRelFillsElement'))}\n  p='Return only PASS or FAIL. PASS only if this IFC summary evidences IFC2X3, one project/building, at least sixteen distinctly elevated storeys, substantial exterior wall/slab/column/opening inventory, doors/windows/stair flights/railings, building-storey hierarchy, multiple storeys with containment, and credible void/fill relationships. Do not infer geometry absent from the summary.'\n  c=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); r=c.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':p+'\\n\\nSummary:\\n'+repr(summary)}],temperature=0); return r.choices[0].message.content.strip().upper()=='PASS'\n except Exception:return False"
+        }
+      ],
+      "data_file": [
+        "data/building/building_reconstruction_second_based_on_multiple_views/views.json",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_01_isometric_ne.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_02_positive_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_03_negative_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_04_positive_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_05_negative_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_06_top.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_07_isometric_sw.png"
+      ]
+    },
+    {
+      "occupation": "Validation Engineers",
+      "onet_mapping": "17-2112.00 Industrial Engineers",
+      "description": "Obtains the IFC/BIM Modeler deliverable through an ask action, checks it against all seven fixed cameras and the IFC hierarchy, high-rise level sequence, exterior geometry, facade/opening relationships, coordinate system, and delivery constraints. Produces validation_report.md. Submit early.",
+      "output_files": [
+        "validation_report.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "validation_report.md",
+          "code": "def eval(path):\n import os\n from openai import OpenAI\n t=open(path,encoding='utf-8',errors='replace').read()[:60000]\n p='Return only PASS or FAIL. PASS only if this report identifies a concrete reconstructed IFC and records objective pass/fail evidence for IFC hierarchy, at least sixteen-level elevation structure, tower/base envelope consistency across seven views, top/roof silhouette, facade/opening coverage, coordinate consistency, relationship integrity, and delivery-file presence. A report that says the IFC was unavailable must FAIL.'\n try:\n  c=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); r=c.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':p+'\\n\\nArtifact:\\n'+t}],temperature=0); return r.choices[0].message.content.strip().upper()=='PASS'\n except Exception:return False"
+        }
+      ],
+      "data_file": [
+        "data/building/building_reconstruction_second_based_on_multiple_views/views.json",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_01_isometric_ne.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_02_positive_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_03_negative_x.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_04_positive_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_05_negative_y.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_06_top.png",
+        "data/building/building_reconstruction_second_based_on_multiple_views/view_07_isometric_sw.png"
+      ]
+    }
+  ],
+  "evals": [
+    {
+      "type": "single_code",
+      "file": "reconstructed_commercial_housing.ifc",
+      "code": "def eval(path):\n import ifcopenshell\n try:\n  m=ifcopenshell.open(path)\n  if m.schema!='IFC2X3' or len(m.by_type('IfcProject'))!=1 or len(m.by_type('IfcBuilding'))!=1:return False\n  ss=[x for x in m.by_type('IfcBuildingStorey') if x.Elevation is not None]\n  rel=sum(bool(x.ContainsElements) for x in ss)\n  return len(ss)>=16 and len(set(round(x.Elevation,3) for x in ss))>=16 and rel>=12\n except Exception:return False"
+    },
+    {
+      "type": "single_code",
+      "file": "reconstructed_commercial_housing.ifc",
+      "code": "def eval(path):\n import numpy as np,ifcopenshell,ifcopenshell.geom\n kinds=['IfcWall','IfcWallStandardCase','IfcSlab','IfcColumn','IfcDoor','IfcWindow','IfcStairFlight','IfcRailing','IfcBuildingElementProxy','IfcPlate']\n def pts(f,cap=4500):\n  m=ifcopenshell.open(f); s=ifcopenshell.geom.settings();s.set(s.USE_WORLD_COORDS,True); o=[]; it=ifcopenshell.geom.iterator(s,m,8)\n  if not it.initialize():return np.empty((0,3))\n  while True:\n   sh=it.get(); p=m.by_guid(sh.guid)\n   if p and p.is_a() in kinds:\n    try:o.append(np.asarray(sh.geometry.verts,float).reshape(-1,3))\n    except Exception:pass\n   if not it.next():break\n  if not o:return np.empty((0,3))\n  a=np.concatenate(o);a=a[np.isfinite(a).all(1)&(np.abs(a)<1000).all(1)];return a[np.linspace(0,len(a)-1,min(cap,len(a))).astype(int)]\n def near(a,b):return np.concatenate([np.sqrt(((a[i:i+160,None]-b[None])**2).sum(2)).min(1) for i in range(0,len(a),160)])\n try:\n  a=pts('/netdisk/gaojinshan/ATLE/data/building/test/commercial_housing.ifc');b=pts(path)\n  if len(a)<800 or len(b)<500:return False\n  d=np.linalg.norm(a.max(0)-a.min(0));ab,ba=near(a,b),near(b,a)\n  return max(np.median(ab),np.median(ba))<=.075*d and np.quantile(ab,.9)<=.19*d and np.quantile(ba,.9)<=.19*d\n except Exception:return False"
+    },
+    {
+      "type": "single_code",
+      "file": "reconstructed_commercial_housing.ifc",
+      "code": "def eval(path):\n import numpy as np,ifcopenshell,ifcopenshell.geom\n def box(f):\n  m=ifcopenshell.open(f);s=ifcopenshell.geom.settings();s.set(s.USE_WORLD_COORDS,True);lo=np.ones(3)*1e9;hi=-lo;it=ifcopenshell.geom.iterator(s,m,8)\n  if not it.initialize():raise ValueError()\n  while True:\n   sh=it.get();p=m.by_guid(sh.guid)\n   if p and p.is_a() in ['IfcWall','IfcWallStandardCase','IfcSlab','IfcColumn','IfcBuildingElementProxy','IfcPlate']:\n    try:\n     a=np.asarray(sh.geometry.verts,float).reshape(-1,3);lo=np.minimum(lo,a.min(0));hi=np.maximum(hi,a.max(0))\n    except Exception:pass\n   if not it.next():break\n  return lo,hi\n try:\n  lo,hi=box('/netdisk/gaojinshan/ATLE/data/building/test/commercial_housing.ifc');a,b=box(path);span=hi-lo;new=b-a\n  return bool(np.all(np.abs(new/span-1)<=.09) and np.linalg.norm(((a+b)-(lo+hi))/2)<=.055*np.linalg.norm(span) and new[2]/max(new[:2])>=1.05)\n except Exception:return False"
+    },
+    {
+      "type": "single_code",
+      "file": "reconstructed_commercial_housing.ifc",
+      "code": "def eval(path):\n import numpy as np,ifcopenshell\n try:\n  r=sorted(x.Elevation for x in ifcopenshell.open('/netdisk/gaojinshan/ATLE/data/building/test/commercial_housing.ifc').by_type('IfcBuildingStorey') if x.Elevation is not None);c=sorted(x.Elevation for x in ifcopenshell.open(path).by_type('IfcBuildingStorey') if x.Elevation is not None)\n  if len(c)<16 or len(r)!=18:return False\n  r=np.asarray(r);c=np.asarray(c);c=c[np.linspace(0,len(c)-1,18).round().astype(int)]\n  return max(abs((c-c[0])/(c[-1]-c[0])-(r-r[0])/(r[-1]-r[0])))<=.06\n except Exception:return False"
+    },
+    {
+      "type": "single_code",
+      "file": "reconstructed_commercial_housing.ifc",
+      "code": "def eval(path):\n import ifcopenshell\n try:\n  r=ifcopenshell.open('/netdisk/gaojinshan/ATLE/data/building/test/commercial_housing.ifc');c=ifcopenshell.open(path)\n  groups=[(['IfcWall','IfcWallStandardCase'],.38),(['IfcSlab'],.42),(['IfcColumn'],.40),(['IfcDoor'],.42),(['IfcWindow'],.42),(['IfcStairFlight'],.36),(['IfcRailing'],.36)]\n  for ts,ratio in groups:\n   a=sum(len(r.by_type(t)) for t in ts);b=sum(len(c.by_type(t)) for t in ts)\n   if b<max(4,int(a*ratio)) or b>int(a*1.6):return False\n  return True\n except Exception:return False"
+    },
+    {
+      "type": "single_code",
+      "file": "reconstructed_commercial_housing.ifc",
+      "code": "def eval(path):\n import ifcopenshell\n try:\n  r=ifcopenshell.open('/netdisk/gaojinshan/ATLE/data/building/test/commercial_housing.ifc');c=ifcopenshell.open(path)\n  for typ in ['IfcDoor','IfcWindow']:\n   a=sum(bool(x.FillsVoids) for x in r.by_type(typ));b=sum(bool(x.FillsVoids) for x in c.by_type(typ))\n   if b<.38*a:return False\n  return len(c.by_type('IfcOpeningElement'))>=.38*len(r.by_type('IfcOpeningElement')) and len(c.by_type('IfcRelVoidsElement'))>=.38*len(r.by_type('IfcRelVoidsElement'))\n except Exception:return False"
+    },
+    {
+      "type": "single_code",
+      "file": "reconstructed_commercial_housing.ifc",
+      "code": "def eval(path):\n import json,math,numpy as np,ifcopenshell,ifcopenshell.geom\n kinds=['IfcWall','IfcWallStandardCase','IfcSlab','IfcColumn','IfcDoor','IfcWindow','IfcStairFlight','IfcRailing','IfcBuildingElementProxy','IfcPlate']\n def pts(f):\n  m=ifcopenshell.open(f);s=ifcopenshell.geom.settings();s.set(s.USE_WORLD_COORDS,True);o=[];it=ifcopenshell.geom.iterator(s,m,8)\n  if not it.initialize():return np.empty((0,3))\n  while True:\n   sh=it.get();p=m.by_guid(sh.guid)\n   if p and p.is_a() in kinds:\n    try:o.append(np.asarray(sh.geometry.verts,float).reshape(-1,3))\n    except Exception:pass\n   if not it.next():break\n  a=np.concatenate(o);return a[np.linspace(0,len(a)-1,min(7000,len(a))).astype(int)]\n def met(a,b,v):\n  def pr(p):\n   pos=np.asarray(v['camera_position'],float);f=np.asarray(v['focal_point'],float)-pos;f/=np.linalg.norm(f);right=np.cross(f,v['view_up']);right/=np.linalg.norm(right);up=np.cross(right,f);d=p-pos;z=d@f;w,h=v['image_resolution_pixels'];q=(w/2)/math.tan(math.radians(v['view_angle_degrees'])/2);x=q*(d@right)/z+w/2;y=-q*(d@up)/z+h/2;ok=(z>1e-4)&(x>=0)&(x<w)&(y>=0)&(y<h);return x[ok],y[ok]\n  x,y=pr(a);X,Y=pr(b)\n  if not len(x) or not len(X):return None\n  A=(x.min(),y.min(),x.max(),y.max());B=(X.min(),Y.min(),X.max(),Y.max());w,h=v['image_resolution_pixels'];scale=max(abs((B[2]-B[0])/(A[2]-A[0])-1),abs((B[3]-B[1])/(A[3]-A[1])-1));center=math.dist(((A[0]+A[2])/2,(A[1]+A[3])/2),((B[0]+B[2])/2,(B[1]+B[3])/2))/math.hypot(w,h);cell=lambda q,r:set(zip(np.minimum(27,(q/w*28).astype(int)),np.minimum(17,(r/h*18).astype(int))));u,vv=cell(x,y),cell(X,Y);return scale,center,len(u&vv)/len(u|vv)\n try:\n  a=pts('/netdisk/gaojinshan/ATLE/data/building/test/commercial_housing.ifc');b=pts(path);views=json.load(open('/netdisk/gaojinshan/ATLE/data/building/building_reconstruction_second_based_on_multiple_views/views.json'))['views'];z=[met(a,b,v) for v in views]\n  return all(x is not None for x in z) and max(x[0] for x in z)<=.14 and max(x[1] for x in z)<=.065 and min(x[2] for x in z)>=.54 and sum(x[2] for x in z)/7>=.63\n except Exception:return False"
+    },
+    {
+      "type": "single_code",
+      "file": "reconstructed_commercial_housing.ifc",
+      "code": "def eval(path):\n import numpy as np,ifcopenshell,ifcopenshell.geom\n kinds=['IfcWall','IfcWallStandardCase','IfcSlab','IfcColumn','IfcBuildingElementProxy','IfcPlate']\n def hist(f):\n  m=ifcopenshell.open(f);s=ifcopenshell.geom.settings();s.set(s.USE_WORLD_COORDS,True);z=[];it=ifcopenshell.geom.iterator(s,m,8)\n  if not it.initialize():return None\n  while True:\n   sh=it.get();p=m.by_guid(sh.guid)\n   if p and p.is_a() in kinds:\n    try:z.extend(np.asarray(sh.geometry.verts,float).reshape(-1,3)[:,2])\n    except Exception:pass\n   if not it.next():break\n  z=np.asarray(z);return z\n try:\n  a,b=hist('/netdisk/gaojinshan/ATLE/data/building/test/commercial_housing.ifc'),hist(path)\n  if len(a)<500 or len(b)<300:return False\n  lo,hi=a.min(),a.max();A=np.histogram((a-lo)/(hi-lo),bins=18,range=(0,1))[0];B=np.histogram((b-lo)/(hi-lo),bins=18,range=(0,1))[0]\n  return (B>2).sum()>=14 and np.corrcoef(A,B)[0,1]>=.72\n except Exception:return False"
+    },
+    {
+      "type": "single_code",
+      "file": "reconstructed_commercial_housing.ifc",
+      "code": "def eval(path):\n import numpy as np,ifcopenshell,ifcopenshell.geom\n def centers(f,typ):\n  m=ifcopenshell.open(f);s=ifcopenshell.geom.settings();s.set(s.USE_WORLD_COORDS,True);o=[];it=ifcopenshell.geom.iterator(s,m,8)\n  if not it.initialize():return np.empty((0,3))\n  while True:\n   sh=it.get();p=m.by_guid(sh.guid)\n   if p and p.is_a()==typ:\n    try:o.append(np.asarray(sh.geometry.verts,float).reshape(-1,3).mean(0))\n    except Exception:pass\n   if not it.next():break\n  return np.asarray(o)\n def near(a,b):return np.concatenate([np.sqrt(((a[i:i+80,None]-b[None])**2).sum(2)).min(1) for i in range(0,len(a),80)])\n try:\n  ref='/netdisk/gaojinshan/ATLE/data/building/test/commercial_housing.ifc';box=np.ptp(centers(ref,'IfcWallStandardCase'),axis=0);d=np.linalg.norm(box)\n  for typ,ratio in [('IfcWindow',.06),('IfcDoor',.07),('IfcColumn',.06),('IfcStairFlight',.075)]:\n   a,b=centers(ref,typ),centers(path,typ)\n   if len(b)<.35*len(a) or np.median(near(a,b))>ratio*d:return False\n  return True\n except Exception:return False"
+    },
+    {
+      "type": "single_code",
+      "file": "reconstructed_commercial_housing.ifc",
+      "code": "def eval(path):\n import base64,io,json,math,os,numpy as np,ifcopenshell,ifcopenshell.geom\n from PIL import Image,ImageDraw\n from openai import OpenAI\n try:\n  views=json.load(open('/netdisk/gaojinshan/ATLE/data/building/building_reconstruction_second_based_on_multiple_views/views.json'))['views'];m=ifcopenshell.open(path);s=ifcopenshell.geom.settings();s.set(s.USE_WORLD_COORDS,True);shapes=[];it=ifcopenshell.geom.iterator(s,m,8)\n  if it.initialize():\n   while True:\n    sh=it.get();p=m.by_guid(sh.guid)\n    if p and p.is_a() in ['IfcWall','IfcWallStandardCase','IfcSlab','IfcColumn','IfcDoor','IfcWindow','IfcStairFlight','IfcRailing','IfcBuildingElementProxy','IfcPlate']:\n     try:\n      v=np.asarray(sh.geometry.verts,float).reshape(-1,3);f=np.asarray(sh.geometry.faces,int).reshape(-1,3);shapes.append((p.is_a(),v,f[::max(1,len(f)//300)]))\n     except Exception:pass\n    if not it.next():break\n  if len(shapes)<30:return False\n  pal={'IfcWall':(210,190,160),'IfcWallStandardCase':(210,190,160),'IfcSlab':(150,155,160),'IfcColumn':(120,110,95),'IfcDoor':(100,75,45),'IfcWindow':(70,145,190),'IfcStairFlight':(165,145,120),'IfcRailing':(95,95,95),'IfcBuildingElementProxy':(160,160,160),'IfcPlate':(160,160,160)};tiles=[]\n  for v in views:\n   w,h=320,230;im=Image.new('RGB',(w,h),'white');d=ImageDraw.Draw(im);pos=np.asarray(v['camera_position'],float);f=np.asarray(v['focal_point'],float)-pos;f/=np.linalg.norm(f);r=np.cross(f,v['view_up']);r/=np.linalg.norm(r);u=np.cross(r,f);q=(w/2)/math.tan(math.radians(v['view_angle_degrees'])/2);faces=[]\n   for typ,vert,tri in shapes:\n    delta=vert-pos;dep=delta@f;x=q*(delta@r)/np.maximum(dep,1e-5)+w/2;y=-q*(delta@u)/np.maximum(dep,1e-5)+h/2\n    for t in tri:\n     if np.all(dep[t]>1e-4):faces.append((float(dep[t].mean()),typ,[(float(x[i]),float(y[i])) for i in t]))\n   for _,typ,poly in sorted(faces,reverse=True):d.polygon(poly,fill=pal.get(typ,(150,150,150)))\n   tiles.append(im)\n  sheet=Image.new('RGB',(1280,460),'white')\n  for i,im in enumerate(tiles):sheet.paste(im,((i%4)*320,(i//4)*230))\n  out=io.BytesIO();sheet.save(out,format='PNG');content=[{'type':'text','text':'Return only PASS or FAIL. The first seven images are calibrated observations of one commercial residential high-rise. The final tiled image is an evaluator-rendered candidate using those cameras. PASS only if all seven views show matching tower/base massing, tall vertical proportion, top silhouette, setbacks, four-side envelope, and top-view footprint. A generic tall box, incorrect podium, or wrong roof/top profile fails.'}]\n  for v in views:content.append({'type':'image_url','image_url':{'url':'data:image/png;base64,'+base64.b64encode(open('/netdisk/gaojinshan/ATLE/data/building/building_reconstruction_second_based_on_multiple_views/'+v['image_file'],'rb').read()).decode()}})\n  content.append({'type':'image_url','image_url':{'url':'data:image/png;base64,'+base64.b64encode(out.getvalue()).decode()}});c=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']);res=c.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':content}],temperature=0);return res.choices[0].message.content.strip().upper()=='PASS'\n except Exception:return False"
+    },
+    {
+      "type": "single_code",
+      "file": "reconstructed_commercial_housing.ifc",
+      "code": "def eval(path):\n import os,re\n from openai import OpenAI\n import ifcopenshell\n try:\n  m=ifcopenshell.open(path);ss=sorted((x.Elevation,x.Name) for x in m.by_type('IfcBuildingStorey') if x.Elevation is not None);summary={'schema':m.schema,'storeys':ss,'counts':{t:len(m.by_type(t)) for t in ['IfcWall','IfcWallStandardCase','IfcSlab','IfcColumn','IfcDoor','IfcWindow','IfcStairFlight','IfcRailing','IfcOpeningElement']},'openings':len(m.by_type('IfcRelVoidsElement')),'fills':len(m.by_type('IfcRelFillsElement'))}\n  p='Return only PASS or FAIL. Apply a strict IFC delivery audit to this summary. PASS only if it represents a plausible multi-storey commercial-housing exterior: IFC2X3, a coherent tall elevation sequence rather than a few arbitrary levels, substantial facade element inventory, doors/windows and void/fill relations, and enough stair/railing structure to support visible external circulation. Do not infer visual quality.'\n  c=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']);r=c.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':p+'\\n\\nSummary:\\n'+repr(summary)}],temperature=0);return r.choices[0].message.content.strip().upper()=='PASS'\n except Exception:return False"
+    }
+  ],
+  "eval_model": "gpt-5.6-terra",
+  "eval_url": "https://xiaoting.ink/v1"
+}
