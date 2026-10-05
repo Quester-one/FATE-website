@@ -64,3 +64,11 @@ pre code { font: inherit; }
 .empty { text-align: center; padding: 45px 12px; color: #727d75; }
 .embedded nav, .embedded header { display: none; }.embedded main { padding: 16px 14px 40px; }
 @media (max-width: 400px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }.avatar { width: 28px; height: 28px; flex-basis: 28px; }.chat-row { gap: 8px; }.body { max-width: calc(100% - 36px); }.bubble { padding: 10px; } }
+
+/* Profession mascots retain their full silhouettes. */
+.avatar { position: relative; width: 46px; height: 52px; flex-basis: 46px; border-radius: 10px; }
+.avatar img { display: none; width: 100%; height: 100%; padding: 3px; object-fit: contain; }
+.avatar.avatar-loaded { font-size: 0; }
+.avatar.avatar-loaded img { display: block; }
+.body { max-width: calc(100% - 56px); }
+@media (max-width: 400px) { .avatar { width: 38px; height: 44px; flex-basis: 38px; }.body { max-width: calc(100% - 46px); } }

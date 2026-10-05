@@ -1,3 +1,4 @@
+import { createAvatar } from './role-profiles.mjs?v=1';
 import { parseTimeline, filterEvents } from './message-parser.mjs?v=attachments-6';
 import { tokenize } from './code-tokens.mjs';
 
@@ -21,7 +22,7 @@ async function loadPublishedTask(taskPath, request) {
     if (typeof task.question !== 'string' || !task.question.trim()) throw new Error('缺少 question 任务描述');
     const article = el('article', undefined, 'event published-task');
     const row = el('div', undefined, 'chat-row');
-    const avatar = el('div', '我', 'avatar');
+    const avatar = createAvatar('我');
     avatar.setAttribute('aria-hidden', 'true');
     const body = el('div', undefined, 'body');
     const head = el('div', undefined, 'event-head');
@@ -128,7 +129,7 @@ function render() {
       continue;
     }
     const row = el('div', undefined, 'chat-row');
-    const avatar = el('div', event.role.split(/\s+/).filter(word => !['and', '&'].includes(word)).slice(0, 2).map(word => word[0]).join('').toUpperCase(), 'avatar');
+    const avatar = createAvatar(event.role);
     avatar.setAttribute('aria-hidden', 'true');
     let hash = 0;
     for (const char of event.role) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
