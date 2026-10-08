@@ -4,16 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>评测结果 | FATE</title>
-  <link rel="stylesheet" href="./evaluation.css?v=1">
+  <link rel="stylesheet" href="./evaluation.css?v=2">
 </head>
 <body>
   <main>
     <div class="evaluation-meta"><span id="example"></span><a id="source" hidden target="_blank" rel="noopener">原始数据 ↗</a></div>
     <p id="status" role="status" aria-live="polite">正在读取评测结果…</p>
+    <p id="function-status" role="status" hidden></p>
     <div id="overview" class="overview" aria-label="评测平均得分" hidden></div>
     <div id="results" class="results" hidden></div>
     <button id="retry" type="button" hidden>重新加载</button>
   </main>
-  <script type="module" src="./evaluation.mjs?v=1"></script>
+  <script type="module" src="./evaluation.mjs?v=2"></script>
 </body>
 </html>

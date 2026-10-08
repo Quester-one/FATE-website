@@ -23,6 +23,59 @@ export function normalizeEvaluation(data) {
   });
 }
 
+export function attachEvaluationFunctions(groups, definition) {
+  const teams = Array.isArray(definition?.teams) ? definition.teams : [];
+  const finalFunctions = Array.isArray(definition?.evals) ? definition.evals : [];
+  return groups.map(group => ({
+    ...group,
+    items: group.items.map(item => {
+      let definitions = [];
+      if (group.key === 'member') {
+        const team = teams.find(team => team.occupation === item.name);
+        definitions = Array.isArray(team?.member_eval) ? team.member_eval : [];
+      } else if (group.key === 'final') {
+        const number = item.name.match(/^Final evaluator (\d+)$/i);
+        if (number && Number(number[1]) > 0) definitions = [finalFunctions[Number(number[1]) - 1]];
+      }
+      const functions = definitions.filter(fn => fn && typeof fn.code === 'string' && fn.code.trim()).map(fn => ({
+        code: fn.code,
+        file: typeof fn.file === 'string' ? fn.file : '',
+        type: typeof fn.type === 'string' ? fn.type : '',
+        signature: fn.code.match(/^\s*(?:async\s+)?def\s+([^\n]+?)\s*:/m)?.[1] || '评测函数'
+      }));
+      return { ...item, functions };
+    })
+  }));
+}
+
+function renderFunction(fn, tokenize) {
+  const details = element('details', undefined, 'eval-function');
+  details.append(element('summary', fn.signature + ' · 查看函数'));
+  const toolbar = element('div', undefined, 'function-toolbar');
+  const caption = element('span', 'Python · ' + fn.code.split('\n').length + ' 行');
+  const copy = element('button', '复制代码');
+  copy.type = 'button';
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(fn.code);
+      copy.textContent = '已复制';
+    } catch {
+      copy.textContent = '复制失败，请选择代码复制';
+    }
+  });
+  toolbar.append(caption, copy);
+  details.append(toolbar);
+  if (fn.file) details.append(element('p', '评测文件：' + fn.file, 'function-file'));
+  const pre = element('pre');
+  const code = element('code');
+  for (const token of tokenize(fn.code, 'python')) {
+    code.append(element('span', token.text, token.kind ? 'syntax-' + token.kind : undefined));
+  }
+  pre.append(code);
+  details.append(pre);
+  return details;
+}
+
 async function start() {
   const $ = id => document.getElementById(id);
   $('retry').hidden = true;
@@ -30,8 +83,9 @@ async function start() {
   $('status').hidden = false;
   $('status').dataset.state = 'loading';
   $('status').textContent = '正在读取评测结果…';
+  $('function-status').hidden = true;
   try {
-    const { task, dataURL, occupations, logoURL, createAvatar } = await import('./shared.mjs?v=taskview-4');
+    const { task, dataURL, occupations, logoURL, createAvatar, tokenize } = await import('./shared.mjs?v=taskview-4');
     $('example').textContent = task.label;
     document.title = task.label + ' · 评测结果 | FATE';
     if (!task.evaluationPath) {
@@ -40,9 +94,15 @@ async function start() {
       return;
     }
     const url = dataURL(task.evaluationPath);
-    const response = await fetch(url, { cache: 'no-store' });
+    const [response, definition] = await Promise.all([
+      fetch(url, { cache: 'no-store' }),
+      fetch(dataURL(task.taskPath), { cache: 'no-store' }).then(response => {
+        if (!response.ok) throw new Error('评测函数读取失败');
+        return response.json();
+      }).catch(() => null)
+    ]);
     if (!response.ok) throw new Error('评测结果读取失败（HTTP ' + response.status + '）');
-    const groups = normalizeEvaluation(await response.json());
+    const groups = attachEvaluationFunctions(normalizeEvaluation(await response.json()), definition);
     const profiles = await Promise.allSettled(occupations.map(async item => {
       const response = await fetch(logoURL(item.file));
       if (!response.ok) throw new Error('职业介绍读取失败');
@@ -55,6 +115,10 @@ async function start() {
     }
     $('overview').replaceChildren();
     $('results').replaceChildren();
+    if (!definition) {
+      $('function-status').textContent = '评测函数暂时无法读取，得分仍可查看。';
+      $('function-status').hidden = false;
+    }
     for (const group of groups) {
       const card = element('section', undefined, 'score-card');
       card.append(element('h2', group.label, 'score-label'));
@@ -72,13 +136,17 @@ async function start() {
       const list = element('ul', undefined, 'result-list');
       for (const item of group.items) {
         const row = element('li', undefined, 'result-item');
-        if (group.key === 'member') row.append(createAvatar(item.name));
+        const head = element('div', undefined, 'result-item-head');
+        if (group.key === 'member') head.append(createAvatar(item.name));
         const name = element('span', names.get(item.name) || item.name, 'result-name');
         name.title = item.name;
         const score = element('span', item.score.toFixed(2), 'item-score');
         score.dataset.zero = String(item.score === 0);
         score.setAttribute('aria-label', '得分 ' + item.score);
-        row.append(name, score);
+        head.append(name, score);
+        row.append(head);
+        for (const fn of item.functions) row.append(renderFunction(fn, tokenize));
+        if (!item.functions.length) row.append(element('p', '未提供对应的评测函数。', 'function-unavailable'));
         list.append(row);
       }
       details.append(list);

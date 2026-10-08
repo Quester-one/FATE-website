@@ -24,7 +24,8 @@ meter::-moz-meter-bar { background: #6c9174; border-radius: 8px; }
 .result-group > summary { padding: 10px 12px; cursor: pointer; font-size: 11px; color: #526c59; }
 .result-group[open] > summary { border-bottom: 1px solid #edf0eb; }
 .result-list { padding: 0; margin: 0; list-style: none; }
-.result-item { display: flex; align-items: center; gap: 8px; padding: 9px 12px; }
+.result-item { padding: 10px 12px; min-width: 0; }
+.result-item-head { display: flex; align-items: center; gap: 8px; }
 .result-item + .result-item { border-top: 1px solid #f0f3ed; }
 .result-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 11px; }
 .item-score { flex-shrink: 0; padding: 2px 7px; border-radius: 5px; color: #56785b; background: #edf4e9; font-variant-numeric: tabular-nums; font-size: 10px; }
@@ -34,4 +35,18 @@ meter::-moz-meter-bar { background: #6c9174; border-radius: 8px; }
 .avatar-loaded { font-size: 0; }
 .avatar-loaded img { display: block; }
 button { border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; background: white; color: #3e7054; font: inherit; cursor: pointer; }
+#function-status, .function-unavailable { font-size: 10px; color: var(--muted); margin: 8px 0 0; }
+.eval-function { margin-top: 8px; min-width: 0; border: 1px solid #2b333e; border-radius: 7px; background: #11151b; color: #d6dce7; overflow: hidden; }
+.eval-function > summary { padding: 8px 10px; font: 10px/1.7 Consolas, "Cascadia Code", monospace; color: #bdcbd7; background: #1b222b; cursor: pointer; overflow-wrap: anywhere; }
+.function-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; font-size: 10px; color: #91a2b3; border-top: 1px solid #303846; }
+.function-toolbar button { font-size: 10px; padding: 3px 6px; background: #202833; border-color: #354151; color: #c3cdda; }
+.function-file { margin: 0; padding: 0 10px 8px; font-size: 10px; color: #91a2b3; overflow-wrap: anywhere; }
+.eval-function pre { margin: 0; padding: 12px; max-height: 340px; overflow: auto; font: 11px/1.8 Consolas, "Cascadia Code", monospace; tab-size: 4; white-space: pre; }
+.eval-function code { font: inherit; }
+.syntax-keyword { color: #d4b9ed; }
+.syntax-string { color: #b8d69a; }
+.syntax-comment { color: #8da196; }
+.syntax-number { color: #e9b487; }
+.syntax-function { color: #a3c7ed; }
+.syntax-operator { color: #8bccc0; }
 @media (max-width: 260px) { main { padding: 10px; } .overview { grid-template-columns: 1fr; } }
