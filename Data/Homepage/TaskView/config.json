@@ -1,0 +1,118 @@
+{
+  "domains": [
+    {
+      "id": "Building",
+      "label": "Building",
+      "logoPath": "Building/Logo/",
+      "occupations": [
+        {
+          "file": "Profiles/manager.json",
+          "roles": [
+            "Architectural and Engineering Managers"
+          ],
+          "avatar": "Avatars/manager.png",
+          "color": "#fff4cf"
+        },
+        {
+          "file": "Profiles/architect.json",
+          "roles": [
+            "Architects"
+          ],
+          "avatar": "Avatars/architect.png",
+          "color": "#dff8f3"
+        },
+        {
+          "file": "Profiles/interior-designer.json",
+          "roles": [
+            "Interior Designers"
+          ],
+          "avatar": "Avatars/interior-designer.png",
+          "color": "#ffe9df"
+        },
+        {
+          "file": "Profiles/surveyor.json",
+          "roles": [
+            "Surveyors",
+            "Surveyors / Photogrammetry Specialists"
+          ],
+          "avatar": "Avatars/surveyor.png",
+          "color": "#e4f6e8"
+        },
+        {
+          "file": "Profiles/validation-engineer.json",
+          "roles": [
+            "Validation Engineers"
+          ],
+          "avatar": "Avatars/validation-engineer.png",
+          "color": "#efe9ff"
+        },
+        {
+          "file": "Profiles/vision-analyst.json",
+          "roles": [
+            "Computer Vision / Image Analysis Specialists",
+            "Computer Vision and Image Analysis Specialists"
+          ],
+          "avatar": "Avatars/vision-analyst.png",
+          "color": "#e7edff"
+        },
+        {
+          "file": "Profiles/bim-modeler.json",
+          "roles": [
+            "IFC/BIM Modelers",
+            "IFC and BIM Modelers"
+          ],
+          "avatar": "Avatars/bim-modeler.png",
+          "color": "#ffe4f3"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "building-level2-training-client-center-renovation-1-deepseek-v4-flash_codex-2026-09-08_02-02-01_653633",
+          "taskPath": "Building/Example_1/Task/task.json",
+          "path": "Building/Example_1/Messages/building-level2-training-client-center-renovation-1-deepseek-v4-flash_codex-2026-09-08_02-02-01_653633.md",
+          "inputPath": "Building/Example_1/Inputs/",
+          "inputs": [
+            [
+              "view_01_isometric_ne.png",
+              "01 · 东北等轴视图"
+            ],
+            [
+              "view_02_positive_x.png",
+              "02 · X 正方向"
+            ],
+            [
+              "view_03_negative_x.png",
+              "03 · X 负方向"
+            ],
+            [
+              "view_04_positive_y.png",
+              "04 · Y 正方向"
+            ],
+            [
+              "view_05_negative_y.png",
+              "05 · Y 负方向"
+            ],
+            [
+              "view_06_top.png",
+              "06 · 顶视图"
+            ],
+            [
+              "view_07_isometric_sw.png",
+              "07 · 西南等轴视图"
+            ],
+            [
+              "views.json",
+              "相机参数 · views.json"
+            ]
+          ],
+          "modelPath": "Building/Example_1/Final_Deliverables/office_building_1.ifc",
+          "modelLabel": "办公楼 1",
+          "inputLabel": "7 张视图 · 相机参数",
+          "outputLabel": "IFC 建筑模型"
+        }
+      ]
+    }
+  ]
+}

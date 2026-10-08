@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inputs | FATE</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; background: #f5f6f4; color: #26312b; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+    .toolbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: white; border-bottom: 1px solid #e3e7e0; }
+    label { font-size: 12px; white-space: nowrap; }
+    select { min-width: 0; max-width: 70%; flex: 1; font-size: 12px; border: 1px solid #d9e0d7; border-radius: 5px; padding: 6px; background: white; }
+    a { color: #326049; font-size: 12px; text-decoration: none; white-space: nowrap; } a:hover { text-decoration: underline; }
+    .preview { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+    #image { width: 100%; height: 100%; object-fit: contain; display: block; }
+    #json { margin: 0; height: 100%; overflow: auto; padding: 16px; background: #151c24; color: #c8d7e5; font: 12px/1.65 Consolas, monospace; }
+    #status { position: absolute; top: 8px; left: 12px; right: 12px; pointer-events: none; color: #727c75; font-size: 12px; background: #ffffffed; width: fit-content; padding: 4px 8px; border-radius: 4px; }
+    #status:empty { display: none; }
+    .thumbnails { display: flex; gap: 7px; overflow-x: auto; padding: 7px 10px; background: white; border-top: 1px solid #e1e6dd; flex-shrink: 0; }
+    button { flex-shrink: 0; width: 65px; height: 49px; padding: 2px; border: 2px solid transparent; border-radius: 5px; background: #f3f5f0; cursor: pointer; }
+    button img { display: block; height: 100%; width: 100%; object-fit: contain; }
+    button[aria-pressed="true"] { border-color: #3d7855; background: #eaf3e6; }
+    button span { font-size: 11px; color: #42624b; }
+    :focus-visible { outline: 2px solid #438264; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="toolbar"><label for="file">输入文件</label><select id="file" aria-label="选择输入文件"></select><a id="original" target="_blank" rel="noopener">打开原文件 ↗</a></div>
+  <div class="preview"><img id="image" alt="输入视图" hidden><pre id="json" hidden></pre><div id="status" role="status" aria-live="polite"></div></div>
+  <div id="thumbnails" class="thumbnails" aria-label="输入文件缩略图"></div>
+  <script type="module">
+(async () => {
+  try {
+const { task, dataURL } = await import('./shared.mjs?v=taskview-3');
+const files = task.inputs;
+const select = document.getElementById('file');
+const image = document.getElementById('image');
+const json = document.getElementById('json');
+const status = document.getElementById('status');
+const thumbnails = document.getElementById('thumbnails');
+let version = 0;
+const urlFor = name => new URL(encodeURIComponent(name), dataURL(task.inputPath)).href;
+async function show(index) {
+  const request = ++version;
+  const [name, label] = files[index];
+  const url = urlFor(name);
+  select.value = String(index);
+  document.getElementById('original').href = url;
+  [...thumbnails.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  image.hidden = true;
+  json.hidden = true;
+  status.textContent = '正在加载……';
+  if (name.endsWith('.json')) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (request !== version) return;
+      json.textContent = JSON.stringify(data, null, 2);
+      json.hidden = false;
+      status.textContent = '';
+    } catch (error) {
+      if (request === version) status.textContent = `参数加载失败：${error.message}`;
+    }
+  } else {
+    const loaded = new Image();
+    loaded.onload = () => {
+      if (request !== version) return;
+      image.src = url;
+      image.alt = label;
+      image.hidden = false;
+      status.textContent = '';
+    };
+    loaded.onerror = () => { if (request === version) status.textContent = `无法加载 ${name}`; };
+    loaded.src = url;
+  }
+}
+files.forEach(([name, label], index) => {
+  select.append(new Option(label, String(index)));
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.title = label;
+  button.setAttribute('aria-label', label);
+  button.setAttribute('aria-pressed', 'false');
+  if (name.endsWith('.png')) {
+    const thumb = document.createElement('img');
+    thumb.src = urlFor(name);
+    thumb.alt = '';
+    button.append(thumb);
+  } else {
+    const text = document.createElement('span');
+    text.textContent = '{ JSON }';
+    button.append(text);
+  }
+  button.addEventListener('click', () => show(index));
+  thumbnails.append(button);
+});
+select.addEventListener('change', () => show(Number(select.value)));
+show(0);
+  } catch (error) {
+    console.error(error);
+    const status = document.getElementById('status');
+    status.hidden = false;
+    status.textContent = location.protocol === 'file:'
+      ? '页面需要通过 HTTP 服务打开，无法直接读取本地文件。'
+      : `页面加载失败：${error.message}。请检查配置与资源地址，或刷新页面重试。`;
+  }
+})();
+  </script>
+</body>
+</html>

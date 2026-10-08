@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Building · 对话、输入与输出 | FATE</title>
+  <title>FATE · 对话、输入与输出 | FATE</title>
   <style>
     * {
       box-sizing: border-box;
@@ -43,6 +43,9 @@
       font-weight: 600;
       margin: 0;
     }
+
+    header label { font-size: 12px; color: #7b837e; }
+    header select { max-width: 240px; padding: 4px; font: inherit; }
 
     header span {
       color: #7b837e;
@@ -164,10 +167,12 @@
 <body>
   <header>
     <a href="../../../index.html">← FATE 首页</a>
-    <h1>Building · 对话、输入与输出</h1>
-    <span>Example 1</span>
+    <h1 id="viewer-title">FATE · 对话、输入与输出</h1>
+    <label>领域 <select id="domain"></select></label>
+    <label>任务 <select id="task"></select></label>
   </header>
 
+  <p id="load-error" role="alert" hidden style="margin: 12px 22px; color: #a12828;"></p>
   <main>
     <section class="messages-pane" aria-labelledby="messages-title">
       <div class="pane-head">
@@ -177,12 +182,12 @@
 
       <iframe
         class="profession-frame"
-        src="./professions.html"
+        data-page="./professions.html"
         title="职业角色介绍与选卡">
       </iframe>
 
       <iframe
-        src="./messages.html?embed=1&amp;v=professions-1"
+        data-page="./messages.html"
         title="团队消息时间线">
       </iframe>
     </section>
@@ -190,11 +195,11 @@
     <section class="inputs-pane" aria-labelledby="inputs-title">
       <div class="pane-head">
         <h2 id="inputs-title">输入</h2>
-        <span>7 张视图 · 相机参数</span>
+        <span id="input-label"></span>
       </div>
 
       <iframe
-        src="./inputs.html"
+        data-page="./inputs.html"
         title="输入图片与相机参数">
       </iframe>
     </section>
@@ -202,15 +207,51 @@
     <section class="outputs-pane" aria-labelledby="model-title">
       <div class="pane-head">
         <h2 id="model-title">输出</h2>
-        <span>IFC 建筑模型</span>
+        <span id="output-label"></span>
       </div>
 
       <iframe
-        src="./model.html"
+        data-page="./model.html"
         title="建筑模型产物查看器"
         allow="fullscreen">
       </iframe>
     </section>
   </main>
+  <script type="module">
+(async () => {
+  try {
+const { config, domain, task, viewerURL } = await import('./shared.mjs?v=taskview-3');
+const domainSelect = document.getElementById('domain');
+const taskSelect = document.getElementById('task');
+domainSelect.replaceChildren(...config.domains.map(item => new Option(item.label, item.id)));
+taskSelect.replaceChildren(...domain.tasks.map(item => new Option(item.label, item.id)));
+domainSelect.value = domain.id;
+taskSelect.value = task.id;
+document.getElementById('viewer-title').textContent = `${domain.label} · 对话、输入与输出`;
+document.title = `${domain.label} · ${task.label} | FATE`;
+document.getElementById('input-label').textContent = task.inputLabel || '';
+document.getElementById('output-label').textContent = task.outputLabel || '';
+for (const frame of document.querySelectorAll('iframe[data-page]')) {
+  const url = new URL(frame.dataset.page, document.baseURI);
+  url.searchParams.set('domain', domain.id);
+  url.searchParams.set('task', task.id);
+  if (frame.dataset.page === './messages.html') url.searchParams.set('embed', '1');
+  frame.src = url.href;
+}
+domainSelect.addEventListener('change', () => {
+  const selected = config.domains.find(item => item.id === domainSelect.value);
+  location.href = viewerURL(selected.id, selected.tasks[0].id);
+});
+taskSelect.addEventListener('change', () => { location.href = viewerURL(domain.id, taskSelect.value); });
+  } catch (error) {
+    console.error(error);
+    const status = document.getElementById('load-error');
+    status.hidden = false;
+    status.textContent = location.protocol === 'file:'
+      ? '页面需要通过 HTTP 服务打开，无法直接读取本地文件。'
+      : `页面加载失败：${error.message}。请检查配置与资源地址，或刷新页面重试。`;
+  }
+})();
+  </script>
 </body>
 </html>

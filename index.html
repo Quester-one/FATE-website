@@ -19,6 +19,7 @@
     .domains { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .domain {
       display: flex;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
@@ -46,7 +47,7 @@
     <section aria-labelledby="domains-title">
       <h2 id="domains-title">选择职业领域</h2>
       <div class="domains">
-        <a class="domain" href="./Data/Building/Demo/index.html">
+        <a class="domain" data-domain="Building" href="./Data/Homepage/TaskView/index.html?domain=Building">
           <h3>Building</h3><span aria-hidden="true">→</span>
         </a>
         <article class="domain pending">
@@ -55,5 +56,16 @@
       </div>
     </section>
   </main>
+  <script>
+    function updateDomainLinks() {
+      for (const link of document.querySelectorAll('a[data-domain]')) {
+        const target = new URL('./Data/Homepage/TaskView/index.html', document.baseURI);
+        target.searchParams.set('domain', link.dataset.domain);
+        link.href = target.href;
+      }
+    }
+    updateDomainLinks();
+    window.addEventListener('pageshow', updateDomainLinks);
+  </script>
 </body>
 </html>

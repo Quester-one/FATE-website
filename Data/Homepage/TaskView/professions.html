@@ -1,4 +1,43 @@
-import { occupations, logoURL } from './role-profiles.mjs?v=1';
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>职业角色 | FATE</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f8faf7; color: #293b32; font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; }
+.roster { padding: 12px 16px 10px; }
+header, .controls, footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.eyebrow { font-size: 9px; letter-spacing: 1.8px; color: #718778; } h2 { margin: 2px 0 0; font-size: 16px; }
+button { border: 1px solid #dce5dc; border-radius: 50%; width: 28px; height: 28px; background: #fff; color: #365946; cursor: pointer; }
+button:disabled { opacity: .35; cursor: default; } button:hover:not(:disabled) { background: #e8f0e5; }
+:focus-visible { outline: 2px solid #438264; outline-offset: 2px; }
+#position { font-size: 11px; color: #77847c; margin-right: 4px; }
+.cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin-top: 10px; border-radius: 14px; cursor: grab; touch-action: pan-x pan-y; }
+.cards::-webkit-scrollbar { display: none; }.cards.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.career-card { flex: 0 0 calc(100% - 20px); height: 216px; min-width: 0; scroll-snap-align: start; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 14px; background: #fff; border: 1px solid #e2e8e1; border-radius: 14px; }
+.portrait { border-radius: 10px; background: var(--role-color); display: grid; place-items: center; overflow: hidden; }
+.portrait img { width: 100%; height: 165px; object-fit: contain; padding: 6px; pointer-events: none; }
+.career-content { overflow-y: auto; min-width: 0; scrollbar-width: thin; padding-right: 5px; }
+.career-content h3 { font-size: 17px; margin: 0 0 3px; }
+.role-name { font-size: 10px; color: #839085; overflow-wrap: anywhere; margin: 0 0 9px; }
+.summary { font-size: 12px; line-height: 1.75; margin: 0 0 10px; }
+details > summary { font-size: 11px; color: #3e7054; cursor: pointer; padding-bottom: 6px; }
+dl { margin: 6px 0 0; font-size: 11px; line-height: 1.7; } .field { border-top: 1px solid #edf0eb; padding: 6px 0; } dt { color: #718275; font-weight: 600; } dd { margin: 2px 0 0; overflow-wrap: anywhere; } ul { margin: 0; padding-left: 16px; }
+a { color: #367054; } .source-note { color: #7c877f; }
+footer { font-size: 10px; color: #8a948c; margin-top: 8px; } .pages { display: flex; gap: 5px; } .pages button { width: 7px; height: 7px; border: 0; padding: 0; background: #d3ddd2; } .pages button[aria-current='true'] { width: 20px; border-radius: 6px; background: #527b5c; }
+#roster-status { font-size: 11px; color: #7a847c; } [hidden] { display: none !important; }
+@media (max-width: 400px) { .roster { padding: 10px; }.career-card { grid-template-columns: 82px minmax(0, 1fr); gap: 10px; padding: 10px; }.portrait img { height: 145px; }.career-content h3 { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style></head>
+<body>
+  <section class="roster" aria-labelledby="roster-title">
+    <header><div><span class="eyebrow">MEET THE TEAM</span><h2 id="roster-title">职业角色</h2></div><div class="controls"><span id="position" aria-live="polite"></span><button id="previous" type="button" aria-label="上一个职业" disabled>←</button><button id="next" type="button" aria-label="下一个职业" disabled>→</button></div></header>
+    <p id="roster-status" role="status">正在读取职业介绍……</p>
+    <div id="cards" class="cards" tabindex="0" role="region" aria-label="职业卡片，使用左右方向键翻页"></div>
+    <footer><span>左右滑动，认识不同职业</span><div id="pages" class="pages" aria-label="选择职业"></div></footer>
+  </section>
+  <script type="module">
+(async () => {
+  try {
+const { occupations, logoURL } = await import('./shared.mjs?v=taskview-3');
 const $ = id => document.getElementById(id);
 const fields = { role: '角色名称', display_name: '中文名称', onet_code: 'O*NET 编码', onet_title: '官方职业名称', summary: '职业概述', tasks: '主要任务', work_activities: '工作活动', knowledge: '知识领域', avatar: '角色头像', source: '信息来源' };
 let cards = [];
@@ -55,3 +94,14 @@ async function start() {
   updatePosition();
 }
 start().catch(error => { $('roster-status').hidden = false; $('roster-status').textContent = `职业介绍加载失败：${error.message}`; });
+  } catch (error) {
+    console.error(error);
+    const status = document.getElementById('roster-status');
+    status.hidden = false;
+    status.textContent = location.protocol === 'file:'
+      ? '页面需要通过 HTTP 服务打开，无法直接读取本地文件。'
+      : `页面加载失败：${error.message}。请检查配置与资源地址，或刷新页面重试。`;
+  }
+})();
+  </script>
+</body></html>
