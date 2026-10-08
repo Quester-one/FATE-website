@@ -55,8 +55,8 @@
 
     main {
       display: grid;
-      grid-template-columns: minmax(340px, 44fr) minmax(360px, 56fr);
-      grid-template-rows: minmax(0, 45fr) minmax(0, 55fr);
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
       flex: 1;
       min-height: 0;
     }
@@ -71,8 +71,19 @@
       grid-row: 1;
     }
 
+    .team-pane {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
     .outputs-pane {
       grid-column: 2;
+      grid-row: 2;
+      border-top: 1px solid #dce3dc;
+    }
+
+    .evaluations-pane {
+      grid-column: 3;
       grid-row: 2;
       border-top: 1px solid #dce3dc;
     }
@@ -119,9 +130,6 @@
     }
 
     .profession-frame {
-      flex: 0 0 304px;
-      height: 304px;
-      border-bottom: 1px solid #dce3dc;
       background: #f8faf7;
     }
 
@@ -148,8 +156,8 @@
       }
 
       .messages-pane {
-        height: 110vh;
-        min-height: 700px;
+        height: 85vh;
+        min-height: 520px;
       }
 
       section + section {
@@ -162,6 +170,12 @@
         padding: 14px 16px;
       }
     }
+    #expand-chat { border: 1px solid #dce5dc; border-radius: 7px; background: #fff; color: #496451; padding: 5px 10px; font: inherit; font-size: 11px; cursor: pointer; }
+    main.chat-expanded { grid-template-columns: minmax(0, 1fr); }
+    main.chat-expanded .inputs-pane, main.chat-expanded .team-pane, main.chat-expanded .outputs-pane, main.chat-expanded .evaluations-pane { display: none; }
+    .pane-head { background: #fff; padding: 10px 14px; gap: 8px; flex-wrap: wrap; }
+    header select { border: 1px solid #e0e7df; border-radius: 6px; background: #fafbf8; padding: 5px 8px; }
+    @media (max-width: 720px) { main.chat-expanded .messages-pane { height: calc(100dvh - 100px); min-height: 420px; } }
   </style>
 </head>
 <body>
@@ -169,7 +183,7 @@
     <a href="../../../index.html">← FATE 首页</a>
     <h1 id="viewer-title">FATE · 对话、输入与输出</h1>
     <label>领域 <select id="domain"></select></label>
-    <label>任务 <select id="task"></select></label>
+    <label>Example <select id="task"></select></label>
   </header>
 
   <p id="load-error" role="alert" hidden style="margin: 12px 22px; color: #a12828;"></p>
@@ -177,14 +191,8 @@
     <section class="messages-pane" aria-labelledby="messages-title">
       <div class="pane-head">
         <h2 id="messages-title">团队消息</h2>
-        <span>时间线 · 筛选 · 搜索</span>
+        <button id="expand-chat" type="button" aria-pressed="false">展开阅读 ↗</button>
       </div>
-
-      <iframe
-        class="profession-frame"
-        data-page="./professions.html"
-        title="职业角色介绍与选卡">
-      </iframe>
 
       <iframe
         data-page="./messages.html"
@@ -204,6 +212,17 @@
       </iframe>
     </section>
 
+    <section class="team-pane" aria-labelledby="team-title">
+      <div class="pane-head">
+        <h2 id="team-title">团队介绍</h2>
+      </div>
+      <iframe
+        class="profession-frame"
+        data-page="./professions.html"
+        title="职业角色介绍与选卡">
+      </iframe>
+    </section>
+
     <section class="outputs-pane" aria-labelledby="model-title">
       <div class="pane-head">
         <h2 id="model-title">输出</h2>
@@ -216,11 +235,27 @@
         allow="fullscreen">
       </iframe>
     </section>
+    <section class="evaluations-pane" aria-labelledby="evaluations-title">
+      <div class="pane-head">
+        <h2 id="evaluations-title">评测结果</h2>
+      </div>
+      <iframe
+        data-page="./evaluation.html"
+        title="任务评测结果">
+      </iframe>
+    </section>
   </main>
+  <script>
+  document.getElementById('expand-chat').addEventListener('click', function () {
+    const expanded = document.querySelector('main').classList.toggle('chat-expanded');
+    this.setAttribute('aria-pressed', String(expanded));
+    this.textContent = expanded ? '返回分栏 ↙' : '展开阅读 ↗';
+  });
+  </script>
   <script type="module">
 (async () => {
   try {
-const { config, domain, task, viewerURL } = await import('./shared.mjs?v=taskview-3');
+const { config, domain, task, viewerURL } = await import('./shared.mjs?v=taskview-4');
 const domainSelect = document.getElementById('domain');
 const taskSelect = document.getElementById('task');
 domainSelect.replaceChildren(...config.domains.map(item => new Option(item.label, item.id)));

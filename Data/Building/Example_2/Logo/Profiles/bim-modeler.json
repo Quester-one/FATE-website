@@ -1,0 +1,33 @@
+{
+  "role": "IFC and BIM Modelers",
+  "display_name": "IFC/BIM 建模师",
+  "onet_code": "17-3011.00",
+  "onet_title": "Architectural and Civil Drafters",
+  "summary": "绘制建筑与结构详图或土木工程图纸、地形图，运用材料、工程实践和数学知识完成制图。",
+  "tasks": [
+    "依据草图和技术数据绘制详图",
+    "检查图纸与规范一致性",
+    "协调结构及机电图纸",
+    "向施工团队解释并调整图纸"
+  ],
+  "work_activities": [
+    "计算机辅助制图",
+    "整理现场测量数据",
+    "编制技术文件"
+  ],
+  "knowledge": [
+    "工程技术",
+    "计算机与电子",
+    "数学",
+    "英语"
+  ],
+  "avatar": "bim-modeler.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/17-3011.00",
+    "accessed": "2026-10-05",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名和头像是项目字段。",
+    "mapping_note": "示例 IFC/BIM Modelers 按任务映射到建筑与土木制图员；并非 O*NET 独立的 IFC/BIM 职业名称。"
+  }
+}

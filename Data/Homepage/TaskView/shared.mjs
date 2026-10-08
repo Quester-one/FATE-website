@@ -1,4 +1,4 @@
-const response = await fetch(new URL('./config.json?v=taskview-3', import.meta.url), { cache: 'no-store' });
+const response = await fetch(new URL('./config.json?v=taskview-4', import.meta.url), { cache: 'no-store' });
 if (!response.ok) throw new Error(`配置读取失败（HTTP ${response.status}）`);
 export const config = await response.json();
 const params = new URLSearchParams(globalThis.location?.search || '');
@@ -11,8 +11,12 @@ export const task = params.has('task')
   : domain.tasks[0];
 if (!task) throw new Error('未找到所选任务');
 export const dataURL = path => new URL(path, new URL('../../', import.meta.url)).href;
-export const occupations = domain.occupations;
-export const logoURL = file => new URL(file, dataURL(domain.logoPath)).href;
+export const occupations = task.occupations || domain.occupations;
+export function logoURL(file) {
+  // Some example profiles store just the avatar filename, others include Avatars/.
+  const asset = /^[^/]+\.(?:png|webp|jpe?g|svg)$/i.test(file) ? 'Avatars/' + file : file;
+  return new URL(asset, dataURL(task.logoPath || domain.logoPath)).href;
+}
 export function viewerURL(domainId, taskId) {
   const url = new URL('./index.html', import.meta.url);
   url.searchParams.set('domain', domainId);

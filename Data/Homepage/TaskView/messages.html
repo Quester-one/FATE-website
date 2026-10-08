@@ -1,331 +1,45 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Messages | FATE</title>
-  <script>
-    if (new URLSearchParams(location.search).get('embed') === '1') {
-      document.documentElement.classList.add('embedded');
-    } else if (window.self === window.top) {
-      location.replace('./index.html' + location.search);
-    }
-  </script>
-  <style>
-* { box-sizing: border-box; }
-.published-task .chat-row { flex-direction: row-reverse; }
-.published-task .event-head { justify-content: flex-end; }
-.published-task .avatar { background: #d0e5c3; color: #35552a; }
-.published-task .bubble { background: #a9e979; }
-.published-task .bubble::before { left: auto; right: -5px; }
-.task-heading { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
-.task-id { margin: 0 0 12px; font-size: 11px; line-height: 1.6; color: #436631; overflow-wrap: anywhere; }
-.task-status { font-size: 12px; color: #727d75; }
-body { margin: 0; background: #ededed; color: #252a27; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
-main { max-width: 1100px; margin: auto; padding: 24px 20px 60px; }
-nav { display: flex; justify-content: space-between; gap: 20px; }
-a { color: #326049; text-decoration: none; font-size: 12px; } a:hover { text-decoration: underline; }
-header { margin: 30px 0 24px; } h1 { margin: 0; font-size: 26px; } h1 span { font-weight: 400; color: #7b847e; }
-header p, #notice { color: #7b817d; font-size: 11px; line-height: 1.7; }
-label, .task-label { display: block; font-size: 11px; color: #68736c; }
-select, input, button { font: inherit; color: #29352c; border: 1px solid #dadfda; border-radius: 6px; padding: 9px; background: #fff; }
-select, input { width: 100%; margin-top: 6px; } #task { font-size: 12px; }
-button { cursor: pointer; } button:hover { background: #e4eddf; }
-:focus-visible { outline: 2px solid #438264; outline-offset: 3px; }
-.stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 18px 0; }
-.stat { padding: 10px 5px; border-radius: 6px; background: #ffffffad; text-align: center; }
-.stat strong { display: block; font-size: 19px; font-weight: 600; margin-bottom: 4px; }.stat span { font-size: 10px; color: #7a827d; }
-.filters { display: flex; flex-wrap: wrap; gap: 9px; align-items: end; }.filters label { flex: 1; min-width: 100px; }.filters .search { flex-basis: 60%; }
-.result-bar { display: flex; justify-content: space-between; gap: 14px; font-size: 11px; color: #88918a; margin: 22px 0 10px; }
-.event { margin: 24px 0; }
-time { display: block; width: fit-content; margin: 0 auto 15px; color: #909793; font: 11px "Segoe UI", sans-serif; }
-.chat-row { display: flex; align-items: flex-start; gap: 10px; }
-.avatar { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 7px; display: grid; place-items: center; background: hsl(var(--avatar-hue) 28% 80%); color: hsl(var(--avatar-hue) 35% 25%); font-size: 11px; font-weight: 700; }
-.body { min-width: 0; max-width: calc(100% - 44px); }
-.event-head { display: flex; flex-wrap: wrap; gap: 5px 9px; align-items: center; margin: 0 0 7px; }
-.event-head h2 { margin: 0; font-size: 11px; color: #737c76; font-weight: 500; overflow-wrap: anywhere; }
-.badge { color: #929a94; font-size: 10px; white-space: nowrap; }
-.bubble { position: relative; background: #fff; border-radius: 6px; padding: 12px 14px; box-shadow: 0 1px 2px #00000007; }
-.bubble::before { content: ""; position: absolute; top: 12px; left: -5px; width: 10px; height: 10px; transform: rotate(45deg); background: inherit; }
-.text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.8; margin: 0 0 9px; position: relative; }
-.text:last-child { margin-bottom: 0; }
-blockquote.text { margin: 0; padding: 0; border: 0; }
-.message-route { margin: 0 0 9px; font-size: 11px; line-height: 1.7; color: #68736c; border-bottom: 1px solid #0000000d; padding-bottom: 8px; overflow-wrap: anywhere; }
-.message-heading { margin: 0 0 7px; font-size: 11px; font-weight: 500; color: #737c76; }
-.attachment-transfer { margin-top: 14px; padding: 12px; border: 1px solid #d6e4f1; border-radius: 7px; background: #f3f8fc; }
-.attachment-transfer[data-direction="received"] { border-color: #d9e7dc; background: #f4f9f4; }
-.attachment-heading { margin: 0 0 9px; color: #43647e; font-size: 12px; font-weight: 600; }
-.attachment-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.attachment-card { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 6px; background: #fff; border: 1px solid #e1e8ef; }
-.attachment-icon { flex: 0 0 38px; min-height: 42px; display: grid; place-items: center; border-radius: 5px; background: #e4edf6; color: #486a88; font: 700 10px Consolas, monospace; }
-.attachment-info { min-width: 0; flex: 1; }
-.attachment-name { margin: 0 0 4px; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
-.attachment-route { margin: 0; font-size: 10px; line-height: 1.7; color: #77848e; overflow-wrap: anywhere; }
-.attachment-state { flex-shrink: 0; font-size: 10px; color: #527563; }
-@media (max-width: 560px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .attachment-card { flex-wrap: wrap; } .attachment-state { margin-left: 48px; } }
-.event[data-kind="code"] .body { flex: 1; }
-.event[data-kind="code"] .bubble { background: transparent; padding: 0; box-shadow: none; }
-.event[data-kind="code"] .bubble::before { display: none; }
-.terminal { background: #11151b; border: 1px solid #2b333e; border-radius: 8px; overflow: hidden; color: #d6dce7; margin: 8px 0; box-shadow: 0 3px 10px #00000010; }
-.terminal:first-child { margin-top: 0; }.terminal:last-child { margin-bottom: 0; }
-.terminal-bar { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: #1e242d; border-bottom: 1px solid #303846; color: #9ba9bb; font: 11px Consolas, monospace; }
-.terminal-dots { color: #65798e; letter-spacing: 2px; }
-pre { margin: 0; padding: 14px; overflow-x: auto; font: 12px/1.8 Consolas, "Cascadia Code", monospace; tab-size: 4; white-space: pre; }
-pre code { font: inherit; }
-.syntax-keyword { color: #c792ea; }.syntax-string { color: #b7dd87; }.syntax-comment { color: #8b99a7; font-style: italic; }
-.syntax-number { color: #f5ad72; }.syntax-function { color: #82b5ff; }.syntax-operator { color: #79d4dd; }
-.system-event { text-align: center; }.system-pill { display: inline-block; max-width: 100%; border-radius: 5px; padding: 6px 10px; background: #e0e4df; color: #7d877f; font-size: 11px; overflow-wrap: anywhere; }
-.empty { text-align: center; padding: 45px 12px; color: #727d75; }
-.embedded nav, .embedded header { display: none; }.embedded main { padding: 16px 14px 40px; }
-@media (max-width: 400px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }.avatar { width: 28px; height: 28px; flex-basis: 28px; }.chat-row { gap: 8px; }.body { max-width: calc(100% - 36px); }.bubble { padding: 10px; } }
-
-/* Profession mascots retain their full silhouettes. */
-.avatar { position: relative; width: 46px; height: 52px; flex-basis: 46px; border-radius: 10px; }
-.avatar img { display: none; width: 100%; height: 100%; padding: 3px; object-fit: contain; }
-.avatar.avatar-loaded { font-size: 0; }
-.avatar.avatar-loaded img { display: block; }
-.body { max-width: calc(100% - 56px); }
-@media (max-width: 400px) { .avatar { width: 38px; height: 44px; flex-basis: 38px; }.body { max-width: calc(100% - 46px); } }
-  </style>
-</head>
-<body>
-  <main>
-    <nav><a href="../../../index.html">← FATE 首页</a><a href="./index.html">任务查看 ↗</a></nav>
-    <header><h1>FATE <span>/ Messages</span></h1><p>按时间查看团队成员的工作与沟通记录。</p></header>
-    <label class="task-label" for="task">任务记录</label>
-    <select id="task" disabled><option>正在读取任务列表……</option></select>
-    <p id="notice" role="status" aria-live="polite">正在加载……</p>
-    <div id="stats" class="stats"></div>
-    <section class="filters" aria-label="筛选记录">
-      <label>角色<select id="role"><option value="">全部角色</option></select></label>
-      <label>类型<select id="kind"><option value="">全部类型</option><option value="sent">发送消息</option><option value="attachment-sent">附件发送</option><option value="attachment-received">附件接收</option><option value="received">接收检查</option><option value="code">代码工作</option><option value="ready">完成状态</option><option value="other">其他</option></select></label>
-      <label class="search">搜索<input id="search" type="search" placeholder="搜索消息、角色或代码"></label>
-      <button id="reset" type="button">重置</button>
-    </section>
-    <div class="result-bar"><span id="count" role="status"></span><a id="source" hidden target="_blank" rel="noopener">查看原始日志 ↗</a></div>
-    <section id="published-task" aria-label="我发布的任务" hidden></section>
-    <div id="timeline"></div>
-  </main>
-  <script type="module">
-(async () => {
-  try {
-const { createAvatar, parseTimeline, filterEvents, tokenize, domain, task, dataURL, viewerURL } = await import('./shared.mjs?v=taskview-3');
-document.querySelector('header h1').textContent = `${domain.label} / Messages`;
-document.querySelector('nav a:last-child').href = viewerURL(domain.id, task.id);
-
-const $ = id => document.getElementById(id);
-const labels = { sent: '发送消息', received: '接收检查', code: '代码工作', ready: '完成状态', other: '其他' };
-let events = [];
-let version = 0;
-let tasks = [];
-
-async function loadPublishedTask(taskPath, request) {
-  const container = $('published-task');
-  container.replaceChildren();
-  container.hidden = !taskPath;
-  if (!taskPath) return;
-  container.append(el('p', '正在读取任务描述……', 'task-status'));
-  try {
-    const response = await fetch(new URL(taskPath, document.baseURI), { cache: 'no-store' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const task = await response.json();
-    if (request !== version) return;
-    if (typeof task.question !== 'string' || !task.question.trim()) throw new Error('缺少 question 任务描述');
-    const article = el('article', undefined, 'event published-task');
-    const row = el('div', undefined, 'chat-row');
-    const avatar = createAvatar('我');
-    avatar.setAttribute('aria-hidden', 'true');
-    const body = el('div', undefined, 'body');
-    const head = el('div', undefined, 'event-head');
-    head.append(el('h2', '我'), el('span', '任务发布者', 'badge'));
-    const bubble = el('div', undefined, 'bubble');
-    bubble.append(el('h3', '任务描述', 'task-heading'));
-    if (typeof task.id === 'string') bubble.append(el('p', task.id, 'task-id'));
-    bubble.append(el('p', task.question, 'text task-description'));
-    body.append(head, bubble);
-    row.append(avatar, body);
-    article.append(row);
-    container.replaceChildren(article);
-  } catch (error) {
-    if (request === version) container.replaceChildren(el('p', `任务描述加载失败：${error.message}`, 'task-status'));
-  }
-}
-function el(tag, text, className) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
-
-// 日志一律作为文本呈现，不执行其中的 HTML、脚本或代码。
-function renderBody(body, container) {
-  const lines = body.split('\n');
-  let i = 0;
-  while (i < lines.length) {
-    const fence = lines[i].match(/^\s*(`{3,}|~{3,})(.*)$/);
-    if (fence) {
-      const code = [];
-      i++;
-      while (i < lines.length) {
-        const end = lines[i].match(/^\s*(`{3,}|~{3,})\s*$/);
-        if (end && end[1][0] === fence[1][0] && end[1].length >= fence[1].length) { i++; break; }
-        code.push(lines[i++]);
-      }
-      const terminal = el('div', undefined, 'terminal');
-      const bar = el('div', undefined, 'terminal-bar');
-      const dots = el('span', '● ● ●', 'terminal-dots');
-      dots.setAttribute('aria-hidden', 'true');
-      const language = fence[2].trim() || 'code';
-      bar.append(dots, el('span', `${language} · 工作记录`));
-      terminal.append(bar);
-      const pre = el('pre');
-      const source = el('code');
-      for (const token of tokenize(code.join('\n'), language)) {
-        source.append(el('span', token.text, token.kind ? `syntax-${token.kind}` : undefined));
-      }
-      pre.append(source);
-      terminal.append(pre);
-      container.append(terminal);
-    } else if (lines[i].startsWith('>')) {
-      const quote = [];
-      while (i < lines.length && lines[i].startsWith('>')) quote.push(lines[i++].replace(/^> ?/, ''));
-      container.append(el('blockquote', quote.join('\n'), 'text'));
-    } else {
-      const text = [];
-      while (i < lines.length && !/^\s*(`{3,}|~{3,})/.test(lines[i]) && !lines[i].startsWith('>')) text.push(lines[i++]);
-      if (text.join('\n').trim()) container.append(el('p', text.join('\n').trim(), 'text'));
-    }
-  }
-}
-
-function renderAttachments(event, container) {
-  if (!event.attachments.length) return;
-  const section = el('section', undefined, 'attachment-transfer');
-  section.dataset.direction = event.kind;
-  const action = event.kind === 'sent' ? '发送附件' : '接收附件';
-  section.setAttribute('aria-label', action);
-  section.append(el('h3', `📎 ${action} · ${event.attachments.length} 个文件`, 'attachment-heading'));
-  const list = el('ul', undefined, 'attachment-list');
-  for (const attachment of event.attachments) {
-    const card = el('li', undefined, 'attachment-card');
-    const extension = attachment.name.match(/\.([a-z0-9]+)$/i)?.[1].toUpperCase() || 'FILE';
-    const icon = el('span', extension, 'attachment-icon');
-    icon.setAttribute('aria-hidden', 'true');
-    const info = el('div', undefined, 'attachment-info');
-    info.append(el('p', attachment.name, 'attachment-name'));
-    const sender = event.kind === 'sent' ? event.role : attachment.sender;
-    const receiver = event.kind === 'sent' ? event.recipients.join('、') : event.role;
-    info.append(el('p', sender ? `${sender} → ${receiver}` : `接收者：${receiver}`, 'attachment-route'));
-    card.append(icon, info, el('span', event.kind === 'sent' ? '已发送' : '已接收', 'attachment-state'));
-    list.append(card);
-  }
-  section.append(list);
-  container.append(section);
-}
-
-function render() {
-  const filtered = filterEvents(events, { role: $('role').value, kind: $('kind').value, query: $('search').value });
-  $('count').textContent = `显示 ${filtered.length} / ${events.length} 条事件`;
-  const fragment = document.createDocumentFragment();
-  for (const event of filtered) {
-    const article = el('article', undefined, 'event');
-    article.dataset.kind = event.kind;
-    const time = el('time', event.time);
-    time.dateTime = event.time;
-    if (event.kind === 'ready') {
-      article.classList.add('system-event');
-      const pill = el('div', `✓ ${event.role} · 工作完成`, 'system-pill');
-      article.append(time, pill);
-      fragment.append(article);
-      continue;
-    }
-    const row = el('div', undefined, 'chat-row');
-    const avatar = createAvatar(event.role);
-    avatar.setAttribute('aria-hidden', 'true');
-    let hash = 0;
-    for (const char of event.role) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-    avatar.style.setProperty('--avatar-hue', String(hash % 360));
-    const body = el('div', undefined, 'body');
-    const head = el('div', undefined, 'event-head');
-    head.append(el('h2', event.role), el('span', labels[event.kind], 'badge'));
-    body.append(head);
-    const bubble = el('div', undefined, 'bubble');
-    if (event.kind === 'sent') {
-      bubble.append(el('p', `发送给：${event.recipients.join('、')}`, 'message-route'));
-    } else if (event.kind === 'received') {
-      bubble.append(el('p', `本次接收 ${event.receivedCount} 条 TeamHub 消息`, 'message-route'));
-    }
-    if (event.attachments.length && event.messageBody) bubble.append(el('h3', '文本消息', 'message-heading'));
-    renderBody(event.messageBody, bubble);
-    renderAttachments(event, bubble);
-    body.append(bubble);
-    row.append(avatar, body);
-    article.append(time, row);
-    fragment.append(article);
-  }
-  if (!filtered.length) fragment.append(el('p', '没有匹配的记录。', 'empty'));
-  $('timeline').replaceChildren(fragment);
-}
-
-async function loadTask() {
-  const request = ++version;
-  const selectedTask = tasks.find(task => task.path === $('task').value);
-  void loadPublishedTask(selectedTask?.taskPath, request);
-  events = [];
-  $('timeline').replaceChildren();
-  $('stats').replaceChildren();
-  $('count').textContent = '';
-  $('source').hidden = true;
-  $('role').replaceChildren(new Option('全部角色', ''));
-  $('kind').value = '';
-  $('search').value = '';
-  $('notice').textContent = '正在读取日志……';
-  try {
-    const url = new URL($('task').value, document.baseURI);
-    const response = await fetch(url, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`日志读取失败（HTTP ${response.status}）`);
-    const markdown = await response.text();
-    if (request !== version) return;
-    events = parseTimeline(markdown);
-    if (!events.length) throw new Error('未找到“## 时间 · 角色”格式的事件记录。');
-    const roles = [...new Set(events.map(event => event.role))];
-    roles.forEach(role => $('role').append(new Option(role, role)));
-    for (const [kind, label] of [['all', '全部事件'], ['sent', '发送消息'], ['attachment-sent', '附件发送'], ['received', '接收检查'], ['code', '代码工作'], ['ready', '完成状态']]) {
-      const card = el('div', undefined, 'stat');
-      card.append(el('strong', String(kind === 'all' ? events.length : filterEvents(events, { kind }).length)), el('span', label));
-      $('stats').append(card);
-    }
-    $('notice').textContent = `${roles.length} 个角色 · ${events[0].time} — ${events.at(-1).time} · 时间与内容按原始日志呈现；省略或缺失的内容不作补全。`;
-    $('source').href = url.href;
-    $('source').hidden = false;
-    render();
-  } catch (error) {
-    if (request === version) $('notice').textContent = error.message;
-  }
-}
-
-for (const id of ['role', 'kind', 'search']) $(id).addEventListener('input', render);
-$('reset').addEventListener('click', () => { $('role').value = ''; $('kind').value = ''; $('search').value = ''; render(); });
-$('task').addEventListener('change', loadTask);
-async function start() {
-  try {
-    tasks = [{ ...task, path: dataURL(task.path), taskPath: dataURL(task.taskPath) }];
-    if (!Array.isArray(tasks) || !tasks.length) throw new Error('暂无消息记录。');
-    $('task').replaceChildren(...tasks.map(task => new Option(task.title, task.path)));
-    $('task').disabled = false;
-    await loadTask();
-  } catch (error) { $('notice').textContent = error.message; }
-}
-start();
-  } catch (error) {
-    console.error(error);
-    const status = document.getElementById('notice');
-    status.hidden = false;
-    status.textContent = location.protocol === 'file:'
-      ? '页面需要通过 HTTP 服务打开，无法直接读取本地文件。'
-      : `页面加载失败：${error.message}。请检查配置与资源地址，或刷新页面重试。`;
-  }
-})();
-  </script>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>团队协作回放 | FATE</title><style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:light;--ink:#26352e;--muted:#7c8780;--accent:#38674f;--line:#e6ebe6;--surface:#fbfcfa}
+body{margin:0;background:var(--surface);color:var(--ink);font:13px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit} button{cursor:pointer} a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:6px 10px}button:hover{background:#f0f4ef}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main{max-width:1000px;margin:auto} .controls{position:sticky;top:0;z-index:5;padding:15px 20px 12px;background:#fbfcfaf5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.topline,.tabs,.searchbar,.result-bar,.event-head{display:flex;align-items:center;gap:8px}.topline{justify-content:space-between}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--muted)}h1{font-size:17px;margin:2px 0 0;font-weight:600}.overview{font-size:11px;color:var(--muted)}
+.team{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:12px 0}.role-chip{display:flex;align-items:center;gap:6px;flex-shrink:0;padding:4px 9px;font-size:11px;border-radius:20px;background:transparent}.role-chip .avatar{width:23px;height:27px;flex-basis:23px;background:transparent!important}.role-chip[aria-pressed=true],.tabs button[aria-pressed=true]{background:#e9f0e8;border-color:#cbdacb;color:#315a42}
+.tabs{flex-wrap:wrap}.tabs button{border-color:transparent;background:transparent;font-size:11px;padding:5px 10px}.tabs .utility{margin-left:auto;color:var(--muted)}
+.searchbar{margin-top:10px}.searchbar input{min-width:0;flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:white}.searchbar button{padding:5px 9px}.searchbar span{font-size:11px;white-space:nowrap;color:var(--muted)}
+.advanced{padding-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.advanced label{font-size:11px;color:var(--muted)}select{max-width:220px;border:1px solid var(--line);border-radius:6px;background:white;padding:5px}.result-bar{justify-content:space-between;color:var(--muted);font-size:11px;padding:12px 22px 0}.result-bar a{font-size:11px}
+#notice{margin:0;padding:0 22px;font-size:11px;color:var(--muted)}#notice:empty{display:none}
+.timeline-wrap{padding:14px 22px 50px}.brief{padding:12px 15px;border:1px solid #dde5db;border-radius:12px;background:#f0f4ee;margin-bottom:24px}.brief summary{cursor:pointer;font-weight:600;font-size:12px}.brief .task-id{font-size:10px;color:var(--muted);overflow-wrap:anywhere;margin:8px 0}.brief .text{font-size:12px}.brief-preview{font-size:12px;color:#68786b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:7px 0 0}.brief[open] .brief-preview{display:none}
+.event{margin:0 0 22px;scroll-margin-top:220px}.chat-row{display:flex;align-items:flex-start;gap:10px}.avatar{width:32px;height:38px;flex:0 0 32px;display:grid;place-items:center;border-radius:9px;color:#496454;background:#edf2e9;font-size:10px;font-weight:600}.avatar img{display:none;width:100%;height:100%;object-fit:contain;padding:2px}.avatar-loaded{font-size:0}.avatar-loaded img{display:block}.body{min-width:0;flex:1}.event-head{flex-wrap:wrap;margin-bottom:6px;line-height:1.5}.event-head h2{font-size:12px;margin:0;font-weight:600}.badge{font-size:10px;color:var(--muted)}time{font-size:10px;color:#8d968f;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bubble{padding:12px 15px;border:1px solid #e7ece5;border-radius:0 12px 12px 12px;background:white}.message-route{font-size:10px;color:#718175;margin:0 0 9px}.message-heading{font-size:11px;margin:0 0 7px}.text{margin:0 0 9px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.85}.text:last-child{margin-bottom:0}blockquote.text{border-left:2px solid #d9e3d5;padding-left:12px;color:#6b786e}
+.message-content.collapsed{max-height:185px;overflow:hidden;mask-image:linear-gradient(#000 75%,transparent)}.expand{font-size:11px;color:var(--accent);border:0;padding:8px 0 0;background:transparent}.expand:hover{background:transparent;text-decoration:underline}
+.event[data-kind=received] .bubble,.event[data-kind=code] .bubble{background:transparent;border:0;padding:0}.record{border:1px solid var(--line);border-radius:9px;background:#f5f7f3;padding:8px 12px}.record>summary{cursor:pointer;font-size:11px;color:#708074}.record[open]>summary{margin-bottom:10px}.system-event{display:flex;gap:10px;align-items:center;margin:18px 0;color:#748377;font-size:11px}.system-event:before{content:"";width:6px;height:6px;background:#5a8565;border-radius:50%;margin-left:13px}.system-event time{margin-left:auto}
+.terminal{margin:8px 0;border:1px solid #2b333e;border-radius:8px;overflow:hidden;background:#11151b}.terminal-bar{display:flex;align-items:center;gap:8px;padding:9px 11px;font:11px/1.7 Consolas,"Cascadia Code",monospace;color:#c3cdda;background:#1b222b;cursor:pointer}.terminal[open] .terminal-bar{border-bottom:1px solid #303846;background:#1b222b;color:#c3cdda}.terminal pre{margin:0;padding:14px;background:#11151b;color:#d6dce7;overflow:auto;font:12px/1.75 Consolas,monospace;white-space:pre;max-height:420px}.terminal code{font:inherit}.copy-code{font-size:10px;margin:8px;background:#202833;color:#c3cdda;border-color:#354151}.copy-code:hover{background:#2c3745}.syntax-keyword{color:#d4b9ed}.syntax-string{color:#b8d69a}.syntax-comment{color:#8da196}.syntax-number{color:#e9b487}.syntax-function{color:#a3c7ed}.syntax-operator{color:#8bccc0}
+.attachment-transfer{margin-top:12px}.attachment-heading{font-size:11px;color:#708074;margin:0 0 8px}.attachment-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}.attachment-card{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;background:#fafbf8;padding:10px}.attachment-icon{font:10px Consolas,monospace;background:#eaf0e5;color:#5d775f;border-radius:6px;padding:9px;flex-shrink:0}.attachment-info{min-width:0;flex:1}.attachment-name{font-size:11px;font-weight:600;overflow-wrap:anywhere;margin:0}.attachment-route{font-size:10px;color:var(--muted);margin:2px 0 0}.attachment-state{font-size:10px;color:#68836a;flex-shrink:0}
+mark{background:#f4e7ab;color:inherit;border-radius:2px}.event.search-current .bubble,.event.search-current .system-pill{outline:2px solid #a9bea2;outline-offset:4px}.empty{padding:40px 12px;text-align:center;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:16px;padding:24px;width:min(480px,calc(100% - 32px));color:var(--ink);box-shadow:0 24px 80px #24352b26}dialog::backdrop{background:#17261e55;backdrop-filter:blur(3px)}dialog h2{font-size:18px;margin:0 0 12px}dialog h3{font-size:12px;margin:16px 0 4px}dialog p,dialog li{font-size:12px}dialog ul{padding-left:20px}.dialog-close{float:right}.profile-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.profile-tabs button{font-size:11px}.profile-tabs [aria-pressed=true]{background:#e9f0e8}.profile-hero{display:flex;gap:15px;align-items:center}.profile-hero img{width:64px;height:80px;object-fit:contain}.profile-hero p{margin:0;color:var(--muted);font-size:10px;overflow-wrap:anywhere}.loading{padding:30px;text-align:center;color:var(--muted)}
+@media(max-width:480px){.controls{padding:12px}.timeline-wrap{padding:12px 13px 40px}.result-bar{padding:10px 13px 0}.chat-row{gap:8px}.avatar{width:28px;flex-basis:28px;height:33px}.bubble{padding:10px 12px}.tabs{gap:2px}.tabs button{padding:5px 7px}.overview{max-width:135px;text-align:right}.attachment-card{flex-wrap:wrap}.attachment-state{display:none}.event-head time{font-size:9px}.searchbar{flex-wrap:wrap}.searchbar input{flex-basis:55%}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .16s,border-color .16s}.event.search-current{animation:focus-in .2s ease-out}@keyframes focus-in{from{opacity:.65}to{opacity:1}}}
+.terminal-bar::after{content:"展开 ⌄";margin-left:auto;white-space:nowrap;font-size:10px}.terminal[open] .terminal-bar::after{content:"收起 ⌃"}
+.message-route{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;padding:0 0 10px;margin-bottom:11px;border-bottom:1px solid #edf1e9}
+.route-label{color:#748274;font-size:10px;white-space:nowrap}
+.route-arrow{color:#548062;font-size:15px;font-weight:600}
+.recipient-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 8px 3px 4px;background:#eff5eb;border:1px solid #dce8d6;border-radius:8px;color:#3d6347}
+.recipient-chip .avatar{width:25px;height:29px;flex:0 0 25px;border-radius:6px}
+.recipient-chip .avatar img{padding:1px}
+.recipient-name{min-width:0;font-size:11px;font-weight:600;overflow-wrap:anywhere;line-height:1.5}
+.terminal-dots{color:#8caaa0;font-size:13px}
+@media(max-width:480px){.recipient-chip{padding-right:6px}.recipient-name{font-size:10px}}
+</style></head><body>
+<main><div class="controls"><div class="topline"><div><div class="eyebrow">TEAM CONVERSATION</div><h1>团队协作回放</h1></div><span id="overview" class="overview">正在读取记录</span></div>
+<div id="team" class="team" aria-label="按角色筛选"></div>
+<div class="tabs" aria-label="记录类型"><button data-tab="all" aria-pressed="true">全部</button><button data-tab="conversation" aria-pressed="false">沟通</button><button data-tab="work" aria-pressed="false">工作记录</button><button data-tab="files" aria-pressed="false">文件</button><button id="profiles" class="utility">认识团队</button><button id="filter-toggle" aria-expanded="false" aria-controls="advanced">筛选</button></div>
+<div class="searchbar"><input id="search" type="search" placeholder="搜索消息、角色或代码" aria-label="搜索消息、角色或代码"><span id="matches" role="status"></span><button id="previous" aria-label="上一个搜索结果" disabled>↑</button><button id="next" aria-label="下一个搜索结果" disabled>↓</button></div>
+<div id="advanced" class="advanced" hidden><label>角色 <select id="role"><option value="">全部角色</option></select></label><label>类型 <select id="kind"><option value="">全部类型</option><option value="sent">发送消息</option><option value="received">接收检查</option><option value="attachment-sent">附件发送</option><option value="attachment-received">附件接收</option><option value="code">代码工作</option><option value="ready">完成状态</option><option value="other">其他</option></select></label><button id="reset">重置</button></div></div>
+<div class="result-bar"><span id="count" role="status"></span><a id="source" hidden target="_blank" rel="noopener">原始日志 ↗</a></div><p id="notice" role="status" aria-live="polite"></p>
+<div class="timeline-wrap"><section id="published-task" aria-label="任务简报" hidden></section><div id="timeline"><div class="loading">正在加载团队记录…</div></div></div></main>
+<dialog id="profile-dialog" aria-labelledby="profile-title"><button id="close-dialog" class="dialog-close" aria-label="关闭职业介绍">✕</button><h2 id="profile-title">认识团队</h2><div id="profile-tabs" class="profile-tabs"></div><div id="profile-content"></div></dialog>
+<script type="module" src="./conversation.mjs?v=conversation-2"></script></body></html>

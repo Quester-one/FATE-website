@@ -1,0 +1,33 @@
+{
+  "role": "Architects",
+  "display_name": "建筑师",
+  "onet_code": "17-1011.00",
+  "onet_title": "Architects, Except Landscape and Naval",
+  "summary": "规划和设计住宅、办公楼、剧院、工厂等建筑。",
+  "tasks": [
+    "绘制比例图和建筑方案",
+    "确认功能与空间需求",
+    "编制施工与合同文件",
+    "现场检查施工符合性"
+  ],
+  "work_activities": [
+    "制定技术图纸与规范",
+    "创意设计",
+    "专业协作"
+  ],
+  "knowledge": [
+    "设计",
+    "数学",
+    "物理",
+    "计算机与电子"
+  ],
+  "avatar": "architect.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/17-1011.00",
+    "accessed": "2026-10-05",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名和头像是项目字段。",
+    "mapping_note": "示例使用 Architects 简称；官方分类不含景观与船舶建筑师。"
+  }
+}

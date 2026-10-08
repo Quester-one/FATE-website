@@ -1,0 +1,33 @@
+{
+  "role": "Architectural and Engineering Managers",
+  "display_name": "建筑与工程经理",
+  "onet_code": "11-9041.00",
+  "onet_title": "Architectural and Engineering Managers",
+  "summary": "规划、指导和协调建筑、工程以及相关研发活动。",
+  "tasks": [
+    "协调项目技术工作",
+    "审查设计变更",
+    "与客户确定项目要求",
+    "编制预算与合同"
+  ],
+  "work_activities": [
+    "收集信息",
+    "团队协调与沟通",
+    "评估标准符合性"
+  ],
+  "knowledge": [
+    "设计",
+    "工程技术",
+    "数学",
+    "行政与管理"
+  ],
+  "avatar": "manager.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/11-9041.00",
+    "accessed": "2026-10-05",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名和头像是项目字段。",
+    "mapping_note": "职业名称直接对应 O*NET。"
+  }
+}

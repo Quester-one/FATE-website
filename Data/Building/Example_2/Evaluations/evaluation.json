@@ -1,0 +1,36 @@
+{
+  "source": "gpt-5.6-sol_codex/results_2026-09-05_09-20-18_502033.json",
+  "member": {
+    "label": "中间评估",
+    "average": 0.8333333333333334,
+    "items": [
+      {"name": "Architectural and Engineering Managers", "score": 1},
+      {"name": "Surveyors / Photogrammetry Specialists", "score": 1},
+      {"name": "Computer Vision / Image Analysis Specialists", "score": 1},
+      {"name": "Architects", "score": 1},
+      {"name": "IFC/BIM Modelers", "score": 0},
+      {"name": "Validation Engineers", "score": 1}
+    ]
+  },
+  "final": {
+    "label": "最终评估",
+    "average": 0.06666666666666667,
+    "items": [
+      {"name": "Final evaluator 1", "score": 1},
+      {"name": "Final evaluator 2", "score": 0},
+      {"name": "Final evaluator 3", "score": 0},
+      {"name": "Final evaluator 4", "score": 0},
+      {"name": "Final evaluator 5", "score": 0},
+      {"name": "Final evaluator 6", "score": 0},
+      {"name": "Final evaluator 7", "score": 0},
+      {"name": "Final evaluator 8", "score": 0},
+      {"name": "Final evaluator 9", "score": 0},
+      {"name": "Final evaluator 10", "score": 0},
+      {"name": "Final evaluator 11", "score": 0},
+      {"name": "Final evaluator 12", "score": 0},
+      {"name": "Final evaluator 13", "score": 0},
+      {"name": "Final evaluator 14", "score": 0},
+      {"name": "Final evaluator 15", "score": 0}
+    ]
+  }
+}

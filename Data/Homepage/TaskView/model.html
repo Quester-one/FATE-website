@@ -61,7 +61,7 @@
 (async () => {
   try {
 const status = document.querySelector("#status");
-const { task, dataURL } = await import('./shared.mjs?v=taskview-3');
+const { task, dataURL } = await import('./shared.mjs?v=taskview-4');
 const modelPath = dataURL(task.modelPath);
 document.getElementById('model-label').textContent = task.modelLabel || task.label;
 
