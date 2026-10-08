@@ -3,7 +3,7 @@
     {
       "id": "Building",
       "label": "Building",
-      "logoPath": "Building/Logo/",
+      "logoPath": "Building/Example_1/Logo/",
       "occupations": [
         {
           "file": "Profiles/manager.json",
