@@ -1,0 +1,40 @@
+{
+  "source": "claude-opus-5_claude/results_2026-09-10_23-21-38_942315.json",
+  "member": {
+    "label": "中间评估",
+    "average": 0.25236467236467236,
+    "items": [
+      {"name": "Astronomers 1", "score": 0.5},
+      {"name": "Astronomers 2", "score": 0.75},
+      {"name": "Atmospheric and Space Scientists", "score": 0},
+      {"name": "Recreation Workers", "score": 0.7407407407407407},
+      {"name": "Photographers 1", "score": 0},
+      {"name": "Photographers 2", "score": 0.5},
+      {"name": "Geographic Information Systems Technologists and Technicians", "score": 0.2},
+      {"name": "Travel Guides 1", "score": 0},
+      {"name": "Travel Guides 2", "score": 0},
+      {"name": "Travel Guides 3", "score": 0},
+      {"name": "Travel Guides 4", "score": 0},
+      {"name": "Web and Digital Interface Designers 1", "score": 0},
+      {"name": "Web and Digital Interface Designers 2", "score": 0.5900000000000001}
+    ]
+  },
+  "final": {
+    "label": "最终评估",
+    "average": 0.3190895061728395,
+    "items": [
+      {"name": "Final evaluator 1", "score": 0.5},
+      {"name": "Final evaluator 2", "score": 0},
+      {"name": "Final evaluator 3", "score": 0.7407407407407407},
+      {"name": "Final evaluator 4", "score": 0},
+      {"name": "Final evaluator 5", "score": 0.2},
+      {"name": "Final evaluator 6", "score": 0},
+      {"name": "Final evaluator 7", "score": 0},
+      {"name": "Final evaluator 8", "score": 0},
+      {"name": "Final evaluator 9", "score": 1},
+      {"name": "Final evaluator 10", "score": 0.55},
+      {"name": "Final evaluator 11", "score": 0.3333333333333333},
+      {"name": "Final evaluator 12", "score": 0.505}
+    ]
+  }
+}

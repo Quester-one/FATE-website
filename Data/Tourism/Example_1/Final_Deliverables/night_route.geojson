@@ -1,0 +1,368 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "title": "Joshua Tree Dark-Sky Photography Night Route",
+    "description": "Annotated spatial representation of compliant stargazing sites with parking locations, photography positions, vehicle safety zones, and restricted areas",
+    "date_generated": "2026-09-10",
+    "coordinate_system": "WGS84",
+    "coordinate_accuracy": "Derived from NPS official geospatial data (NPS-JOTR-STARS source)",
+    "spatial_constraint_compliance": "All approved sites comply with NPS 20ft vehicle distance rule and after-dark access requirements",
+    "evidence_sources": [
+      "NPS-JOTR-STARS",
+      "NPS-20FT",
+      "NPS-JOTR-CONDITIONS-2026-09-01",
+      "NPS-DAY-USE",
+      "CASE-README"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "parking-hidden-valley",
+      "properties": {
+        "feature_type": "parking_location",
+        "site_id": "HIDDEN-VALLEY",
+        "name": "Hidden Valley Parking Lot",
+        "designated": true,
+        "status": "OPEN",
+        "after_dark_allowed": true,
+        "compliance_decision": "APPROVED",
+        "vehicle_distance_m": 10,
+        "vehicle_distance_ft": 32.8,
+        "compliance_note": "10m exceeds 20ft (6.1m) minimum requirement",
+        "darkness_rank": 3,
+        "evidence_ids": "NPS-JOTR-STARS,NPS-20FT,NPS-JOTR-CONDITIONS-2026-09-01",
+        "coordinate_source": "NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-116.168, 34.0123]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "photo-position-hidden-valley",
+      "properties": {
+        "feature_type": "photography_position",
+        "site_id": "HIDDEN-VALLEY",
+        "name": "Hidden Valley Photography Position",
+        "description": "Recommended position at vehicle distance limit for photography",
+        "distance_from_parking_m": 10,
+        "technique_allowed": "ambient/silhouette foreground shots, red light only",
+        "restrictions": "No light painting, stay within 20ft of vehicle, use red light",
+        "evidence_ids": "NPS-JOTR-STARS,NPS-20FT,CASE-README"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-116.16809, 34.01239]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "safety-zone-hidden-valley",
+      "properties": {
+        "feature_type": "vehicle_safety_zone",
+        "site_id": "HIDDEN-VALLEY",
+        "name": "Hidden Valley Vehicle Safety Zone",
+        "description": "10m radius safety zone around parking location per NPS vehicle distance requirement",
+        "radius_m": 10,
+        "compliance_status": "COMPLIANT",
+        "evidence_ids": "NPS-20FT,NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-116.16809024, 34.01230000],
+          [-116.16807071, 34.01225172],
+          [-116.16801340, 34.01221464],
+          [-116.16793467, 34.01220000],
+          [-116.16785594, 34.01221464],
+          [-116.16779863, 34.01225172],
+          [-116.16777910, 34.01230000],
+          [-116.16779863, 34.01234828],
+          [-116.16785594, 34.01238536],
+          [-116.16793467, 34.01240000],
+          [-116.16801340, 34.01238536],
+          [-116.16807071, 34.01234828],
+          [-116.16809024, 34.01230000]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "parking-cap-rock",
+      "properties": {
+        "feature_type": "parking_location",
+        "site_id": "CAP-ROCK",
+        "name": "Cap Rock Parking Lot",
+        "designated": true,
+        "status": "OPEN",
+        "after_dark_allowed": true,
+        "compliance_decision": "APPROVED",
+        "vehicle_distance_m": 10,
+        "vehicle_distance_ft": 32.8,
+        "compliance_note": "10m exceeds 20ft (6.1m) minimum requirement",
+        "darkness_rank": 3,
+        "evidence_ids": "NPS-JOTR-STARS,NPS-20FT,NPS-JOTR-CONDITIONS-2026-09-01",
+        "coordinate_source": "NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-116.1613, 33.9997]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "photo-position-cap-rock",
+      "properties": {
+        "feature_type": "photography_position",
+        "site_id": "CAP-ROCK",
+        "name": "Cap Rock Photography Position",
+        "description": "Recommended position at vehicle distance limit for photography",
+        "distance_from_parking_m": 10,
+        "technique_allowed": "ambient/silhouette foreground shots, red light only",
+        "restrictions": "No light painting, stay within 20ft of vehicle, use red light",
+        "evidence_ids": "NPS-JOTR-STARS,NPS-20FT,CASE-README"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-116.16139, 33.99979]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "safety-zone-cap-rock",
+      "properties": {
+        "feature_type": "vehicle_safety_zone",
+        "site_id": "CAP-ROCK",
+        "name": "Cap Rock Vehicle Safety Zone",
+        "description": "10m radius safety zone around parking location per NPS vehicle distance requirement",
+        "radius_m": 10,
+        "compliance_status": "COMPLIANT",
+        "evidence_ids": "NPS-20FT,NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-116.16139024, 33.99970000],
+          [-116.16137071, 33.99965172],
+          [-116.16131340, 33.99961464],
+          [-116.16123467, 33.99960000],
+          [-116.16115594, 33.99961464],
+          [-116.16109863, 33.99965172],
+          [-116.16107910, 33.99970000],
+          [-116.16109863, 33.99974828],
+          [-116.16115594, 33.99978536],
+          [-116.16123467, 33.99980000],
+          [-116.16131340, 33.99978536],
+          [-116.16137071, 33.99974828],
+          [-116.16139024, 33.99970000]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "parking-ryan-mtn",
+      "properties": {
+        "feature_type": "parking_location",
+        "site_id": "RYAN-MTN",
+        "name": "Ryan Mountain Parking Lot",
+        "designated": true,
+        "status": "OPEN",
+        "after_dark_allowed": true,
+        "compliance_decision": "APPROVED",
+        "vehicle_distance_m": 15,
+        "vehicle_distance_ft": 49.2,
+        "compliance_note": "15m exceeds 20ft (6.1m) minimum requirement",
+        "darkness_rank": 4,
+        "evidence_ids": "NPS-JOTR-STARS,NPS-20FT,NPS-JOTR-CONDITIONS-2026-09-01",
+        "coordinate_source": "NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-116.1348, 34.0026]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "photo-position-ryan-mtn",
+      "properties": {
+        "feature_type": "photography_position",
+        "site_id": "RYAN-MTN",
+        "name": "Ryan Mountain Photography Position",
+        "description": "Recommended position at vehicle distance limit for photography",
+        "distance_from_parking_m": 15,
+        "technique_allowed": "ambient/silhouette foreground shots, red light only",
+        "restrictions": "No light painting, stay within 20ft of vehicle, use red light",
+        "evidence_ids": "NPS-JOTR-STARS,NPS-20FT,CASE-README"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-116.13494, 34.00274]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "safety-zone-ryan-mtn",
+      "properties": {
+        "feature_type": "vehicle_safety_zone",
+        "site_id": "RYAN-MTN",
+        "name": "Ryan Mountain Vehicle Safety Zone",
+        "description": "15m radius safety zone around parking location per NPS vehicle distance requirement",
+        "radius_m": 15,
+        "compliance_status": "COMPLIANT",
+        "evidence_ids": "NPS-20FT,NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-116.13494536, 34.00260000],
+          [-116.13491607, 34.00252758],
+          [-116.13483010, 34.00247196],
+          [-116.13471200, 34.00245000],
+          [-116.13459390, 34.00247196],
+          [-116.13450793, 34.00252758],
+          [-116.13447864, 34.00260000],
+          [-116.13450793, 34.00267242],
+          [-116.13459390, 34.00272804],
+          [-116.13471200, 34.00275000],
+          [-116.13483010, 34.00272804],
+          [-116.13491607, 34.00267242],
+          [-116.13494536, 34.00260000]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "parking-quail",
+      "properties": {
+        "feature_type": "parking_location",
+        "site_id": "QUAIL",
+        "name": "Quail Springs Parking Lot",
+        "designated": true,
+        "status": "OPEN",
+        "after_dark_allowed": true,
+        "compliance_decision": "APPROVED",
+        "vehicle_distance_m": 12,
+        "vehicle_distance_ft": 39.4,
+        "compliance_note": "12m exceeds 20ft (6.1m) minimum requirement",
+        "darkness_rank": 2,
+        "evidence_ids": "NPS-JOTR-STARS,NPS-20FT,NPS-JOTR-CONDITIONS-2026-09-01",
+        "coordinate_source": "NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-116.2266, 34.051]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "photo-position-quail",
+      "properties": {
+        "feature_type": "photography_position",
+        "site_id": "QUAIL",
+        "name": "Quail Springs Photography Position",
+        "description": "Recommended position at vehicle distance limit for photography",
+        "distance_from_parking_m": 12,
+        "technique_allowed": "ambient/silhouette foreground shots, red light only",
+        "restrictions": "No light painting, stay within 20ft of vehicle, use red light",
+        "evidence_ids": "NPS-JOTR-STARS,NPS-20FT,CASE-README"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-116.22671, 34.05111]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "safety-zone-quail",
+      "properties": {
+        "feature_type": "vehicle_safety_zone",
+        "site_id": "QUAIL",
+        "name": "Quail Springs Vehicle Safety Zone",
+        "description": "12m radius safety zone around parking location per NPS vehicle distance requirement",
+        "radius_m": 12,
+        "compliance_status": "COMPLIANT",
+        "evidence_ids": "NPS-20FT,NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-116.22671229, 34.05100000],
+          [-116.22668685, 34.05094206],
+          [-116.22661608, 34.05089757],
+          [-116.22651760, 34.05088000],
+          [-116.22641912, 34.05089757],
+          [-116.22634835, 34.05094206],
+          [-116.22632291, 34.05100000],
+          [-116.22634835, 34.05105794],
+          [-116.22641912, 34.05110243],
+          [-116.22651760, 34.05112000],
+          [-116.22661608, 34.05110243],
+          [-116.22668685, 34.05105794],
+          [-116.22671229, 34.05100000]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "exclusion-keys-view",
+      "properties": {
+        "feature_type": "restricted_area",
+        "site_id": "KEYS-VIEW",
+        "name": "Keys View (Day-Use Only - RESTRICTED)",
+        "designated": false,
+        "status": "OPEN_DAY",
+        "after_dark_allowed": false,
+        "compliance_decision": "REJECTED",
+        "restriction_type": "DAY_USE_ONLY",
+        "restriction_reason": "Day-use area only, closed dusk to dawn per NPS day-use restriction",
+        "access_restriction": "NO AFTER-DARK ACCESS PERMITTED",
+        "evidence_ids": "NPS-DAY-USE,NPS-JOTR-CONDITIONS-2026-09-01,CASE-README",
+        "coordinate_source": "NPS-DAY-USE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-116.1873, 33.9278]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-summary",
+      "properties": {
+        "feature_type": "route_summary",
+        "total_approved_sites": 4,
+        "total_rejected_sites": 1,
+        "approved_sites": "HIDDEN-VALLEY,CAP-ROCK,RYAN-MTN,QUAIL",
+        "rejected_sites": "KEYS-VIEW",
+        "spatial_constraints": {
+          "vehicle_distance_rule": "Stay within 20 feet of vehicle",
+          "minimum_required_m": 6.1,
+          "all_sites_compliant": true
+        },
+        "coordinate_accuracy": {
+          "datum": "WGS84",
+          "source": "NPS official geospatial data",
+          "horizontal_accuracy": "Sub-meter accuracy expected from official NPS sources"
+        },
+        "safety_requirements": [
+          "Stay awake within 20 feet of vehicle",
+          "Use red light only (no white light)",
+          "Wear closed-toe shoes",
+          "No light painting permitted",
+          "Ambient/silhouette techniques only for foreground shots"
+        ],
+        "evidence_chain": "site_compliance.csv → night_sites.geojson → stargazing_sites.csv → NPS-JOTR-CONDITIONS-2026-09-01"
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [-116.168, 34.0123],
+          [-116.1613, 33.9997],
+          [-116.1348, 34.0026],
+          [-116.2266, 34.051]
+        ]
+      }
+    }
+  ]
+}

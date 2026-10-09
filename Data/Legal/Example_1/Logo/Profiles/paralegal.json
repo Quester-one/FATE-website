@@ -1,0 +1,33 @@
+{
+  "role": "Paralegals and Legal Assistants",
+  "display_name": "法律助理",
+  "onet_code": "23-2011.00",
+  "onet_title": "Paralegals and Legal Assistants",
+  "summary": "协助律师开展法律研究、整理事实与权威资料，并编制可供审查的法律文件和记录。",
+  "tasks": [
+    "检索和核对法律权威资料",
+    "整理案件事实、引注和程序记录",
+    "起草及维护法律文件",
+    "支持律师进行文件审查与交接"
+  ],
+  "work_activities": [
+    "法律研究与信息核验",
+    "文件编制和记录管理",
+    "与法律团队沟通协调"
+  ],
+  "knowledge": [
+    "法律与政府",
+    "英语",
+    "行政与管理",
+    "客户与个人服务"
+  ],
+  "avatar": "paralegal.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/23-2011.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务负责形成法律权威矩阵和判决主文处置登记，保持中立的来源层级、引注和法律限制。"
+  }
+}

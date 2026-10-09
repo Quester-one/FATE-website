@@ -1,0 +1,12 @@
+{
+  "role": "General and Operations Managers",
+  "display_name": "运营决策经理",
+  "onet_code": "11-1021.00",
+  "onet_title": "General and Operations Managers",
+  "summary": "规划、指导和协调组织运营，汇总跨职能信息并形成可执行的管理决策。",
+  "tasks": ["统筹跨角色工作产物", "核对范围与证据一致性", "评估处置方案的执行准备度", "形成管理层决策文件"],
+  "work_activities": ["制定运营决策", "协调团队工作", "监控项目执行"],
+  "knowledge": ["行政与管理", "客户与个人服务", "法律与政府", "生产与加工"],
+  "avatar": "Avatars/operations-manager.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/11-1021.00", "accessed": "2026-10-09", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名和头像是项目字段。", "mapping_note": "职业名称直接对应 O*NET。"}
+}

@@ -1,0 +1,33 @@
+{
+  "role": "Document Management Specialists",
+  "display_name": "文档管理专员",
+  "onet_code": "15-1299.03",
+  "onet_title": "Document Management Specialists",
+  "summary": "组织、维护和控制电子文档及其元数据，确保资料可检索、版本受控并符合既定程序。",
+  "tasks": [
+    "建立和维护文档控制程序",
+    "审核文件的完整性、版本和元数据",
+    "协调文件收集、分发和归档",
+    "编制受控记录和发布材料"
+  ],
+  "work_activities": [
+    "信息归档与检索",
+    "质量和版本控制",
+    "跨团队文件协调"
+  ],
+  "knowledge": [
+    "行政与管理",
+    "计算机与电子",
+    "法律与政府",
+    "英语"
+  ],
+  "avatar": "document-management-specialist.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/15-1299.03",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务收集并审阅三个专业通道的五份交接文件，协调冲突后发布受控的 boundary_control.xlsx。"
+  }
+}

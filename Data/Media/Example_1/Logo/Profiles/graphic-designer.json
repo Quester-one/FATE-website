@@ -1,0 +1,33 @@
+{
+  "role": "Graphic Designers",
+  "display_name": "平面设计师",
+  "onet_code": "27-1024.00",
+  "onet_title": "Graphic Designers",
+  "summary": "运用视觉元素、版式和设计软件传达信息，并为印刷、数字和视频媒体制作图形内容。",
+  "tasks": [
+    "设计图形、文字和版式方案",
+    "选择视觉元素和色彩表现",
+    "使用设计软件制作图形资产",
+    "审查视觉内容的准确性和可读性"
+  ],
+  "work_activities": [
+    "视觉传达设计",
+    "数字图形制作",
+    "设计方案审查"
+  ],
+  "knowledge": [
+    "设计",
+    "通信与媒体",
+    "计算机与电子",
+    "英语"
+  ],
+  "avatar": "graphic-designer.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/27-1024.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务使用符合发布资格的资产制作有来源依据的片头图形。"
+  }
+}

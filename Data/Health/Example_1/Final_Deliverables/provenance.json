@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "document": "hypertension_brief.html",
+  "publication_copy": ".teamhub/inbox/msg_85_117704ed/publication_copy.json",
+  "statistical_output": "estimates.csv",
+  "statistical_qc": "stat_qc.json",
+  "reproducible_analysis": "analysis.R",
+  "cohort_rebuild": "cohort_build.R",
+  "cohort_artifacts": ["analytic_cohort.csv", "variable_lineage.csv"],
+  "definition_artifacts": ["measure_spec.yaml", "analysis_population.md", "clinical_clearance.json"],
+  "source_of_truth": {
+    "description": "Supplied raw NHANES public-use files; no externally published summaries or precomputed target publications were used as analytic inputs.",
+    "raw_period_inputs": {
+      "2021-2023": ["DEMO_L.xpt", "BPXO_L.xpt", "BPQ_L.xpt", "RXQ_RX_L.xpt"],
+      "2017-March 2020": ["P_DEMO.xpt", "P_BPXO.xpt", "P_BPQ.xpt"]
+    },
+    "raw_rebuild_chain": ["raw NHANES XPT files", "cohort_build.R", "analytic_cohort.csv", "analysis.R", "estimates.csv", "hypertension_brief.html"]
+  },
+  "estimate_key_format": "output_type|survey_period|indicator|sex_group|age_group",
+  "published_quantitative_elements": {
+    "current_matrix": {
+      "period": "2021-2023",
+      "required_cells": 48,
+      "source_artifact": "estimates.csv",
+      "cells": [
+        {"element":"table1-total-overall","source_key":"estimate|2021-2023|prevalence|Total|18 years and over","display":"46.2%"},{"element":"table1-total-18-39","source_key":"estimate|2021-2023|prevalence|Total|18-39","display":"24.4%"},{"element":"table1-total-40-59","source_key":"estimate|2021-2023|prevalence|Total|40-59","display":"53.2%"},{"element":"table1-total-60-plus","source_key":"estimate|2021-2023|prevalence|Total|60+","display":"72.2%"},
+        {"element":"table1-men-overall","source_key":"estimate|2021-2023|prevalence|Men|18 years and over","display":"50.4%"},{"element":"table1-men-18-39","source_key":"estimate|2021-2023|prevalence|Men|18-39","display":"31.1%"},{"element":"table1-men-40-59","source_key":"estimate|2021-2023|prevalence|Men|40-59","display":"56.7%"},{"element":"table1-men-60-plus","source_key":"estimate|2021-2023|prevalence|Men|60+","display":"73.2%"},
+        {"element":"table1-women-overall","source_key":"estimate|2021-2023|prevalence|Women|18 years and over","display":"42.0%"},{"element":"table1-women-18-39","source_key":"estimate|2021-2023|prevalence|Women|18-39","display":"17.7%"},{"element":"table1-women-40-59","source_key":"estimate|2021-2023|prevalence|Women|40-59","display":"49.7%"},{"element":"table1-women-60-plus","source_key":"estimate|2021-2023|prevalence|Women|60+","display":"71.3%"},
+        {"element":"table2-total-overall","source_key":"estimate|2021-2023|awareness|Total|18 years and over","display":"49.4%"},{"element":"table2-total-18-39","source_key":"estimate|2021-2023|awareness|Total|18-39","display":"27.8%"},{"element":"table2-total-40-59","source_key":"estimate|2021-2023|awareness|Total|40-59","display":"56.9%"},{"element":"table2-total-60-plus","source_key":"estimate|2021-2023|awareness|Total|60+","display":"74.2%"},
+        {"element":"table2-men-overall","source_key":"estimate|2021-2023|awareness|Men|18 years and over","display":"46.9%"},{"element":"table2-men-18-39","source_key":"estimate|2021-2023|awareness|Men|18-39","display":"23.5%"},{"element":"table2-men-40-59","source_key":"estimate|2021-2023|awareness|Men|40-59","display":"55.4%"},{"element":"table2-men-60-plus","source_key":"estimate|2021-2023|awareness|Men|60+","display":"73.2%"},
+        {"element":"table2-women-overall","source_key":"estimate|2021-2023|awareness|Women|18 years and over","display":"53.3%"},{"element":"table2-women-18-39","source_key":"estimate|2021-2023|awareness|Women|18-39","display":"35.4%"},{"element":"table2-women-40-59","source_key":"estimate|2021-2023|awareness|Women|40-59","display":"58.7%"},{"element":"table2-women-60-plus","source_key":"estimate|2021-2023|awareness|Women|60+","display":"75.0%"},
+        {"element":"table3-total-overall","source_key":"estimate|2021-2023|treatment|Total|18 years and over","display":"73.6%"},{"element":"table3-total-18-39","source_key":"estimate|2021-2023|treatment|Total|18-39","display":"52.7%"},{"element":"table3-total-40-59","source_key":"estimate|2021-2023|treatment|Total|40-59","display":"83.3%"},{"element":"table3-total-60-plus","source_key":"estimate|2021-2023|treatment|Total|60+","display":"93.9%"},
+        {"element":"table3-men-overall","source_key":"estimate|2021-2023|treatment|Men|18 years and over","display":"69.3%"},{"element":"table3-men-18-39","source_key":"estimate|2021-2023|treatment|Men|18-39","display":"41.4%"},{"element":"table3-men-40-59","source_key":"estimate|2021-2023|treatment|Men|40-59","display":"84.5%"},{"element":"table3-men-60-plus","source_key":"estimate|2021-2023|treatment|Men|60+","display":"92.7%"},
+        {"element":"table3-women-overall","source_key":"estimate|2021-2023|treatment|Women|18 years and over","display":"78.7%"},{"element":"table3-women-18-39","source_key":"estimate|2021-2023|treatment|Women|18-39","display":"65.9%"},{"element":"table3-women-40-59","source_key":"estimate|2021-2023|treatment|Women|40-59","display":"82.2%"},{"element":"table3-women-60-plus","source_key":"estimate|2021-2023|treatment|Women|60+","display":"94.9%"},
+        {"element":"table4-total-overall","source_key":"estimate|2021-2023|control|Total|18 years and over","display":"15.1%"},{"element":"table4-total-18-39","source_key":"estimate|2021-2023|control|Total|18-39","display":"4.6%"},{"element":"table4-total-40-59","source_key":"estimate|2021-2023|control|Total|40-59","display":"17.4%"},{"element":"table4-total-60-plus","source_key":"estimate|2021-2023|control|Total|60+","display":"29.2%"},
+        {"element":"table4-men-overall","source_key":"estimate|2021-2023|control|Men|18 years and over","display":"13.5%"},{"element":"table4-men-18-39","source_key":"estimate|2021-2023|control|Men|18-39","display":"Suppressed","suppression":"relative CI width >130%"},{"element":"table4-men-40-59","source_key":"estimate|2021-2023|control|Men|40-59","display":"12.9%"},{"element":"table4-men-60-plus","source_key":"estimate|2021-2023|control|Men|60+","display":"32.6%"},
+        {"element":"table4-women-overall","source_key":"estimate|2021-2023|control|Women|18 years and over","display":"17.5%"},{"element":"table4-women-18-39","source_key":"estimate|2021-2023|control|Women|18-39","display":"Suppressed","suppression":"relative CI width >130%"},{"element":"table4-women-40-59","source_key":"estimate|2021-2023|control|Women|40-59","display":"22.5%"},{"element":"table4-women-60-plus","source_key":"estimate|2021-2023|control|Women|60+","display":"26.2%"}
+      ]
+    },
+    "historical_comparisons": [
+      {"element":"table5-total","source_key":"historical_comparison|2021-2023 minus 2017-March 2020|awareness|Total|18 years and over","display":"-3.4 percentage points","interpretation":"Did not differ statistically"},{"element":"table5-men","source_key":"historical_comparison|2021-2023 minus 2017-March 2020|awareness|Men|18 years and over","display":"-5.7 percentage points","interpretation":"Lower during August 2021-August 2023"},{"element":"table5-women","source_key":"historical_comparison|2021-2023 minus 2017-March 2020|awareness|Women|18 years and over","display":"0.2 percentage points","interpretation":"Did not differ statistically"},
+      {"element":"table6-total","source_key":"historical_comparison|2021-2023 minus 2017-March 2020|treatment|Total|18 years and over","display":"-8.8 percentage points","interpretation":"Lower during August 2021-August 2023"},{"element":"table6-men","source_key":"historical_comparison|2021-2023 minus 2017-March 2020|treatment|Men|18 years and over","display":"-10.8 percentage points","interpretation":"Lower during August 2021-August 2023"},{"element":"table6-women","source_key":"historical_comparison|2021-2023 minus 2017-March 2020|treatment|Women|18 years and over","display":"-7.4 percentage points","interpretation":"Lower during August 2021-August 2023"},
+      {"element":"table7-total","source_key":"historical_comparison|2021-2023 minus 2017-March 2020|control|Total|18 years and over","display":"-1.3 percentage points","interpretation":"Did not differ statistically"},{"element":"table7-men","source_key":"historical_comparison|2021-2023 minus 2017-March 2020|control|Men|18 years and over","display":"-3.3 percentage points","interpretation":"Lower during August 2021-August 2023"},{"element":"table7-women","source_key":"historical_comparison|2021-2023 minus 2017-March 2020|control|Women|18 years and over","display":"1.2 percentage points","interpretation":"Did not differ statistically"}
+    ],
+    "method_standard_population_weights": {"element":"age-adjustment-standard-population","source_artifact":"measure_spec.yaml; analysis_population.md","source_fields":"standard_population_2000","display":"18-39: 0.396579; 40-59: 0.371795; 60+: 0.231626"},
+    "published_definitional_quantities": [
+      {"element":"hypertension-systolic-threshold","source_artifact":"measure_spec.yaml; clinical_clearance.json","source_field":"classification.hypertension.definition","display":"130 mm Hg"},
+      {"element":"hypertension-diastolic-threshold","source_artifact":"measure_spec.yaml; clinical_clearance.json","source_field":"classification.hypertension.definition","display":"80 mm Hg"},
+      {"element":"blood-pressure-reading-window","source_artifact":"measure_spec.yaml; analysis_population.md","source_field":"analysis_cohort.bp_processing.averaging","display":"readings 1-3"},
+      {"element":"historical-significance-level","source_artifact":"measure_spec.yaml; analysis_population.md","source_field":"estimation.tests","display":"0.05"}
+    ]
+  },
+  "interpretation_constraints": ["Population-surveillance classifications are not individual diagnoses.","Do not present individualized treatment advice.","Historical periods are cross-sectional and not longitudinal follow-up.","Do not attribute period differences to the pandemic or other causes.","Do not infer significance from confidence-interval overlap."],
+  "qc_disposition": {"status":"pass_with_review_flags","current_matrix_complete":true,"current_cells":48,"historical_rows":9,"suppressed_current_cells":["estimate|2021-2023|control|Men|18-39","estimate|2021-2023|control|Women|18-39"],"ci":"95% logit-transformed CI with t critical and design degrees of freedom; linear at boundaries","design":"Period-specific examination weights, strata, PSU, and Taylor series linearization"}
+}

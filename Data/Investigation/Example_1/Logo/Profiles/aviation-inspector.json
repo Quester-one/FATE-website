@@ -1,0 +1,33 @@
+{
+  "role": "Aviation Inspectors",
+  "display_name": "航空检查员",
+  "onet_code": "53-6051.01",
+  "onet_title": "Aviation Inspectors",
+  "summary": "检查航空器、部件及相关操作，核验其是否符合安全、维护和适航标准，并记录检查发现。",
+  "tasks": [
+    "检查飞机、部件和维修记录",
+    "核验安全及法规要求的符合性",
+    "调查并记录检查中发现的问题",
+    "提出技术结论和后续处置建议"
+  ],
+  "work_activities": [
+    "航空安全检查",
+    "记录和证据审查",
+    "标准符合性评估"
+  ],
+  "knowledge": [
+    "机械",
+    "公共安全与安保",
+    "法律与政府",
+    "工程技术"
+  ],
+  "avatar": "aviation-inspector.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/53-6051.01",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务作为整合角色，审计证据覆盖和跨角色一致性，解决分歧，区分原因、促成因素与后果，并发布冲突矩阵和最终报告。"
+  }
+}

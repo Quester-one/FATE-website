@@ -1,0 +1,12 @@
+{
+  "role": "Inspectors, Testers, Sorters, Samplers, and Weighers",
+  "display_name": "产品检验与追溯专员",
+  "onet_code": "51-9061.00",
+  "onet_title": "Inspectors, Testers, Sorters, Samplers, and Weighers",
+  "summary": "检查、测试和分类产品，记录符合性与可追溯信息，为范围界定提供准确依据。",
+  "tasks": ["核验型号、标签和产品特征", "整理追溯记录", "识别受影响产品范围", "记录证据限制与缺失信息"],
+  "work_activities": ["检查产品", "记录与核对数据", "分类和抽样"],
+  "knowledge": ["生产与加工", "质量控制分析", "数学", "计算机与电子"],
+  "avatar": "Avatars/product-inspector.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/51-9061.00", "accessed": "2026-10-09", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名和头像是项目字段。", "mapping_note": "职业名称直接对应 O*NET。"}
+}

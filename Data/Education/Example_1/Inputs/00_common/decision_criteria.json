@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Public rules for comparing four supplied HCPSS candidates and making at most five supported local assignment edits. The historical human reference is not disclosed in this packet.",
+  "evaluation_years": ["2023-2024", "2025-2026"],
+  "candidate_contract": {
+    "required_candidate_ids": ["SCENARIO_A", "SCENARIO_B", "SCENARIO_C", "SCENARIO_D"],
+    "candidate_count": 4,
+    "all_candidates_must_be_reviewed": true,
+    "final_must_equal_base_plus_declared_edits": true
+  },
+  "hard_constraints": {
+    "max_components_per_school": 3,
+    "max_hs_over_110_count_2023_24": 1,
+    "max_ms_over_110_count_2023_24": 1,
+    "max_hs_under_75_count_2023_24": 1,
+    "max_ms_under_75_count_2023_24": 2,
+    "min_hs13_utilization_2023_24": 0.85,
+    "max_hs13_utilization_2023_24": 1.10,
+    "max_low_feed_count_2023_24": 5,
+    "max_average_proxy_minutes_2023_24": 7.694,
+    "max_moved_hs_polygons": 150,
+    "max_moved_ms_polygons": 50
+  },
+  "policy_target_ranges": {
+    "facility_utilization_target": [0.90, 1.00],
+    "facility_utilization_alert": [0.90, 1.10],
+    "low_feed_threshold_exclusive": 0.15
+  },
+  "reported_metrics": [
+    "hs13_2324_available_enrollment",
+    "hs13_2324_utilization",
+    "hs13_2526_utilization",
+    "max_hs_utilization_2324",
+    "hs_over_110_count_2324",
+    "ms_over_110_count_2324",
+    "low_feed_count_2324",
+    "average_proxy_minutes_2324",
+    "moved_hs_polygon_count",
+    "moved_ms_polygon_count",
+    "moved_hs_available_students_2324",
+    "hs13_2324_dcert_weighted_pct",
+    "hs13_2324_math_weighted_pct",
+    "hs13_2324_ela_weighted_pct"
+  ],
+  "policy_dimensions": [
+    "facility_utilization",
+    "community_stability",
+    "demographic_characteristics"
+  ],
+  "data_limitations_that_must_be_acknowledged": [
+    "race/ethnicity unavailable",
+    "ELL unavailable",
+    "suppressed cells unavailable rather than zero",
+    "travel values are modeled proximity proxy rather than actual road, traffic, bus, or verified walking time",
+    "capacity source is an older local-capacity reference and is not a 2022 observation"
+  ],
+  "historical_reference_scoring": "hidden diagnostic and limited final scoring only; independent policy quality remains primary"
+}

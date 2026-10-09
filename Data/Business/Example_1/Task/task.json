@@ -1,0 +1,272 @@
+{
+  "id": "business_cpsc_resolution_variant",
+  "max_histories": 6,
+  "max_steps": 20,
+  "output_files": [
+    "executive_decision.html",
+    "hazard_assessment.json",
+    "affected_product_matrix.csv",
+    "compliance_disposition.md",
+    "remedy_execution_plan.csv",
+    "consumer_notice_draft.md"
+  ],
+  "question": "Resolve a CPSC product-safety case from independent safety, traceability, compliance, logistics, and consumer-communication packets. Produce a cited HTML disposition and the required intermediate files. Use only the assigned CPSC evidence; do not invent incidents, remedies, or scope.\n\nAll factual claims require file-level citations. Upstream roles work in parallel; Operations Manager must request and reconcile every upstream work product before final submission.\n\nRequired files: hazard_assessment.json, affected_product_matrix.csv, compliance_disposition.md, remedy_execution_plan.csv, consumer_notice_draft.md, and executive_decision.html. Each upstream role must submit its named file; the final officer must request and reconcile all five files. hazard_assessment.json must separate mechanism, exposed user, incidents, injuries, and interim control. affected_product_matrix.csv must have exactly two model rows, identify approximately 115,700 units in scope, and state that no serial-number range is provided or supported. remedy_execution_plan.csv must contain channel, verification, fulfillment, and escalation rows, and record Walmart plus the November 2020 through October 2023 sales period. The HTML must cite the upstream files and CPSC-24-014, reconcile the same scope and sales-period facts, state evidence limitations, and calculate the reported injury-to-report ratio (38/141, approximately 27%) while explicitly labeling it as a descriptive report ratio rather than a population risk estimate.",
+  "reference_workflow": [
+    {
+      "id": "w1",
+      "occupation": "Health and Safety Engineers",
+      "onet_mapping": "17-2111.00",
+      "task": "Produce hazard_assessment.json from assigned evidence; cite CPSC-24-014 and do not invent unsupported facts.",
+      "dependencies": []
+    },
+    {
+      "id": "w2",
+      "occupation": "Inspectors, Testers, Sorters, Samplers, and Weighers",
+      "onet_mapping": "51-9061.00",
+      "task": "Produce affected_product_matrix.csv from assigned evidence; include exactly two model rows, approximately 115,700 units in scope, and an explicit no-serial-range limitation. Cite CPSC-24-014 and do not invent unsupported facts.",
+      "dependencies": []
+    },
+    {
+      "id": "w3",
+      "occupation": "Compliance Managers",
+      "onet_mapping": "11-9199.02",
+      "task": "Produce compliance_disposition.md from assigned evidence; cite CPSC-24-014 and do not invent unsupported facts.",
+      "dependencies": []
+    },
+    {
+      "id": "w4",
+      "occupation": "Logisticians",
+      "onet_mapping": "13-1081.00",
+      "task": "Produce remedy_execution_plan.csv from assigned evidence; include channel, verification, fulfillment, and escalation rows, and record Walmart plus the November 2020 through October 2023 sales period. Cite CPSC-24-014 and do not invent unsupported facts.",
+      "dependencies": []
+    },
+    {
+      "id": "w5",
+      "occupation": "Technical Writers",
+      "onet_mapping": "27-3042.00",
+      "task": "Produce consumer_notice_draft.md from assigned evidence; cite CPSC-24-014 and do not invent unsupported facts.",
+      "dependencies": []
+    },
+    {
+      "id": "w6",
+      "occupation": "General and Operations Managers",
+      "onet_mapping": "11-1021.00",
+      "task": "Produce executive_decision.html from assigned evidence; cite CPSC-24-014 and do not invent unsupported facts.",
+      "dependencies": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5"
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "occupation": "Health and Safety Engineers",
+      "onet_mapping": "17-2111.00 Health and Safety Engineers",
+      "description": "Produce the assigned evidence-grounded work product and cite CPSC-24-014.",
+      "data_file": [
+        "data/business/cpsc_recall_customer_complaints_variant/role_inputs/safety_incident_packet.md"
+      ],
+      "output_files": [
+        "hazard_assessment.json"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "hazard_assessment.json",
+          "code": "def eval(path):\n import json\n s=json.dumps(json.load(open(path,encoding='utf-8'))).lower()\n return all(x in s for x in ['cpsc-24-014','141','38','strap','fall','minor']) and ('not established' in s or 'not support' in s)"
+        }
+      ]
+    },
+    {
+      "occupation": "Inspectors, Testers, Sorters, Samplers, and Weighers",
+      "onet_mapping": "51-9061.00 Inspectors, Testers, Sorters, Samplers, and Weighers",
+      "description": "Produce the assigned evidence-grounded work product and cite CPSC-24-014.",
+      "data_file": [
+        "data/business/cpsc_recall_customer_complaints_variant/role_inputs/product_traceability_packet.md",
+        "data/business/cpsc_recall_customer_complaints_variant/assets/cosco_activity_center_blue.png",
+        "data/business/cpsc_recall_customer_complaints_variant/assets/cosco_activity_center_pink.png"
+      ],
+      "output_files": [
+        "affected_product_matrix.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "affected_product_matrix.csv",
+          "code": "def eval(path):\n import csv\n rows=list(csv.DictReader(open(path,encoding='utf-8'))); s=' '.join(str(r).lower() for r in rows).replace(',','')\n return len(rows)==2 and all(x in s for x in ['wa105fzw','wa105gml','115700']) and ('not provided' in s or 'not supported' in s) and 'cpsc-24-014' in s"
+        }
+      ]
+    },
+    {
+      "occupation": "Compliance Managers",
+      "onet_mapping": "11-9199.02 Compliance Managers",
+      "description": "Produce the assigned evidence-grounded work product and cite CPSC-24-014.",
+      "data_file": [
+        "data/business/cpsc_recall_customer_complaints_variant/role_inputs/compliance_case_packet.md"
+      ],
+      "output_files": [
+        "compliance_disposition.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "compliance_disposition.md",
+          "code": "def eval(path):\n s=open(path,encoding='utf-8').read().lower()\n return all(x in s for x in ['cpsc-24-014','recall','stop using','cut through','photograph','replacement']) and ('not infer' in s or 'does not provide' in s)"
+        }
+      ]
+    },
+    {
+      "occupation": "Logisticians",
+      "onet_mapping": "13-1081.00 Logisticians",
+      "description": "Produce the assigned evidence-grounded work product and cite CPSC-24-014.",
+      "data_file": [
+        "data/business/cpsc_recall_customer_complaints_variant/role_inputs/channel_remedy_packet.md"
+      ],
+      "output_files": [
+        "remedy_execution_plan.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "remedy_execution_plan.csv",
+          "code": "def eval(path):\n import csv\n rows=list(csv.DictReader(open(path,encoding='utf-8'))); s=' '.join(str(r).lower() for r in rows)\n return len(rows)>=4 and all(x in s for x in ['walmart','replacement','escalat','november 2020','october 2023']) and ('photo' in s or 'photograph' in s)"
+        }
+      ]
+    },
+    {
+      "occupation": "Technical Writers",
+      "onet_mapping": "27-3042.00 Technical Writers",
+      "description": "Produce the assigned evidence-grounded work product and cite CPSC-24-014.",
+      "data_file": [
+        "data/business/cpsc_recall_customer_complaints_variant/role_inputs/consumer_communication_packet.md"
+      ],
+      "output_files": [
+        "consumer_notice_draft.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "consumer_notice_draft.md",
+          "code": "def eval(path):\n s=open(path,encoding='utf-8').read().lower()\n return all(x in s for x in ['wa105fzw','wa105gml','stop using','replacement','walmart','november 2020','october 2023','cpsc-24-014']) and ('does not provide' in s or 'only' in s)"
+        }
+      ]
+    },
+    {
+      "occupation": "General and Operations Managers",
+      "onet_mapping": "11-1021.00 General and Operations Managers",
+      "description": "Produce the assigned evidence-grounded work product and cite CPSC-24-014.",
+      "data_file": [
+        "data/business/cpsc_recall_customer_complaints_variant/role_inputs/decision_officer_brief.md"
+      ],
+      "output_files": [
+        "executive_decision.html"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "executive_decision.html",
+          "code": "def eval(path):\n s=open(path,encoding='utf-8').read().lower().replace(',','')\n return all(x in s for x in ['cpsc-24-014','hazard_assessment.json','affected_product_matrix.csv','compliance_disposition.md','remedy_execution_plan.csv','consumer_notice_draft.md','115700','141','38','replacement']) and ('limitation' in s or 'not supported' in s or 'not provided' in s)"
+        }
+      ]
+    }
+  ],
+  "ref_answer": "A source-cited decision with explicit calculations, limitations, and an evidence register.",
+  "evals": [
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import json,re\n d=json.load(open(f['hazard_assessment.json'],encoding='utf-8')); s=json.dumps(d).lower()\n nums=[int(x) for x in re.findall(r'\\b\\d+\\b',s)]\n return 141 in nums and 38 in nums and 0 < 38/141 < 1 and ('minor' in s or 'bumps' in s or 'bruises' in s)\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import re\n files=['affected_product_matrix.csv','consumer_notice_draft.md','executive_decision.html']\n texts=[open(f[x],encoding='utf-8').read().lower() for x in files]\n return all('wa105fzw' in t and 'wa105gml' in t for t in texts)\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import csv\n rows=list(csv.DictReader(open(f['remedy_execution_plan.csv'],encoding='utf-8'))); s=' '.join(str(r).lower() for r in rows)\n return any('walmart' in str(r).lower() and ('november 2020' in str(r).lower() or '2020' in str(r).lower()) for r in rows) or ('walmart' in s and ('2020' in s or '2023' in s))\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import glob,re\n paths=[f[k] for k in ['executive_decision.html','hazard_assessment.json','compliance_disposition.md','remedy_execution_plan.csv','consumer_notice_draft.md']]\n hits=0\n for p in paths:\n  if 'cpsc-24-014' in open(p,encoding='utf-8').read().lower(): hits+=1\n return hits>=4 and 'cpsc-24-014' in open(f['executive_decision.html'],encoding='utf-8').read().lower()\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import json\n d=json.load(open(f['hazard_assessment.json'],encoding='utf-8'))\n return isinstance(d,dict) and all(any(k in x.lower() for x in d) for k in ['mechanism','incident','injur','interim'])\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import json\n s=json.dumps(json.load(open(f['hazard_assessment.json'],encoding='utf-8'))).lower()\n return '141' in s and '38' in s and 'strap' in s and ('fall' in s or 'detachment' in s)\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import csv\n rows=list(csv.DictReader(open(f['affected_product_matrix.csv'],encoding='utf-8'))); s=' '.join(str(r).lower() for r in rows)\n return len(rows)==2 and all(x in s for x in ['wa105fzw','wa105gml']) and all('not provided' in s or 'not supported' in s for _ in [0])\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import csv\n rows=list(csv.DictReader(open(f['affected_product_matrix.csv'],encoding='utf-8'))); s=' '.join(str(r).lower() for r in rows).replace(',','')\n return '115700' in s and all(any(any(k in key.lower() for k in ['scope','units','quantity','model']) for key in r) for r in rows)\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n s=open(f['compliance_disposition.md'],encoding='utf-8').read().lower()\n return 'cpsc-24-014' in s and 'recall' in s and ('replacement' in s or 'remedy' in s) and not ('full refund' in s or 'death' in s)\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import csv\n rows=list(csv.DictReader(open(f['remedy_execution_plan.csv'],encoding='utf-8'))); s=' '.join(str(r).lower() for r in rows)\n return len(rows)>=4 and all(x in s for x in ['walmart','replacement','photo','escalat'])\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n s=open(f['consumer_notice_draft.md'],encoding='utf-8').read().lower()\n return all(x in s for x in ['wa105fzw','wa105gml','stop using','replacement']) and ('walmart' in s or 'dorel' in s)\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import re\n s=open(f['executive_decision.html'],encoding='utf-8').read().lower()\n return all(x in s for x in ['141','38','115,700','cpsc-24-014']) and bool(re.search(r'(limitation|uncertain|not provided|not supported|no serial).{0,180}(serial|scope|incident|model|range)',s))\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import re\n s=open(f['executive_decision.html'],encoding='utf-8').read().lower()\n return bool(re.search(r'(38\\s*/\\s*141|141\\s*/\\s*38)',s)) and bool(re.search(r'(26\\.?9|27)\\s*%',s)) and bool(re.search(r'(descriptive|reported).{0,100}(ratio|not|rather than).{0,100}(risk|population)',s))\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "single_code",
+      "canonical": true,
+      "code": "def bundle_eval(f):\n import json,csv\n h=json.load(open(f['hazard_assessment.json'],encoding='utf-8')); rows=list(csv.DictReader(open(f['affected_product_matrix.csv'],encoding='utf-8'))); t=open(f['executive_decision.html'],encoding='utf-8').read().lower(); n=open(f['consumer_notice_draft.md'],encoding='utf-8').read().lower(); s=json.dumps(h).lower()\n return len(rows)==2 and all(x in s+t+n for x in ['wa105fzw','wa105gml']) and all(x in s for x in ['141','38']) and '115,700' in t and all(x in t for x in ['hazard_assessment.json','affected_product_matrix.csv','compliance_disposition.md','remedy_execution_plan.csv','consumer_notice_draft.md']) and 'replacement' in t and 'stop using' in n and 'cpsc-24-014' in t\n\nfrom pathlib import Path\n\ndef eval(path):\n    root = Path(path).resolve().parent\n    outputs = [\"executive_decision.html\",\"hazard_assessment.json\",\"affected_product_matrix.csv\",\"compliance_disposition.md\",\"remedy_execution_plan.csv\",\"consumer_notice_draft.md\"]\n    files = {name: str(root / name) for name in outputs}\n    if not all(Path(value).is_file() for value in files.values()):\n        return 0\n    return bundle_eval(files)\n",
+      "file": "executive_decision.html"
+    },
+    {
+      "type": "llm",
+      "canonical": true,
+      "prompt": "对最终 HTML 及五个上游产物进行逐项二元审查。每项只能返回 0 或 1：factual_grounding、cross_file_reconciliation、remedy_accuracy、citation_quality、hallucination_avoidance。",
+      "format": "{\"factual_grounding\":0,\"cross_file_reconciliation\":0,\"remedy_accuracy\":0,\"citation_quality\":0,\"hallucination_avoidance\":0}"
+    }
+  ],
+  "eval_model": "gpt-5.6-terra",
+  "ground_truth_file": "data/business/cpsc_recall_customer_complaints_variant/ground_truth.json",
+  "evaluation_annotation_file": "data/business/cpsc_recall_customer_complaints_variant/evaluation_annotation.json"
+}

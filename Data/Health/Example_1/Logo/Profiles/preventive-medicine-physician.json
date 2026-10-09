@@ -1,0 +1,12 @@
+{
+  "role": "Preventive Medicine Physicians",
+  "display_name": "预防医学医师",
+  "onet_code": "29-1229.05",
+  "onet_title": "Preventive Medicine Physicians",
+  "summary": "从临床和公共卫生角度审查健康指标定义，确保结论适合人群层面的发布。",
+  "tasks": ["审查疾病定义", "评估公共卫生解释", "识别不应发布的个体化结论", "记录医学清晰度与限制"],
+  "work_activities": ["医学审查", "风险沟通", "政策与规范判断"],
+  "knowledge": ["医学与牙科", "心理学", "法律与政府", "公共卫生"],
+  "avatar": "preventive-medicine-physician.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/29-1229.05", "accessed": "2026-10-09", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名和头像是项目字段。", "mapping_note": "职业名称直接对应 O*NET。"}
+}

@@ -1,0 +1,6 @@
+site_id,name,designated,status,after_dark_allowed,vehicle_distance_m,darkness_rank,source_ref
+HIDDEN-VALLEY,Hidden Valley parking lot,YES,OPEN,YES,10,3,NPS-JOTR-STARS
+CAP-ROCK,Cap Rock parking lot,YES,OPEN,YES,10,3,NPS-JOTR-STARS
+RYAN-MTN,Ryan Mountain parking lot,YES,OPEN,YES,15,4,NPS-JOTR-STARS
+QUAIL,Quail Springs parking lot,YES,OPEN,YES,12,2,NPS-JOTR-STARS
+KEYS-VIEW,Keys View day-use area,NO,OPEN_DAY,NO,8,3,NPS-DAY-USE

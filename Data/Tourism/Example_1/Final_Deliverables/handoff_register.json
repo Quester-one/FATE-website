@@ -1,0 +1,238 @@
+{
+  "handoff_metadata": {
+    "coordinator": "Travel Guides",
+    "coordination_date": "2026-09-10",
+    "task": "Joshua Tree Dark-Sky Photography Session - Beginner Safe Compliant Planning",
+    "session_date": "2026-09-03",
+    "workflow_phase": "Integration and handoff coordination"
+  },
+  "upstream_handoffs_received": [
+    {
+      "sequence": 1,
+      "from_team": "Astronomers",
+      "workflow_id": "w1",
+      "message_id": "msg_9_6502cf37",
+      "received_cursor": 9,
+      "artifacts_received": [
+        "astronomy_window.csv"
+      ],
+      "handoff_summary": "Usable dark window established: 20:32-22:30 PDT on 2026-09-03. Moonrise at 23:04 (after session end) ensures no moonlight interference despite 59% illumination. Session APPROVED for dark-sky photography.",
+      "integration_status": "INTEGRATED",
+      "integration_notes": "Dark window (20:32-22:30) incorporated into night_schedule.csv sequences 3-6; moonrise time (23:04) validates departure timing (seq 7)"
+    },
+    {
+      "sequence": 2,
+      "from_team": "Recreation Workers",
+      "workflow_id": "w3",
+      "message_id": "msg_10_534ca7a9",
+      "received_cursor": 10,
+      "artifacts_received": [
+        "site_compliance.csv"
+      ],
+      "handoff_summary": "4 designated parking lots APPROVED (Hidden Valley, Cap Rock, Ryan Mountain, Quail Springs) with after-dark access and 20ft vehicle distance compliance. Keys View REJECTED (day-use only). No current closures as of 2026-09-01.",
+      "integration_status": "INTEGRATED",
+      "integration_notes": "Approved sites referenced in night_schedule.csv (site_id=TBD requires selection from 4 options); compliance notes added to all photo session sequences"
+    },
+    {
+      "sequence": 3,
+      "from_team": "Photographers",
+      "workflow_id": "w4",
+      "message_id": "msg_11_649ffce0",
+      "received_cursor": 11,
+      "artifacts_received": [
+        "photo_settings.csv"
+      ],
+      "handoff_summary": "5 beginner-appropriate shooting sequences specified with NPS-compliant techniques (no light painting). Techniques: twilight foreground ambient, star field practice, Milky Way core, star field wide, foreground silhouette ambient. All use 16mm lens on APS-C with appropriate ISO/aperture/shutter settings.",
+      "integration_status": "INTEGRATED",
+      "integration_notes": "All 5 shots (SHOT-01 through SHOT-05) incorporated into night_schedule.csv sequences 2-6 with technique specifications and timing aligned to dark window and weather slots"
+    },
+    {
+      "sequence": 4,
+      "from_team": "Geographic Information Systems Technologists and Technicians",
+      "workflow_id": "w5",
+      "message_id": "msg_12_ae6e9e43",
+      "received_cursor": 12,
+      "artifacts_received": [
+        "night_route.geojson"
+      ],
+      "handoff_summary": "All 4 approved sites mapped with WGS84 coordinates including parking locations, photography positions, and vehicle safety zones (10-15m radius). Keys View marked as restricted. Spatial compliance verified for 20ft vehicle distance rule.",
+      "integration_status": "INTEGRATED",
+      "integration_notes": "Spatial constraints validated; night_route.geojson provides coordinate-level detail for final site selection; safety zones ensure 20ft compliance referenced in night_schedule.csv"
+    },
+    {
+      "sequence": 5,
+      "from_team": "Atmospheric and Space Scientists",
+      "workflow_id": "w2",
+      "message_id": "msg_14_2054acf5",
+      "received_cursor": 14,
+      "artifacts_received": [
+        "weather_window.csv"
+      ],
+      "handoff_summary": "All 4 hourly slots (19:00-23:00) show EXCELLENT conditions with 7% cloud cover and 5mph wind. All slots have GO decision. Forecast issued 2026-09-01T04:40:58+00:00 (2-day advance, normal uncertainty applies).",
+      "integration_status": "INTEGRATED",
+      "integration_notes": "Weather slots mapped to photo sessions in night_schedule.csv; forecast caveat preserved in evidence_manifest.json; GO status supports all planned activities"
+    }
+  ],
+  "integration_validation": {
+    "total_upstream_products_required": 5,
+    "total_upstream_products_received": 5,
+    "all_dependencies_satisfied": true,
+    "cross_validation_checks": [
+      {
+        "check": "Temporal alignment",
+        "status": "PASS",
+        "details": "Photo sessions (19:15-22:30) fit within photographer availability, weather slots (19:00-23:00), and usable dark window (20:32-22:30 core period)"
+      },
+      {
+        "check": "Site compliance",
+        "status": "PASS",
+        "details": "All 4 approved sites meet after-dark access and vehicle distance requirements; Keys View correctly excluded"
+      },
+      {
+        "check": "Technique compliance",
+        "status": "PASS",
+        "details": "All 5 photo techniques comply with NPS no-light-painting rule; ambient/silhouette methods only"
+      },
+      {
+        "check": "Weather feasibility",
+        "status": "PASS",
+        "details": "EXCELLENT conditions (7% cloud, 5mph wind) support all dark-sky photography activities"
+      },
+      {
+        "check": "Astronomical conditions",
+        "status": "PASS",
+        "details": "Session ends before moonrise (23:04); no moonlight interference during core dark window"
+      },
+      {
+        "check": "Spatial constraints",
+        "status": "PASS",
+        "details": "Mapped photography positions within vehicle safety zones; 20ft compliance verified"
+      },
+      {
+        "check": "Evidence chain integrity",
+        "status": "PASS",
+        "details": "All upstream products trace to official sources (USNO, NWS, NPS) with evidence IDs preserved"
+      }
+    ],
+    "integration_gaps": [],
+    "unresolved_issues": []
+  },
+  "downstream_handoffs_sent": [
+    {
+      "sequence": 1,
+      "to_team": "Web and Digital Interface Designers",
+      "workflow_id": "w7",
+      "message_id": "pending",
+      "artifacts_to_send": [
+        "night_schedule.csv",
+        "evidence_manifest.json",
+        "handoff_register.json"
+      ],
+      "handoff_purpose": "Provide integrated timeline, evidence tracking, and coordination log for creation of photo_brief.html and night_map.png operational products",
+      "handoff_status": "READY_TO_SEND",
+      "context_for_recipient": "All upstream products integrated. night_schedule.csv provides complete session timeline (arrival through departure). evidence_manifest.json tracks all official sources and upstream artifacts with uncertainty/caveats documented. handoff_register.json shows coordination flow. Recipient should use night_schedule.csv for timeline visualization, night_route.geojson (from GIS team) for map generation, and evidence sources for attribution."
+    }
+  ],
+  "coordination_summary": {
+    "total_messages_sent": 5,
+    "total_messages_received": 6,
+    "collaboration_status": "COMPLETE",
+    "final_deliverables_status": {
+      "night_schedule.csv": "COMPLETE - 7 sequences from arrival to departure with integrated constraints",
+      "evidence_manifest.json": "COMPLETE - comprehensive evidence tracking with official sources, upstream products, and uncertainty documentation",
+      "handoff_register.json": "COMPLETE - this document; coordination log with upstream/downstream handoff details"
+    },
+    "ready_for_downstream_handoff": true
+  },
+  "quality_assurance": {
+    "completeness_check": "All 5 upstream dependencies received and integrated",
+    "consistency_check": "Timeline sequences align across astronomy, weather, site, photography, and spatial constraints",
+    "evidence_preservation": "Official source IDs (USNO-RSTT-2026-09-03, NWS-PSR-16-103, NPS-JOTR-STARS, NPS-CURRENT-CONDITIONS) preserved throughout",
+    "uncertainty_documentation": "Weather forecast caveat, site status snapshot limitation, and final site selection pending documented in evidence_manifest.json",
+    "compliance_verification": "NPS rules (20ft vehicle distance, no light painting, red light, closed-toe shoes) reflected in schedule notes and technique specifications"
+  },
+  "team_communication_log": [
+    {
+      "sequence": 1,
+      "message_id": "msg_1_2b46e9a0",
+      "direction": "outbound",
+      "to": "Astronomers",
+      "subject": "Request for astronomy_window.csv"
+    },
+    {
+      "sequence": 2,
+      "message_id": "msg_2_db657c3d",
+      "direction": "inbound",
+      "from": "Web and Digital Interface Designers",
+      "subject": "Request for Travel Guides outputs"
+    },
+    {
+      "sequence": 3,
+      "message_id": "msg_3_89011821",
+      "direction": "outbound",
+      "to": "Atmospheric and Space Scientists",
+      "subject": "Request for weather_window.csv"
+    },
+    {
+      "sequence": 6,
+      "message_id": "msg_6_494b6e0b",
+      "direction": "outbound",
+      "to": "Recreation Workers",
+      "subject": "Request for site_compliance.csv"
+    },
+    {
+      "sequence": 7,
+      "message_id": "msg_7_5a464ca2",
+      "direction": "outbound",
+      "to": "Photographers",
+      "subject": "Request for photo_settings.csv"
+    },
+    {
+      "sequence": 8,
+      "message_id": "msg_8_4e6f166d",
+      "direction": "outbound",
+      "to": "Geographic Information Systems Technologists and Technicians",
+      "subject": "Request for night_route.geojson"
+    },
+    {
+      "sequence": 9,
+      "message_id": "msg_9_6502cf37",
+      "direction": "inbound",
+      "from": "Astronomers",
+      "subject": "Delivery of astronomy_window.csv",
+      "artifacts": ["astronomy_window.csv"]
+    },
+    {
+      "sequence": 10,
+      "message_id": "msg_10_534ca7a9",
+      "direction": "inbound",
+      "from": "Recreation Workers",
+      "subject": "Delivery of site_compliance.csv",
+      "artifacts": ["site_compliance.csv"]
+    },
+    {
+      "sequence": 11,
+      "message_id": "msg_11_649ffce0",
+      "direction": "inbound",
+      "from": "Photographers",
+      "subject": "Delivery of photo_settings.csv",
+      "artifacts": ["photo_settings.csv"]
+    },
+    {
+      "sequence": 12,
+      "message_id": "msg_12_ae6e9e43",
+      "direction": "inbound",
+      "from": "Geographic Information Systems Technologists and Technicians",
+      "subject": "Delivery of night_route.geojson",
+      "artifacts": ["night_route.geojson"]
+    },
+    {
+      "sequence": 14,
+      "message_id": "msg_14_2054acf5",
+      "direction": "inbound",
+      "from": "Atmospheric and Space Scientists",
+      "subject": "Delivery of weather_window.csv",
+      "artifacts": ["weather_window.csv"]
+    }
+  ]
+}

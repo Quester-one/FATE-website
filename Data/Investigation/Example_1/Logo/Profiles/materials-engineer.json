@@ -1,0 +1,33 @@
+{
+  "role": "Materials Engineers",
+  "display_name": "材料工程师",
+  "onet_code": "17-2131.00",
+  "onet_title": "Materials Engineers",
+  "summary": "研发、加工和测试用于制造产品的材料，并分析材料的性质、性能与失效表现。",
+  "tasks": [
+    "测试和分析材料性质",
+    "调查材料失效和损伤模式",
+    "评估材料在不同环境中的性能",
+    "编制材料分析与试验记录"
+  ],
+  "work_activities": [
+    "实验与材料检测",
+    "工程问题分析",
+    "技术报告编制"
+  ],
+  "knowledge": [
+    "工程技术",
+    "化学",
+    "物理",
+    "设计"
+  ],
+  "avatar": "materials-engineer.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/17-2131.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务审查实验室与系统物证，区分事故前状况、撞击、火灾和二次损伤，并说明物证的证明边界。"
+  }
+}

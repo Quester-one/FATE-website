@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files | FATE</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; min-width: 0; background: #f5f6f4; color: #26312b; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+    .toolbar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; min-height: 46px; background: #fff; border-bottom: 1px solid #e3e7e0; }
+    label, .kind { font-size: 12px; white-space: nowrap; color: #536057; }
+    select { min-width: 0; flex: 1; border: 1px solid #d9e0d7; border-radius: 5px; padding: 6px; background: #fff; color: #26312b; font: 12px "Segoe UI", "Microsoft YaHei", sans-serif; }
+    button, a { border: 1px solid #d5dfd5; border-radius: 5px; background: #fff; color: #326049; padding: 5px 7px; font: 12px "Segoe UI", "Microsoft YaHei", sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; }
+    button:hover, a:hover { background: #f2f7f1; } button:disabled { opacity: .45; cursor: default; }
+    .preview { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+    #text { display: block; width: 100%; height: 100%; margin: 0; overflow: auto; padding: 14px; color: #d5e2ed; background: #151c24; font: 12px/1.65 Consolas, "SFMono-Regular", monospace; white-space: pre-wrap; tab-size: 2; }
+    #image { display: block; width: 100%; height: 100%; object-fit: contain; background: repeating-conic-gradient(#f4f5f3 0 25%, #ecefe9 0 50%) 50% / 20px 20px; }
+    #html-wrap { width: 100%; height: 100%; overflow: auto; padding: 12px; background: #e5e9e5; }
+    #html-stage { width: 100%; min-height: 100%; transform-origin: top left; }
+    #html { display: block; width: 100%; height: max(100%, 560px); min-height: 560px; border: 0; background: white; box-shadow: 0 1px 7px #1a2d2026; }
+    #pdf { display: block; width: 100%; height: 100%; border: 0; background: white; }
+    #worksheet-label { font-size: 12px; white-space: nowrap; color: #536057; }
+    #worksheet { max-width: 220px; }
+    #workbook { position: absolute; inset: 0; overflow: auto; background: #fff; }
+    #workbook table { border-collapse: collapse; min-width: 100%; font: 12px/1.45 "Segoe UI", "Microsoft YaHei", sans-serif; }
+    #workbook th, #workbook td { min-width: 76px; max-width: 360px; padding: 5px 7px; border: 1px solid #e1e6dd; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #workbook thead th, #workbook .row-number { position: sticky; z-index: 1; background: #f4f7f2; color: #607064; font-size: 10px; font-weight: 600; text-align: center; }
+    #workbook thead th { top: 0; }
+    #workbook .row-number { left: 0; min-width: 42px; width: 42px; }
+    #workbook .corner { z-index: 2; }
+    #status { position: absolute; top: 8px; left: 12px; z-index: 2; padding: 4px 8px; border-radius: 4px; color: #59675d; background: #ffffffed; font-size: 12px; pointer-events: none; }
+    #status:empty { display: none; } [hidden] { display: none !important; }
+    .file-strip { display: flex; gap: 8px; overflow-x: scroll; overflow-y: hidden; min-height: 68px; padding: 5px 12px 7px; background: #fff; border-top: 1px solid #e1e6dd; scrollbar-color: #9da5a0 #f2f4f1; scrollbar-width: auto; }
+    .file-card { display: grid; grid-template-rows: 31px auto; place-items: center; flex: 0 0 92px; min-height: 52px; padding: 2px 3px; border: 2px solid transparent; border-radius: 7px; color: #42624b; background: #f3f5f0; cursor: pointer; overflow: hidden; }
+    .file-card:hover { background: #edf4ed; }.file-card[aria-pressed="true"] { border-color: #3d7855; background: #eaf3e6; box-shadow: 0 0 0 1px #b9d0bc inset; }
+    .file-card img { width: 100%; height: 31px; object-fit: contain; }.file-card span { width: 100%; overflow: hidden; color: #4e5f53; font-size: 10px; line-height: 1.15; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+    .file-type { display: grid; place-items: center; width: 48px; height: 29px; border-radius: 5px; color: #3d7855; background: #dfece0; font-size: 9px; font-weight: 700; }
+    :focus-visible { outline: 2px solid #438264; outline-offset: 2px; }
+    @media (max-width: 420px) { .toolbar { flex-wrap: wrap; } select { min-width: 150px; } }
+  </style>
+</head>
+<body>
+    <div class="toolbar">
+    <label for="file" id="label">文件</label><select id="file" aria-label="选择文件"></select>
+    <span id="kind" class="kind"></span>
+    <label id="worksheet-label" for="worksheet" hidden>工作表</label><select id="worksheet" aria-label="选择工作表" hidden></select>
+    <button id="smaller" type="button" title="缩小 HTML 预览" hidden>−</button><button id="larger" type="button" title="放大 HTML 预览" hidden>＋</button>
+    <a id="original" target="_blank" rel="noopener">打开原文件 ↗</a>
+  </div>
+  <div class="preview">
+    <pre id="text" hidden></pre><img id="image" alt="" hidden>
+    <div id="html-wrap" hidden><div id="html-stage"><iframe id="html" title="HTML 文件预览" sandbox="allow-same-origin"></iframe></div></div>
+    <iframe id="pdf" title="PDF 文件预览" hidden></iframe>
+    <div id="workbook" aria-label="Excel 工作簿内容" hidden></div>
+    <div id="status" role="status" aria-live="polite"></div>
+  </div>
+  <div id="file-strip" class="file-strip" aria-label="文件滑动栏"></div>
+  <script type="module">
+  (async () => {
+    const { task, dataURL } = await import('./shared.mjs?v=taskview-4');
+    const mode = new URLSearchParams(location.search).get('mode') === 'outputs' ? 'outputs' : 'inputs';
+    const basePath = mode === 'outputs' ? task.outputPath : task.inputPath;
+    const files = mode === 'outputs' ? task.outputs : task.inputs;
+    const select = document.getElementById('file'); const text = document.getElementById('text');
+    const image = document.getElementById('image'); const htmlWrap = document.getElementById('html-wrap'); const pdf = document.getElementById('pdf'); const workbook = document.getElementById('workbook');
+    const html = document.getElementById('html'); const stage = document.getElementById('html-stage');
+    const status = document.getElementById('status'); const kind = document.getElementById('kind');
+    const smaller = document.getElementById('smaller'); const larger = document.getElementById('larger');
+    const fileStrip = document.getElementById('file-strip');
+    const worksheetLabel = document.getElementById('worksheet-label'); const worksheet = document.getElementById('worksheet');
+    document.getElementById('label').textContent = mode === 'outputs' ? '最终产物' : '输入文件';
+    if (!basePath || !Array.isArray(files) || !files.length) throw new Error(mode === 'outputs' ? '未配置最终产物。' : '未配置输入文件。');
+    let version = 0, zoom = 1, spreadsheet;
+    let xlsxModule, xlsxModulePromise;
+    const urlFor = name => new URL(name.split('/').map(encodeURIComponent).join('/'), dataURL(basePath)).href;
+    const extension = name => (name.split('.').pop() || '').toLowerCase();
+    const typeLabel = ext => ({ json: 'JSON', geojson: 'GeoJSON', md: 'Markdown', txt: '文本', csv: 'CSV', html: 'HTML 网页', htm: 'HTML 网页', pdf: 'PDF', png: '图片', jpg: '图片', jpeg: '图片', webp: '图片', gif: '图片', xlsx: 'Excel', xls: 'Excel' }[ext] || ext.toUpperCase());
+    function reset() { text.hidden = image.hidden = htmlWrap.hidden = pdf.hidden = workbook.hidden = true; smaller.hidden = larger.hidden = worksheetLabel.hidden = worksheet.hidden = true; worksheet.replaceChildren(); workbook.replaceChildren(); spreadsheet = undefined; }
+    function setZoom(next) { zoom = Math.min(1.5, Math.max(.5, next)); stage.style.transform = `scale(${zoom})`; stage.style.width = `${100 / zoom}%`; stage.style.minHeight = `${100 / zoom}%`; }
+    smaller.onclick = () => setZoom(zoom - .1); larger.onclick = () => setZoom(zoom + .1);
+    async function loadXlsx() {
+      if (!xlsxModulePromise) xlsxModulePromise = import('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/xlsx.mjs');
+      xlsxModule = await xlsxModulePromise;
+      return xlsxModule;
+    }
+    function renderWorksheet(name) {
+      const sheet = spreadsheet.Sheets[name]; const ref = sheet?.['!ref'];
+      workbook.replaceChildren();
+      if (!ref) { workbook.textContent = '此工作表没有可显示的单元格。'; workbook.hidden = false; return; }
+      const range = xlsxModule.utils.decode_range(ref); const table = document.createElement('table');
+      const header = document.createElement('thead'); const headerRow = document.createElement('tr');
+      const corner = document.createElement('th'); corner.className = 'corner'; headerRow.append(corner);
+      for (let column = range.s.c; column <= range.e.c; column++) { const cell = document.createElement('th'); cell.textContent = xlsxModule.utils.encode_col(column); headerRow.append(cell); }
+      header.append(headerRow); table.append(header);
+      const body = document.createElement('tbody');
+      for (let row = range.s.r; row <= range.e.r; row++) {
+        const tr = document.createElement('tr'); const rowNumber = document.createElement('th'); rowNumber.className = 'row-number'; rowNumber.scope = 'row'; rowNumber.textContent = String(row + 1); tr.append(rowNumber);
+        for (let column = range.s.c; column <= range.e.c; column++) {
+          const cell = document.createElement('td'); const source = sheet[xlsxModule.utils.encode_cell({ r: row, c: column })];
+          if (source) { cell.textContent = xlsxModule.utils.format_cell(source); if (source.f) cell.title = '=' + source.f; }
+          tr.append(cell);
+        }
+        body.append(tr);
+      }
+      table.append(body); workbook.append(table); workbook.hidden = false;
+    }
+    async function show(index) {
+      const request = ++version; const [name, label] = files[index]; const ext = extension(name); const url = urlFor(name);
+      select.value = String(index); document.getElementById('original').href = url; kind.textContent = typeLabel(ext); reset(); status.textContent = '正在加载……';
+      [...fileStrip.children].forEach((card, cardIndex) => card.setAttribute('aria-pressed', String(cardIndex === index)));
+      fileStrip.children[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      if (['png', 'jpg', 'jpeg', 'webp', 'gif'].includes(ext)) {
+        const loaded = new Image(); loaded.onload = () => { if (request !== version) return; image.src = url; image.alt = label; image.hidden = false; status.textContent = ''; }; loaded.onerror = () => { if (request === version) status.textContent = `无法加载 ${name}`; }; loaded.src = url; return;
+      }
+      if (['html', 'htm'].includes(ext)) {
+        try {
+          const response = await fetch(url); if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          let source = await response.text(); if (request !== version) return;
+          // Some archived Business deliverables refer to TeamHub's transient inbox.
+          // Map those product images to the task-local copies without changing the source file.
+          const assetBase = dataURL(task.inputPath + 'assets/').href;
+          source = source.replace(/\.\.\/\.teamhub\/inbox\/[^"']*\/(cosco_activity_center_(?:blue|pink)\.png)/g, (_, file) => assetBase + file);
+          html.srcdoc = `<base href="${url}">${source}`;
+          htmlWrap.hidden = false; smaller.hidden = larger.hidden = false; setZoom(1); status.textContent = '';
+        } catch (error) { if (request === version) status.textContent = `无法渲染 ${name}：${error.message}`; }
+        return;
+      }
+      if (ext === 'pdf') { pdf.src = url; pdf.hidden = false; status.textContent = ''; return; }
+      if (['xlsx', 'xls'].includes(ext)) {
+        try {
+          status.textContent = '正在读取工作簿……';
+          const [response, XLSX] = await Promise.all([fetch(url), loadXlsx()]);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const bytes = await response.arrayBuffer(); if (request !== version) return;
+          spreadsheet = XLSX.read(bytes, { type: 'array', cellFormula: true, cellText: true });
+          worksheet.replaceChildren(...spreadsheet.SheetNames.map(name => new Option(name, name)));
+          worksheetLabel.hidden = worksheet.hidden = false; worksheet.value = spreadsheet.SheetNames[0]; renderWorksheet(worksheet.value); status.textContent = '';
+        } catch (error) { if (request === version) status.textContent = `无法读取 Excel 工作簿：${error.message}`; }
+        return;
+      }
+      if (!['json', 'geojson', 'md', 'txt', 'csv'].includes(ext)) { status.textContent = `此文件类型不支持内嵌预览，请使用“打开原文件”。`; return; }
+      try {
+        const response = await fetch(url); if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const raw = await response.text(); if (request !== version) return;
+        if (ext === 'json') { try { text.textContent = JSON.stringify(JSON.parse(raw), null, 2); } catch { text.textContent = raw; } } else text.textContent = raw;
+        text.hidden = false; status.textContent = '';
+      } catch (error) { if (request === version) status.textContent = `加载失败：${error.message}`; }
+    }
+    files.forEach(([name, label], index) => {
+      select.append(new Option(label, String(index)));
+      const ext = extension(name); const card = document.createElement('button'); card.type = 'button'; card.className = 'file-card';
+      card.title = label; card.setAttribute('aria-label', label); card.setAttribute('aria-pressed', 'false');
+      if (['png', 'jpg', 'jpeg', 'webp', 'gif'].includes(ext)) { const thumb = document.createElement('img'); thumb.src = urlFor(name); thumb.alt = ''; card.append(thumb); }
+      else { const icon = document.createElement('span'); icon.className = 'file-type'; icon.textContent = typeLabel(ext); card.append(icon); }
+      const caption = document.createElement('span'); caption.textContent = label; card.append(caption); card.addEventListener('click', () => show(index)); fileStrip.append(card);
+    });
+    select.addEventListener('change', () => show(Number(select.value))); show(0);
+    worksheet.addEventListener('change', () => { if (spreadsheet) renderWorksheet(worksheet.value); });
+  })().catch(error => { console.error(error); document.getElementById('status').textContent = location.protocol === 'file:' ? '页面需要通过 HTTP 服务打开。' : `页面加载失败：${error.message}`; });
+  </script>
+</body>
+</html>

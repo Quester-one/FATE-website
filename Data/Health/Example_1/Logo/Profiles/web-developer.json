@@ -1,0 +1,12 @@
+{
+  "role": "Web Developers",
+  "display_name": "Web 开发者",
+  "onet_code": "15-1254.00",
+  "onet_title": "Web Developers",
+  "summary": "把经过清晰度审查的统计与编辑成果实现为可访问、可追溯的公共健康网页。",
+  "tasks": ["实现发布页面", "接入统计表格和说明", "维护数据到页面的可追溯关系", "检查静态资源与页面结构"],
+  "work_activities": ["网页开发", "用户界面实现", "质量检查"],
+  "knowledge": ["计算机与电子", "设计", "英语", "客户与个人服务"],
+  "avatar": "web-developer.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/15-1254.00", "accessed": "2026-10-09", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名和头像是项目字段。", "mapping_note": "职业名称直接对应 O*NET。"}
+}

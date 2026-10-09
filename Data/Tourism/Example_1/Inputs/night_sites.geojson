@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "site_id": "HIDDEN-VALLEY",
+        "status": "OPEN",
+        "source_ref": "NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.168,
+          34.0123
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "site_id": "CAP-ROCK",
+        "status": "OPEN",
+        "source_ref": "NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.1613,
+          33.9997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "site_id": "RYAN-MTN",
+        "status": "OPEN",
+        "source_ref": "NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.1348,
+          34.0026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "site_id": "QUAIL",
+        "status": "OPEN",
+        "source_ref": "NPS-JOTR-STARS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.2266,
+          34.051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "site_id": "KEYS-VIEW",
+        "status": "OPEN_DAY",
+        "source_ref": "NPS-DAY-USE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.1873,
+          33.9278
+        ]
+      }
+    }
+  ]
+}

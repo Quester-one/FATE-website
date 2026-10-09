@@ -1,0 +1,33 @@
+{
+  "role": "Cartographers and Photogrammetrists",
+  "display_name": "地图制图与摄影测量师",
+  "onet_code": "17-1021.00",
+  "onet_title": "Cartographers and Photogrammetrists",
+  "summary": "采集、分析和解释地理空间信息，制作地图、图表和其他空间数据表现，用于说明地球表面及其特征。",
+  "tasks": [
+    "编制和更新地图及空间数据产品",
+    "处理和解释地理空间数据",
+    "核验地图要素、边界与表现规则",
+    "向使用者说明地图的范围和限制"
+  ],
+  "work_activities": [
+    "制图与空间数据可视化",
+    "地理空间数据质量控制",
+    "技术产品审查"
+  ],
+  "knowledge": [
+    "地理",
+    "设计",
+    "计算机与电子",
+    "数学"
+  ],
+  "avatar": "cartographer-photogrammetrist.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/17-1021.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务将选定或细化后的分配方案绘制在原始多边形上，并保证完整覆盖。"
+  }
+}

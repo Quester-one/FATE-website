@@ -1,0 +1,33 @@
+{
+  "role": "Aerospace Engineers",
+  "display_name": "航空航天工程师",
+  "onet_code": "17-2011.00",
+  "onet_title": "Aerospace Engineers",
+  "summary": "设计、开发、测试和维护飞行器及其系统，并分析其在飞行环境中的性能与运行特征。",
+  "tasks": [
+    "分析飞行器和系统性能",
+    "评估飞行试验或运行数据",
+    "调查系统故障与性能偏差",
+    "编制工程分析和技术报告"
+  ],
+  "work_activities": [
+    "工程计算与数据分析",
+    "系统设计和性能验证",
+    "技术问题诊断"
+  ],
+  "knowledge": [
+    "工程技术",
+    "物理",
+    "数学",
+    "设计"
+  ],
+  "avatar": "aerospace-engineer.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/17-2011.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务以 FDR、参数定义、重量平衡和系统证据重建飞机性能与故障传播，并提供可复现计算和图表。"
+  }
+}

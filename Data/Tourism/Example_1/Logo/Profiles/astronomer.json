@@ -1,0 +1,33 @@
+{
+  "role": "Astronomers",
+  "display_name": "天文学家",
+  "onet_code": "19-2011.00",
+  "onet_title": "Astronomers",
+  "summary": "研究天体、宇宙现象及其物理规律，分析观测数据并建立或检验科学解释。",
+  "tasks": [
+    "规划和开展天文观测",
+    "分析天体位置与运动数据",
+    "使用模型解释天文现象",
+    "编制科学分析和技术记录"
+  ],
+  "work_activities": [
+    "观测数据分析",
+    "科学计算与建模",
+    "研究结果沟通"
+  ],
+  "knowledge": [
+    "物理",
+    "数学",
+    "地理",
+    "计算机与电子"
+  ],
+  "avatar": "astronomer.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/19-2011.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务依据太阳和月亮事件确定可用的暗夜拍摄窗口，不只依据月面照明比例。"
+  }
+}

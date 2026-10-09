@@ -1,0 +1,599 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9157060680013,
+          39.1546042930031
+        ]
+      },
+      "properties": {
+        "school_id": "Lime Kiln MS",
+        "level": "MS",
+        "source_display_name": "Lime Kiln MS",
+        "address": "11650 Scaggsville Rd Fulton, MD 20759",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8093660510012,
+          39.1558051510031
+        ]
+      },
+      "properties": {
+        "school_id": "High School 13",
+        "level": "HS",
+        "source_display_name": "Guilford Park HS",
+        "address": "8500 Ridgelys Run Rd Jessup, MD 20794",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8604668720013,
+          39.1675669060031
+        ]
+      },
+      "properties": {
+        "school_id": "Hammond HS",
+        "level": "HS",
+        "source_display_name": "Hammond HS",
+        "address": "8800 Guilford Rd Columbia, MD 21046",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8765194080013,
+          39.2179315940031
+        ]
+      },
+      "properties": {
+        "school_id": "Wilde Lake MS",
+        "level": "MS",
+        "source_display_name": "Wilde Lake MS",
+        "address": "10481 Cross Fox Ln Columbia, MD 21044",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8282644650012,
+          39.1468722040031
+        ]
+      },
+      "properties": {
+        "school_id": "Patuxent Valley MS",
+        "level": "MS",
+        "source_display_name": "Patuxent Valley MS",
+        "address": "9151 Vollmerhausen Rd Jessup, MD 20794",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.0242542590013,
+          39.2975086050031
+        ]
+      },
+      "properties": {
+        "school_id": "Glenwood MS",
+        "level": "MS",
+        "source_display_name": "Glenwood MS",
+        "address": "2680 Route 97 Glenwood, MD 21738",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.7346928660013,
+          39.1860018090032
+        ]
+      },
+      "properties": {
+        "school_id": "Thomas Viaduct MS",
+        "level": "MS",
+        "source_display_name": "Thomas Viaduct MS",
+        "address": "7000 Banbury Dr Hanover, MD 21076",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.0020804580013,
+          39.2751822610031
+        ]
+      },
+      "properties": {
+        "school_id": "Glenelg HS",
+        "level": "HS",
+        "source_display_name": "Glenelg HS",
+        "address": "14025 Burntwoods Rd Glenelg, MD 21737",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9836845520013,
+          39.2662059230031
+        ]
+      },
+      "properties": {
+        "school_id": "Folly Quarter MS",
+        "level": "MS",
+        "source_display_name": "Folly Quarter MS",
+        "address": "13500 Triadelphia Rd Ellicott City, MD 21042",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8403102090012,
+          39.2991922380031
+        ]
+      },
+      "properties": {
+        "school_id": "Mt Hebron HS",
+        "level": "HS",
+        "source_display_name": "Mt Hebron HS",
+        "address": "9440 Old Frederick Rd Ellicott City, MD 21042",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9340686810013,
+          39.3217107210031
+        ]
+      },
+      "properties": {
+        "school_id": "Marriotts Ridge HS",
+        "level": "HS",
+        "source_display_name": "Marriotts Ridge HS",
+        "address": "12100 Woodford Dr Marriottsville, MD 21104",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8806639340013,
+          39.1881739250031
+        ]
+      },
+      "properties": {
+        "school_id": "Atholton HS",
+        "level": "HS",
+        "source_display_name": "Atholton HS",
+        "address": "6520 Freetown Rd Columbia, MD 21044",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8427908050013,
+          39.1923301390031
+        ]
+      },
+      "properties": {
+        "school_id": "Lake Elkhorn MS",
+        "level": "MS",
+        "source_display_name": "Lake Elkhorn MS",
+        "address": "6680 Cradlerock Way Columbia, MD 21045",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9132523730013,
+          39.1519279510031
+        ]
+      },
+      "properties": {
+        "school_id": "Reservoir HS",
+        "level": "HS",
+        "source_display_name": "Reservoir HS",
+        "address": "11550 Scaggsville Rd Fulton, MD 20759",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8105657240013,
+          39.2500366770031
+        ]
+      },
+      "properties": {
+        "school_id": "Ellicott Mills MS",
+        "level": "MS",
+        "source_display_name": "Ellicott Mills MS",
+        "address": "4445 Montgomery Rd Ellicott City, MD 21043",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8124665820012,
+          39.2263360410032
+        ]
+      },
+      "properties": {
+        "school_id": "Howard HS",
+        "level": "HS",
+        "source_display_name": "Howard HS",
+        "address": "8700 Old Annapolis Rd Ellicott City, MD 21043",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8879184500013,
+          39.2246485310031
+        ]
+      },
+      "properties": {
+        "school_id": "Harpers Choice MS",
+        "level": "MS",
+        "source_display_name": "Harpers Choice MS",
+        "address": "5450 Beaverkill Rd Columbia, MD 21044",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8319882050013,
+          39.2564371600031
+        ]
+      },
+      "properties": {
+        "school_id": "Dunloggin MS",
+        "level": "MS",
+        "source_display_name": "Dunloggin MS",
+        "address": "9129 Northfield Rd Ellicott City, MD 21042",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.7728669950012,
+          39.2322708130031
+        ]
+      },
+      "properties": {
+        "school_id": "Bonnie Branch MS",
+        "level": "MS",
+        "source_display_name": "Bonnie Branch MS",
+        "address": "4979 Ilchester Rd Ellicott City, MD 21043",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8578642890013,
+          39.1454973520031
+        ]
+      },
+      "properties": {
+        "school_id": "Murray Hill MS",
+        "level": "MS",
+        "source_display_name": "Murray Hill MS",
+        "address": "9989 Winter Sun Rd Laurel, MD 20723",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8728175030013,
+          39.2174005240031
+        ]
+      },
+      "properties": {
+        "school_id": "Wilde Lake HS",
+        "level": "HS",
+        "source_display_name": "Wilde Lake HS",
+        "address": "5460 Trumpeter Rd Columbia, MD 21044",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8112101900012,
+          39.2058678960031
+        ]
+      },
+      "properties": {
+        "school_id": "Long Reach HS",
+        "level": "HS",
+        "source_display_name": "Long Reach HS",
+        "address": "6101 Old Dobbin Ln Columbia, MD 21045",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.7288378040012,
+          39.2123231430031
+        ]
+      },
+      "properties": {
+        "school_id": "Elkridge Landing MS",
+        "level": "MS",
+        "source_display_name": "Elkridge Landing MS",
+        "address": "7085 Montgomery Rd Elkridge, MD 21075",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9288252850013,
+          39.2151459800031
+        ]
+      },
+      "properties": {
+        "school_id": "River Hill HS",
+        "level": "HS",
+        "source_display_name": "River Hill HS",
+        "address": "12101 Clarksville, MD Pk Clarksville, MD 21029",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9368330780013,
+          39.3208955130031
+        ]
+      },
+      "properties": {
+        "school_id": "Mount View MS",
+        "level": "MS",
+        "source_display_name": "Mount View MS",
+        "address": "12101 Woodford Dr Marriottsville, MD 21104",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8673799010013,
+          39.2552712140031
+        ]
+      },
+      "properties": {
+        "school_id": "Burleigh Manor MS",
+        "level": "MS",
+        "source_display_name": "Burleigh Manor MS",
+        "address": "4200 Centennial Ln Ellicott City, MD 21042",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.7865157280012,
+          39.1975622340032
+        ]
+      },
+      "properties": {
+        "school_id": "Mayfield Woods MS",
+        "level": "MS",
+        "source_display_name": "Mayfield Woods MS",
+        "address": "7950 Red Barn Way Elkridge, MD 21075",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9244163850013,
+          39.1900484420031
+        ]
+      },
+      "properties": {
+        "school_id": "Clarksville MS",
+        "level": "MS",
+        "source_display_name": "Clarksville MS",
+        "address": "6535 S Trotter Rd Clarksville, MD 21029",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8684716660013,
+          39.2529691410032
+        ]
+      },
+      "properties": {
+        "school_id": "Centennial HS",
+        "level": "HS",
+        "source_display_name": "Centennial HS",
+        "address": "4300 Centennial Ln Ellicott City, MD 21042",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8392711730013,
+          39.2088026580032
+        ]
+      },
+      "properties": {
+        "school_id": "Oakland Mills HS",
+        "level": "HS",
+        "source_display_name": "Oakland Mills HS",
+        "address": "9410 Kilimanjaro Rd Columbia, MD 21045",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8435077110013,
+          39.2073686450031
+        ]
+      },
+      "properties": {
+        "school_id": "Oakland Mills MS",
+        "level": "MS",
+        "source_display_name": "Oakland Mills MS",
+        "address": "9540 Kilimanjaro Rd Columbia, MD 21045",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8790946770013,
+          39.1485348480032
+        ]
+      },
+      "properties": {
+        "school_id": "Hammond MS",
+        "level": "MS",
+        "source_display_name": "Hammond MS",
+        "address": "8100 Aladdin Dr Laurel, MD 20723",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8171298440012,
+          39.2979947810031
+        ]
+      },
+      "properties": {
+        "school_id": "Patapsco MS",
+        "level": "MS",
+        "source_display_name": "Patapsco MS",
+        "address": "8885 Old Frederick Rd Ellicott City, MD 21043",
+        "source_id": "SRC-009",
+        "point_temporal_note": "public HCPSS service retrieved 2026; used as location reference, not historical enrollment"
+      }
+    }
+  ]
+}

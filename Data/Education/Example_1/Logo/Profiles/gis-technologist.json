@@ -1,0 +1,33 @@
+{
+  "role": "Geographic Information Systems Technologists and Technicians",
+  "display_name": "地理信息系统技术专家",
+  "onet_code": "15-1299.02",
+  "onet_title": "Geographic Information Systems Technologists and Technicians",
+  "summary": "设计、维护和使用地理信息系统，整合空间数据并制作地图、分析结果和地理空间信息产品。",
+  "tasks": [
+    "收集和处理地理空间数据",
+    "建立和维护 GIS 数据层",
+    "分析空间关系和区域边界",
+    "核验地图数据的位置和拓扑准确性"
+  ],
+  "work_activities": [
+    "GIS 数据管理",
+    "空间分析与制图",
+    "地理信息质量检查"
+  ],
+  "knowledge": [
+    "地理",
+    "计算机与电子",
+    "数学",
+    "设计"
+  ],
+  "avatar": "gis-technologist.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/15-1299.02",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务审核候选边界的几何、相邻关系、连续性及可行的局部调整。"
+  }
+}

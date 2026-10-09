@@ -1,0 +1,5 @@
+rule_id,scope,rule,status,source_ref
+NPS-20FT,designated_sites,stay_awake_within_20ft_vehicle,CURRENT,NPS-JOTR-STARS
+NPS-NO-LIGHT-PAINT,photography,light_painting_not_permitted,CURRENT,NPS-JOTR-STARS
+NPS-RED-LIGHT,safety,use_red_light_watch_step_closed_toe,CURRENT,NPS-JOTR-STARS
+NPS-DAY-USE,areas,day_use_only_closed_dusk_to_dawn,CURRENT,NPS-JOTR-STARS

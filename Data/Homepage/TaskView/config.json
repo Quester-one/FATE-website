@@ -22,14 +22,6 @@
           "color": "#dff8f3"
         },
         {
-          "file": "Profiles/interior-designer.json",
-          "roles": [
-            "Interior Designers"
-          ],
-          "avatar": "Avatars/interior-designer.png",
-          "color": "#ffe9df"
-        },
-        {
           "file": "Profiles/surveyor.json",
           "roles": [
             "Surveyors",
@@ -127,6 +119,10 @@
               "01 · 等轴视图"
             ],
             [
+              "view_01_isometric_ne.png",
+              "01 · 东北等轴视图"
+            ],
+            [
               "view_02_positive_x.png",
               "02 · X 正方向"
             ],
@@ -155,7 +151,500 @@
           "modelLabel": "别墅重建",
           "inputLabel": "6 张视图 · 相机参数",
           "outputLabel": "IFC 建筑模型",
-          "evaluationPath": "Building/Example_2/Evaluations/evaluation.json"
+          "evaluationPath": "Building/Example_2/Evaluations/evaluation.json",
+          "occupations": [
+            {
+              "file": "Profiles/manager.json",
+              "roles": ["Architectural and Engineering Managers"],
+              "avatar": "Avatars/manager.png",
+              "color": "#fff4cf"
+            },
+            {
+              "file": "Profiles/surveyor.json",
+              "roles": ["Surveyors", "Surveyors / Photogrammetry Specialists"],
+              "avatar": "Avatars/surveyor.png",
+              "color": "#e4f6e8"
+            },
+            {
+              "file": "Profiles/vision-analyst.json",
+              "roles": ["Computer Vision / Image Analysis Specialists", "Computer Vision and Image Analysis Specialists"],
+              "avatar": "Avatars/vision-analyst.png",
+              "color": "#e7edff"
+            },
+            {
+              "file": "Profiles/architect.json",
+              "roles": ["Architects"],
+              "avatar": "Avatars/architect.png",
+              "color": "#dff8f3"
+            },
+            {
+              "file": "Profiles/bim-modeler.json",
+              "roles": ["IFC/BIM Modelers", "IFC and BIM Modelers"],
+              "avatar": "Avatars/bim-modeler.png",
+              "color": "#ffe4f3"
+            },
+            {
+              "file": "Profiles/validation-engineer.json",
+              "roles": ["Validation Engineers"],
+              "avatar": "Avatars/validation-engineer.png",
+              "color": "#efe9ff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Business",
+      "label": "Business",
+      "logoPath": "Business/Example_1/Logo/",
+      "occupations": [
+        {
+          "file": "Profiles/safety-engineer.json",
+          "roles": ["Health and Safety Engineers"],
+          "avatar": "Avatars/safety-engineer.png",
+          "color": "#dff8f3"
+        },
+        {
+          "file": "Profiles/product-inspector.json",
+          "roles": ["Inspectors, Testers, Sorters, Samplers, and Weighers"],
+          "avatar": "Avatars/product-inspector.png",
+          "color": "#e7edff"
+        },
+        {
+          "file": "Profiles/compliance-manager.json",
+          "roles": ["Compliance Managers"],
+          "avatar": "Avatars/compliance-manager.png",
+          "color": "#efe9ff"
+        },
+        {
+          "file": "Profiles/logistician.json",
+          "roles": ["Logisticians"],
+          "avatar": "Avatars/logistician.png",
+          "color": "#fff4cf"
+        },
+        {
+          "file": "Profiles/technical-writer.json",
+          "roles": ["Technical Writers"],
+          "avatar": "Avatars/technical-writer.png",
+          "color": "#ffe4f3"
+        },
+        {
+          "file": "Profiles/operations-manager.json",
+          "roles": ["General and Operations Managers"],
+          "avatar": "Avatars/operations-manager.png",
+          "color": "#e4f6e8"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "business-cpsc-resolution-variant-grok-4.6_opencode-2026-09-13_11-23-42_846588",
+          "taskPath": "Business/Example_1/Task/task.json",
+          "path": "Business/Example_1/Messages/business_cpsc_resolution_variant-grok-4.6_opencode-2026-09-13_11-23-42_846588.md",
+          "inputPath": "Business/Example_1/Inputs/",
+          "outputPath": "Business/Example_1/Final_Deliverables/",
+          "inputLabel": "6 个角色输入包 · 产品图片",
+          "outputLabel": "CPSC 产品安全处置文件",
+          "evaluationPath": "Business/Example_1/Evaluations/evaluation.json",
+          "inputs": [
+            ["role_inputs/safety_incident_packet.md", "安全事故资料"],
+            ["role_inputs/product_traceability_packet.md", "产品追溯资料"],
+            ["role_inputs/compliance_case_packet.md", "合规案件资料"],
+            ["role_inputs/channel_remedy_packet.md", "渠道补救资料"],
+            ["role_inputs/consumer_communication_packet.md", "消费者沟通资料"],
+            ["role_inputs/decision_officer_brief.md", "决策官简报"],
+            ["assets/cosco_activity_center_blue.png", "蓝色产品图片"],
+            ["assets/cosco_activity_center_pink.png", "粉色产品图片"]
+          ],
+          "outputs": [
+            ["hazard_assessment.json", "危害评估"],
+            ["affected_product_matrix.csv", "受影响产品矩阵"],
+            ["compliance_disposition.md", "合规处置意见"],
+            ["remedy_execution_plan.csv", "补救执行计划"],
+            ["consumer_notice_draft.md", "消费者通知草案"],
+            ["executive_decision.html", "管理决策页面"]
+          ],
+          "occupations": [
+            {
+              "file": "Profiles/safety-engineer.json",
+              "roles": ["Health and Safety Engineers"],
+              "avatar": "Avatars/safety-engineer.png",
+              "color": "#dff8f3"
+            },
+            {
+              "file": "Profiles/product-inspector.json",
+              "roles": ["Inspectors, Testers, Sorters, Samplers, and Weighers"],
+              "avatar": "Avatars/product-inspector.png",
+              "color": "#e7edff"
+            },
+            {
+              "file": "Profiles/compliance-manager.json",
+              "roles": ["Compliance Managers"],
+              "avatar": "Avatars/compliance-manager.png",
+              "color": "#efe9ff"
+            },
+            {
+              "file": "Profiles/logistician.json",
+              "roles": ["Logisticians"],
+              "avatar": "Avatars/logistician.png",
+              "color": "#fff4cf"
+            },
+            {
+              "file": "Profiles/technical-writer.json",
+              "roles": ["Technical Writers"],
+              "avatar": "Avatars/technical-writer.png",
+              "color": "#ffe4f3"
+            },
+            {
+              "file": "Profiles/operations-manager.json",
+              "roles": ["General and Operations Managers"],
+              "avatar": "Avatars/operations-manager.png",
+              "color": "#e4f6e8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Health",
+      "label": "Health",
+      "logoPath": "Health/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "health_nhanes_hypertension_1-gpt-5.6-sol_codex-2026-09-05_10-38-14_335822",
+          "taskPath": "Health/Example_1/Task/task.json",
+          "path": "Health/Example_1/Messages/health_nhanes_hypertension_1-gpt-5.6-sol_codex-2026-09-05_10-38-14_335822.md",
+          "logoPath": "Health/Example_1/Logo/",
+          "inputPath": "Health/Example_1/Inputs/",
+          "outputPath": "Health/Example_1/Final_Deliverables/",
+          "inputLabel": "健康调查资料与方法文件",
+          "outputLabel": "高血压监测发布包",
+          "evaluationPath": "Health/Example_1/Evaluations/evaluation.json",
+          "inputs": [
+            ["SHA256SUMS.txt", "文件校验清单"],
+            ["docs/2017_2020/P_BPQ.html", "2017-2020 血压问卷说明"],
+            ["docs/2017_2020/P_BPXO.html", "2017-2020 血压检查说明"],
+            ["docs/2017_2020/P_DEMO.html", "2017-2020 人口学说明"],
+            ["docs/2021_2023/BPQ_L.html", "2021-2023 血压问卷说明"],
+            ["docs/2021_2023/BPXO_L.html", "2021-2023 血压检查说明"],
+            ["docs/2021_2023/DEMO_L.html", "2021-2023 人口学说明"],
+            ["docs/2021_2023/RXQ_RX_L.html", "2021-2023 处方药说明"],
+            ["house_precedents/db508.html", "众议院先例 db508"],
+            ["house_precedents/db515.html", "众议院先例 db515"],
+            ["methods/nhanes_2021_2023_guidance.html", "NHANES 方法指南"],
+            ["methods/2021_blood_pressure_procedures.pdf", "血压测量程序"],
+            ["methods/age_adjustment_2000_standard_population.pdf", "年龄标化标准人口"],
+            ["methods/nchs_proportion_standards.pdf", "NCHS 比例估计标准"],
+            ["methods/nhanes_2017_2020_guidance.html", "2017-2020 NHANES 方法指南"],
+            ["methods/nhanes_2017_2020_series2_190.pdf", "NHANES 2017-2020 系列报告"],
+            ["raw/2017_2020/P_BPQ.xpt", "2017-2020 血压问卷原始数据"],
+            ["raw/2017_2020/P_BPXO.xpt", "2017-2020 血压检查原始数据"],
+            ["raw/2017_2020/P_DEMO.xpt", "2017-2020 人口学原始数据"],
+            ["raw/2021_2023/BPQ_L.xpt", "2021-2023 血压问卷原始数据"],
+            ["raw/2021_2023/BPXO_L.xpt", "2021-2023 血压检查原始数据"],
+            ["raw/2021_2023/DEMO_L.xpt", "2021-2023 人口学原始数据"],
+            ["raw/2021_2023/RXQ_RX_L.xpt", "2021-2023 处方药原始数据"],
+            ["subject_precedent/db278.html", "主题先例 db278"],
+            ["subject_precedent/db364.html", "主题先例 db364"],
+            ["templates/release_shell.html", "发布模板"]
+          ],
+          "outputs": [
+            ["hypertension_brief.html", "高血压简报"],
+            ["estimates.csv", "估计结果"],
+            ["provenance.json", "来源与处理记录"],
+            ["analysis.R", "分析脚本"],
+            ["cohort_build.R", "队列构建脚本"]
+          ],
+          "occupations": [
+            {"file": "Profiles/clinical-data-manager.json", "roles": ["Clinical Data Managers"], "avatar": "Avatars/clinical-data-manager.png", "color": "#dff8f3"},
+            {"file": "Profiles/epidemiologist.json", "roles": ["Epidemiologists"], "avatar": "Avatars/epidemiologist.png", "color": "#e7edff"},
+            {"file": "Profiles/preventive-medicine-physician.json", "roles": ["Preventive Medicine Physicians"], "avatar": "Avatars/preventive-medicine-physician.png", "color": "#fff4cf"},
+            {"file": "Profiles/biostatistician.json", "roles": ["Biostatisticians"], "avatar": "Avatars/biostatistician.png", "color": "#efe9ff"},
+            {"file": "Profiles/technical-writer.json", "roles": ["Technical Writers"], "avatar": "Avatars/technical-writer.png", "color": "#ffe4f3"},
+            {"file": "Profiles/web-developer.json", "roles": ["Web Developers"], "avatar": "Avatars/web-developer.png", "color": "#e4f6e8"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Investigation",
+      "label": "Investigation",
+      "logoPath": "Investigation/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "air-midwest-5481-accident-causal-investigation",
+          "taskPath": "Investigation/Example_1/Task/task.json",
+          "path": "Investigation/Example_1/Messages/aviation-accident_task_2-claude-opus-5_claude-2026-09-11_11-07-40_918085.md",
+          "logoPath": "Investigation/Example_1/Logo/",
+          "inputPath": "Investigation/Example_1/Inputs/",
+          "outputPath": "Investigation/Example_1/Final_Deliverables/",
+          "inputLabel": "事故调查事实材料",
+          "outputLabel": "事故因果调查报告",
+          "evaluationPath": "Investigation/Example_1/Evaluations/evaluation.json",
+          "inputs": [
+            ["accident_load_manifest.pdf", "事故载荷清单"],
+            ["fdr_accident_flight.csv", "事故航班飞行数据"],
+            ["fdr_plots.pdf", "飞行数据图表"],
+            ["elevator_maintenance_manual.pdf", "升降舵维修手册"],
+            ["maintenance_signoff.pdf", "维修签署记录"],
+            ["materials_laboratory_report.pdf", "材料实验室报告"],
+            ["human_performance_interviews.pdf", "人因访谈记录"],
+            ["systems_factual_report.pdf", "系统事实报告"],
+            ["aircraft_performance_addendum.pdf", "飞机性能补充报告"],
+            ["aircraft_performance_factual_report.pdf", "飞机性能事实报告"],
+            ["aircraft_performance_study.pdf", "飞机性能研究"],
+            ["audit_correspondence.pdf", "审计通信记录"],
+            ["elevator_cable_length_addendum.pdf", "升降舵钢索长度补充资料"],
+            ["fdr_parameter_listing.pdf", "飞行数据记录器参数清单"],
+            ["last_weight_balance_report.pdf", "最后一次重量平衡报告"],
+            ["ojt_record_excerpts.pdf", "在岗培训记录摘录"],
+            ["operations_factual_report.pdf", "运行事实报告"],
+            ["personal_effects_weights.pdf", "个人物品重量资料"],
+            ["prior_flight_27.csv", "先前航班 27 数据"],
+            ["prior_flight_59.csv", "先前航班 59 数据"],
+            ["reference_final_report.pdf", "参考最终报告"],
+            ["weight_balance_procedures.pdf", "重量平衡程序"]
+          ],
+          "outputs": [
+            ["air_midwest_5481_causal_report.html", "事故因果调查报告"]
+          ],
+          "occupations": [
+            {"file": "Profiles/materials-engineer.json", "roles": ["Materials Engineers"], "color": "#dff8f3"},
+            {"file": "Profiles/aerospace-engineer.json", "roles": ["Aerospace Engineers"], "color": "#e7edff"},
+            {"file": "Profiles/aircraft-mechanic.json", "roles": ["Aircraft Mechanics and Service Technicians"], "color": "#fff4cf"},
+            {"file": "Profiles/industrial-organizational-psychologist.json", "roles": ["Industrial-Organizational Psychologists"], "color": "#efe9ff"},
+            {"file": "Profiles/aviation-inspector.json", "roles": ["Aviation Inspectors"], "color": "#ffe4f3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Legal",
+      "label": "Legal",
+      "logoPath": "Legal/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "icj-somalia-kenya-boundary-implementation",
+          "taskPath": "Legal/Example_1/Task/task.json",
+          "path": "Legal/Example_1/Messages/legal-icj-somalia-kenya-boundary-implementation-5-gpt-5.6-terra_codex-2026-09-06_17-42-56_996657.md",
+          "logoPath": "Legal/Example_1/Logo/",
+          "inputPath": "Legal/Example_1/Inputs/",
+          "outputPath": "Legal/Example_1/Final_Deliverables/",
+          "inputLabel": "国际法院案件资料",
+          "outputLabel": "海上边界实施控制包",
+          "evaluationPath": "Legal/Example_1/Evaluations/evaluation.json",
+          "inputs": [
+            ["CASE_CONTEXT.md", "案件背景"],
+            ["DELIVERABLE_SPEC.md", "交付物规范"],
+            ["SOURCE_MANIFEST.csv", "来源清单"],
+            ["HANDOFF_SPEC.md", "交接规范"],
+            ["README.md", "输入资料说明"],
+            ["official_sources/icj_judgment_2021_english.pdf", "国际法院判决"],
+            ["official_sources/unclos_english.pdf", "《联合国海洋法公约》"],
+            ["official_sources/icj_node_106072_snapshot.html", "国际法院页面快照"],
+            ["official_sources/rfc7946.txt", "RFC 7946 GeoJSON 标准"],
+            ["official_sources/un_charter_and_icj_statute.pdf", "《联合国宪章》及《国际法院规约》"],
+            ["source_aids/case_document_index.csv", "案件文件索引"],
+            ["source_aids/judgment_sketch_map_12.png", "判决附图"],
+            ["templates/README.md", "模板说明"],
+            ["templates/boundary_control_template.xlsx", "边界控制工作簿模板"],
+            ["templates/somalia_kenya_boundary_template.geojson", "海上边界 GeoJSON 模板"]
+          ],
+          "outputs": [
+            ["boundary_control.xlsx", "边界控制工作簿"],
+            ["somalia_kenya_boundary.geojson", "海上边界 GeoJSON"],
+            ["somalia_kenya_boundary_map.png", "海上边界地图"],
+            ["implementation_note.pdf", "实施说明"]
+          ],
+          "occupations": [
+            {"file": "Profiles/paralegal.json", "roles": ["Paralegals and Legal Assistants"], "color": "#dff8f3"},
+            {"file": "Profiles/surveying-mapping-technician.json", "roles": ["Surveying and Mapping Technicians"], "color": "#e7edff"},
+            {"file": "Profiles/geographer.json", "roles": ["Geographers"], "color": "#fff4cf"},
+            {"file": "Profiles/document-management-specialist.json", "roles": ["Document Management Specialists"], "color": "#efe9ff"},
+            {"file": "Profiles/cartographer-photogrammetrist.json", "roles": ["Cartographers and Photogrammetrists"], "color": "#ffe4f3"},
+            {"file": "Profiles/lawyer.json", "roles": ["Lawyers"], "color": "#e4f6e8"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Education",
+      "label": "Education",
+      "logoPath": "Education/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "education-electricity-relationships-inquiry-lab-v1",
+          "taskPath": "Education/Example_1/Task/task.json",
+          "path": "Education/Example_1/Messages/education-electricity-relationships-inquiry-lab-v1-deepseek_codex-2026-09-09_07-23-36_106797.md",
+          "logoPath": "Education/Example_1/Logo/",
+          "inputPath": "Education/Example_1/Inputs/",
+          "outputPath": "Education/Example_1/Final_Deliverables/",
+          "inputLabel": "教育规划资料与模型文件",
+          "outputLabel": "电学探究实验交付物",
+          "evaluationPath": "Education/Example_1/Evaluations/evaluation.json",
+          "inputs": [
+            ["00_common/__pycache__/plan_metrics.cpython-310.pyc", "规划指标缓存（Python 3.10）"],
+            ["00_common/__pycache__/plan_metrics.cpython-312.pyc", "规划指标缓存（Python 3.12）"],
+            ["00_common/calculation_rules.md", "计算规则"],
+            ["00_common/candidate_packet.json", "候选方案包"],
+            ["00_common/data_dictionary.md", "数据字典"],
+            ["00_common/decision_criteria.json", "决策标准"],
+            ["00_common/delivery_contract.md", "交付契约"],
+            ["00_common/plan_metrics.py", "规划指标脚本"],
+            ["00_common/scope_rules.json", "范围规则"],
+            ["00_common/solver_manifest.csv", "求解器清单"],
+            ["00_common/task_rules.json", "任务规则"],
+            ["01_policy/policy_6010_2022.html", "Policy 6010（2022）"],
+            ["01_policy/policy_6010_implementation_2022.html", "Policy 6010 实施文件"],
+            ["02_gis/planning_polygons_base.geojson", "规划多边形底图"],
+            ["02_gis/polygon_adjacency.json", "多边形邻接关系"],
+            ["02_gis/school_points_2022.geojson", "学校点位（2022）"],
+            ["03_planning/planning_context_pre_scenario.pdf", "规划背景报告"],
+            ["03_planning/polygon_enrollment_base.csv", "多边形招生基准数据"],
+            ["03_planning/school_capacity_2022.csv", "学校容量（2022）"],
+            ["04_transport/polygon_school_travel_matrix.csv", "多边形至学校出行矩阵"],
+            ["04_transport/proximity_method.json", "邻近性计算方法"],
+            ["05_statistics/polygon_demographics_performance.csv", "人口与绩效统计数据"]
+          ],
+          "outputs": [
+            ["simulation.html", "电学关系探究模拟器"],
+            ["teacher_guide.html", "教师指南"],
+            ["validation_report.html", "验证报告"]
+          ],
+          "occupations": [
+            {"file": "Profiles/gis-technologist.json", "roles": ["Geographic Information Systems Technologists and Technicians"], "color": "#dff8f3"},
+            {"file": "Profiles/urban-regional-planner.json", "roles": ["Urban and Regional Planners"], "color": "#e7edff"},
+            {"file": "Profiles/transportation-planner.json", "roles": ["Transportation Planners"], "color": "#fff4cf"},
+            {"file": "Profiles/statistician.json", "roles": ["Statisticians"], "color": "#efe9ff"},
+            {"file": "Profiles/education-administrator.json", "roles": ["Education Administrators, Kindergarten through Secondary"], "color": "#ffe4f3"},
+            {"file": "Profiles/cartographer-photogrammetrist.json", "roles": ["Cartographers and Photogrammetrists"], "color": "#e4f6e8"},
+            {"file": "Profiles/technical-writer.json", "roles": ["Technical Writers"], "color": "#e8f0ff"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Media",
+      "label": "Media",
+      "logoPath": "Media/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "media-nasa-bennu-newsroom",
+          "taskPath": "Media/Example_1/Task/task.json",
+          "path": "Media/Example_1/Messages/media_nasa_bennu_newsroom_1-claude-opus-5_claude-2026-09-12_21-45-14_226260.md",
+          "logoPath": "Media/Example_1/Logo/",
+          "inputPath": "Media/Example_1/Inputs/",
+          "outputPath": "Media/Example_1/Final_Deliverables/",
+          "inputLabel": "Bennu 新闻制作素材",
+          "outputLabel": "Bennu 新闻成片与素材包",
+          "evaluationPath": "Media/Example_1/Evaluations/evaluation.json",
+          "inputs": [
+            ["evidence/nasa_bennu_press_release_2019-03-19.txt", "NASA Bennu 新闻稿"],
+            ["evidence/source_captions.vtt", "源字幕"],
+            ["evidence/svs_13154_metadata.txt", "SVS 13154 元数据"],
+            ["media/teleconference.wav", "电话会议音频"],
+            ["media/teleconference_1080.mp4", "电话会议视频"],
+            ["producer_brief.md", "制片简报"],
+            ["source_manifest.csv", "素材来源清单"],
+            ["visuals/VIS001_bennu_rotation.jpg", "Bennu 自转图像"],
+            ["visuals/VIS002_bennu_spectra.png", "Bennu 光谱图"],
+            ["visuals/VIS003_particle_plume.jpg", "粒子羽流图像"],
+            ["visuals/VIS004_surface_boulders.png", "表面巨石图"],
+            ["visuals/VIS005_mission_context.jpg", "任务背景图像"],
+            ["visuals/VIS006_telecon_graphic.png", "电话会议图形"],
+            ["visuals/VIS101_site_candidates_dec2019.jpg", "2019 年候选着陆点"],
+            ["visuals/VIS102_nightingale_dec2019.jpg", "Nightingale 地点图像"]
+          ],
+          "outputs": [
+            ["captions.vtt", "字幕"],
+            ["edit_selects.csv", "剪辑选择清单"],
+            ["final_captions.vtt", "最终字幕"],
+            ["final_explainer.mp4", "最终解说视频"],
+            ["final_timeline.csv", "最终时间线"],
+            ["title_card.svg", "片头图形"],
+            ["verified_story_facts.md", "已核实新闻事实"]
+          ],
+          "occupations": [
+            {"file": "Profiles/news-journalist.json", "roles": ["News Analysts, Reporters, and Journalists"], "color": "#dff8f3"},
+            {"file": "Profiles/film-video-editor.json", "roles": ["Film and Video Editors"], "color": "#e7edff"},
+            {"file": "Profiles/graphic-designer.json", "roles": ["Graphic Designers"], "color": "#fff4cf"},
+            {"file": "Profiles/court-reporter-captioner.json", "roles": ["Court Reporters and Simultaneous Captioners"], "color": "#efe9ff"},
+            {"file": "Profiles/producer-director.json", "roles": ["Producers and Directors"], "color": "#ffe4f3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Tourism",
+      "label": "Tourism",
+      "logoPath": "Tourism/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "tourism-joshua-tree-dark-sky-photo",
+          "taskPath": "Tourism/Example_1/Task/task.json",
+          "path": "Tourism/Example_1/Messages/tourism_joshua_tree_dark_sky_photo_hard-claude-opus-5_claude-2026-09-10_23-21-38_942315.md",
+          "logoPath": "Tourism/Example_1/Logo/",
+          "inputPath": "Tourism/Example_1/Inputs/",
+          "outputPath": "Tourism/Example_1/Final_Deliverables/",
+          "inputLabel": "约书亚树暗夜拍摄资料",
+          "outputLabel": "暗夜拍摄行程与操作包",
+          "evaluationPath": "Tourism/Example_1/Evaluations/evaluation.json",
+          "inputs": [
+            ["CASE_README.md", "案例说明"],
+            ["night_sites.geojson", "夜间站点 GeoJSON"],
+            ["night_weather.csv", "夜间天气数据"],
+            ["official/nps_jotr_conditions_2026-09-01.html", "约书亚树国家公园状况"],
+            ["official/nps_jotr_stargazing_2026.html", "约书亚树观星信息"],
+            ["official/nps_stargazing.html", "NPS 观星信息"],
+            ["official/nws_grid_PSR_16_103_2026-09-01.json", "NWS 网格预报"],
+            ["official/nws_hourly_PSR_16_103_2026-09-01.json", "NWS 逐小时预报"],
+            ["official/nws_point_34.0114_-116.0975_2026-09-01.json", "NWS 点位预报"],
+            ["park_rules.csv", "公园规则"],
+            ["photographer_request.json", "摄影师请求"],
+            ["source_manifest.json", "来源清单"],
+            ["stargazing_sites.csv", "观星站点"],
+            ["usno_sun_moon_snapshot.json", "日月事件快照"]
+          ],
+          "outputs": [
+            ["astronomy_window.csv", "天文窗口"],
+            ["evidence_manifest.json", "证据清单"],
+            ["handoff_register.json", "交接登记"],
+            ["night_map.png", "夜间地图"],
+            ["night_route.geojson", "夜间路线 GeoJSON"],
+            ["night_schedule.csv", "夜间行程"],
+            ["photo_brief.html", "摄影简报"],
+            ["photo_settings.csv", "拍摄设置"],
+            ["site_compliance.csv", "站点合规性"],
+            ["weather_window.csv", "天气窗口"]
+          ],
+          "occupations": [
+            {"file": "Profiles/astronomer.json", "roles": ["Astronomers"], "color": "#dff8f3"},
+            {"file": "Profiles/atmospheric-space-scientist.json", "roles": ["Atmospheric and Space Scientists"], "color": "#e7edff"},
+            {"file": "Profiles/recreation-worker.json", "roles": ["Recreation Workers"], "color": "#fff4cf"},
+            {"file": "Profiles/photographer.json", "roles": ["Photographers"], "color": "#efe9ff"},
+            {"file": "Profiles/gis-technologist.json", "roles": ["Geographic Information Systems Technologists and Technicians"], "color": "#ffe4f3"},
+            {"file": "Profiles/travel-guide.json", "roles": ["Travel Guides"], "color": "#e4f6e8"},
+            {"file": "Profiles/web-digital-interface-designer.json", "roles": ["Web and Digital Interface Designers"], "color": "#e8f0ff"}
+          ]
         }
       ]
     }

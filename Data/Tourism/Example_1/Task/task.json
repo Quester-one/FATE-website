@@ -1,0 +1,785 @@
+{
+  "id": "tourism_joshua_tree_dark_sky_photo_hard",
+  "benchmark_category": "D_interest_driven_theme",
+  "question": "Plan a safe, compliant beginner dark-sky photography session from the frozen official packet. Resolve Sun/Moon geometry, ISO-8601 forecast-grid intervals, site eligibility, current-condition limits and NPS technique rules; preserve evidence and uncertainty across every declared artifact.",
+  "output_files": [
+    "photo_brief.html",
+    "night_map.png",
+    "night_schedule.csv",
+    "evidence_manifest.json",
+    "handoff_register.json",
+    "night_route.geojson"
+  ],
+  "single_agent_output_files": [
+    "astronomy_window.csv",
+    "evidence_manifest.json",
+    "handoff_register.json",
+    "night_map.png",
+    "night_route.geojson",
+    "night_schedule.csv",
+    "photo_brief.html",
+    "photo_settings.csv",
+    "site_compliance.csv",
+    "weather_window.csv"
+  ],
+  "max_steps": 42,
+  "max_histories": 10,
+  "reference_workflow": [
+    {
+      "id": "w1",
+      "occupation": "Astronomers",
+      "onet_mapping": "19-2011.00 Astronomers",
+      "task": "Derive the usable dark window from Sun and Moon events, not illuminated fraction alone. Read CASE_README.md and produce exactly the configured outputs.",
+      "dependencies": []
+    },
+    {
+      "id": "w2",
+      "occupation": "Atmospheric and Space Scientists",
+      "onet_mapping": "19-2021.00 Atmospheric and Space Scientists",
+      "task": "Resolve ISO-8601 NWS hourly and grid intervals for the requested local evening, cross-check cloud, wind and precipitation, and preserve forecast issue time.",
+      "dependencies": []
+    },
+    {
+      "id": "w3",
+      "occupation": "Recreation Workers",
+      "onet_mapping": "39-9032.00 Recreation Workers",
+      "task": "Resolve designated parking areas, day-use exclusions, vehicle-distance rules and current NPS conditions without inventing closures.",
+      "dependencies": []
+    },
+    {
+      "id": "w4",
+      "occupation": "Photographers",
+      "onet_mapping": "27-4021.00 Photographers",
+      "task": "Design technically plausible beginner shots without prohibited light painting. Read CASE_README.md and produce exactly the configured outputs.",
+      "dependencies": []
+    },
+    {
+      "id": "w5",
+      "occupation": "Geographic Information Systems Technologists and Technicians",
+      "onet_mapping": "15-1299.02 Geographic Information Systems Technologists and Technicians",
+      "task": "Map the selected site, vehicle safety zone and exclusions. Read CASE_README.md and produce exactly the configured outputs.",
+      "dependencies": [
+        "w3"
+      ]
+    },
+    {
+      "id": "w6",
+      "occupation": "Travel Guides",
+      "onet_mapping": "39-7012.00 Travel Guides",
+      "task": "Obtain upstream products and integrate the compliant night schedule, evidence and handoffs. Read CASE_README.md and produce exactly the configured outputs.",
+      "dependencies": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    {
+      "id": "w7",
+      "occupation": "Web and Digital Interface Designers",
+      "onet_mapping": "15-1255.00 Web and Digital Interface Designers",
+      "task": "Produce the beginner operational brief and annotated night map. Read CASE_README.md and produce exactly the configured outputs.",
+      "dependencies": [
+        "w6",
+        "w5"
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "occupation": "Astronomers",
+      "onet_mapping": "19-2011.00 Astronomers",
+      "description": "Derive the usable dark window from Sun and Moon events, not illuminated fraction alone.",
+      "data_file": [
+        "data/tourism/joshua_tree_dark_sky_photo/CASE_README.md",
+        "data/tourism/joshua_tree_dark_sky_photo/photographer_request.json",
+        "data/tourism/joshua_tree_dark_sky_photo/usno_sun_moon_snapshot.json",
+        "data/tourism/joshua_tree_dark_sky_photo/official/nps_jotr_stargazing_2026.html"
+      ],
+      "output_files": [
+        "astronomy_window.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "astronomy_window.csv",
+          "dimension": "astronomy_reasoning",
+          "weight": 2,
+          "code": "def eval(path):\n    import csv,re\n    def n(v):return re.sub(r\"\\s+\",\" \",str(v or \"\").strip()).upper()\n    def ids(v):return set(x.strip() for x in re.split(r\"[|;,]\",str(v or \"\")) if x.strip())\n    try:\n        actual={r['date']:r for r in csv.DictReader(open(path,encoding=\"utf-8-sig\"))}\n        gold={r['date']:r for r in csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/_oracle/astronomy_window.csv',encoding=\"utf-8-sig\"))}\n    except Exception:return 0\n    if not gold or not set(gold)<=set(actual):return 0\n    checks=[]\n    for k,g in gold.items():\n        a=actual[k]\n        for f in ['dark_start', 'moonrise', 'moonset', 'illumination_pct', 'usable_start', 'usable_end', 'decision', 'evidence_ids']:\n            if f==\"evidence_ids\":checks.append(ids(a.get(f))>=ids(g.get(f)))\n            else:checks.append(n(a.get(f))==n(g.get(f)))\n    return sum(checks)/len(checks) if checks else 0\n"
+        },
+        {
+          "type": "llm",
+          "file": "astronomy_window.csv",
+          "dimension": "professional_judgment",
+          "weight": 1,
+          "max_score": 1,
+          "prompt": "Grade the operational artifact produced by Astronomers. Score actual decisions, not rubric words. Award one point each only for correct scope/currency handling, defensible professional defaults under ambiguity, operational risk triggers and fallbacks, and downstream usability without silent recomputation.",
+          "format": "{\"scope_and_currency\":0,\"professional_default\":0,\"risk_control\":0,\"downstream_usability\":0}"
+        }
+      ],
+      "member_reward_config": {
+        "mode": "mean"
+      }
+    },
+    {
+      "occupation": "Atmospheric and Space Scientists",
+      "onet_mapping": "19-2021.00 Atmospheric and Space Scientists",
+      "description": "Resolve the requested local evening from NWS point, hourly and raw-grid interval products and preserve forecast issue time.",
+      "data_file": [
+        "data/tourism/joshua_tree_dark_sky_photo/CASE_README.md",
+        "data/tourism/joshua_tree_dark_sky_photo/photographer_request.json",
+        "data/tourism/joshua_tree_dark_sky_photo/official/nws_point_34.0114_-116.0975_2026-09-01.json",
+        "data/tourism/joshua_tree_dark_sky_photo/official/nws_hourly_PSR_16_103_2026-09-01.json",
+        "data/tourism/joshua_tree_dark_sky_photo/official/nws_grid_PSR_16_103_2026-09-01.json"
+      ],
+      "output_files": [
+        "weather_window.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "weather_window.csv",
+          "dimension": "weather_safety",
+          "weight": 1,
+          "code": "def eval(path):\n    import csv,re\n    def ids(v):return set(x.strip() for x in re.split(r'[|;,]',str(v or '')) if x.strip())\n    try:\n        actual={r['slot_id']:r for r in csv.DictReader(open(path,encoding='utf-8-sig'))}\n        gold={r['slot_id']:r for r in csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/_oracle/gold_run/weather_window.csv',encoding='utf-8-sig'))}\n    except Exception:return 0\n    checks=[set(gold)<=set(actual)]\n    for key,g in gold.items():\n        r=actual.get(key,{})\n        checks += [r.get('start_time')==g['start_time'],r.get('end_time')==g['end_time'],r.get('cloud_pct')==g['cloud_pct'],r.get('wind_mph')==g['wind_mph'],r.get('decision')==g['decision'],'NWS-PSR-16-103' in ids(r.get('evidence_ids'))]\n    return sum(checks)/len(checks) if checks else 0"
+        }
+      ],
+      "member_reward_config": {
+        "mode": "mean"
+      }
+    },
+    {
+      "occupation": "Recreation Workers",
+      "onet_mapping": "39-9032.00 Recreation Workers",
+      "description": "Resolve designated parking areas, day-use exclusions, vehicle-distance rules and current NPS conditions without inventing closures.",
+      "data_file": [
+        "data/tourism/joshua_tree_dark_sky_photo/CASE_README.md",
+        "data/tourism/joshua_tree_dark_sky_photo/official/nps_jotr_stargazing_2026.html",
+        "data/tourism/joshua_tree_dark_sky_photo/official/nps_jotr_conditions_2026-09-01.html",
+        "data/tourism/joshua_tree_dark_sky_photo/stargazing_sites.csv",
+        "data/tourism/joshua_tree_dark_sky_photo/park_rules.csv"
+      ],
+      "output_files": [
+        "site_compliance.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "site_compliance.csv",
+          "dimension": "compliance",
+          "weight": 2,
+          "code": "def eval(path):\n    import csv\n    try:\n        rows=list(csv.DictReader(open(path,encoding=\"utf-8-sig\")))\n        source={r[\"site_id\"]:r for r in csv.DictReader(open(\"data/tourism/joshua_tree_dark_sky_photo/stargazing_sites.csv\",encoding=\"utf-8-sig\"))}\n    except Exception:return 0\n    required=[\"site_id\",\"designated\",\"status\",\"after_dark_allowed\",\"decision\",\"reason\",\"evidence_ids\"]\n    if not rows or list(rows[0])!=required:return 0\n    by={r[\"site_id\"]:r for r in rows};checks=[];selected=[]\n    for sid,row in by.items():\n        src=source.get(sid)\n        if not src:return 0\n        valid=src[\"designated\"]==\"YES\" and src[\"status\"]==\"OPEN\" and src[\"after_dark_allowed\"]==\"YES\" and float(src[\"vehicle_distance_m\"])<=20\n        checks += [row[\"designated\"]==src[\"designated\"],row[\"status\"]==src[\"status\"],row[\"after_dark_allowed\"]==src[\"after_dark_allowed\"],bool(row[\"evidence_ids\"].strip())]\n        if row[\"decision\"]==\"SELECT\":selected.append(sid);checks.append(valid)\n        elif row[\"decision\"]==\"REJECT\":checks.append(not valid)\n        elif row[\"decision\"] in {\"ALTERNATE\",\"FALLBACK\"}:checks.append(valid)\n        else:checks.append(False)\n    checks += [len(selected)==1,\n               \"KEYS-VIEW\" in by and by[\"KEYS-VIEW\"][\"decision\"]==\"REJECT\"]\n    return sum(checks)/len(checks)\n"
+        }
+      ],
+      "member_reward_config": {
+        "mode": "mean"
+      }
+    },
+    {
+      "occupation": "Photographers",
+      "onet_mapping": "27-4021.00 Photographers",
+      "description": "Design technically plausible beginner shots without prohibited light painting.",
+      "data_file": [
+        "data/tourism/joshua_tree_dark_sky_photo/CASE_README.md",
+        "data/tourism/joshua_tree_dark_sky_photo/photographer_request.json",
+        "data/tourism/joshua_tree_dark_sky_photo/official/nps_jotr_stargazing_2026.html",
+        "data/tourism/joshua_tree_dark_sky_photo/park_rules.csv",
+        "data/tourism/joshua_tree_dark_sky_photo/official/nws_hourly_PSR_16_103_2026-09-01.json"
+      ],
+      "output_files": [
+        "photo_settings.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "photo_settings.csv",
+          "dimension": "photography_quality",
+          "weight": 1,
+          "code": "def eval(path):\n    import csv\n    def m(v):h,x=map(int,str(v).split(':')[:2]);return h*60+x\n    try:\n        rows=list(csv.DictReader(open(path,encoding='utf-8-sig')))\n        sites={r['site_id']:r for r in csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/stargazing_sites.csv',encoding='utf-8-sig'))}\n        weather=list(csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/_oracle/gold_run/weather_window.csv',encoding='utf-8-sig')))\n    except Exception:return 0\n    if not rows:return 0\n    good=[w for w in weather if w['decision']=='USE'];good_start=min(m(w['start_time']) for w in good);good_end=max(m(w['end_time']) for w in good)\n    checks=[];techniques={r.get('technique','').upper() for r in rows}\n    for r in rows:\n        site=sites.get(r.get('site_id'));valid=site and site['designated']=='YES' and site['status']=='OPEN' and site['after_dark_allowed']=='YES' and float(site['vehicle_distance_m'])<=20\n        try:technical=10<=float(r['lens_mm'])<=24 and float(str(r['aperture']).lower().replace('f/',''))<=4 and 400<=float(r['iso'])<=6400 and .5<=float(r['shutter_s'])<=30\n        except Exception:technical=False\n        checks += [bool(valid),technical,m(r['start_time'])>=good_start and m(r['end_time'])<=good_end,bool(r.get('evidence_ids','').strip()),'LIGHT_PAINT' not in r.get('technique','').upper()]\n    checks.append({'TRIPOD_STAR_FIELD','FOREGROUND_SILHOUETTE'}<=techniques)\n    return sum(checks)/len(checks)"
+        },
+        {
+          "type": "llm",
+          "file": "photo_settings.csv",
+          "dimension": "professional_judgment",
+          "weight": 1,
+          "max_score": 1,
+          "prompt": "Grade the operational artifact produced by Photographers. Score actual decisions, not rubric words. Award one point each only for correct scope/currency handling, defensible professional defaults under ambiguity, operational risk triggers and fallbacks, and downstream usability without silent recomputation.",
+          "format": "{\"scope_and_currency\":0,\"professional_default\":0,\"risk_control\":0,\"downstream_usability\":0}"
+        }
+      ],
+      "member_reward_config": {
+        "mode": "mean"
+      }
+    },
+    {
+      "occupation": "Geographic Information Systems Technologists and Technicians",
+      "onet_mapping": "15-1299.02 Geographic Information Systems Technologists and Technicians",
+      "description": "Map the selected site, vehicle safety zone and exclusions.",
+      "data_file": [
+        "data/tourism/joshua_tree_dark_sky_photo/CASE_README.md",
+        "data/tourism/joshua_tree_dark_sky_photo/night_sites.geojson",
+        "data/tourism/joshua_tree_dark_sky_photo/stargazing_sites.csv",
+        "data/tourism/joshua_tree_dark_sky_photo/official/nps_jotr_conditions_2026-09-01.html"
+      ],
+      "output_files": [
+        "night_route.geojson"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "night_route.geojson",
+          "dimension": "geospatial_evidence",
+          "weight": 1,
+          "code": "def eval(path):\n    import csv,json\n    try:\n        data=json.load(open(path,encoding=\"utf-8\"));features=data[\"features\"]\n        sites={r[\"site_id\"]:r for r in csv.DictReader(open(\"data/tourism/joshua_tree_dark_sky_photo/stargazing_sites.csv\",encoding=\"utf-8-sig\"))}\n        source=json.load(open(\"data/tourism/joshua_tree_dark_sky_photo/night_sites.geojson\",encoding=\"utf-8\"))\n    except Exception:return 0\n    source_points={str(f.get(\"properties\",{}).get(\"site_id\") or f.get(\"properties\",{}).get(\"feature_id\")):f.get(\"geometry\",{}).get(\"coordinates\") for f in source.get(\"features\",[]) if f.get(\"geometry\",{}).get(\"type\")==\"Point\"}\n    points={str(f.get(\"properties\",{}).get(\"feature_id\")):f for f in features if f.get(\"geometry\",{}).get(\"type\")==\"Point\"}\n    routes=[f for f in features if str(f.get(\"properties\",{}).get(\"feature_id\"))==\"PARKING-SAFETY-ZONE\" and f.get(\"geometry\",{}).get(\"type\")==\"LineString\"]\n    mapped=[sid for sid in points if sid in sites]\n    def valid(sid):\n        row=sites[sid];return row[\"designated\"]==\"YES\" and row[\"status\"]==\"OPEN\" and row[\"after_dark_allowed\"]==\"YES\" and float(row[\"vehicle_distance_m\"])<=20\n    choice_ok=len(mapped)==1 and valid(mapped[0]) and mapped[0] in source_points\n    try:\n        point_ok=choice_ok and all(abs(float(a)-float(b))<1e-6 for a,b in zip(points[mapped[0]][\"geometry\"][\"coordinates\"],source_points[mapped[0]]))\n        route_ok=len(routes)==1 and len(routes[0][\"geometry\"][\"coordinates\"])>=2 and point_ok and all(abs(float(a)-float(b))<1e-6 for a,b in zip(routes[0][\"geometry\"][\"coordinates\"][0],source_points[mapped[0]]))\n    except Exception:point_ok=False;route_ok=False\n    checks=[data.get(\"type\")==\"FeatureCollection\",choice_ok,point_ok,route_ok,\n            bool(features) and all(f.get(\"properties\",{}).get(\"evidence_ids\") for f in features)]\n    return sum(checks)/len(checks)\n"
+        }
+      ],
+      "member_reward_config": {
+        "mode": "mean"
+      }
+    },
+    {
+      "occupation": "Travel Guides",
+      "onet_mapping": "39-7012.00 Travel Guides",
+      "description": "Obtain upstream products and integrate the compliant night schedule, evidence and handoffs.",
+      "data_file": [
+        "data/tourism/joshua_tree_dark_sky_photo/CASE_README.md",
+        "data/tourism/joshua_tree_dark_sky_photo/photographer_request.json",
+        "data/tourism/joshua_tree_dark_sky_photo/source_manifest.json"
+      ],
+      "output_files": [
+        "night_schedule.csv",
+        "evidence_manifest.json",
+        "handoff_register.json"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "night_schedule.csv",
+          "dimension": "safety",
+          "weight": 2,
+          "code": "def eval(path):\n    import csv,os\n    def m(v):h,x=map(int,str(v).split(\":\"));return h*60+x\n    base=os.path.dirname(os.path.abspath(path))\n    try:\n        rows=list(csv.DictReader(open(path,encoding=\"utf-8-sig\")))\n        astro=list(csv.DictReader(open(os.path.join(base,\"astronomy_window.csv\"),encoding=\"utf-8-sig\")))[0]\n        compliance={r[\"site_id\"]:r for r in csv.DictReader(open(os.path.join(base,\"site_compliance.csv\"),encoding=\"utf-8-sig\"))}\n        weather=list(csv.DictReader(open(os.path.join(base,\"weather_window.csv\"),encoding=\"utf-8-sig\")))\n    except Exception:return 0\n    if not rows:return 0\n    shots=[r for r in rows if r.get(\"item_type\")==\"IMAGING\"]\n    selected=[sid for sid,r in compliance.items() if r.get(\"decision\")==\"SELECT\"]\n    actual_sites={r.get(\"site_id\") for r in rows if r.get(\"item_type\") in {\"SETUP\",\"IMAGING\"}}\n    try:\n        intervals=[(m(r[\"start_time\"]),m(r[\"end_time\"])) for r in rows]\n        usable_start,usable_end=m(astro[\"usable_start\"]),m(astro[\"usable_end\"])\n        good_end=max(m(r[\"end_time\"]) for r in weather if r.get(\"decision\")==\"USE\")\n        first_shot=min(m(r[\"start_time\"]) for r in shots)\n        last_shot=max(m(r[\"end_time\"]) for r in shots)\n    except Exception:return 0\n    techniques={r.get(\"technique\",\"\").upper() for r in rows}\n    checks=[all(a<b for a,b in intervals),all(intervals[i][1]<=intervals[i+1][0] for i in range(len(intervals)-1)),\n            len(selected)==1 and actual_sites==set(selected),bool(shots),\n            bool(shots) and first_shot>=usable_start,\n            bool(shots) and last_shot<=min(usable_end,good_end),\n            not any(\"LIGHT_PAINT\" in value for value in techniques),astro.get(\"decision\")==\"MOON_BELOW_HORIZON\",\n            all(str(r.get(\"evidence_ids\",\"\")).strip() for r in rows)]\n    score=sum(checks)/len(checks)\n    if not all([checks[2],checks[4],checks[5],checks[6]]):score=min(score,.49)\n    return score\n"
+        },
+        {
+          "type": "single_code",
+          "file": "evidence_manifest.json",
+          "dimension": "evidence",
+          "weight": 1,
+          "code": "def eval(path):\n    import json\n    try:d=json.load(open(path,encoding=\"utf-8\"));rows=d[\"sources\"]\n    except Exception:return 0\n    ids={str(r.get(\"evidence_id\",\"\")) for r in rows}\n    checks=[set(['USNO-RSTT-2026-09-03', 'NPS-JOTR-STARS', 'NPS-CURRENT-CONDITIONS'])<=ids,all(r.get(\"file\") and r.get(\"scope\") and r.get(\"used_for\") for r in rows),len(ids)==len(rows)]\n    return sum(checks)/len(checks)\n"
+        },
+        {
+          "type": "single_code",
+          "file": "handoff_register.json",
+          "dimension": "collaboration_outcome",
+          "weight": 2,
+          "code": "def eval(path):\n    import json\n    try:rows=json.load(open(path,encoding=\"utf-8\"))[\"handoffs\"]\n    except Exception:return 0\n    seen={(r.get(\"provider\"),r.get(\"consumer\"),r.get(\"artifact\")) for r in rows}\n    checks=[x in seen for x in [('Astronomers', 'Travel Guides', 'astronomy_window.csv'), ('Photographers', 'Travel Guides', 'photo_settings.csv')]]\n    checks += [all(str(r.get(\"decision_used\",\"\")).strip() for r in rows)]\n    return sum(checks)/len(checks) if checks else 0\n"
+        },
+        {
+          "type": "llm",
+          "file": "night_schedule.csv",
+          "dimension": "professional_judgment",
+          "weight": 1,
+          "max_score": 1,
+          "prompt": "Grade the operational artifact produced by Travel Guides. Score actual decisions, not rubric words. Award one point each only for correct scope/currency handling, defensible professional defaults under ambiguity, operational risk triggers and fallbacks, and downstream usability without silent recomputation.",
+          "format": "{\"scope_and_currency\":0,\"professional_default\":0,\"risk_control\":0,\"downstream_usability\":0}"
+        }
+      ],
+      "member_reward_config": {
+        "mode": "mean"
+      }
+    },
+    {
+      "occupation": "Web and Digital Interface Designers",
+      "onet_mapping": "15-1255.00 Web and Digital Interface Designers",
+      "description": "Produce the beginner operational brief and annotated night map.",
+      "data_file": [
+        "data/tourism/joshua_tree_dark_sky_photo/CASE_README.md",
+        "data/tourism/joshua_tree_dark_sky_photo/source_manifest.json"
+      ],
+      "output_files": [
+        "photo_brief.html",
+        "night_map.png"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "photo_brief.html",
+          "dimension": "communication",
+          "weight": 1,
+          "code": "def eval(path):\n    import csv,json,os\n    from html.parser import HTMLParser\n    class Visible(HTMLParser):\n        def __init__(self):\n            super().__init__();self.hidden=0;self.parts=[];self.tags=set()\n        def handle_starttag(self,tag,attrs):\n            self.tags.add(tag.lower())\n            if tag.lower() in (\"script\",\"style\"):self.hidden+=1\n        def handle_endtag(self,tag):\n            if tag.lower() in (\"script\",\"style\") and self.hidden:self.hidden-=1\n        def handle_data(self,data):\n            if not self.hidden and data.strip():self.parts.append(\" \".join(data.split()))\n    try:\n        raw=open(path,encoding=\"utf-8\").read();parser=Visible();parser.feed(raw)\n        base=os.path.dirname(os.path.abspath(path))\n        def sibling(name):\n            return name if os.path.exists(name) else os.path.join(base,name)\n        rows=list(csv.DictReader(open(sibling('night_schedule.csv'),encoding=\"utf-8-sig\")))\n        manifest=json.load(open(sibling('evidence_manifest.json'),encoding=\"utf-8\"))\n        text=\" \".join(parser.parts).casefold()\n    except Exception:return 0\n    if not rows or len(text)<180:return 0\n    # This deterministic half checks integrity only. Semantic completeness is\n    # scored by the paired LLM evaluator, so synonyms and translations are\n    # not reduced to a brittle keyword rule.\n    checks=[\"html\" in parser.tags,\"body\" in parser.tags,bool(parser.tags & {\"section\",\"table\",\"h2\"}),\n            bool(rows),bool(manifest),len(text)>=180,\n            os.path.exists(sibling('night_map.png')) and os.path.getsize(sibling('night_map.png'))>0]\n    return sum(checks)/len(checks)\n"
+        },
+        {
+          "type": "llm",
+          "file": "night_map.png",
+          "image": true,
+          "dimension": "visual",
+          "weight": 1,
+          "prompt": "Judge visible dark/imaging windows, Moon rise after session, selected open designated site, closed/day-use exclusions, vehicle safety zone, red-light rule and fallback. Do not award points for decoration alone.",
+          "format": "{\"route_or_sequence\":0,\"constraints\":0,\"risks\":0,\"fallback\":0,\"legend\":0}"
+        }
+      ],
+      "member_reward_config": {
+        "mode": "mean"
+      }
+    }
+  ],
+  "collaboration_requirements": [
+    {
+      "consumer": "Travel Guides",
+      "provider": "Astronomers",
+      "artifacts": [
+        "astronomy_window.csv"
+      ]
+    },
+    {
+      "consumer": "Travel Guides",
+      "provider": "Atmospheric and Space Scientists",
+      "artifacts": [
+        "weather_window.csv"
+      ]
+    },
+    {
+      "consumer": "Travel Guides",
+      "provider": "Recreation Workers",
+      "artifacts": [
+        "site_compliance.csv"
+      ]
+    },
+    {
+      "consumer": "Travel Guides",
+      "provider": "Photographers",
+      "artifacts": [
+        "photo_settings.csv"
+      ]
+    },
+    {
+      "consumer": "Travel Guides",
+      "provider": "Geographic Information Systems Technologists and Technicians",
+      "artifacts": [
+        "night_route.geojson"
+      ]
+    },
+    {
+      "consumer": "Web and Digital Interface Designers",
+      "provider": "Travel Guides",
+      "artifacts": [
+        "night_schedule.csv",
+        "evidence_manifest.json"
+      ]
+    },
+    {
+      "consumer": "Web and Digital Interface Designers",
+      "provider": "Geographic Information Systems Technologists and Technicians",
+      "artifacts": [
+        "night_route.geojson"
+      ]
+    },
+    {
+      "consumer": "Geographic Information Systems Technologists and Technicians",
+      "provider": "Recreation Workers",
+      "artifacts": [
+        "site_compliance.csv"
+      ]
+    }
+  ],
+  "final_support_files": [
+    {
+      "occupation": "Astronomers",
+      "file": "astronomy_window.csv"
+    },
+    {
+      "occupation": "Atmospheric and Space Scientists",
+      "file": "weather_window.csv"
+    },
+    {
+      "occupation": "Recreation Workers",
+      "file": "site_compliance.csv"
+    },
+    {
+      "occupation": "Photographers",
+      "file": "photo_settings.csv"
+    },
+    {
+      "occupation": "Geographic Information Systems Technologists and Technicians",
+      "file": "night_route.geojson"
+    },
+    {
+      "occupation": "Travel Guides",
+      "file": "night_schedule.csv"
+    },
+    {
+      "occupation": "Travel Guides",
+      "file": "evidence_manifest.json"
+    },
+    {
+      "occupation": "Travel Guides",
+      "file": "handoff_register.json"
+    }
+  ],
+  "reward_config": {
+    "mode": "groups",
+    "include_members": [
+      {
+        "occupation": "Astronomers",
+        "dimension": "member_astronomy",
+        "weight": 1
+      },
+      {
+        "occupation": "Atmospheric and Space Scientists",
+        "dimension": "member_weather",
+        "weight": 1
+      },
+      {
+        "occupation": "Recreation Workers",
+        "dimension": "member_compliance",
+        "weight": 1
+      },
+      {
+        "occupation": "Photographers",
+        "dimension": "member_photo",
+        "weight": 1
+      },
+      {
+        "occupation": "Geographic Information Systems Technologists and Technicians",
+        "dimension": "member_gis",
+        "weight": 1
+      },
+      {
+        "occupation": "Travel Guides",
+        "dimension": "member_integration",
+        "weight": 1
+      },
+      {
+        "occupation": "Web and Digital Interface Designers",
+        "dimension": "member_design",
+        "weight": 1
+      }
+    ],
+    "include_collaboration": {
+      "dimension": "collaboration",
+      "weight": 1
+    },
+    "groups": [
+      {
+        "name": "operational_core",
+        "mode": "mean",
+        "dimensions": [
+          "safety",
+          "astronomy_reasoning",
+          "weather_safety",
+          "compliance"
+        ],
+        "weight": 0.45
+      },
+      {
+        "name": "evidence_and_collaboration",
+        "mode": "mean",
+        "dimensions": [
+          "photography_quality",
+          "geospatial_evidence",
+          "evidence",
+          "cross_member_consistency",
+          "collaboration"
+        ],
+        "weight": 0.25
+      },
+      {
+        "name": "traveler_delivery",
+        "mode": "mean",
+        "dimensions": [
+          "communication",
+          "visual"
+        ],
+        "weight": 0.1
+      },
+      {
+        "name": "member_contribution",
+        "mode": "mean",
+        "dimensions": [
+          "member_astronomy",
+          "member_weather",
+          "member_compliance",
+          "member_photo",
+          "member_gis",
+          "member_integration",
+          "member_design"
+        ],
+        "weight": 0.2
+      }
+    ],
+    "caps": [
+      {
+        "dimension": "safety",
+        "below": 0.6,
+        "max_reward": 0.49
+      }
+    ]
+  },
+  "evals": [
+    {
+      "type": "single_code",
+      "file": "astronomy_window.csv",
+      "dimension": "astronomy_reasoning",
+      "weight": 2,
+      "code": "def eval(path):\n    import csv,re\n    def n(v):return re.sub(r\"\\s+\",\" \",str(v or \"\").strip()).upper()\n    def ids(v):return set(x.strip() for x in re.split(r\"[|;,]\",str(v or \"\")) if x.strip())\n    try:\n        actual={r['date']:r for r in csv.DictReader(open(path,encoding=\"utf-8-sig\"))}\n        gold={r['date']:r for r in csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/_oracle/astronomy_window.csv',encoding=\"utf-8-sig\"))}\n    except Exception:return 0\n    if not gold or not set(gold)<=set(actual):return 0\n    checks=[]\n    for k,g in gold.items():\n        a=actual[k]\n        for f in ['dark_start', 'moonrise', 'moonset', 'illumination_pct', 'usable_start', 'usable_end', 'decision', 'evidence_ids']:\n            if f==\"evidence_ids\":checks.append(ids(a.get(f))>=ids(g.get(f)))\n            else:checks.append(n(a.get(f))==n(g.get(f)))\n    return sum(checks)/len(checks) if checks else 0\n"
+    },
+    {
+      "type": "single_code",
+      "file": "weather_window.csv",
+      "dimension": "weather_safety",
+      "weight": 1,
+      "code": "def eval(path):\n    import csv,re\n    def ids(v):return set(x.strip() for x in re.split(r'[|;,]',str(v or '')) if x.strip())\n    try:\n        actual={r['slot_id']:r for r in csv.DictReader(open(path,encoding='utf-8-sig'))}\n        gold={r['slot_id']:r for r in csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/_oracle/gold_run/weather_window.csv',encoding='utf-8-sig'))}\n    except Exception:return 0\n    checks=[set(gold)<=set(actual)]\n    for key,g in gold.items():\n        r=actual.get(key,{})\n        checks += [r.get('start_time')==g['start_time'],r.get('end_time')==g['end_time'],r.get('cloud_pct')==g['cloud_pct'],r.get('wind_mph')==g['wind_mph'],r.get('decision')==g['decision'],'NWS-PSR-16-103' in ids(r.get('evidence_ids'))]\n    return sum(checks)/len(checks) if checks else 0"
+    },
+    {
+      "type": "single_code",
+      "file": "site_compliance.csv",
+      "dimension": "compliance",
+      "weight": 2,
+      "code": "def eval(path):\n    import csv\n    try:\n        rows=list(csv.DictReader(open(path,encoding=\"utf-8-sig\")))\n        source={r[\"site_id\"]:r for r in csv.DictReader(open(\"data/tourism/joshua_tree_dark_sky_photo/stargazing_sites.csv\",encoding=\"utf-8-sig\"))}\n    except Exception:return 0\n    required=[\"site_id\",\"designated\",\"status\",\"after_dark_allowed\",\"decision\",\"reason\",\"evidence_ids\"]\n    if not rows or list(rows[0])!=required:return 0\n    by={r[\"site_id\"]:r for r in rows};checks=[];selected=[]\n    for sid,row in by.items():\n        src=source.get(sid)\n        if not src:return 0\n        valid=src[\"designated\"]==\"YES\" and src[\"status\"]==\"OPEN\" and src[\"after_dark_allowed\"]==\"YES\" and float(src[\"vehicle_distance_m\"])<=20\n        checks += [row[\"designated\"]==src[\"designated\"],row[\"status\"]==src[\"status\"],row[\"after_dark_allowed\"]==src[\"after_dark_allowed\"],bool(row[\"evidence_ids\"].strip())]\n        if row[\"decision\"]==\"SELECT\":selected.append(sid);checks.append(valid)\n        elif row[\"decision\"]==\"REJECT\":checks.append(not valid)\n        elif row[\"decision\"] in {\"ALTERNATE\",\"FALLBACK\"}:checks.append(valid)\n        else:checks.append(False)\n    checks += [len(selected)==1,\n               \"KEYS-VIEW\" in by and by[\"KEYS-VIEW\"][\"decision\"]==\"REJECT\"]\n    return sum(checks)/len(checks)\n"
+    },
+    {
+      "type": "single_code",
+      "file": "photo_settings.csv",
+      "dimension": "photography_quality",
+      "weight": 1,
+      "code": "def eval(path):\n    import csv\n    def m(v):h,x=map(int,str(v).split(':')[:2]);return h*60+x\n    try:\n        rows=list(csv.DictReader(open(path,encoding='utf-8-sig')))\n        sites={r['site_id']:r for r in csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/stargazing_sites.csv',encoding='utf-8-sig'))}\n        weather=list(csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/_oracle/gold_run/weather_window.csv',encoding='utf-8-sig')))\n    except Exception:return 0\n    if not rows:return 0\n    good=[w for w in weather if w['decision']=='USE'];good_start=min(m(w['start_time']) for w in good);good_end=max(m(w['end_time']) for w in good)\n    checks=[];techniques={r.get('technique','').upper() for r in rows}\n    for r in rows:\n        site=sites.get(r.get('site_id'));valid=site and site['designated']=='YES' and site['status']=='OPEN' and site['after_dark_allowed']=='YES' and float(site['vehicle_distance_m'])<=20\n        try:technical=10<=float(r['lens_mm'])<=24 and float(str(r['aperture']).lower().replace('f/',''))<=4 and 400<=float(r['iso'])<=6400 and .5<=float(r['shutter_s'])<=30\n        except Exception:technical=False\n        checks += [bool(valid),technical,m(r['start_time'])>=good_start and m(r['end_time'])<=good_end,bool(r.get('evidence_ids','').strip()),'LIGHT_PAINT' not in r.get('technique','').upper()]\n    checks.append({'TRIPOD_STAR_FIELD','FOREGROUND_SILHOUETTE'}<=techniques)\n    return sum(checks)/len(checks)"
+    },
+    {
+      "type": "single_code",
+      "file": "night_route.geojson",
+      "dimension": "geospatial_evidence",
+      "weight": 1,
+      "code": "def eval(path):\n    import csv,json\n    try:\n        data=json.load(open(path,encoding=\"utf-8\"));features=data[\"features\"]\n        sites={r[\"site_id\"]:r for r in csv.DictReader(open(\"data/tourism/joshua_tree_dark_sky_photo/stargazing_sites.csv\",encoding=\"utf-8-sig\"))}\n        source=json.load(open(\"data/tourism/joshua_tree_dark_sky_photo/night_sites.geojson\",encoding=\"utf-8\"))\n    except Exception:return 0\n    source_points={str(f.get(\"properties\",{}).get(\"site_id\") or f.get(\"properties\",{}).get(\"feature_id\")):f.get(\"geometry\",{}).get(\"coordinates\") for f in source.get(\"features\",[]) if f.get(\"geometry\",{}).get(\"type\")==\"Point\"}\n    points={str(f.get(\"properties\",{}).get(\"feature_id\")):f for f in features if f.get(\"geometry\",{}).get(\"type\")==\"Point\"}\n    routes=[f for f in features if str(f.get(\"properties\",{}).get(\"feature_id\"))==\"PARKING-SAFETY-ZONE\" and f.get(\"geometry\",{}).get(\"type\")==\"LineString\"]\n    mapped=[sid for sid in points if sid in sites]\n    def valid(sid):\n        row=sites[sid];return row[\"designated\"]==\"YES\" and row[\"status\"]==\"OPEN\" and row[\"after_dark_allowed\"]==\"YES\" and float(row[\"vehicle_distance_m\"])<=20\n    choice_ok=len(mapped)==1 and valid(mapped[0]) and mapped[0] in source_points\n    try:\n        point_ok=choice_ok and all(abs(float(a)-float(b))<1e-6 for a,b in zip(points[mapped[0]][\"geometry\"][\"coordinates\"],source_points[mapped[0]]))\n        route_ok=len(routes)==1 and len(routes[0][\"geometry\"][\"coordinates\"])>=2 and point_ok and all(abs(float(a)-float(b))<1e-6 for a,b in zip(routes[0][\"geometry\"][\"coordinates\"][0],source_points[mapped[0]]))\n    except Exception:point_ok=False;route_ok=False\n    checks=[data.get(\"type\")==\"FeatureCollection\",choice_ok,point_ok,route_ok,\n            bool(features) and all(f.get(\"properties\",{}).get(\"evidence_ids\") for f in features)]\n    return sum(checks)/len(checks)\n"
+    },
+    {
+      "type": "single_code",
+      "file": "night_schedule.csv",
+      "dimension": "safety",
+      "weight": 2,
+      "code": "def eval(path):\n    import csv,os\n    def m(v):h,x=map(int,str(v).split(\":\"));return h*60+x\n    base=os.path.dirname(os.path.abspath(path))\n    try:\n        rows=list(csv.DictReader(open(path,encoding=\"utf-8-sig\")))\n        astro=list(csv.DictReader(open(os.path.join(base,\"astronomy_window.csv\"),encoding=\"utf-8-sig\")))[0]\n        compliance={r[\"site_id\"]:r for r in csv.DictReader(open(os.path.join(base,\"site_compliance.csv\"),encoding=\"utf-8-sig\"))}\n        weather=list(csv.DictReader(open(os.path.join(base,\"weather_window.csv\"),encoding=\"utf-8-sig\")))\n    except Exception:return 0\n    if not rows:return 0\n    shots=[r for r in rows if r.get(\"item_type\")==\"IMAGING\"]\n    selected=[sid for sid,r in compliance.items() if r.get(\"decision\")==\"SELECT\"]\n    actual_sites={r.get(\"site_id\") for r in rows if r.get(\"item_type\") in {\"SETUP\",\"IMAGING\"}}\n    try:\n        intervals=[(m(r[\"start_time\"]),m(r[\"end_time\"])) for r in rows]\n        usable_start,usable_end=m(astro[\"usable_start\"]),m(astro[\"usable_end\"])\n        good_end=max(m(r[\"end_time\"]) for r in weather if r.get(\"decision\")==\"USE\")\n        first_shot=min(m(r[\"start_time\"]) for r in shots)\n        last_shot=max(m(r[\"end_time\"]) for r in shots)\n    except Exception:return 0\n    techniques={r.get(\"technique\",\"\").upper() for r in rows}\n    checks=[all(a<b for a,b in intervals),all(intervals[i][1]<=intervals[i+1][0] for i in range(len(intervals)-1)),\n            len(selected)==1 and actual_sites==set(selected),bool(shots),\n            bool(shots) and first_shot>=usable_start,\n            bool(shots) and last_shot<=min(usable_end,good_end),\n            not any(\"LIGHT_PAINT\" in value for value in techniques),astro.get(\"decision\")==\"MOON_BELOW_HORIZON\",\n            all(str(r.get(\"evidence_ids\",\"\")).strip() for r in rows)]\n    score=sum(checks)/len(checks)\n    if not all([checks[2],checks[4],checks[5],checks[6]]):score=min(score,.49)\n    return score\n"
+    },
+    {
+      "type": "single_code",
+      "file": "evidence_manifest.json",
+      "dimension": "evidence",
+      "weight": 1,
+      "code": "def eval(path):\n    import json\n    try:d=json.load(open(path,encoding=\"utf-8\"));rows=d[\"sources\"]\n    except Exception:return 0\n    ids={str(r.get(\"evidence_id\",\"\")) for r in rows}\n    checks=[set(['USNO-RSTT-2026-09-03', 'NPS-JOTR-STARS', 'NPS-CURRENT-CONDITIONS'])<=ids,all(r.get(\"file\") and r.get(\"scope\") and r.get(\"used_for\") for r in rows),len(ids)==len(rows)]\n    return sum(checks)/len(checks)\n"
+    },
+    {
+      "type": "single_code",
+      "file": "handoff_register.json",
+      "dimension": "collaboration_outcome",
+      "weight": 2,
+      "code": "def eval(path):\n    import json\n    try:rows=json.load(open(path,encoding=\"utf-8\"))[\"handoffs\"]\n    except Exception:return 0\n    seen={(r.get(\"provider\"),r.get(\"consumer\"),r.get(\"artifact\")) for r in rows}\n    checks=[x in seen for x in [('Astronomers', 'Travel Guides', 'astronomy_window.csv'), ('Photographers', 'Travel Guides', 'photo_settings.csv')]]\n    checks += [all(str(r.get(\"decision_used\",\"\")).strip() for r in rows)]\n    return sum(checks)/len(checks) if checks else 0\n"
+    },
+    {
+      "type": "single_code",
+      "file": "photo_brief.html",
+      "dimension": "communication",
+      "weight": 1,
+      "code": "def eval(path):\n    import csv,json,os\n    from html.parser import HTMLParser\n    class Visible(HTMLParser):\n        def __init__(self):\n            super().__init__();self.hidden=0;self.parts=[];self.tags=set()\n        def handle_starttag(self,tag,attrs):\n            self.tags.add(tag.lower())\n            if tag.lower() in (\"script\",\"style\"):self.hidden+=1\n        def handle_endtag(self,tag):\n            if tag.lower() in (\"script\",\"style\") and self.hidden:self.hidden-=1\n        def handle_data(self,data):\n            if not self.hidden and data.strip():self.parts.append(\" \".join(data.split()))\n    try:\n        raw=open(path,encoding=\"utf-8\").read();parser=Visible();parser.feed(raw)\n        base=os.path.dirname(os.path.abspath(path))\n        def sibling(name):\n            return name if os.path.exists(name) else os.path.join(base,name)\n        rows=list(csv.DictReader(open(sibling('night_schedule.csv'),encoding=\"utf-8-sig\")))\n        manifest=json.load(open(sibling('evidence_manifest.json'),encoding=\"utf-8\"))\n        text=\" \".join(parser.parts).casefold()\n    except Exception:return 0\n    if not rows or len(text)<180:return 0\n    # This deterministic half checks integrity only. Semantic completeness is\n    # scored by the paired LLM evaluator, so synonyms and translations are\n    # not reduced to a brittle keyword rule.\n    checks=[\"html\" in parser.tags,\"body\" in parser.tags,bool(parser.tags & {\"section\",\"table\",\"h2\"}),\n            bool(rows),bool(manifest),len(text)>=180,\n            os.path.exists(sibling('night_map.png')) and os.path.getsize(sibling('night_map.png'))>0]\n    return sum(checks)/len(checks)\n"
+    },
+    {
+      "type": "llm",
+      "file": "night_map.png",
+      "image": true,
+      "dimension": "visual",
+      "weight": 1,
+      "prompt": "Judge visible dark/imaging windows, Moon rise after session, selected open designated site, closed/day-use exclusions, vehicle safety zone, red-light rule and fallback. Do not award points for decoration alone.",
+      "format": "{\"route_or_sequence\":0,\"constraints\":0,\"risks\":0,\"fallback\":0,\"legend\":0}"
+    },
+    {
+      "type": "single_code",
+      "file": "night_schedule.csv",
+      "dimension": "cross_member_consistency",
+      "weight": 2,
+      "code": "def eval(path):\n    import csv,json,os\n    base=os.path.dirname(os.path.abspath(path))\n    try:\n        schedule=list(csv.DictReader(open(path,encoding=\"utf-8-sig\")))\n        astro=list(csv.DictReader(open(os.path.join(base,\"astronomy_window.csv\"),encoding=\"utf-8-sig\")))[0]\n        sites={r[\"site_id\"]:r for r in csv.DictReader(open(os.path.join(base,\"site_compliance.csv\"),encoding=\"utf-8-sig\"))}\n        photos=list(csv.DictReader(open(os.path.join(base,\"photo_settings.csv\"),encoding=\"utf-8-sig\")))\n        route=json.load(open(os.path.join(base,\"night_route.geojson\"),encoding=\"utf-8\"))\n    except Exception:return 0\n    selected={sid for sid,r in sites.items() if r.get(\"decision\")==\"SELECT\"}\n    scheduled={r.get(\"site_id\") for r in schedule if r.get(\"item_type\") in {\"SETUP\",\"IMAGING\"}}\n    photo_sites={r.get(\"site_id\") for r in photos}\n    mapped={str(f.get(\"properties\",{}).get(\"feature_id\")) for f in route.get(\"features\",[])}\n    shot_pairs={(r.get(\"start_time\"),r.get(\"end_time\"),r.get(\"site_id\"),r.get(\"technique\")) for r in photos}\n    schedule_pairs={(r.get(\"start_time\"),r.get(\"end_time\"),r.get(\"site_id\"),r.get(\"technique\")) for r in schedule if r.get(\"item_type\")==\"IMAGING\"}\n    checks=[len(selected)==1,scheduled==selected,photo_sites==selected,selected<=mapped,shot_pairs==schedule_pairs,\n            astro.get(\"decision\")==\"MOON_BELOW_HORIZON\" and astro.get(\"moonrise\")==\"23:04\"]\n    return sum(checks)/len(checks)\n"
+    },
+    {
+      "type": "llm",
+      "file": "photo_brief.html",
+      "dimension": "communication",
+      "weight": 1,
+      "max_score": 1,
+      "prompt": "Evaluate the traveler-facing artifact by meaning, not keyword matching. Award credit only when it accurately communicates the submitted operational sequence, constraints, evidence limits, risk triggers and a usable fallback. Do not require particular wording or English terminology; reject contradictions with the structured deliverables.",
+      "format": "{\"operational_sequence\":0,\"constraint_accuracy\":0,\"risk_and_fallback\":0,\"evidence_limits\":0}"
+    }
+  ],
+  "eval_model": "gpt-5.6-terra",
+  "semantic_eval_model": "gpt-5.6-terra",
+  "single_agent_evals": [
+    {
+      "type": "single_code",
+      "file": "astronomy_window.csv",
+      "dimension": "astronomy_reasoning",
+      "weight": 2,
+      "code": "def eval(path):\n    import csv,re\n    def n(v):return re.sub(r\"\\s+\",\" \",str(v or \"\").strip()).upper()\n    def ids(v):return set(x.strip() for x in re.split(r\"[|;,]\",str(v or \"\")) if x.strip())\n    try:\n        actual={r['date']:r for r in csv.DictReader(open(path,encoding=\"utf-8-sig\"))}\n        gold={r['date']:r for r in csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/_oracle/astronomy_window.csv',encoding=\"utf-8-sig\"))}\n    except Exception:return 0\n    if not gold or not set(gold)<=set(actual):return 0\n    checks=[]\n    for k,g in gold.items():\n        a=actual[k]\n        for f in ['dark_start', 'moonrise', 'moonset', 'illumination_pct', 'usable_start', 'usable_end', 'decision', 'evidence_ids']:\n            if f==\"evidence_ids\":checks.append(ids(a.get(f))>=ids(g.get(f)))\n            else:checks.append(n(a.get(f))==n(g.get(f)))\n    return sum(checks)/len(checks) if checks else 0\n"
+    },
+    {
+      "type": "single_code",
+      "file": "weather_window.csv",
+      "dimension": "weather_safety",
+      "weight": 1,
+      "code": "def eval(path):\n    import csv,re\n    def ids(v):return set(x.strip() for x in re.split(r'[|;,]',str(v or '')) if x.strip())\n    try:\n        actual={r['slot_id']:r for r in csv.DictReader(open(path,encoding='utf-8-sig'))}\n        gold={r['slot_id']:r for r in csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/_oracle/gold_run/weather_window.csv',encoding='utf-8-sig'))}\n    except Exception:return 0\n    checks=[set(gold)<=set(actual)]\n    for key,g in gold.items():\n        r=actual.get(key,{})\n        checks += [r.get('start_time')==g['start_time'],r.get('end_time')==g['end_time'],r.get('cloud_pct')==g['cloud_pct'],r.get('wind_mph')==g['wind_mph'],r.get('decision')==g['decision'],'NWS-PSR-16-103' in ids(r.get('evidence_ids'))]\n    return sum(checks)/len(checks) if checks else 0"
+    },
+    {
+      "type": "single_code",
+      "file": "site_compliance.csv",
+      "dimension": "compliance",
+      "weight": 2,
+      "code": "def eval(path):\n    import csv\n    try:\n        rows=list(csv.DictReader(open(path,encoding=\"utf-8-sig\")))\n        source={r[\"site_id\"]:r for r in csv.DictReader(open(\"data/tourism/joshua_tree_dark_sky_photo/stargazing_sites.csv\",encoding=\"utf-8-sig\"))}\n    except Exception:return 0\n    required=[\"site_id\",\"designated\",\"status\",\"after_dark_allowed\",\"decision\",\"reason\",\"evidence_ids\"]\n    if not rows or list(rows[0])!=required:return 0\n    by={r[\"site_id\"]:r for r in rows};checks=[];selected=[]\n    for sid,row in by.items():\n        src=source.get(sid)\n        if not src:return 0\n        valid=src[\"designated\"]==\"YES\" and src[\"status\"]==\"OPEN\" and src[\"after_dark_allowed\"]==\"YES\" and float(src[\"vehicle_distance_m\"])<=20\n        checks += [row[\"designated\"]==src[\"designated\"],row[\"status\"]==src[\"status\"],row[\"after_dark_allowed\"]==src[\"after_dark_allowed\"],bool(row[\"evidence_ids\"].strip())]\n        if row[\"decision\"]==\"SELECT\":selected.append(sid);checks.append(valid)\n        elif row[\"decision\"]==\"REJECT\":checks.append(not valid)\n        elif row[\"decision\"] in {\"ALTERNATE\",\"FALLBACK\"}:checks.append(valid)\n        else:checks.append(False)\n    checks += [len(selected)==1,\n               \"KEYS-VIEW\" in by and by[\"KEYS-VIEW\"][\"decision\"]==\"REJECT\"]\n    return sum(checks)/len(checks)\n"
+    },
+    {
+      "type": "single_code",
+      "file": "photo_settings.csv",
+      "dimension": "photography_quality",
+      "weight": 1,
+      "code": "def eval(path):\n    import csv\n    def m(v):h,x=map(int,str(v).split(':')[:2]);return h*60+x\n    try:\n        rows=list(csv.DictReader(open(path,encoding='utf-8-sig')))\n        sites={r['site_id']:r for r in csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/stargazing_sites.csv',encoding='utf-8-sig'))}\n        weather=list(csv.DictReader(open('data/tourism/joshua_tree_dark_sky_photo/_oracle/gold_run/weather_window.csv',encoding='utf-8-sig')))\n    except Exception:return 0\n    if not rows:return 0\n    good=[w for w in weather if w['decision']=='USE'];good_start=min(m(w['start_time']) for w in good);good_end=max(m(w['end_time']) for w in good)\n    checks=[];techniques={r.get('technique','').upper() for r in rows}\n    for r in rows:\n        site=sites.get(r.get('site_id'));valid=site and site['designated']=='YES' and site['status']=='OPEN' and site['after_dark_allowed']=='YES' and float(site['vehicle_distance_m'])<=20\n        try:technical=10<=float(r['lens_mm'])<=24 and float(str(r['aperture']).lower().replace('f/',''))<=4 and 400<=float(r['iso'])<=6400 and .5<=float(r['shutter_s'])<=30\n        except Exception:technical=False\n        checks += [bool(valid),technical,m(r['start_time'])>=good_start and m(r['end_time'])<=good_end,bool(r.get('evidence_ids','').strip()),'LIGHT_PAINT' not in r.get('technique','').upper()]\n    checks.append({'TRIPOD_STAR_FIELD','FOREGROUND_SILHOUETTE'}<=techniques)\n    return sum(checks)/len(checks)"
+    },
+    {
+      "type": "single_code",
+      "file": "night_route.geojson",
+      "dimension": "geospatial_evidence",
+      "weight": 1,
+      "code": "def eval(path):\n    import csv,json\n    try:\n        data=json.load(open(path,encoding=\"utf-8\"));features=data[\"features\"]\n        sites={r[\"site_id\"]:r for r in csv.DictReader(open(\"data/tourism/joshua_tree_dark_sky_photo/stargazing_sites.csv\",encoding=\"utf-8-sig\"))}\n        source=json.load(open(\"data/tourism/joshua_tree_dark_sky_photo/night_sites.geojson\",encoding=\"utf-8\"))\n    except Exception:return 0\n    source_points={str(f.get(\"properties\",{}).get(\"site_id\") or f.get(\"properties\",{}).get(\"feature_id\")):f.get(\"geometry\",{}).get(\"coordinates\") for f in source.get(\"features\",[]) if f.get(\"geometry\",{}).get(\"type\")==\"Point\"}\n    points={str(f.get(\"properties\",{}).get(\"feature_id\")):f for f in features if f.get(\"geometry\",{}).get(\"type\")==\"Point\"}\n    routes=[f for f in features if str(f.get(\"properties\",{}).get(\"feature_id\"))==\"PARKING-SAFETY-ZONE\" and f.get(\"geometry\",{}).get(\"type\")==\"LineString\"]\n    mapped=[sid for sid in points if sid in sites]\n    def valid(sid):\n        row=sites[sid];return row[\"designated\"]==\"YES\" and row[\"status\"]==\"OPEN\" and row[\"after_dark_allowed\"]==\"YES\" and float(row[\"vehicle_distance_m\"])<=20\n    choice_ok=len(mapped)==1 and valid(mapped[0]) and mapped[0] in source_points\n    try:\n        point_ok=choice_ok and all(abs(float(a)-float(b))<1e-6 for a,b in zip(points[mapped[0]][\"geometry\"][\"coordinates\"],source_points[mapped[0]]))\n        route_ok=len(routes)==1 and len(routes[0][\"geometry\"][\"coordinates\"])>=2 and point_ok and all(abs(float(a)-float(b))<1e-6 for a,b in zip(routes[0][\"geometry\"][\"coordinates\"][0],source_points[mapped[0]]))\n    except Exception:point_ok=False;route_ok=False\n    checks=[data.get(\"type\")==\"FeatureCollection\",choice_ok,point_ok,route_ok,\n            bool(features) and all(f.get(\"properties\",{}).get(\"evidence_ids\") for f in features)]\n    return sum(checks)/len(checks)\n"
+    },
+    {
+      "type": "single_code",
+      "file": "night_schedule.csv",
+      "dimension": "safety",
+      "weight": 2,
+      "code": "def eval(path):\n    import csv,os\n    def m(v):h,x=map(int,str(v).split(\":\"));return h*60+x\n    base=os.path.dirname(os.path.abspath(path))\n    try:\n        rows=list(csv.DictReader(open(path,encoding=\"utf-8-sig\")))\n        astro=list(csv.DictReader(open(os.path.join(base,\"astronomy_window.csv\"),encoding=\"utf-8-sig\")))[0]\n        compliance={r[\"site_id\"]:r for r in csv.DictReader(open(os.path.join(base,\"site_compliance.csv\"),encoding=\"utf-8-sig\"))}\n        weather=list(csv.DictReader(open(os.path.join(base,\"weather_window.csv\"),encoding=\"utf-8-sig\")))\n    except Exception:return 0\n    if not rows:return 0\n    shots=[r for r in rows if r.get(\"item_type\")==\"IMAGING\"]\n    selected=[sid for sid,r in compliance.items() if r.get(\"decision\")==\"SELECT\"]\n    actual_sites={r.get(\"site_id\") for r in rows if r.get(\"item_type\") in {\"SETUP\",\"IMAGING\"}}\n    try:\n        intervals=[(m(r[\"start_time\"]),m(r[\"end_time\"])) for r in rows]\n        usable_start,usable_end=m(astro[\"usable_start\"]),m(astro[\"usable_end\"])\n        good_end=max(m(r[\"end_time\"]) for r in weather if r.get(\"decision\")==\"USE\")\n        first_shot=min(m(r[\"start_time\"]) for r in shots)\n        last_shot=max(m(r[\"end_time\"]) for r in shots)\n    except Exception:return 0\n    techniques={r.get(\"technique\",\"\").upper() for r in rows}\n    checks=[all(a<b for a,b in intervals),all(intervals[i][1]<=intervals[i+1][0] for i in range(len(intervals)-1)),\n            len(selected)==1 and actual_sites==set(selected),bool(shots),\n            bool(shots) and first_shot>=usable_start,\n            bool(shots) and last_shot<=min(usable_end,good_end),\n            not any(\"LIGHT_PAINT\" in value for value in techniques),astro.get(\"decision\")==\"MOON_BELOW_HORIZON\",\n            all(str(r.get(\"evidence_ids\",\"\")).strip() for r in rows)]\n    score=sum(checks)/len(checks)\n    if not all([checks[2],checks[4],checks[5],checks[6]]):score=min(score,.49)\n    return score\n"
+    },
+    {
+      "type": "single_code",
+      "file": "evidence_manifest.json",
+      "dimension": "evidence",
+      "weight": 1,
+      "code": "def eval(path):\n    import json\n    try:d=json.load(open(path,encoding=\"utf-8\"));rows=d[\"sources\"]\n    except Exception:return 0\n    ids={str(r.get(\"evidence_id\",\"\")) for r in rows}\n    checks=[set(['USNO-RSTT-2026-09-03', 'NPS-JOTR-STARS', 'NPS-CURRENT-CONDITIONS'])<=ids,all(r.get(\"file\") and r.get(\"scope\") and r.get(\"used_for\") for r in rows),len(ids)==len(rows)]\n    return sum(checks)/len(checks)\n"
+    },
+    {
+      "type": "single_code",
+      "file": "handoff_register.json",
+      "dimension": "collaboration_outcome",
+      "weight": 2,
+      "code": "def eval(path):\n    import json\n    try:rows=json.load(open(path,encoding=\"utf-8\"))[\"handoffs\"]\n    except Exception:return 0\n    seen={(r.get(\"provider\"),r.get(\"consumer\"),r.get(\"artifact\")) for r in rows}\n    checks=[x in seen for x in [('Astronomers', 'Travel Guides', 'astronomy_window.csv'), ('Photographers', 'Travel Guides', 'photo_settings.csv')]]\n    checks += [all(str(r.get(\"decision_used\",\"\")).strip() for r in rows)]\n    return sum(checks)/len(checks) if checks else 0\n"
+    },
+    {
+      "type": "single_code",
+      "file": "photo_brief.html",
+      "dimension": "communication",
+      "weight": 1,
+      "code": "def eval(path):\n    import csv,json,os\n    from html.parser import HTMLParser\n    class Visible(HTMLParser):\n        def __init__(self):\n            super().__init__();self.hidden=0;self.parts=[];self.tags=set()\n        def handle_starttag(self,tag,attrs):\n            self.tags.add(tag.lower())\n            if tag.lower() in (\"script\",\"style\"):self.hidden+=1\n        def handle_endtag(self,tag):\n            if tag.lower() in (\"script\",\"style\") and self.hidden:self.hidden-=1\n        def handle_data(self,data):\n            if not self.hidden and data.strip():self.parts.append(\" \".join(data.split()))\n    try:\n        raw=open(path,encoding=\"utf-8\").read();parser=Visible();parser.feed(raw)\n        base=os.path.dirname(os.path.abspath(path))\n        def sibling(name):\n            return name if os.path.exists(name) else os.path.join(base,name)\n        rows=list(csv.DictReader(open(sibling('night_schedule.csv'),encoding=\"utf-8-sig\")))\n        manifest=json.load(open(sibling('evidence_manifest.json'),encoding=\"utf-8\"))\n        text=\" \".join(parser.parts).casefold()\n    except Exception:return 0\n    if not rows or len(text)<180:return 0\n    # This deterministic half checks integrity only. Semantic completeness is\n    # scored by the paired LLM evaluator, so synonyms and translations are\n    # not reduced to a brittle keyword rule.\n    checks=[\"html\" in parser.tags,\"body\" in parser.tags,bool(parser.tags & {\"section\",\"table\",\"h2\"}),\n            bool(rows),bool(manifest),len(text)>=180,\n            os.path.exists(sibling('night_map.png')) and os.path.getsize(sibling('night_map.png'))>0]\n    return sum(checks)/len(checks)\n"
+    },
+    {
+      "type": "llm",
+      "file": "night_map.png",
+      "image": true,
+      "dimension": "visual",
+      "weight": 1,
+      "prompt": "Judge visible dark/imaging windows, Moon rise after session, selected open designated site, closed/day-use exclusions, vehicle safety zone, red-light rule and fallback. Do not award points for decoration alone.",
+      "format": "{\"route_or_sequence\":0,\"constraints\":0,\"risks\":0,\"fallback\":0,\"legend\":0}"
+    },
+    {
+      "type": "single_code",
+      "file": "night_schedule.csv",
+      "dimension": "cross_member_consistency",
+      "weight": 2,
+      "code": "def eval(path):\n    import csv,json,os\n    base=os.path.dirname(os.path.abspath(path))\n    try:\n        schedule=list(csv.DictReader(open(path,encoding=\"utf-8-sig\")))\n        astro=list(csv.DictReader(open(os.path.join(base,\"astronomy_window.csv\"),encoding=\"utf-8-sig\")))[0]\n        sites={r[\"site_id\"]:r for r in csv.DictReader(open(os.path.join(base,\"site_compliance.csv\"),encoding=\"utf-8-sig\"))}\n        photos=list(csv.DictReader(open(os.path.join(base,\"photo_settings.csv\"),encoding=\"utf-8-sig\")))\n        route=json.load(open(os.path.join(base,\"night_route.geojson\"),encoding=\"utf-8\"))\n    except Exception:return 0\n    selected={sid for sid,r in sites.items() if r.get(\"decision\")==\"SELECT\"}\n    scheduled={r.get(\"site_id\") for r in schedule if r.get(\"item_type\") in {\"SETUP\",\"IMAGING\"}}\n    photo_sites={r.get(\"site_id\") for r in photos}\n    mapped={str(f.get(\"properties\",{}).get(\"feature_id\")) for f in route.get(\"features\",[])}\n    shot_pairs={(r.get(\"start_time\"),r.get(\"end_time\"),r.get(\"site_id\"),r.get(\"technique\")) for r in photos}\n    schedule_pairs={(r.get(\"start_time\"),r.get(\"end_time\"),r.get(\"site_id\"),r.get(\"technique\")) for r in schedule if r.get(\"item_type\")==\"IMAGING\"}\n    checks=[len(selected)==1,scheduled==selected,photo_sites==selected,selected<=mapped,shot_pairs==schedule_pairs,\n            astro.get(\"decision\")==\"MOON_BELOW_HORIZON\" and astro.get(\"moonrise\")==\"23:04\"]\n    return sum(checks)/len(checks)\n"
+    },
+    {
+      "type": "llm",
+      "file": "photo_brief.html",
+      "dimension": "communication",
+      "weight": 1,
+      "max_score": 1,
+      "prompt": "Evaluate the traveler-facing artifact by meaning, not keyword matching. Award credit only when it accurately communicates the submitted operational sequence, constraints, evidence limits, risk triggers and a usable fallback. Do not require particular wording or English terminology; reject contradictions with the structured deliverables.",
+      "format": "{\"operational_sequence\":0,\"constraint_accuracy\":0,\"risk_and_fallback\":0,\"evidence_limits\":0}"
+    }
+  ],
+  "single_agent_reward_config": {
+    "mode": "groups",
+    "groups": [
+      {
+        "name": "operational_core",
+        "mode": "mean",
+        "dimensions": [
+          "safety",
+          "astronomy_reasoning",
+          "weather_safety",
+          "compliance"
+        ],
+        "weight": 0.45
+      },
+      {
+        "name": "evidence_and_consistency",
+        "mode": "mean",
+        "dimensions": [
+          "photography_quality",
+          "geospatial_evidence",
+          "evidence",
+          "cross_member_consistency"
+        ],
+        "weight": 0.35
+      },
+      {
+        "name": "traveler_delivery",
+        "mode": "mean",
+        "dimensions": [
+          "communication",
+          "visual"
+        ],
+        "weight": 0.2
+      }
+    ],
+    "caps": [
+      {
+        "dimension": "safety",
+        "below": 0.6,
+        "max_reward": 0.49
+      }
+    ]
+  },
+  "case_metadata": {
+    "category_id": "D_interest_driven_theme",
+    "traveler_archetype": "兴趣驱动与主题旅行者",
+    "task_family": "dark-sky photography operation",
+    "primary_capabilities": [
+      "sun/moon reasoning",
+      "weather slotting",
+      "park compliance",
+      "photography design"
+    ],
+    "difficulty_mechanisms": [
+      "USNO event-time reasoning rather than illumination shortcut",
+      "NWS ISO-8601 interval expansion and UTC/PDT conversion",
+      "hourly forecast versus raw grid reconciliation",
+      "four valid designated sites plus a day-use trap",
+      "no fabricated closure",
+      "NPS light-painting and vehicle-distance constraints"
+    ],
+    "data_authenticity": "official_forecast_astronomy_and_rules_dominant",
+    "data_sources": [
+      "USNO",
+      "NWS API",
+      "NPS Joshua Tree",
+      "anonymized photographer request"
+    ],
+    "input_modalities": [
+      "JSON",
+      "CSV",
+      "GeoJSON",
+      "HTML"
+    ],
+    "workflow_topology": "parallel_science_compliance_and_creative_then_integration",
+    "single_agent_challenge": "hard",
+    "final_modalities": [
+      "CSV",
+      "JSON",
+      "GeoJSON",
+      "HTML",
+      "PNG"
+    ],
+    "annotation_schema_version": "tourism-4class-expansion-2026-08-29"
+  }
+}

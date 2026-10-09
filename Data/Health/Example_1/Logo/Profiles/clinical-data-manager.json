@@ -1,0 +1,12 @@
+{
+  "role": "Clinical Data Managers",
+  "display_name": "临床数据经理",
+  "onet_code": "15-2051.02",
+  "onet_title": "Clinical Data Managers",
+  "summary": "管理临床与健康调查数据，建立可追溯、可复现且适合分析的数据集。",
+  "tasks": ["整合多来源健康数据", "制定变量与数据血缘", "检查数据质量和一致性", "编写可复现的数据构建脚本"],
+  "work_activities": ["数据整理", "质量控制", "文档编写"],
+  "knowledge": ["数据库", "统计学", "公共卫生", "计算机与电子"],
+  "avatar": "clinical-data-manager.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/15-2051.02", "accessed": "2026-10-09", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名和头像是项目字段。", "mapping_note": "按任务中的 O*NET-SOC 映射使用 Clinical Data Managers。"}
+}

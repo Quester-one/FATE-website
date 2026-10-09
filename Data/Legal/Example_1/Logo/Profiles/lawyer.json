@@ -1,0 +1,33 @@
+{
+  "role": "Lawyers",
+  "display_name": "律师",
+  "onet_code": "23-1011.00",
+  "onet_title": "Lawyers",
+  "summary": "代表或协助客户处理法律事务，研究法律问题，解释法律并起草法律文件。",
+  "tasks": [
+    "研究和解释法律、裁判及规则",
+    "起草并审查法律文件",
+    "评估事实与法律权威的关联",
+    "向相关方说明法律程序和限制"
+  ],
+  "work_activities": [
+    "法律分析与文件审查",
+    "证据和权威资料评估",
+    "专业沟通与咨询"
+  ],
+  "knowledge": [
+    "法律与政府",
+    "英语",
+    "客户与个人服务",
+    "行政与管理"
+  ],
+  "avatar": "lawyer.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/23-1011.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务作为中立国际法实施顾问，整合交接材料并发布 implementation_note.pdf，说明管辖、法律效力、区域性效果、判决处置与未作决定事项。"
+  }
+}

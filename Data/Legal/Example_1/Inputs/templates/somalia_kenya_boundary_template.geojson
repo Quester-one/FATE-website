@@ -1,0 +1,14 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "legal_datum": "TODO",
+    "legal_geometry_rule": "TODO",
+    "rfc7946_display_rule": "TODO",
+    "display_is_not_legal_geometry": null,
+    "point_b_definition": "TODO",
+    "post_b_direction_rule": "TODO",
+    "post_b_finite_endpoint": "TODO",
+    "source_citations": []
+  },
+  "features": []
+}

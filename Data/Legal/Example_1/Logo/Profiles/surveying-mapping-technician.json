@@ -1,0 +1,33 @@
+{
+  "role": "Surveying and Mapping Technicians",
+  "display_name": "测量与制图技术员",
+  "onet_code": "17-3031.00",
+  "onet_title": "Surveying and Mapping Technicians",
+  "summary": "协助测量和制图专业人员收集、处理及核验地理空间数据，以支持地图、图件和位置记录的制作。",
+  "tasks": [
+    "记录、处理和核验测量数据",
+    "将坐标和现场记录转换为标准格式",
+    "维护测量与制图资料的准确性",
+    "为地图和地理空间产品提供技术支持"
+  ],
+  "work_activities": [
+    "测量数据计算与质量检查",
+    "地理空间信息处理",
+    "技术记录维护"
+  ],
+  "knowledge": [
+    "地理",
+    "数学",
+    "设计",
+    "计算机与电子"
+  ],
+  "avatar": "surveying-mapping-technician.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/17-3031.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务独立转录判决坐标、完成度分秒到有符号十进制度的转换，并核验 TP1 的受控版本。"
+  }
+}

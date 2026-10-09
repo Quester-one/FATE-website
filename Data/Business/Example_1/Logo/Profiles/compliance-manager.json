@@ -1,0 +1,12 @@
+{
+  "role": "Compliance Managers",
+  "display_name": "合规经理",
+  "onet_code": "11-9199.02",
+  "onet_title": "Compliance Managers",
+  "summary": "制定和监督组织合规计划，审查法规要求与业务处置方案的一致性。",
+  "tasks": ["审查法规与产品安全义务", "拟定合规处置意见", "维护合规记录和证据引用", "向管理层说明限制与风险"],
+  "work_activities": ["监测法规符合性", "解释政策要求", "审查业务文件"],
+  "knowledge": ["法律与政府", "行政与管理", "客户与个人服务", "公共安全"],
+  "avatar": "Avatars/compliance-manager.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/11-9199.02", "accessed": "2026-10-09", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名和头像是项目字段。", "mapping_note": "职业名称直接对应 O*NET。"}
+}

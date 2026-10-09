@@ -1,0 +1,33 @@
+{
+  "role": "Court Reporters and Simultaneous Captioners",
+  "display_name": "法庭记录员与同步字幕员",
+  "onet_code": "27-3092.00",
+  "onet_title": "Court Reporters and Simultaneous Captioners",
+  "summary": "使用专业设备和方法准确记录口语内容，并为现场或录制媒体制作同步文字记录和字幕。",
+  "tasks": [
+    "准确记录口语内容",
+    "创建和编辑同步字幕",
+    "校对拼写、术语和时间码",
+    "维护字幕与媒体时间线的对应关系"
+  ],
+  "work_activities": [
+    "语音记录与转写",
+    "字幕时间码编排",
+    "文本准确性校对"
+  ],
+  "knowledge": [
+    "英语",
+    "通信与媒体",
+    "计算机与电子",
+    "客户与个人服务"
+  ],
+  "avatar": "court-reporter-captioner.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/27-3092.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务将已选择的源语音准确映射至最终剪辑时间线。"
+  }
+}

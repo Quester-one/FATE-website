@@ -1,0 +1,33 @@
+{
+  "role": "Urban and Regional Planners",
+  "display_name": "城市与区域规划师",
+  "onet_code": "19-3051.00",
+  "onet_title": "Urban and Regional Planners",
+  "summary": "制定土地利用、社区设施和区域发展规划，平衡人口、环境、基础设施和政策目标。",
+  "tasks": [
+    "分析社区发展和土地利用资料",
+    "评估规划方案的影响与权衡",
+    "与公众和相关机构沟通规划问题",
+    "编制区域规划和政策建议"
+  ],
+  "work_activities": [
+    "社区与区域规划分析",
+    "政策方案评估",
+    "利益相关方协调"
+  ],
+  "knowledge": [
+    "地理",
+    "法律与政府",
+    "行政与管理",
+    "设计"
+  ],
+  "avatar": "urban-regional-planner.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/19-3051.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务比较候选方案的容量、设施利用、社区稳定性和政策权衡。"
+  }
+}

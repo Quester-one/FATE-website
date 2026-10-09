@@ -1,0 +1,33 @@
+{
+  "role": "Education Administrators, Kindergarten through Secondary",
+  "display_name": "中小学教育行政管理者",
+  "onet_code": "11-9032.00",
+  "onet_title": "Education Administrators, Kindergarten through Secondary",
+  "summary": "规划、指导和协调中小学的学术、行政及辅助活动，落实教育政策并支持学生学习。",
+  "tasks": [
+    "制定和实施学校政策",
+    "协调教育项目与资源配置",
+    "审查学生和学校绩效信息",
+    "与教职员工、家庭和社区沟通"
+  ],
+  "work_activities": [
+    "教育政策实施",
+    "学校运营与资源协调",
+    "教育决策与沟通"
+  ],
+  "knowledge": [
+    "教育与培训",
+    "行政与管理",
+    "法律与政府",
+    "客户与个人服务"
+  ],
+  "avatar": "education-administrator.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/11-9032.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务依照 Policy 6010 选择并细化一个候选方案，同时保留专业意见分歧和证据限制。"
+  }
+}

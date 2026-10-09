@@ -1,0 +1,33 @@
+{
+  "role": "Atmospheric and Space Scientists",
+  "display_name": "大气与空间科学家",
+  "onet_code": "19-2021.00",
+  "onet_title": "Atmospheric and Space Scientists",
+  "summary": "研究大气、气候、天气和空间环境，分析观测资料与模型结果以解释和预测环境状况。",
+  "tasks": [
+    "分析天气和大气观测数据",
+    "使用预报模型评估环境条件",
+    "编制天气及风险说明",
+    "解释预报的不确定性和适用时段"
+  ],
+  "work_activities": [
+    "气象数据分析",
+    "预测模型解释",
+    "环境风险沟通"
+  ],
+  "knowledge": [
+    "地理",
+    "物理",
+    "数学",
+    "计算机与电子"
+  ],
+  "avatar": "atmospheric-space-scientist.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/19-2021.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务协调 NWS 点位、逐小时和原始网格区间资料，确定所请求本地夜晚的天气窗口并保留预报发布时间。"
+  }
+}

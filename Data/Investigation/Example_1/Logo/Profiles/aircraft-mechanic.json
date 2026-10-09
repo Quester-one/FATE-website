@@ -1,0 +1,33 @@
+{
+  "role": "Aircraft Mechanics and Service Technicians",
+  "display_name": "飞机维修与服务技术员",
+  "onet_code": "49-3011.00",
+  "onet_title": "Aircraft Mechanics and Service Technicians",
+  "summary": "诊断、调整、修理或大修飞机及其系统，确保飞机满足安全运行和适航维护要求。",
+  "tasks": [
+    "检查和测试飞机系统",
+    "依据维修手册进行调整和修理",
+    "记录维修工作及检查结果",
+    "识别部件故障和维护偏差"
+  ],
+  "work_activities": [
+    "飞机系统检查与维修",
+    "维护记录审查",
+    "故障诊断和质量核验"
+  ],
+  "knowledge": [
+    "机械",
+    "工程技术",
+    "设计",
+    "公共安全与安保"
+  ],
+  "avatar": "aircraft-mechanic.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/49-3011.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务根据维修手册、签署记录、钢索测量与系统证据重建升降舵维护过程，识别规定步骤、偏差、检查机会和记录限制。"
+  }
+}

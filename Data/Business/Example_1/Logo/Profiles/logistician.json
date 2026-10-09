@@ -1,0 +1,12 @@
+{
+  "role": "Logisticians",
+  "display_name": "召回物流专员",
+  "onet_code": "13-1081.00",
+  "onet_title": "Logisticians",
+  "summary": "分析和协调产品全生命周期的供应、分销与履约流程，确保处置方案能够落地执行。",
+  "tasks": ["设计渠道履约流程", "核验消费者提交材料", "协调替换件发放", "建立升级与异常处理路径"],
+  "work_activities": ["协调供应链活动", "跟踪货物流转", "解决履约问题"],
+  "knowledge": ["运输", "客户与个人服务", "行政与管理", "数学"],
+  "avatar": "Avatars/logistician.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/13-1081.00", "accessed": "2026-10-09", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名和头像是项目字段。", "mapping_note": "职业名称直接对应 O*NET。"}
+}

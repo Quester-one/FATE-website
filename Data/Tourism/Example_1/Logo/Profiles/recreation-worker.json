@@ -1,0 +1,33 @@
+{
+  "role": "Recreation Workers",
+  "display_name": "游憩活动工作人员",
+  "onet_code": "39-9032.00",
+  "onet_title": "Recreation Workers",
+  "summary": "组织、指导和促进休闲活动，向参与者说明活动安排、场地要求和安全注意事项。",
+  "tasks": [
+    "组织和指导游憩活动",
+    "说明场地规则和安全要求",
+    "检查活动区域与设施状况",
+    "协助参与者遵守活动安排"
+  ],
+  "work_activities": [
+    "活动组织与现场协调",
+    "安全规则沟通",
+    "服务对象支持"
+  ],
+  "knowledge": [
+    "客户与个人服务",
+    "公共安全与安保",
+    "地理",
+    "教育与培训"
+  ],
+  "avatar": "recreation-worker.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/39-9032.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务核实指定停车区、日间使用限制、车辆距离规则和当前 NPS 条件，不凭空添加关闭信息。"
+  }
+}

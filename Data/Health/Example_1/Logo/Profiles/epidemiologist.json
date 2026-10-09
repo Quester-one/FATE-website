@@ -1,0 +1,12 @@
+{
+  "role": "Epidemiologists",
+  "display_name": "流行病学家",
+  "onet_code": "19-1041.00",
+  "onet_title": "Epidemiologists",
+  "summary": "研究疾病在人群中的分布、危险因素和变化趋势，制定可复现的监测定义与分析人群。",
+  "tasks": ["定义监测指标", "确定研究人群和纳入标准", "解释人群健康模式", "记录分析假设与限制"],
+  "work_activities": ["证据综合", "研究设计", "公共卫生解释"],
+  "knowledge": ["医学与牙科", "生物学", "社会学与人类学", "统计学"],
+  "avatar": "epidemiologist.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/19-1041.00", "accessed": "2026-10-09", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名和头像是项目字段。", "mapping_note": "职业名称直接对应 O*NET。"}
+}

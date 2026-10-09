@@ -1,0 +1,12 @@
+{
+  "role": "Health and Safety Engineers",
+  "display_name": "产品安全工程师",
+  "onet_code": "17-2111.00",
+  "onet_title": "Health and Safety Engineers",
+  "summary": "识别产品、设施和流程中的安全危害，制定控制措施并评估事故预防效果。",
+  "tasks": ["分析事故与伤害记录", "评估危险机制和暴露人群", "提出临时风险控制措施", "编制安全评估与证据记录"],
+  "work_activities": ["检查安全条件", "分析风险信息", "制定控制建议"],
+  "knowledge": ["公共安全", "工程技术", "法律与政府", "数学"],
+  "avatar": "Avatars/safety-engineer.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/17-2111.00", "accessed": "2026-10-09", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名和头像是项目字段。", "mapping_note": "职业名称直接对应 O*NET。"}
+}

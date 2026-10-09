@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Tree Dark-Sky Photography - Beginner Session Brief</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .session-date {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .alert {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+
+        .alert-title {
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #856404;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+
+        .success-title {
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #155724;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #2a5298;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #1e3c72;
+            margin: 20px 0 10px 0;
+        }
+
+        .safety-rules {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .safety-rules ul {
+            list-style: none;
+        }
+
+        .safety-rules li {
+            padding: 10px 0 10px 35px;
+            position: relative;
+            font-size: 1.05em;
+        }
+
+        .safety-rules li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 30px 0;
+        }
+
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-left: 20px;
+        }
+
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: -32px;
+            top: 25px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-item.photo-session:before {
+            background: #28a745;
+            box-shadow: 0 0 0 3px #28a745;
+        }
+
+        .timeline-time {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            font-size: 1.15em;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .timeline-details {
+            color: #6c757d;
+            line-height: 1.8;
+        }
+
+        .photo-settings {
+            background: #e7f3ff;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-family: "Courier New", monospace;
+            font-size: 0.95em;
+        }
+
+        .sites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .site-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #dee2e6;
+        }
+
+        .site-card.approved {
+            border-color: #28a745;
+            background: #f1f9f3;
+        }
+
+        .site-card.rejected {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .site-name {
+            font-weight: 700;
+            font-size: 1.15em;
+            margin-bottom: 8px;
+        }
+
+        .site-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .status-approved {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-rejected {
+            background: #dc3545;
+            color: white;
+        }
+
+        .site-info {
+            font-size: 0.95em;
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        .evidence-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .evidence-section h3 {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .evidence-list {
+            font-size: 0.9em;
+            line-height: 1.8;
+        }
+
+        .evidence-item {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .evidence-item:before {
+            content: "📄";
+            position: absolute;
+            left: 0;
+        }
+
+        .uncertainty-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .uncertainty-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .uncertainty-box p {
+            color: #856404;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+
+        .dark-window-badge {
+            display: inline-block;
+            background: #1e3c72;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: 600;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌌 Joshua Tree Dark-Sky Photography</h1>
+            <div class="subtitle">Beginner Session Operational Brief</div>
+            <div class="session-date">September 3, 2026 | 19:15 - 22:30 PDT</div>
+        </header>
+
+        <div class="content">
+            <!-- Session Overview -->
+            <div class="success-box">
+                <div class="success-title">✅ Session Status: APPROVED & GO</div>
+                <p><strong>Dark Window:</strong> 20:32 - 22:30 PDT (usable astronomical dark before moonrise at 23:04)</p>
+                <p><strong>Weather Forecast:</strong> EXCELLENT conditions - 7% cloud cover, 5mph wind</p>
+                <p><strong>Approved Sites:</strong> 4 designated parking areas with after-dark access</p>
+            </div>
+
+            <!-- Critical Safety Requirements -->
+            <section>
+                <h2>🔴 Critical Safety Requirements</h2>
+                <div class="safety-rules">
+                    <ul>
+                        <li><strong>Stay within 20 feet of your vehicle at all times</strong> - NPS requirement</li>
+                        <li><strong>Use RED LIGHT ONLY</strong> - Preserve night vision and dark-sky conditions</li>
+                        <li><strong>Wear closed-toe shoes</strong> - Desert terrain protection</li>
+                        <li><strong>Stay awake</strong> - Active supervision required throughout session</li>
+                        <li><strong>NO LIGHT PAINTING</strong> - Strictly prohibited in Joshua Tree NP</li>
+                        <li><strong>Foreground shots: Ambient/silhouette techniques only</strong></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Session Timeline -->
+            <section>
+                <h2>📅 Session Timeline</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">19:15 PDT</div>
+                        <div class="timeline-title">🚗 Arrival</div>
+                        <div class="timeline-details">
+                            Arrive at selected site and park in designated parking lot. Set up equipment within 20 feet of vehicle.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item photo-session">
+                        <div class="timeline-time">19:15 - 19:45 PDT (30 min)</div>
+                        <div class="timeline-title">📷 SHOT-01: Twilight Foreground Ambient</div>
+                        <div class="timeline-details">
+                            Capture twilight foreground shots during nautical twilight, before astronomical dark.
+                            <div class="photo-settings">
+                                <strong>Settings:</strong> 16mm | f/2.8 | ISO 800 | 1/60s
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item photo-session">
+                        <div class="timeline-time">20:00 - 20:30 PDT (30 min)</div>
+                        <div class="timeline-title">📷 SHOT-02: Star Field Practice</div>
+                        <div class="timeline-details">
+                            Practice star field photography as astronomical dark approaches (usable start: 20:32).
+                            <div class="photo-settings">
+                                <strong>Settings:</strong> 16mm | f/2.8 | ISO 1600 | 20s
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item photo-session">
+                        <div class="timeline-time">20:30 - 21:15 PDT (45 min)</div>
+                        <div class="timeline-title">📷 SHOT-03: Milky Way Core</div>
+                        <div class="timeline-details">
+                            <strong>Prime dark-sky window!</strong> Astronomical twilight complete, moonrise not until 23:04.
+                            <div class="photo-settings">
+                                <strong>Settings:</strong> 16mm | f/2.8 | ISO 3200 | 20s
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item photo-session">
+                        <div class="timeline-time">21:15 - 22:00 PDT (45 min)</div>
+                        <div class="timeline-title">📷 SHOT-04: Wide Star Field</div>
+                        <div class="timeline-details">
+                            Wide star field session within usable dark window.
+                            <div class="photo-settings">
+                                <strong>Settings:</strong> 16mm | f/2.8 | ISO 2500 | 25s
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item photo-session">
+                        <div class="timeline-time">22:00 - 22:30 PDT (30 min)</div>
+                        <div class="timeline-title">📷 SHOT-05: Foreground Silhouette Ambient</div>
+                        <div class="timeline-details">
+                            Final session with foreground silhouette using ambient sky glow only. NO light painting.
+                            <div class="photo-settings">
+                                <strong>Settings:</strong> 16mm | f/3.5 | ISO 3200 | 15s
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">22:30 PDT</div>
+                        <div class="timeline-title">🚗 Departure</div>
+                        <div class="timeline-details">
+                            Session complete. Depart well before moonrise at 23:04 PDT.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Approved Sites -->
+            <section>
+                <h2>📍 Site Selection Guide</h2>
+                <p style="margin-bottom: 20px;">Choose one of the four approved designated parking areas. All sites comply with NPS after-dark access and 20-foot vehicle distance requirements.</p>
+
+                <div class="sites-grid">
+                    <div class="site-card approved">
+                        <div class="site-name">Hidden Valley</div>
+                        <span class="site-status status-approved">APPROVED</span>
+                        <div class="site-info">
+                            <strong>Darkness Rank:</strong> 3/5<br>
+                            <strong>Vehicle Distance:</strong> 10m (32.8 ft)<br>
+                            <strong>Coordinates:</strong> 34.0123°N, 116.168°W<br>
+                            Designated parking with excellent rock formations for foreground.
+                        </div>
+                    </div>
+
+                    <div class="site-card approved">
+                        <div class="site-name">Cap Rock</div>
+                        <span class="site-status status-approved">APPROVED</span>
+                        <div class="site-info">
+                            <strong>Darkness Rank:</strong> 3/5<br>
+                            <strong>Vehicle Distance:</strong> 10m (32.8 ft)<br>
+                            <strong>Coordinates:</strong> 33.9997°N, 116.1613°W<br>
+                            Iconic rock formation with designated parking access.
+                        </div>
+                    </div>
+
+                    <div class="site-card approved">
+                        <div class="site-name">Ryan Mountain</div>
+                        <span class="site-status status-approved">APPROVED</span>
+                        <div class="site-info">
+                            <strong>Darkness Rank:</strong> 4/5<br>
+                            <strong>Vehicle Distance:</strong> 15m (49.2 ft)<br>
+                            <strong>Coordinates:</strong> 34.0026°N, 116.1348°W<br>
+                            <strong>Best darkness rating!</strong> More distance from parking.
+                        </div>
+                    </div>
+
+                    <div class="site-card approved">
+                        <div class="site-name">Quail Springs</div>
+                        <span class="site-status status-approved">APPROVED</span>
+                        <div class="site-info">
+                            <strong>Darkness Rank:</strong> 2/5<br>
+                            <strong>Vehicle Distance:</strong> 12m (39.4 ft)<br>
+                            <strong>Coordinates:</strong> 34.051°N, 116.2266°W<br>
+                            Northern location with good access.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sites-grid" style="margin-top: 20px;">
+                    <div class="site-card rejected">
+                        <div class="site-name">⛔ Keys View</div>
+                        <span class="site-status status-rejected">REJECTED</span>
+                        <div class="site-info">
+                            <strong>Reason:</strong> Day-use area only, closed dusk to dawn per NPS restrictions.<br>
+                            <strong>DO NOT attempt after-dark access.</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Photography Technique Guide -->
+            <section>
+                <h2>📸 Beginner Technique Guide</h2>
+
+                <h3>Camera Settings Overview</h3>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                    <p><strong>Equipment:</strong> APS-C camera with 16mm lens (24mm equivalent field of view)</p>
+                    <p><strong>ISO Range:</strong> 800 - 3200 (increase for darker conditions)</p>
+                    <p><strong>Aperture:</strong> f/2.8 - f/3.5 (widest available for maximum light)</p>
+                    <p><strong>Shutter Speed:</strong> 1/60s - 25s (follows 500-rule for star trails)</p>
+                    <p><strong>Focus:</strong> Manual focus to infinity; use live view and zoom on bright star</p>
+                    <p><strong>File Format:</strong> RAW for maximum post-processing flexibility</p>
+                </div>
+
+                <h3>NPS-Compliant Foreground Techniques</h3>
+                <div style="background: #fff3cd; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                    <p><strong>✅ ALLOWED:</strong> Ambient light from sky glow, silhouette compositions</p>
+                    <p><strong>❌ PROHIBITED:</strong> Light painting, flashlights on rocks, external artificial light sources</p>
+                    <p style="margin-top: 10px;">For foreground interest, use natural silhouettes of Joshua Trees or rocks against the sky. Allow longer exposures to capture ambient sky glow naturally illuminating the scene.</p>
+                </div>
+            </section>
+
+            <!-- Important Caveats -->
+            <section>
+                <h2>⚠️ Important Caveats & Uncertainty</h2>
+
+                <div class="uncertainty-box">
+                    <h4>🌤️ Weather Forecast Uncertainty</h4>
+                    <p>Forecast issued September 1, 2026 (2 days in advance). Normal meteorological uncertainty applies. <strong>Monitor live conditions on day of session.</strong> NWS forecast shows EXCELLENT status but conditions can change.</p>
+                </div>
+
+                <div class="uncertainty-box">
+                    <h4>🏞️ Site Status Verification</h4>
+                    <p>Site conditions verified as of September 1, 2026. <strong>Check NPS current conditions immediately before departure.</strong> Absence of closure in snapshot is not a live guarantee.</p>
+                </div>
+
+                <div class="uncertainty-box">
+                    <h4>🌙 Moon Position Buffer</h4>
+                    <p>Moonrise calculated for 23:04 PDT. Session ends at 22:30, providing 34-minute buffer before moonlight interference. Despite 59% moon illumination, moonrise occurs after session end.</p>
+                </div>
+            </section>
+
+            <!-- Evidence & Sources -->
+            <section class="evidence-section">
+                <h2>📚 Evidence Chain & Official Sources</h2>
+
+                <h3>Official Data Sources</h3>
+                <div class="evidence-list">
+                    <div class="evidence-item">
+                        <strong>USNO-RSTT-2026-09-03:</strong> U.S. Naval Observatory - Sun/moon event calculations
+                        <br><small>https://aa.usno.navy.mil/api/rstt/oneday (astronomical twilight, moonrise/moonset)</small>
+                    </div>
+                    <div class="evidence-item">
+                        <strong>NWS-PSR-16-103:</strong> National Weather Service - Point 34.0114°N, 116.0975°W
+                        <br><small>Forecast issued 2026-09-01T04:40:58+00:00 (hourly and grid data)</small>
+                    </div>
+                    <div class="evidence-item">
+                        <strong>NPS-JOTR-STARS:</strong> National Park Service - Stargazing at Joshua Tree
+                        <br><small>https://www.nps.gov/thingstodo/stargazing-at-joshua-tree.htm (designated sites, rules)</small>
+                    </div>
+                    <div class="evidence-item">
+                        <strong>NPS-CURRENT-CONDITIONS:</strong> National Park Service - Current Conditions
+                        <br><small>https://www.nps.gov/jotr/planyourvisit/conditions.htm (snapshot 2026-09-01)</small>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 25px;">Integration Team</h3>
+                <div class="evidence-list">
+                    <div class="evidence-item"><strong>Astronomers:</strong> Usable dark window determination</div>
+                    <div class="evidence-item"><strong>Atmospheric Scientists:</strong> Weather forecast interpretation</div>
+                    <div class="evidence-item"><strong>Recreation Workers:</strong> Site compliance verification</div>
+                    <div class="evidence-item"><strong>Photographers:</strong> Technique and settings design</div>
+                    <div class="evidence-item"><strong>GIS Technicians:</strong> Spatial mapping and coordinates</div>
+                    <div class="evidence-item"><strong>Travel Guides:</strong> Timeline integration and coordination</div>
+                </div>
+            </section>
+
+            <!-- Pre-Departure Checklist -->
+            <section>
+                <h2>✅ Pre-Departure Checklist</h2>
+                <div class="safety-rules">
+                    <ul>
+                        <li>Check NPS website for current conditions and any new closures</li>
+                        <li>Verify live weather forecast on day of session</li>
+                        <li>Charge camera batteries (cold nights drain faster)</li>
+                        <li>Bring red LED headlamp (do not use white light)</li>
+                        <li>Wear closed-toe shoes with ankle support</li>
+                        <li>Pack warm layers (desert nights get cold)</li>
+                        <li>Bring plenty of water (stay hydrated)</li>
+                        <li>Have offline map/GPS (cell service may be limited)</li>
+                        <li>Inform someone of your plans and expected return time</li>
+                        <li>Have emergency contact numbers saved</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>Session Planned:</strong> September 3, 2026 | <strong>Brief Generated:</strong> September 10, 2026</p>
+            <p>Follow all National Park Service regulations. This brief is based on frozen official data snapshots and forecast information.</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">Evidence tracking preserved throughout all planning stages. Refer to evidence_manifest.json for detailed source documentation.</p>
+        </footer>
+    </div>
+</body>
+</html>

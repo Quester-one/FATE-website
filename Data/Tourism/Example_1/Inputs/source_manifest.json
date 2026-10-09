@@ -1,0 +1,69 @@
+{
+  "snapshot_policy": "Frozen official API/page snapshots; URLs are provenance, not runtime dependencies.",
+  "data_authenticity": "official_forecast_astronomy_and_rules_dominant",
+  "task_controlled_files": [
+    "photographer_request.json",
+    "night_sites.geojson",
+    "stargazing_sites.csv",
+    "park_rules.csv",
+    "night_weather.csv"
+  ],
+  "official_sources": [
+    {
+      "evidence_id": "USNO-RSTT-2026-09-03",
+      "publisher": "U.S. Naval Observatory",
+      "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-09-03&coords=34.0114,-116.0975&tz=-7",
+      "scope": "sun/moon event snapshot"
+    },
+    {
+      "evidence_id": "NWS-PSR-16-103",
+      "publisher": "National Weather Service",
+      "url": "https://api.weather.gov/points/34.0114,-116.0975",
+      "scope": "point metadata, full hourly forecast and raw forecast-grid time series generated 2026-09-01"
+    },
+    {
+      "evidence_id": "NPS-JOTR-STARS",
+      "publisher": "National Park Service",
+      "url": "https://www.nps.gov/thingstodo/stargazing-at-joshua-tree.htm",
+      "scope": "designated/recommended sites and night-sky rules"
+    },
+    {
+      "evidence_id": "NPS-CURRENT-CONDITIONS",
+      "publisher": "National Park Service",
+      "url": "https://www.nps.gov/jotr/planyourvisit/conditions.htm",
+      "scope": "frozen current-conditions page; absence of a closure is not a live guarantee"
+    }
+  ],
+  "files": [
+    {
+      "file": "official/nps_jotr_conditions_2026-09-01.html",
+      "bytes": 58461,
+      "sha256": "abfa8c2509f7756fbe95db48ff1553115268caf0e27ea7d75a75e4f50d5bd3c7"
+    },
+    {
+      "file": "official/nps_jotr_stargazing_2026.html",
+      "bytes": 34415,
+      "sha256": "97a8a43bfdac36deed31ef67d169d47fb36b050a6b077525bb67be0291332984"
+    },
+    {
+      "file": "official/nps_stargazing.html",
+      "bytes": 48255,
+      "sha256": "dfad4b0f575367445c8ab1f9c871097cce88babf4a73df90f05daf24fb545713"
+    },
+    {
+      "file": "official/nws_grid_PSR_16_103_2026-09-01.json",
+      "bytes": 278046,
+      "sha256": "6f5507edac08195917ca90984d83fbad6b7d122f5684079561c039dcc9d2ee24"
+    },
+    {
+      "file": "official/nws_hourly_PSR_16_103_2026-09-01.json",
+      "bytes": 163547,
+      "sha256": "4bd13a5ee926051bb7608c8eea948b05fc117e67ce0f1fb8fa0f3d4de907f0a5"
+    },
+    {
+      "file": "official/nws_point_34.0114_-116.0975_2026-09-01.json",
+      "bytes": 3953,
+      "sha256": "602c93e30b395e26e165cee5c96ede00d51347cd1274d034f4cb7f97263139a8"
+    }
+  ]
+}

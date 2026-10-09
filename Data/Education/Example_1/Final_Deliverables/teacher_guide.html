@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Guide — Resistance and Current: What Controls the Flow?</title>
+<style>
+  :root{--ink:#1b2a33;--accent:#0b5d7e;--accent2:#7a2e12;--soft:#eef5f8;--line:#c8d6dd;--good:#1e6b3a;--page:#ffffff}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:var(--page);font:16px/1.5 Georgia,"Times New Roman",serif}
+  main{max-width:62rem;margin:0 auto;padding:1.25rem 1.5rem 4rem}
+  h1,h2,h3,h4{font-family:"Segoe UI",Arial,Helvetica,sans-serif;line-height:1.25;color:var(--accent)}
+  h1{font-size:1.9rem;margin:.15rem 0 .4rem}
+  h2{font-size:1.45rem;margin:2.5rem 0 .55rem;padding-bottom:.3rem;border-bottom:3px solid var(--accent)}
+  h3{font-size:1.12rem;margin:1.3rem 0 .35rem;color:var(--ink)}
+  h4{font-size:1rem;margin:1rem 0 .25rem}
+  p{margin:.45rem 0}
+  ul,ol{margin:.4rem 0 .8rem;padding-left:1.6rem}
+  li{margin:.22rem 0}
+  table{border-collapse:collapse;width:100%;margin:.7rem 0 1.1rem;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:.42rem .55rem;vertical-align:top;text-align:left}
+  th{background:var(--soft);font-family:"Segoe UI",Arial,Helvetica,sans-serif}
+  caption{caption-side:top;text-align:left;font-weight:700;font-family:"Segoe UI",Arial,Helvetica,sans-serif;padding:.1rem 0 .4rem;color:var(--ink)}
+  code,var,kbd{font-family:Consolas,Menlo,monospace;font-size:.92em}
+  .kicker{font-family:"Segoe UI",Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.78rem;color:var(--accent2);margin-bottom:.1rem}
+  .lead{font-size:1.07rem}
+  .panel{border:1px solid var(--line);border-left:6px solid var(--accent);background:var(--soft);padding:.75rem .95rem;margin:1rem 0}
+  .panel.warn{border-left-color:#8a5a00;background:#fdf6e7}
+  .panel.good{border-left-color:var(--good);background:#eef8f0}
+  .panel.dark{border-left-color:var(--accent2);background:#fbf0ea}
+  .panel h3,.panel h4{margin-top:0}
+  .small{font-size:.86rem}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .answer{color:var(--good);font-weight:bold}
+  .q{font-weight:bold}
+  .tag{display:inline-block;font-family:"Segoe UI",Arial,Helvetica,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.03em;border:1px solid var(--line);border-radius:99px;padding:.06rem .5rem;margin-right:.3rem;color:var(--accent);white-space:nowrap}
+  .script{font-style:italic;color:#33464f}
+  a{color:var(--accent);text-decoration-thickness:.08em;text-underline-offset:.12em}
+  .no-print{display:none}
+  .checklist{list-style:none;padding-left:.2rem}
+  .checklist li::before{content:"\2610  ";color:var(--accent);font-weight:bold}
+  .do-this{list-style:none;padding-left:.2rem}
+  .do-this li::before{content:"\25B8  ";color:var(--accent2);font-weight:bold}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}body{font-size:15px}main{padding:.7rem .8rem 3rem}table{font-size:.86rem}}
+  @media print{
+    body{font-size:11pt}main{max-width:100%;padding:0}h2{page-break-after:avoid}
+    .print-page{page-break-before:always}a{color:inherit;text-decoration:none}
+    table{font-size:9pt}.panel{background:#fff}
+  }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Teacher guide · offline two-screen inquiry lab · secondary physics / physical science</p>
+<h1>Resistance and Current: What Controls the Flow?</h1>
+<p class="lead">A one-period inquiry in which introductory students discover, from controlled evidence
+<em>they</em> generate, how a wire’s material and shape set its resistance, and how that resistance —
+together with voltage — sets the current in a circuit. The lab file is <code>simulation.html</code>; this guide
+is its classroom manual.</p>
+
+<div class="panel dark">
+<h3>Read this first — 30-second orientation</h3>
+<ul>
+<li><strong>Open <code>simulation.html</code> in a current browser.</strong> It is one offline file: no server,
+network, build step, login, or account. It works with keyboard alone and announces changes to screen readers.</li>
+<li>Two coordinated screens, one idea. The <strong>Wire screen</strong> lets students build a wire from
+<var>Resistivity ρ</var>, <var>Length L</var>, and <var>Cross-sectional area A</var> and read its
+<var>Resistance R</var>. The <strong>Circuit screen</strong> lets them set <var>Voltage V</var> and read the
+<var>Current I</var> through the resistance <em>transferred</em> from the Wire screen.</li>
+<li>The whole period rests on two relationships: <var>R = ρ·L / A</var> (Wire screen) and
+<var>I = V / R</var> (Circuit screen). Students do not copy them; they <em>earn</em> them from notebook rows.</li>
+<li>The student routine is <strong>predict → test → record → compare → explain</strong>. Predictions come before the
+outcome is revealed; recorded rows are immutable and cannot be quietly fixed.</li>
+<li>Print <a href="#handout">§17, the student handout and row sheet</a> (two pages) for every pair before class.</li>
+</ul>
+</div>
+
+<h2 id="overview">1. What this lesson is and why it works</h2>
+<p>Introductory students typically meet <var>R = ρL/A</var> and Ohm’s law as formulas to plug into. This lesson
+inverts that: students change one quantity at a time, record complete states, and read the pattern out of their
+own rows. A row is evidence only when the student can say <em>which quantity changed</em>, <em>which were held
+fixed</em>, and <em>what happened to the outcome</em>.</p>
+<ul>
+<li><strong>Core story line:</strong> voltage is the <em>push</em>, resistance is the <em>opposition</em>, and
+current is the resulting <em>flow</em>. The wire’s material and geometry set the opposition; the push and the
+opposition together set the flow.</li>
+<li><strong>Learning progression:</strong> material / geometry of the wire → resistance → current in a fixed-voltage
+circuit.</li>
+<li><strong>Evidence culture:</strong> prediction mistakes are treated as hypotheses to investigate, never as
+failures. A student who predicts wrong but records honestly and corrects the claim earns full credit for
+self-monitoring; the grade rests on the final claim <em>with</em> evidence.</li>
+<li><strong>Every stage ends with a product</strong> (rows, a sentence, a transfer, a CER) so the teacher can see
+who is reasoning and who is only clicking.</li>
+</ul>
+<p>Prerequisites: basic algebra; students have <em>seen</em> the words voltage, current, and resistance and the
+idea of a variable, but are not assumed to know any causal relationship between them. The activity assumes one
+45–60-minute period, pairs or individuals, and a projector. Everything below also works for a single student at
+one keyboard, including keyboard-only access.</p>
+
+<h2 id="objectives">2. Learning objectives and success criteria</h2>
+<h3>2.1 Measurable objectives (student-facing)</h3>
+<p>By the end of this lesson, students will be able to:</p>
+<ol class="obj">
+<li><strong>Operate:</strong> change <var>ρ</var>, <var>L</var>, <var>A</var>, and <var>V</var>; read <var>R</var>
+and <var>I</var> with their units; and transfer a wire state into the circuit, using keyboard alone.</li>
+<li><strong>Control:</strong> set up a comparison that changes <em>exactly one</em> quantity while the others stay
+fixed, and name the quantities that were held fixed.</li>
+<li><strong>Predict:</strong> before applying a change, state a qualitative expectation — increase, stay the same,
+or decrease (for current, also direction) — with a one-sentence reason.</li>
+<li><strong>Interpret:</strong> read the magnitude <em>and</em> sign of <var>I</var>, and use the arrows to state
+the direction of conventional current.</li>
+<li><strong>Relate (wire):</strong> support with evidence that resistance increases when length increases,
+decreases when cross-sectional area increases, and increases when resistivity increases.</li>
+<li><strong>Relate (circuit):</strong> support with evidence that current increases with voltage at fixed
+resistance and decreases as resistance increases at fixed voltage — including that reversing the polarity changes
+the sign and direction of the current with unchanged magnitude, and that zero voltage gives zero current.</li>
+<li><strong>Quantify:</strong> state the clean proportional patterns from their own rows: double <var>L</var> →
+double <var>R</var>; double <var>A</var> → half <var>R</var>; double <var>V</var> → double <var>I</var>; double
+<var>R</var> → half <var>I</var> (each with the other variables fixed).</li>
+<li><strong>Reason (CER):</strong> write a claim, cite specific notebook rows as evidence, and explain in their own
+words using push–opposition–flow language.</li>
+</ol>
+
+<h3>2.2 Success criteria the teacher looks for</h3>
+<table>
+<caption>Quick circulation checklist: evidence of progress during the period</caption>
+<thead><tr><th>Stage</th><th>Student says or does</th><th>Not yet — intervene when…</th><th>Next move</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Offers a plausible cause (length, thickness, material) with everyday reasoning.</td><td>“A wire is just a wire” or no idea what could differ.</td><td>Project long vs. short, thick vs. thin, low-<var>ρ</var> vs. high-<var>ρ</var> material; ask for one difference and one prediction.</td></tr>
+<tr><td>1</td><td>Changes one control and reports “R went up / down”; connects the visual to the number.</td><td>Moves every slider at once and cannot say what caused the change.</td><td>Model the one-change ritual; ask “Which one did you change?” before every move.</td></tr>
+<tr><td>2</td><td>Records complete states; can point to two rows that differ in only the tested factor; states the direction correctly.</td><td>Rows are missing fields or compare rows that differ in two factors at once.</td><td>Use the comparison view; prompt “make a second row that differs only in <var>X</var>.”</td></tr>
+<tr><td>3</td><td>Transfers and verifies the circuit’s <var>R</var> matches the wire; understands edits do not leak in.</td><td>Expects the circuit to track wire edits; unsure where the circuit’s <var>R</var> came from.</td><td>Demonstrate D5: transfer, edit the wire, show the circuit unchanged until re-transfer.</td></tr>
+<tr><td>4</td><td>States doubling/halving patterns for <var>V</var> and <var>R</var> from circuit rows; predicts sign and direction on reversal and at <var>V</var> = 0.</td><td>Thinks the battery fixes the current; ignores sign or direction.</td><td>Ask “what would happen at double voltage? at zero? if you swap the terminals?” before they test.</td></tr>
+<tr><td>5</td><td>CER claim matches the rows; cites row numbers; reasoning uses push–opposition–flow.</td><td>“The sim said so,” or the claim contradicts the student’s own rows.</td><td>Ask the row-sorting questions in §8.3; award partial credit per §16.4.</td></tr>
+</tbody>
+</table>
+
+<h3>2.3 Where this fits</h3>
+<p>Use after students have met the <em>words</em> voltage, current, and resistance (for example after building a
+simple battery-and-bulb circuit or reading about electric circuits) and before quantitative circuit problem sets.
+It is the bridge from “things flow in a circuit” to “flow depends on push and opposition.”</p>
+
+<h2 id="model">3. What the simulation models — teacher brief</h2>
+<p>Teach from the model, not from the gadget. Everything the students see obeys the two equations below, so any
+state you project or assign can be double-checked by hand in seconds. The default state is
+<var>ρ</var> = 1.0 × 10<sup>−6</sup> Ω·m, <var>L</var> = 1.0 m, <var>A</var> = 1.0 × 10<sup>−7</sup> m²,
+which gives <var>R</var> = 10 Ω; the default circuit voltage is 5 V, giving <var>I</var> = 0.5 A.</p>
+
+<h3>3.1 The two screens and the relationships</h3>
+<table>
+<caption>Screen-by-screen physics</caption>
+<thead><tr><th>Screen</th><th>Student controls</th><th>Relationship</th><th>What changes visibly</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Wire screen</strong></td>
+<td><var>Resistivity ρ</var> (Ω·m), <var>Length L</var> (m), <var>Cross-sectional area A</var> (m²)</td>
+<td><var>R = ρ·L / A</var></td>
+<td>Length of the wire changes with <var>L</var>; thickness changes with <var>A</var>; a labeled material/impurity
+cue changes with <var>ρ</var> without pretending to change the shape.</td>
+</tr>
+<tr>
+<td><strong>Circuit screen</strong></td>
+<td><var>Voltage V</var> (signed, V) and the resistance loaded by transfer</td>
+<td><var>I = V / R</var></td>
+<td>Animated current arrows: direction follows the sign of <var>I</var>; speed grows monotonically with
+|<var>I</var>|; arrows are still at <var>V</var> = 0.</td>
+</tr>
+</tbody>
+</table>
+<div class="panel warn">
+<h4>What this model is (and is not)</h4>
+<p>The simulation is a steady-DC, constant-temperature, ohmic model with an ideal voltage source, ideal connecting
+wires, and ideal meters. That means: <strong>resistance does not change when you change voltage or current</strong>;
+there is <strong>no heating or fusing</strong>; there are <strong>no capacitors, inductors, or time-varying
+effects</strong>; and a resistance of exactly zero or infinity is never reachable (sliders keep
+<var>ρ</var>, <var>L</var>, <var>A</var> positive). Resistivity is a material property measured in ohm-meters —
+it is <em>not</em> “resistance per meter.” A real-lab caveat (sources have internal resistance, meters load the
+circuit) is a good discussion point, but it is not part of the simulation.</p>
+</div>
+
+<h3 id="convention">3.2 Sign and arrow convention (state it to students once)</h3>
+<p>Use the battery terminal colors: <strong>red is the positive terminal, black is the negative terminal</strong>.
+The voltage control sets the signed potential difference from the positive (red) side to the negative (black)
+side.</p>
+<ul>
+<li>If <var>V</var> is positive, conventional current leaves the <strong>+</strong> terminal, travels through the
+wire, and returns to the <strong>−</strong> terminal. The arrows point that way.</li>
+<li>If the voltage sign is flipped (polarity reversed), conventional current reverses: the arrows flip, the
+current readout changes sign, and the <em>magnitude</em> is unchanged for the same |<var>V</var>| and
+<var>R</var>.</li>
+<li>If <var>V</var> = 0, there is no current: the readout is 0 and the arrows are still (the app reports “no
+current” rather than forcing a direction).</li>
+<li>Arrow <em>speed</em> scales with the magnitude |<var>I</var>|, so doubling |<var>V</var>| doubles
+|<var>I</var>| and visibly quickens the arrows; doubling <var>R</var> halves |<var>I</var>| and slows them.</li>
+</ul>
+<p class="small">Note for students: in metals the moving charges are electrons, so conventional current points
+opposite electron drift. This lab tracks conventional current — the arrows show the direction a positive charge
+would move, which is also the direction used in circuit diagrams and Ohm’s-law work.</p>
+
+<h3 id="transfer">3.3 The transfer rule (snapshot, not a live link)</h3>
+<p>Pressing <strong>transfer</strong> copies a complete snapshot of the wire — material/<var>ρ</var>,
+<var>L</var>, <var>A</var>, and the computed <var>R</var> — into the Circuit screen’s resistance. After that,
+editing sliders on the Wire screen does <em>not</em> change the circuit. The circuit keeps the transferred
+resistance until the student transfers again. This is exactly what makes the fixed-<var>R</var> circuit
+experiment controllable, and students should verify it once themselves (task X-1): the <var>R</var> shown on the
+Circuit screen equals the <var>R</var> shown on the Wire screen at the moment of transfer. Students may transfer the <em>current</em> wire state or a <em>recorded notebook row</em>; when they transfer from a row, the sim also loads that row’s wire state back onto the Wire screen (it announces this), so the Wire screen should change to match the row.</p>
+
+<h3 id="resets">3.4 The two reset buttons (teach the difference)</h3>
+<ul>
+<li><strong>Reset this screen</strong> (Circuit screen): returns the Circuit screen to its starting state —
+voltage 5 V and the sim’s reference load of 10 Ω. It <em>keeps</em> every notebook row and never touches the
+Wire screen. After a reset, students who want to keep testing a particular wire must transfer it again. (If the sim also exposes a “reset this screen” control while the Wire screen is active, it restores only the Wire screen sliders to the default wire state and leaves the Circuit screen and notebook untouched.)</li>
+<li><strong>Reset the whole lab</strong>: restores both screens to their defaults <em>and erases the
+notebook</em> (all recorded rows and the staged prediction). It asks for confirmation because it is destructive.
+Use it between classes or when a pair wants a genuinely fresh start.</li>
+</ul>
+
+<h3 id="loop">3.5 The evidence loop and notebook</h3>
+<ul>
+<li><strong>Predict before the change — the sim enforces it.</strong> To run a trial the student: (1) starts from
+a comparison state (usually the last recorded row) and chooses the single change to investigate; (2) submits the
+prediction <em>first</em> — “Compared with the last recorded row, will <var>R</var> (or <var>I</var>) increase,
+stay the same, or decrease?” (and for current, whether direction reverses); (3) the sim then applies exactly that
+change and reveals the outcome; (4) the student reads the feedback — e.g., “Your prediction: increase. Observed:
+decrease.” — and decides whether to record. The feedback is for self-monitoring; a wrong prediction is an
+invitation to investigate, not a grade.</li>
+<li><strong>Recording is a student decision.</strong> “Record trial” saves the <em>complete</em> state (all inputs
+plus the outcome) as an immutable row. Exploration that is never recorded is fine — it just is not evidence yet.</li>
+<li><strong>Rows cannot be edited or deleted.</strong> This is deliberate: evidence cannot be quietly “fixed” after
+the fact. Rows are numbered in order; clearing happens only through whole-lab reset.</li>
+<li><strong>Compare is a first-class action.</strong> Selecting two rows highlights which columns differ and how
+the outcome changed (direction and factor). That is the physical embodiment of controlled comparison.</li>
+<li><strong>At least six rows</strong> can be recorded per session — enough for the required evidence sets in §8.</li>
+<li>One shared notebook serves both screens; each row is labeled with the screen it came from.</li>
+</ul>
+
+<h3>3.6 What to watch on the screen while teaching</h3>
+<ul>
+<li>Wire length (changes with <var>L</var>), wire thickness (changes with <var>A</var>), and the material cue
+(changes with <var>ρ</var>); <var>R</var> with units always updates.</li>
+<li>Arrow direction and speed; signed <var>I</var> readout with units.</li>
+<li>Near-zero and very-large results stay legible (formats may shift to keep digits readable) — projected states
+should use the demonstration table in §7.</li>
+</ul>
+
+<h2 id="prep">4. Before you teach (prep checklist)</h2>
+<ul class="checklist">
+<li>Open <code>simulation.html</code> on the projector computer <em>and</em> on one student machine; confirm it
+loads with no network and that sliders, buttons, and the notebook respond.</li>
+<li>Confirm the default state reads the reference values: Wire screen
+<var>ρ</var> = 1.0 × 10<sup>−6</sup> Ω·m, <var>L</var> = 1.0 m, <var>A</var> = 1.0 × 10<sup>−7</sup> m²,
+<var>R</var> = 10 Ω; Circuit screen <var>V</var> = 5 V, <var>I</var> = 0.5 A. (If a slider’s end-stop prevents an
+exact value in the §7 table, use the nearest reachable value and update the numbers you project — the patterns to
+preserve are the clean ×2 and ×½ comparisons.)</li>
+<li>Walk through demonstration states <strong>D1–D8</strong> (§7) once, so each is reachable in under about ten
+seconds and the readouts are legible when projected.</li>
+<li>Confirm <var>V</var> can be set negative (or polarity reversed) and to exactly 0, and that arrows flip and go
+still accordingly.</li>
+<li>Practice one full predict → submit → record cycle and one row comparison so you can model them in Stage 1.</li>
+<li>Practice both resets and note what they do (see §3.4) so your description matches the buttons exactly.</li>
+<li>Print §17 (student handout + row sheet, two pages) for each pair; have the misconception and rubric pages
+(§10, §16) accessible for yourself.</li>
+<li>Decide pair roles for Stage 2 onward: <em>driver</em> (keyboard) and <em>recorder</em> (rows), swapping each
+task. For keyboard-only or screen-reader use, a single student can do both roles without loss.</li>
+<li>Save one spare copy of the default file in case a student resets the lab mid-period (whole-lab reset is
+destructive by design).</li>
+</ul>
+
+<h2 id="diagnostic">5. Diagnostic assessment sequence</h2>
+<p>Three short checkpoints bracket the lesson: an <strong>entry diagnostic</strong> (elicit prior ideas, never
+graded), <strong>in-lesson checks</strong> (formative, drive who gets which next move), and an
+<strong>exit diagnostic</strong> (CER + exit ticket, scored with the rubric). Each item below is tied to a
+misconception listed in §10 so that a wrong answer tells you exactly which evidence to push a student toward.</p>
+
+<h3>5.1 Entry diagnostic (≈4 min, before any sim use)</h3>
+<p>Project or distribute the five items. Students answer individually (A–D or 1–4 on a whiteboard/paper); the
+teacher records only counts. Do <em>not</em> reveal correct answers yet — these become the predictions the period
+tests. Debrief counts in Stage 0 by posting the class’s candidate answers as “claims to test.”</p>
+<table>
+<caption>Entry ticket — “What do you already think?”</caption>
+<thead><tr><th>#</th><th>Item</th><th>Correct (for teacher)</th><th>Idea it elicits (§10)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Two wires are the same material and same thickness. Compared with a short wire, a longer wire has
+<em>more / less / the same</em> resistance.</td><td>More resistance</td><td>M2 “longer → faster flow” inversion; M4 length effect</td></tr>
+<tr><td>2</td><td>Two wires are the same material and same length. Compared with a thin wire, a thick wire has
+<em>more / less / the same</em> resistance.</td><td>Less resistance</td><td>M1 “thicker = more material = more resistance”</td></tr>
+<tr><td>3</td><td>Two wires have identical shape. One is made of a material with higher resistivity. It has
+<em>more / less / the same</em> resistance.</td><td>More resistance</td><td>M5 resistivity vs. resistance; material role</td></tr>
+<tr><td>4</td><td>In a circuit with one battery and one resistor, reversing the battery connections makes the current
+<em>stop / stay the same size and same direction / stay the same size but flow the other way / get bigger</em>.</td>
+<td>Same size, other direction</td><td>M6 “reversal stops the electricity”</td></tr>
+<tr><td>5</td><td>The same resistor is connected to one battery, then to two identical batteries in series (twice the
+voltage). The current will be <em>the same / about twice as big / about half as big / four times as big</em>.</td>
+<td>About twice as big</td><td>M3 “battery fixes the current”; M7 “voltage is stuff that flows”</td></tr>
+</tbody>
+</table>
+<p class="small"><strong>Use of results:</strong> if more than half the class misses #1 or #2, spend the extra
+minute in Stage 2 requiring a written row-sorting sentence; if #4 or #5 is weak, prioritize demonstration D7/D6
+and the polarity evidence set. Do not correct answers at entry — the lesson is designed so the rows correct them.</p>
+
+<h3>5.2 In-lesson checks (formative)</h3>
+<p>One question per stage, asked before the next stage starts. Students answer on whiteboards or with A–D cards;
+the teacher scans for the target response and assigns the §16 rubric level conversationally.</p>
+<table>
+<caption>Check-for-understanding stops (1–2 min each)</caption>
+<thead><tr><th>After</th><th>Ask</th><th>Target response</th></tr></thead>
+<tbody>
+<tr><td>Stage 0</td><td>Name two things about a wire that could make it “harder to push through.”</td><td>Any two of: material/resistivity, length, thinness (small area).</td></tr>
+<tr><td>Stage 1</td><td>If I make the wire longer and leave everything else alone, what do you expect <var>R</var> to do — and why?</td><td>Increase; more material in the path / more opposition.</td></tr>
+<tr><td>Stage 2</td><td>Point to two rows that differ <em>only</em> in thickness. What does the comparison say?</td><td>Correct rows; larger <var>A</var> → smaller <var>R</var>.</td></tr>
+<tr><td>Stage 3</td><td>The circuit’s <var>R</var> is 10 Ω. I now make the wire longer on the Wire screen. What does the circuit current do?</td><td>Nothing, until I transfer again.</td></tr>
+<tr><td>Stage 4</td><td>Finish the sentence: “When I doubled the voltage, the current ______; when I doubled the resistance, the current ______.”</td><td>…doubled; …halved.</td></tr>
+<tr><td>Stage 5</td><td>What is your claim for the exit prompt, and which two rows are your best evidence?</td><td>Claim matches rows; rows differ only in the tested factor.</td></tr>
+</tbody>
+</table>
+
+<h3>5.3 Exit diagnostic</h3>
+<p>The exit diagnostic has two parts, both scored with the guidance in §16: (a) the <strong>CER task</strong>
+(§13, 8–10 min) and (b) the four-item <strong>exit ticket</strong> (§14, optional final 3 min or homework opener).
+Together they cover objectives 5–8 (relationships and reasoning); the in-lesson checks cover objectives 1–4.</p>
+
+<h2 id="lesson">6. Lesson sequence</h2>
+<h3>6.1 One-period plan (fits a 45–60-minute block)</h3>
+<table>
+<caption>50-minute core plan; stretch to 60 by extending open play and the CER</caption>
+<thead><tr><th>Stage</th><th>What happens</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>0 — Activate &amp; orient (teacher-led)</td><td>Entry diagnostic; project contrasting wires; build the class “claims to test” list.</td><td>4 min</td></tr>
+<tr><td>1 — Sensemaking on the Wire screen (pairs, open)</td><td>Free play with the rule “change one thing at a time”; learn the predict–record ritual; 2–3 exploratory rows.</td><td>7 min</td></tr>
+<tr><td>2 — Controlled comparisons, Wire screen (guided)</td><td>Three small experiments: length, area, material. Evidence sets W-L, W-A, W-M (§8.2).</td><td>12 min</td></tr>
+<tr><td>3 — Crossing screens (transfer)</td><td>Transfer a recorded wire; verify the circuit <var>R</var> matches; learn the snapshot rule (demo D5).</td><td>5 min</td></tr>
+<tr><td>4 — Controlled comparisons, Circuit screen (guided)</td><td>Voltage experiment, polarity/zero experiment, resistance experiment. Evidence sets C-V, C-P, C-R (§8.3).</td><td>14 min</td></tr>
+<tr><td>5 — Reasoning &amp; CER exit task</td><td>Choose rows, write the CER (§13); collect.</td><td>8 min</td></tr>
+</tbody>
+</table>
+<p class="small"><strong>Two-day split:</strong> Day 1 = Stages 0–2 plus the §5.2 wire checks and a short exit
+ticket on wire relationships. Day 2 = a 3-minute transfer recap (demo D5), Stages 3–5 with the full CER. The
+notebook lives only inside a session, so collect the paper row sheet (or a notebook screenshot) at the end of
+Day 1 for continuity.</p>
+
+<h3>6.2 Stage-by-stage playbook</h3>
+<h4>Stage 0 — Activate and orient (teacher-led, 4 min)</h4>
+<ul class="do-this">
+<li>Run the entry diagnostic (§5.1). Post the class’s answers as claims, e.g., “thick wires carry more,” “long
+wires slow it down,” “it depends what it’s made of.” <em>Do not correct them.</em></li>
+<li>Ask: “What do you think a wire does to the flow of electricity, and what might make one wire harder to push
+through than another?”</li>
+<li>Project three contrasting wire views (long vs. short, thick vs. thin, low-<var>ρ</var> vs. high-<var>ρ</var>)
+and ask only: “What is different? Which way should that difference push the flow?” Keep the claims list visible
+all period and check claims off when notebook evidence supports or refutes them.</li>
+</ul>
+<p><em>Evidence product:</em> the public class list of candidate causes.</p>
+
+<h4>Stage 1 — Sensemaking on the Wire screen (pairs, 7 min)</h4>
+<ul class="do-this">
+<li>Guiding question: “What does the resistance number do when you change one thing about the wire?”</li>
+<li>Open play. The only rule: <strong>change one control at a time</strong>, watch the wire visual and the
+<var>R</var> readout, and be ready to say which control you changed.</li>
+<li>Model one full predict → submit → record cycle on the projector so the ritual is learned before it matters
+(use prediction prompt A1 in §9).</li>
+<li>Pairs record 2–3 exploratory rows with a note about what they changed (evidence set W-0 in §8.2).</li>
+</ul>
+<p><em>Success indicator:</em> every student can answer, “If I make the wire longer but leave everything else
+alone, what do I expect and why?”</p>
+
+<h4>Stage 2 — Controlled comparisons on the Wire screen (guided, 12 min)</h4>
+<ul class="do-this">
+<li>Guiding question: “Exactly how does <var>R</var> depend on length, on area, and on the material?”</li>
+<li>Pairs run three mini-experiments using the task cards (§8.1), one factor at a time, each producing two rows
+that differ <em>only</em> in the tested factor (evidence sets W-L, W-A, W-M). Values are chosen to make clean
+×2 patterns (see §8.2).</li>
+<li>Circulate with the Stage-2 look-fors (§2.2); use the prediction bank (§9) for students who finish early.</li>
+</ul>
+<p><em>Evidence product:</em> at least six complete notebook rows across Stages 1–2, each with a control
+sentence (“This time I changed only ______; ______ stayed the same”).</p>
+
+<h4>Stage 3 — Crossing screens: the wire becomes the circuit’s resistance (5 min)</h4>
+<ul class="do-this">
+<li>Guiding question: “If I put this exact wire into a circuit, what value will oppose the flow?”</li>
+<li>Pairs transfer a recorded wire state and confirm the Circuit screen’s <var>R</var> equals the Wire screen
+value exactly (task X-1, §8.2).</li>
+<li>Project demo D5 to make the snapshot rule visible: transfer, edit the wire, show the circuit unchanged until
+re-transfer.</li>
+</ul>
+<p><em>Evidence product:</em> one Circuit-screen notebook row whose <var>R</var> equals a previously recorded
+Wire-screen <var>R</var>.</p>
+
+<h4>Stage 4 — Controlled comparisons on the Circuit screen (guided, 14 min)</h4>
+<ul class="do-this">
+<li>Guiding questions: “How does the current depend on voltage for the same wire? On resistance for the same
+voltage?”</li>
+<li><strong>Fixed-R voltage experiment:</strong> keep the transferred wire untouched; record <var>I</var> at the
+baseline voltage and at double the voltage, then at <var>V</var> = 0 (set C-V).</li>
+<li><strong>Polarity experiment:</strong> reverse the sign of <var>V</var> with everything else fixed; record that
+<var>I</var> changes sign and the arrows reverse while the magnitude stays the same (set C-P).</li>
+<li><strong>Fixed-V resistance experiment:</strong> hold <var>V</var>; transfer two different wire states whose
+resistances differ by a clean factor; record the two currents (set C-R).</li>
+</ul>
+<p><em>Evidence product:</em> at least three circuit rows (voltage pair, polarity or zero-voltage row, resistance
+pair). <em>Success indicator:</em> students complete the sentence “When I doubled the voltage, the current
+______; when I doubled the resistance, the current ______.”</p>
+
+<h4>Stage 5 — Reasoning and CER exit task (8–10 min)</h4>
+<ul class="do-this">
+<li>Guiding question: “What are the electrical relationships, and how do you know?”</li>
+<li>Students use the notebook’s comparison view to select the exact rows for each relationship, then write the CER
+response to the exit prompt (§13) on the handout.</li>
+</ul>
+<p><em>Evidence product:</em> the exit CER naming at least two controlled comparisons and one circuit
+relationship.</p>
+
+<h2 id="demos">7. Teacher demonstration states (project and talk through)</h2>
+<p>Each case below is reachable in seconds from the default state (reference values in §3). “Ask first” prompts
+are <em>prediction moments</em> — poll the class before applying the change. All numbers recompute from
+<var>R = ρ·L/A</var> and <var>I = V/R</var>; verify the projected readouts match the table before class.</p>
+<p class="small"><strong>Material presets:</strong> the material control may expose named presets (for example a
+copper-like low-<var>ρ</var> material and a higher-<var>ρ</var> alloy) or a numeric <var>ρ</var> slider. The table
+lists the target <var>ρ</var> values, so either style works. A copper-like value (1.7×10<sup>−8</sup> Ω·m) may
+appear only as an optional labeled preset; the guaranteed reproducible contrast is the slider minimum
+0.010 μΩ·m vs. 1.0–2.0 μΩ·m.</p>
+<table class="demo">
+<caption>D1–D8: contrasting cases for one lesson</caption>
+<thead><tr><th>Case</th><th>What to set / do</th><th>Readout</th><th>Ask first (prediction)</th><th>Point</th></tr></thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Wire screen. Baseline (ρ 1.0×10<sup>−6</sup>, L 1.0 m, A 1.0×10<sup>−7</sup>), then <var>L</var> = 2.0 m
+(same material, same <var>A</var>).</td>
+<td><var>R</var>: 10 Ω → 20 Ω</td>
+<td>“Double the length. Will <var>R</var> increase, stay the same, or decrease?”</td>
+<td>Longer wire → larger <var>R</var> (doubling L doubles R).</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Same <var>ρ</var>, <var>L</var> = 1.0 m; <var>A</var> 1.0×10<sup>−7</sup> → 2.0×10<sup>−7</sup> m² (thicker
+wire).</td>
+<td><var>R</var>: 10 Ω → 5 Ω</td>
+<td>“The wire gets thicker. Will <var>R</var> go up or down?”</td>
+<td>Larger area → smaller <var>R</var>; thickness is visible, not just numeric.</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Same shape (<var>L</var> 1.0 m, <var>A</var> 1.0×10<sup>−7</sup> m²). Set <var>ρ</var> to its low end, 0.010 μΩ·m (= 1.0×10<sup>−8</sup> Ω·m), then back to the default 1.0 μΩ·m (= 1.0×10<sup>−6</sup> Ω·m). Use labeled presets (copper-like, high-<var>ρ</var> alloy) if the sim offers them; otherwise the slider positions reproduce the same contrast.</td>
+<td><var>R</var>: 0.10 Ω ↔ 10 Ω at the reference shape</td>
+<td>“Same shape, different material. Which offers more opposition?”</td>
+<td>Material matters; the shape cue is unchanged, only the material cue moves.</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Extremes, both fully legible. Near-zero end (slider-minimum <var>ρ</var>): <var>ρ</var> = 1.0×10<sup>−8</sup> Ω·m, <var>L</var> = 1.0 m, <var>A</var> = 1.0×10<sup>−6</sup> m² → <var>R</var> = 0.010 Ω (if transferred, <var>I</var> = 100 A at <var>V</var> = 1 V). Very-large end (high-<var>ρ</var>, long, thin-area): <var>ρ</var> = 1.0×10<sup>−5</sup> Ω·m, <var>L</var> = 5.0 m, <var>A</var> = 1.0×10<sup>−8</sup> m² → <var>R</var> = 5000 Ω (<var>I</var> = 1 mA at <var>V</var> = 5 V).</td>
+<td><var>R</var>: 0.010 Ω and 5000 Ω, both legible</td>
+<td>“Which wire would allow the most current in a circuit? Why?”</td>
+<td>Readouts stay interpretable across the range; arrows stay slow on the large-<var>R</var> end.</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Transfer the baseline wire (R 10 Ω). Go to the Circuit screen and note <var>R</var> = 10 Ω, <var>I</var> =
+0.5 A at 5 V. Return to the Wire screen and set <var>L</var> = 2.0 m (<var>R</var> = 20 Ω). Return to the
+Circuit screen <em>without transferring</em>, then transfer again.</td>
+<td>Circuit stays <var>R</var> 10 Ω / <var>I</var> 0.5 A until re-transfer; then <var>R</var> 20 Ω /
+<var>I</var> 0.25 A</td>
+<td>“I changed the wire. Did the circuit current change?”</td>
+<td>Transfer is a snapshot; wire edits do not leak into the circuit (control-variable isolation).</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Circuit screen with a fixed transferred wire (<var>R</var> = 10 Ω). Set <var>V</var> = 5 V, then 10 V, then
+0 V.</td>
+<td><var>I</var>: 0.5 A → 1.0 A → 0 A; arrows still at 0 V</td>
+<td>“Double the voltage. What happens to current? What about at zero?”</td>
+<td>Current scales with voltage at fixed <var>R</var>; zero push → zero flow.</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Same fixed <var>R</var> = 10 Ω. Change <var>V</var> from +5 V to −5 V (or flip polarity).</td>
+<td><var>I</var>: +0.5 A → −0.5 A; arrows reverse, same speed</td>
+<td>“Swap the terminals. Does the current stop? Get bigger? What changes?”</td>
+<td>Conventional current reverses; magnitude unchanged; <var>R</var> unchanged.</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Fixed <var>V</var> = 5 V. Transfer a low-<var>R</var> wire (e.g., <var>A</var> doubled: 5 Ω), record; then
+transfer a high-<var>R</var> wire (e.g., <var>L</var> doubled: 20 Ω), record.</td>
+<td><var>I</var>: 1.0 A → 0.25 A</td>
+<td>“Same battery, a wire with four times the resistance. Will current be bigger or smaller?”</td>
+<td>More resistance → less current for the same push (inverse relationship).</td>
+</tr>
+</tbody>
+</table>
+<p class="small"><strong>Voltage note:</strong> the RS-F current check (100 A at 0.010 Ω) assumes <var>V</var> can be set to exactly 1 V. If your sim’s voltage control cannot land on 1 V, use the nearest reachable value and recompute <var>I</var> = <var>V</var>/0.010 Ω for the projected number.</p>
+<p class="small"><strong>Projection script tip:</strong> for each case, say what you will change, which two things
+stay fixed, and ask for a prediction <em>before</em> touching the control. One sentence after the reveal —
+“Doubling the length doubled the resistance; doubling the area halved it” — keeps the pattern in the room’s
+language.</p>
+
+<h2 id="tasks">8. Student investigation tasks</h2>
+<p>Task cards are phrased as <em>goals with a control discipline</em>, not as click-by-click instructions. Pairs
+use one machine, swap driver/recorder each task, and record every trial in the sim’s notebook <em>and</em> on
+the paper row sheet (§17).</p>
+
+<h3 id="taskcards">8.1 Task cards</h3>
+<table>
+<caption>Task cards for Stages 2 and 4</caption>
+<thead><tr><th>Card</th><th>Goal</th><th>Controlled comparison</th><th>Rows to end with</th></tr></thead>
+<tbody>
+<tr><td><span class="tag">W-L</span>Length</td><td>Find out what doubling the length does to <var>R</var>.</td>
+<td>Same material and same <var>A</var>; <var>L</var> = 1.0 m vs. 2.0 m.</td>
+<td>Two Wire rows differing only in <var>L</var>.</td></tr>
+<tr><td><span class="tag">W-A</span>Thickness</td><td>Find out what doubling the cross-sectional area does to <var>R</var>.</td>
+<td>Same material and same <var>L</var>; <var>A</var> = 1.0×10<sup>−7</sup> vs. 2.0×10<sup>−7</sup> m².</td>
+<td>Two Wire rows differing only in <var>A</var>.</td></tr>
+<tr><td><span class="tag">W-M</span>Material</td><td>Find out whether the material changes <var>R</var> when the shape is identical.</td>
+<td>Same <var>L</var> and <var>A</var>; low-<var>ρ</var> preset vs. higher-<var>ρ</var> preset (or double <var>ρ</var>).</td>
+<td>Two Wire rows differing only in <var>ρ</var>/material.</td></tr>
+<tr><td><span class="tag">W-0</span>Explore rows (Stage 1)</td><td>Learn the controls and the record ritual.</td>
+<td>Any single-factor change; note which one.</td>
+<td>2–3 exploratory Wire rows with control notes.</td></tr>
+<tr><td><span class="tag">X-1</span>Transfer check</td><td>Verify the circuit uses exactly the resistance you built.</td>
+<td>Transfer a recorded wire state; compare Wire <var>R</var> and Circuit <var>R</var>.</td>
+<td>One Circuit row whose <var>R</var> equals a prior Wire row’s <var>R</var>.</td></tr>
+<tr><td><span class="tag">C-V</span>Voltage</td><td>Find out how <var>I</var> depends on <var>V</var> with the same wire.</td>
+<td>Same transferred <var>R</var>; <var>V</var> = 5 V vs. 10 V (add a <var>V</var> = 0 row if time).</td>
+<td>Two Circuit rows differing only in <var>V</var>.</td></tr>
+<tr><td><span class="tag">C-P</span>Polarity</td><td>Find out what reversing the terminals does.</td>
+<td>Same <var>R</var> and |<var>V</var>|; <var>V</var> = +5 V vs. −5 V.</td>
+<td>One Circuit row at reversed polarity.</td></tr>
+<tr><td><span class="tag">C-R</span>Resistance</td><td>Find out how <var>I</var> depends on <var>R</var> with the same voltage.</td>
+<td>Same <var>V</var>; transfer a low-<var>R</var> wire then a 2× (or 4×) <var>R</var> wire.</td>
+<td>Two Circuit rows differing only in transferred <var>R</var>.</td></tr>
+</tbody>
+</table>
+
+<h3 id="evsets">8.2 Minimum evidence sets for the notebook (checklist students keep)</h3>
+<p>By the end of the period each pair should be able to tick every box. Notice that each set is two rows that
+differ in <em>exactly one</em> factor — that single difference is what makes the row pair count as evidence.</p>
+<ul class="checklist">
+<li><strong>Wire–length:</strong> two rows, same <var>ρ</var> and <var>A</var>, <var>L</var> doubled.</li>
+<li><strong>Wire–area:</strong> two rows, same <var>ρ</var> and <var>L</var>, <var>A</var> doubled.</li>
+<li><strong>Wire–material:</strong> two rows, same <var>L</var> and <var>A</var>, low vs. high <var>ρ</var>.</li>
+<li><strong>Transfer:</strong> one Circuit row whose <var>R</var> matches a recorded Wire row.</li>
+<li><strong>Circuit–voltage:</strong> two Circuit rows, same transferred <var>R</var>, <var>V</var> doubled
+(+ optional <var>V</var> = 0 row).</li>
+<li><strong>Circuit–polarity:</strong> one Circuit row with <var>V</var> sign reversed at the same |<var>V</var>|
+and <var>R</var>.</li>
+<li><strong>Circuit–resistance:</strong> two Circuit rows, same <var>V</var>, transferred <var>R</var> values
+with a clean ×2 (or ×4) ratio.</li>
+</ul>
+<p class="small">That is 6+ recorded rows minimum — matching the notebook’s at-least-six-row capacity.</p>
+
+<h3>8.3 Reasoning steps the notebook supports (the “ladder”)</h3>
+<table>
+<caption>From rows to relationships — the four-step reasoning ladder</caption>
+<thead><tr><th>Step</th><th>Student action</th><th>Language frame</th></tr></thead>
+<tbody>
+<tr><td>1. Control</td><td>Change one factor; leave the others untouched.</td>
+<td>“This time I changed only ______; ______ stayed the same.”</td></tr>
+<tr><td>2. Pair</td><td>Compare the new row with the row it was changed from.</td>
+<td>“Row 2 vs. row 1: only ______ is different.”</td></tr>
+<tr><td>3. Pattern</td><td>State the direction, then the factor when values were doubled/halved.</td>
+<td>“Doubling ______ made ______ twice as large / half as large.”</td></tr>
+<tr><td>4. Model</td><td>Generalize to the relationship and link it to the mechanism.</td>
+<td>“Current depends on the ratio of push to opposition: bigger push → more current; more opposition → less current.”</td></tr>
+</tbody>
+</table>
+
+<h2 id="predictions">9. Prediction questions and check-for-understanding bank</h2>
+<p>Use these prompts before students change a control. Predictions are about <em>change compared with the last
+recorded row</em>, never “guess the number the sim will show.”</p>
+<h3>9.1 Prediction prompt set (recorded in the sim)</h3>
+<table>
+<caption>Prediction prompts by screen</caption>
+<thead><tr><th>Code</th><th>When</th><th>Prediction prompt</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>Any Wire-screen trial</td><td>“Compared with the last recorded row, will the resistance increase, stay the same, or decrease?”</td></tr>
+<tr><td>A2</td><td>Any Circuit-screen trial</td><td>“Compared with the last recorded row, will the current get larger, smaller, stay the same, or reverse direction?”</td></tr>
+<tr><td>A3</td><td>Polarity change</td><td>“What will happen to the direction of the arrows and the size of the current when you flip the sign of <var>V</var>?”</td></tr>
+<tr><td>A4</td><td>Before setting <var>V</var> = 0</td><td>“What will the arrows do at <var>V</var> = 0? What will the current read?”</td></tr>
+</tbody>
+</table>
+<p class="small"><strong>Edge-case wording:</strong> when <var>V</var> moves from a negative value to exactly 0,
+the sim reports that the current magnitude falls to zero and the arrows stop (no current flows) — it does not
+report a direction reversal. Accept any student wording that conveys zero push → zero flow; the essential
+learning point is that with no push there is no flow.</p>
+<h3>9.2 Check-for-understanding bank (whiteboard, thumbs, or A–D cards)</h3>
+<ol>
+<li>Wire <var>L</var> doubled (same material, same <var>A</var>): <var>R</var> will <em>double / halve / stay the
+same</em>. → <span class="answer">double</span></li>
+<li>Wire <var>A</var> doubled (same material, same <var>L</var>): <var>R</var> will <em>double / halve / stay the
+same</em>. → <span class="answer">halve</span></li>
+<li>Two identical-shape wires, one made of a higher-<var>ρ</var> material: it has <em>more / less</em>
+resistance. → <span class="answer">more</span></li>
+<li>Same wire in the circuit, <var>V</var> doubled: current will <em>double / halve / stay the same</em>.
+→ <span class="answer">double</span></li>
+<li>Same <var>V</var>, transferred wire with twice the <var>R</var>: current will <em>double / halve / stay the
+same</em>. → <span class="answer">halve</span></li>
+<li>Same |<var>V</var>| and same wire, terminals swapped: current <em>reverses direction with the same size / gets
+smaller / stops</em>. → <span class="answer">reverses with the same size</span></li>
+<li><var>V</var> set to 0: current will be ____ and the arrows will ____. → <span class="answer">0; be still
+(no current)</span></li>
+<li>You changed the wire length after transferring it into the circuit. The circuit current will change
+<em>immediately / only after you transfer again / never</em>. → <span class="answer">only after you transfer
+again</span></li>
+</ol>
+
+<h2 id="misconceptions">10. Misconception map (predictions to test, not errors to announce)</h2>
+<p>Each entry lists the everyday idea, the question that elicits it, and the controlled evidence that refines it.
+Treat every one of these as a <em>prediction to test</em> in the sim. MIS tags match the physics team’s guard
+list so that student-facing and teacher-facing claims agree.</p>
+<table>
+<caption>Eight targeted ideas and their correcting evidence paths</caption>
+<thead><tr><th>Idea</th><th>Elicit with</th><th>Correcting evidence path</th></tr></thead>
+<tbody>
+<tr><td>M1 — A thicker wire has more material, so it has more resistance.</td><td>Prediction before D2.</td><td>Area pair rows (W-A): larger <var>A</var> → smaller <var>R</var>.</td></tr>
+<tr><td>M2 — A longer wire gives faster/stronger flow (“more distance to travel”).</td><td>Exit-prompt prediction before any sim use.</td><td>Length pair + circuit rows (W-L then C-R): ×2 length → ×2 <var>R</var> → about ½ <var>I</var>.</td></tr>
+<tr><td>M3 — The battery supplies a fixed current no matter what is connected.</td><td>Prediction before D8.</td><td>Fixed-<var>V</var> resistance pair (C-R): different <var>R</var>, same battery, different <var>I</var>.</td></tr>
+<tr><td>M4 — Resistance depends on voltage or current (“more <var>V</var> means more <var>R</var>”).</td><td>Ask before D6: “will the wire’s <var>R</var> change when I change <var>V</var>?”</td><td>Circuit rows at several <var>V</var> show <var>R</var> unchanged while <var>V</var> and <var>I</var> change.</td></tr>
+<tr><td>M5 — Resistivity and resistance are the same, or <var>ρ</var> is “resistance per meter.”</td><td>“What is the difference between the material and the wire?”</td><td>W-M material pair: same shape, different material → different <var>R</var>; <var>ρ</var> unit is Ω·m, <var>R</var> unit is Ω.</td></tr>
+<tr><td>M6 — Reversing polarity stops the electricity (or damages the resistor).</td><td>Prediction before D7.</td><td>Polarity row (C-P): <var>I</var> changes sign, arrows reverse, |<var>I</var>| unchanged, <var>R</var> unchanged.</td></tr>
+<tr><td>M7 — Voltage is the “stuff” that flows.</td><td>“Which number describes how much flows?”</td><td><var>V</var> = 0 and polarity rows: no flow without push; direction and flow are carried by <var>I</var>, not <var>V</var>.</td></tr>
+<tr><td>M8 — “Bigger <var>R</var> means bigger <var>I</var>” (missing the inverse).</td><td>Prediction before D8 with two transferred states.</td><td>Resistance pair rows (C-R) and doubling/halving sentence frames.</td></tr>
+</tbody>
+</table>
+
+<h2 id="practice">11. In-class practice (pairs, with the sim or on paper)</h2>
+<p>Run these as whiteboard problems or quick sim checks between stages; answers in §16.2. Each number below
+recomputes from the reference state (R 10 Ω at ρ 1.0×10<sup>−6</sup>, L 1.0 m, A 1.0×10<sup>−7</sup>; V 5 V).</p>
+<ol>
+<li class="q">A wire (same material and same thickness) is doubled in length. By what factor does <var>R</var>
+change, and what does that do to <var>I</var> at a fixed 5 V?</li>
+<li class="q">The same wire is made twice as thick (<var>A</var> doubled) instead. By what factor does <var>R</var>
+change? What happens to <var>I</var> at 5 V?</li>
+<li class="q">Two wires have identical shape; wire P has double the resistivity of wire Q. Which has the larger
+<var>R</var>, and by what factor?</li>
+<li class="q">With one transferred wire, you double the voltage from 5 V to 10 V. What happens to the current? What
+happens to <var>R</var>?</li>
+<li class="q">With <var>V</var> fixed, you transfer a wire with twice the resistance. What happens to the current?</li>
+<li class="q">Same wire, same |<var>V</var>|, terminals swapped. What changes about <var>I</var> — size, direction,
+or both? What does not change?</li>
+<li class="q">(Challenge) A wire’s length is doubled <em>and</em> its area is doubled. What happens to <var>R</var>?
+What happens to <var>I</var> at fixed <var>V</var>? Test it in the sim, then explain why.</li>
+</ol>
+
+<h2 id="homework">12. Homework (for after the period)</h2>
+<p>Recommend that students keep the paper row sheet from class (or a notebook screenshot). The notebook does not
+persist between sessions, so the paper copy is what makes homework honest.</p>
+<ol>
+<li><strong>Predict-then-test (sim available):</strong> “A wire has double the length and half the area of your
+baseline wire. Predict <var>R</var> and <var>I</var> at 5 V, test in the sim, then write one CER paragraph
+explaining the result with your class rows as evidence.”</li>
+<li><strong>Paper-only (no sim):</strong> using the row sheet’s baseline (R 10 Ω, I 0.5 A at 5 V), complete the
+table for: (a) <var>L</var> doubled; (b) <var>A</var> doubled; (c) <var>ρ</var> doubled; (d) <var>V</var>
+doubled; (e) <var>V</var> = −5 V; (f) <var>V</var> = 0. Give <var>R</var> and <var>I</var> for each, and write
+the one-line pattern for each change.</li>
+<li><strong>Real-world connection:</strong> power cords are thick and short; extension cords are sold in short and
+long versions; fuses use thin, high-resistance wire. Choose one example and use <var>R = ρL/A</var> to explain
+the design in two or three sentences. (Discuss as physics only — no heating/fusing claims are modeled in the sim;
+treat any real-world fusing talk as an extension conversation.)</li>
+</ol>
+<p class="small"><strong>Grading note:</strong> collect homework for completion plus one starred item for accuracy;
+full answers in §16.2.</p>
+
+<h2 id="cer">13. CER exit task</h2>
+<div class="panel">
+<h3>Student prompt (project or read aloud)</h3>
+<p class="q">“A classmate claims: ‘If you use a wire twice as long, the current in the circuit will be twice as
+big, because the electricity has farther to travel.’ Use the simulation to test the claim with a controlled
+experiment. Record the rows, then write a CER answer: state whether the claim is correct, cite your rows, and
+explain using voltage, resistance, and current.”</p>
+</div>
+<h4>What a complete response contains</h4>
+<ul>
+<li><strong>Claim:</strong> the classmate is wrong — a longer wire has more resistance, and more resistance means
+<em>less</em> current at the same voltage.</li>
+<li><strong>Evidence:</strong> two circuit rows with the same <var>V</var> and two transferred wire states whose
+lengths differ by ×2 with everything else equal (or the two Wire-screen length rows plus the transfer chain);
+current at double length is about half.</li>
+<li><strong>Reasoning:</strong> “Voltage is the push. Resistance is how hard the wire opposes the flow. Doubling
+the length doubled the resistance (I saw that on the Wire screen with the same area and material), and with the
+same push, doubling the resistance halved the current. So a longer wire means a smaller current — the electricity
+does not speed up because it travels farther.”</li>
+<li><strong>Self-check:</strong> the length rows kept material and area the same; the circuit kept voltage the
+same.</li>
+</ul>
+<h4>Sample exemplar (share after students finish)</h4>
+<div class="panel good">
+<p><strong>Claim.</strong> The classmate’s statement is incorrect: doubling the wire length makes the current
+smaller (about half), not twice as big.</p>
+<p><strong>Evidence.</strong> In rows 1 and 2 I kept the same material and thickness and recorded the wire
+resistance at 1× and 2× length: <var>R</var> doubled (10 Ω → 20 Ω). I transferred each state to the circuit and
+kept the voltage the same in rows 3 and 4: the current fell from 0.5 A to 0.25 A.</p>
+<p><strong>Reasoning.</strong> Voltage is the push that drives the current. Resistance is the opposition of the
+wire. A longer wire has more material for the charges to push through, so its resistance is larger. With the same
+push, a larger opposition means a smaller current. Doubling the length doubled the opposition, which halved the
+flow — so the current did not get bigger.</p>
+</div>
+<p class="small">Scoring guidance: see §16.4 (3/2/1/0). A student who predicted incorrectly but recorded honestly
+and corrected the claim earns full credit on prediction/self-monitoring; the CER grade rests on the final claim
+plus evidence.</p>
+
+<h2 id="exit">14. Exit ticket (4 items, ≈3 min)</h2>
+<ol>
+<li class="q">Two wires, same material. Wire X is short and thick; wire Y is long and thin. Which has the larger
+resistance? <em>(A) X (B) Y (C) Same (D) Can’t tell without the battery</em></li>
+<li class="q">A transferred wire gives <var>I</var> = 0.5 A at 5 V. You double the voltage to 10 V. The current
+becomes about <em>(A) 0.25 A (B) 0.5 A (C) 1.0 A (D) 2.0 A</em></li>
+<li class="q">You keep <var>V</var> = 5 V but transfer a wire with twice the resistance. The current
+<em>(A) doubles (B) halves (C) stays the same (D) reverses</em></li>
+<li class="q">Same wire, same |<var>V</var>|, but the battery terminals are swapped. The current
+<em>(A) stops (B) has the same size but opposite direction (C) doubles (D) is unchanged in size and
+direction</em></li>
+</ol>
+<p class="small">Answer key and distractor rationale in §16.3.</p>
+
+<h2 id="differentiation">15. Differentiation and accessibility</h2>
+<div class="grid2">
+<div>
+<h4>Support (scaffold)</h4>
+<ul>
+<li>Prediction menus with the three words — <em>increase, decrease, stay the same</em> — plus “reverse
+direction” for current; require a reason only on the three required sets.</li>
+<li>CER sentence frames: “I claim ______. My evidence is rows ____ and ____, where only ____ changed. This shows
+______ because voltage/resistance/current behave like push/opposition/flow.”</li>
+<li>Pre-selected pairings (“build row 2 so it differs from row 1 only in length”) for students who struggle with
+choosing comparisons.</li>
+<li>Fewer required pairs with extra time on Stage 2; word bank and vocabulary cards for <var>ρ</var>, resistance,
+current, voltage, transfer, snapshot.</li>
+<li>Partner roles (driver/recorder) with an explicit swap.</li>
+</ul>
+</div>
+<div>
+<h4>Challenge (extend)</h4>
+<ul>
+<li>Numeric predictions using <var>R = ρL/A</var> and <var>I = V/R</var> before running each trial.</li>
+<li>Composite changes: “double length and double area — what happens to <var>R</var> and <var>I</var>?” (§11 #7).</li>
+<li>Design the polarity evidence independently instead of using the task card.</li>
+<li>Write the four relationships with symbols and state the fixed conditions for each.</li>
+<li>Explain why the circuit rows keep the same <var>R</var> across voltage changes (M4 evidence).</li>
+</ul>
+</div>
+</div>
+<h4>Accessibility and classroom mechanics</h4>
+<ul>
+<li><strong>Keyboard:</strong> every control, prediction button, record action, transfer, reset, and notebook row
+is reachable by Tab/arrow keys with visible focus; sliders adjust with arrow keys. A lone keyboard-only student
+can complete the whole sequence.</li>
+<li><strong>Screen reader:</strong> resistance, current, prediction feedback, transfer, resets, and new notebook
+rows are announced without flooding; students can run the same evidence sequence without seeing the screen.
+Direction is given both by arrows and by signed text — never by color alone.</li>
+<li><strong>Narrow screens:</strong> the layout stacks without clipping, so a laptop or tablet works.</li>
+<li><strong>Pairs:</strong> seat partners side by side; one keyboard, one handout, then swap.</li>
+<li><strong>Lone student:</strong> the handout contains the full task sequence; the sim needs no account and sends
+no data anywhere.</li>
+</ul>
+
+<h2 id="answers">16. Answer key and rubric guidance (teacher pages)</h2>
+<h3>16.1 Master reference table (all values recompute from the two equations)</h3>
+<table>
+<caption>Reference states RS-A…RS-F used across this guide</caption>
+<thead><tr><th>State</th><th>ρ (Ω·m)</th><th>L (m)</th><th>A (m²)</th><th>R (Ω)</th><th>V (V)</th><th>I (A)</th><th>Pattern it demonstrates</th></tr></thead>
+<tbody>
+<tr><td>RS-A baseline</td><td>1.0×10<sup>−6</sup></td><td>1.0</td><td>1.0×10<sup>−7</sup></td><td>10</td><td>5</td><td>0.5</td><td>Default; R = ρL/A = 10 Ω; I = V/R = 0.5 A</td></tr>
+<tr><td>RS-B</td><td>1.0×10<sup>−6</sup></td><td>2.0</td><td>1.0×10<sup>−7</sup></td><td>20</td><td>5</td><td>0.25</td><td>L doubled → R doubled → I halved</td></tr>
+<tr><td>RS-C</td><td>1.0×10<sup>−6</sup></td><td>1.0</td><td>2.0×10<sup>−7</sup></td><td>5</td><td>5</td><td>1.0</td><td>A doubled → R halved → I doubled</td></tr>
+<tr><td>RS-D</td><td>2.0×10<sup>−6</sup></td><td>1.0</td><td>1.0×10<sup>−7</sup></td><td>20</td><td>5</td><td>0.25</td><td>ρ doubled → R doubled</td></tr>
+<tr><td>RS-E</td><td>1.0×10<sup>−6</sup></td><td>1.0</td><td>1.0×10<sup>−7</sup></td><td>10</td><td>−5</td><td>−0.5</td><td>Polarity reversed: I sign flips, |I| and R unchanged</td></tr>
+<tr><td>RS-F</td><td>1.0×10<sup>−8</sup> (slider minimum)</td><td>1.0</td><td>1.0×10<sup>−6</sup></td><td>0.010</td><td>1</td><td>100</td><td>Near-zero-R end: stays finite and legible; I = V/R = 100 A</td></tr>
+</tbody>
+</table>
+<p class="small">Additional demo state (D4 very-large-<var>R</var> end): <var>ρ</var> = 1.0×10<sup>−5</sup> Ω·m,
+<var>L</var> = 5.0 m, <var>A</var> = 1.0×10<sup>−8</sup> m² → <var>R</var> = 5000 Ω (I = 1 mA at <var>V</var> = 5 V).</p>
+
+<h3>16.2 Practice and homework answers</h3>
+<table>
+<caption>§11 practice answers (baseline R 10 Ω, V 5 V unless stated)</caption>
+<thead><tr><th>#</th><th>Answer</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><var>R</var> doubles (10 → 20 Ω); <var>I</var> halves (0.5 → 0.25 A).</td><td>R = ρL/A: L×2 with ρ, A fixed → R×2. I = V/R: fixed V → I÷2.</td></tr>
+<tr><td>2</td><td><var>R</var> halves (10 → 5 Ω); <var>I</var> doubles (0.5 → 1.0 A).</td><td>A×2 with ρ, L fixed → R÷2; fixed V → I×2.</td></tr>
+<tr><td>3</td><td>P has double the resistance of Q.</td><td>ρ×2 with L, A fixed → R×2 (RS-D).</td></tr>
+<tr><td>4</td><td>Current doubles (0.5 → 1.0 A); <var>R</var> does not change.</td><td>I = V/R with R fixed; R is intrinsic to the wire (M4).</td></tr>
+<tr><td>5</td><td>Current halves.</td><td>I = V/R: R×2, fixed V → I÷2 (M8).</td></tr>
+<tr><td>6</td><td>Direction reverses; size unchanged; <var>R</var> unchanged.</td><td>RS-E: I = −0.5 A vs. +0.5 A.</td></tr>
+<tr><td>7</td><td>R unchanged (L×2 and A×2 cancel in ρL/A); I unchanged at fixed V.</td><td>Both factors double; ratio L/A unchanged. Test in sim: R stays 10 Ω.</td></tr>
+</tbody>
+</table>
+<p>Homework #2 answers (baseline R 10 Ω, I 0.5 A at V 5 V): (a) R 20 Ω, I 0.25 A — double L; (b) R 5 Ω, I 1.0 A —
+double A; (c) R 20 Ω, I 0.25 A — double ρ; (d) R 10 Ω, I 1.0 A — V doubled, R unchanged; (e) R 10 Ω, I −0.5 A —
+direction reversed, same magnitude; (f) R 10 Ω, I 0 A — no push, no flow. Homework #1: double length and half
+area → R ×4 (40 Ω), I ÷4 (0.125 A) at 5 V; CER uses the W-L length rows plus circuit rows.</p>
+
+<h3>16.3 Exit-ticket answer key</h3>
+<ol>
+<li><span class="answer">B</span> — longer and thinner means larger R (M1, M4).</li>
+<li><span class="answer">C (1.0 A)</span> — V doubled, R fixed → I doubled (M3).</li>
+<li><span class="answer">B (halves)</span> — R doubled, V fixed → I halved (M8).</li>
+<li><span class="answer">B</span> — same size, opposite direction; R unchanged (M6, M7).</li>
+</ol>
+
+<h3>16.4 CER scoring guidance</h3>
+<ul>
+<li><strong>3/3:</strong> claim correct; ≥2 controlled rows cited that genuinely differ only in the target factor;
+mechanism language correct (push–opposition–flow or equivalent).</li>
+<li><strong>2/3:</strong> correct claim with a valid controlled pair but thin mechanism, OR valid mechanism but one
+factor uncontrolled.</li>
+<li><strong>1/3:</strong> correct claim with no usable rows, or rows present but no claim.</li>
+<li><strong>0/3:</strong> claim reproduces the misconception while the student’s own evidence contradicts it and
+the contradiction goes unnoticed.</li>
+</ul>
+
+<h3>16.5 Rubric anchors for the recorded evidence (work product)</h3>
+<table>
+<caption>4-point rubric for the notebook evidence (use with §2.2)</caption>
+<thead><tr><th>Criterion</th><th>1 — Beginning</th><th>2 — Developing</th><th>3 — Proficient</th><th>4 — Exemplary</th></tr></thead>
+<tbody>
+<tr><td>Controlled trials</td><td>Rows differ in several factors at once.</td><td>Some pairs differ in one factor; labels inconsistent.</td><td>Each required pair differs in exactly one factor; labels correct.</td><td>Pairs clean and chosen with ×2/×4 ratios that reveal patterns.</td></tr>
+<tr><td>Prediction quality</td><td>No prediction recorded.</td><td>Prediction recorded after the outcome.</td><td>Qualitative prediction precedes outcome and matches the reason given.</td><td>Prediction includes direction and a mechanism-based reason.</td></tr>
+<tr><td>Data integrity</td><td>Missing fields; no units.</td><td>Units inconsistent.</td><td>Full states recorded with units; six or more rows.</td><td>Row set supports every CER claim with no extra “orphan” rows needed.</td></tr>
+<tr><td>Relationship statements</td><td>No relationship stated.</td><td>Direction correct for one factor.</td><td>All four direction statements (objectives 5–6) supported by rows.</td><td>…plus doubling/halving proportional and inverse patterns stated (objective 7).</td></tr>
+<tr><td>CER reasoning</td><td>Claim only.</td><td>Claim + rows cited, but reasoning says “the simulation showed.”</td><td>Claim cites rows; reasoning uses resistance-as-opposition and V-as-push.</td><td>Reasoning explicitly refutes the exit-task misconception using the student’s own evidence.</td></tr>
+</tbody>
+</table>
+
+<h2 id="handout">17. (Print) Student handout and row sheet — pages for students</h2>
+<div class="print-page"></div>
+<div class="panel">
+<p class="kicker">Student handout · page 1 of 2</p>
+<h3>Resistance and Current: What Controls the Flow?</h3>
+<p class="small">Work in pairs. One keyboard, one handout — swap jobs each task. Change <em>one thing at a
+time</em>. Record rows in the sim notebook <em>and</em> in the paper table below. Predictions come before you
+press apply — prediction mistakes are fine; they are hypotheses.</p>
+<h4>Task A — The Wire screen: what changes R?</h4>
+<ol>
+<li><strong>Length.</strong> Same material, same thickness. Start from the baseline row. Predict first: if you
+double <var>Length L</var>, R will <em>increase / decrease / stay the same</em>. Submit your prediction — the sim
+then applies the change — and record both rows. Pattern: doubling L makes R ______ (twice as big / half as big /
+unchanged).</li>
+<li><strong>Thickness.</strong> Same material, same length. Predict first what doubling
+<var>Cross-sectional area A</var> will do to R, submit, then double A and record both rows. Pattern: doubling A
+makes R ______.</li>
+<li><strong>Material.</strong> Same shape. Plan to double <var>Resistivity ρ</var> from its starting value (for example 1.0 μΩ·m to 2.0 μΩ·m; if the sim offers labeled presets, a low-<var>ρ</var> and a high-<var>ρ</var> material work too). Predict first what R will do, submit, then apply the change and record both rows. Pattern: higher ρ makes R ______.</li>
+</ol>
+<h4>Task B — Transfer</h4>
+<p>Press <strong>transfer</strong> to send your wire into the Circuit screen. Check: the resistance shown on the
+Circuit screen equals the resistance on the Wire screen: R<sub>wire</sub> = ______ Ω, R<sub>circuit</sub> =
+______ Ω. Now change the wire on the Wire screen <em>without</em> transferring again. What happens to the circuit
+current? ______. Transfer again and watch the current update.</p>
+<h4>Task C — The Circuit screen: what changes I?</h4>
+<ol>
+<li><strong>Voltage.</strong> Keep the transferred wire. Record at 5 V. Predict first what doubling
+<var>Voltage V</var> to 10 V will do, submit, then double V and record. Then predict what setting <var>V</var> = 0
+will do, submit, and set V = 0. Pattern: doubling V makes I ______; at V = 0 the arrows are ______.</li>
+<li><strong>Polarity.</strong> Predict first what will happen to the arrows and the size of the current if you
+flip the sign of V (same |V|). Submit, then flip V and record. Pattern: the arrows ______ and the current size
+______.</li>
+<li><strong>Resistance.</strong> Keep V fixed. Transfer a low-resistance wire, record, then transfer a wire with
+twice (or four times) the resistance and record. Pattern: bigger R makes I ______.</li>
+</ol>
+<h4>Exit CER</h4>
+<p>A classmate claims: “If you use a wire twice as long, the current in the circuit will be twice as big, because
+the electricity has farther to travel.” Test the claim with a controlled experiment, record the rows, then write
+your CER on the back of this page: state whether the claim is correct, cite your rows, and explain using voltage,
+resistance, and current.</p>
+</div>
+
+<div class="print-page"></div>
+<div class="panel">
+<p class="kicker">Student handout · page 2 of 2</p>
+<h4>Paper row sheet (mirror of the sim notebook — use it at home too)</h4>
+<table>
+<caption>Row sheet — record each trial (screen: W = Wire, C = Circuit)</caption>
+<thead><tr>
+<th>Row</th><th>Screen</th><th>ρ / material (Ω·m)</th><th>L (m)</th><th>A (m²)</th>
+<th>R (Ω)</th><th>V (V)</th><th>I (A)</th>
+<th>I changed…</th><th>Outcome vs. previous row</th><th>Note</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<p class="small">Sentences that make rows into evidence:<br>
+“This time I changed only ______; ______ stayed the same.”<br>
+“Row __ vs. row __: only ______ is different.”<br>
+“Doubling ______ made ______ twice as large / half as large.”</p>
+<p><strong>Summary table to take home</strong></p>
+<table>
+<caption>Fill in from your rows</caption>
+<thead><tr><th>Change (others fixed)</th><th>R does…</th><th>I does… (V fixed)</th></tr></thead>
+<tbody>
+<tr><td>Double length L</td><td>__________</td><td>__________</td></tr>
+<tr><td>Double area A</td><td>__________</td><td>__________</td></tr>
+<tr><td>Double resistivity ρ</td><td>__________</td><td>__________</td></tr>
+<tr><td>Double voltage V</td><td>__________</td><td>__________</td></tr>
+<tr><td>Reverse V (same |V|)</td><td>__________</td><td>__________</td></tr>
+<tr><td>V = 0</td><td>__________</td><td>__________</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="sources">18. Sources, license, and attribution</h2>
+<p>This lab, its two coordinated screens, and this guide are an <strong>original benchmark adaptation</strong>,
+not an official PhET product and not a copy of PhET source code or compiled simulation files. No PhET source code
+or compiled assets are included.</p>
+<ul>
+<li><strong>Physics content:</strong> the steady-DC single-loop analysis, Ohm’s-law relationships
+(<var>V = IR</var>, <var>I = V/R</var>), the red/black measurement convention, and the ideal-source/ideal-meter
+measurement methodology are grounded in the MIT OpenCourseWare 8.02 materials, specifically Chapter 7,
+“Direct-Current Circuits,” and Experiment 6, “Ohm’s Law, RC and RL Circuits” (8.02 Spring 2007 course page; the
+downloaded experiment PDF carries an internal “8.02 Spring 2006” header). MIT OCW materials are released under
+CC BY-NC-SA 4.0; canonical terms: <a href="https://ocw.mit.edu/pages/privacy-and-terms-of-use/">https://ocw.mit.edu/pages/privacy-and-terms-of-use/</a>.
+This adaptation does not imply MIT endorsement.</li>
+<li><strong>Learning-design framing:</strong> inquiry-with-prediction, open exploration, activity-sheet structure,
+and evidence-engagement goals adapt public teaching documents by PhET Interactive Simulations, University of
+Colorado Boulder — <em>Writing Learning Goals</em>, <em>Activity Sheet Design</em>, and <em>PhET’s Goals for
+Students and Teachers</em> (CC-BY). Attribution for adapted guidance: “Adapted from PhET Interactive Simulations,
+University of Colorado Boulder, <a href="https://phet.colorado.edu">https://phet.colorado.edu</a>.”</li>
+<li><strong>Wire-geometry model</strong> (<var>R = ρL/A</var>) and the two-screen product are newly scoped for this
+benchmark and follow the team’s coordinated physics specification (release date 2026-09-09).</li>
+<li><strong>Non-commercial evaluation context:</strong> this material is provided for non-commercial evaluation;
+commercial redistribution requires checking the individual licenses above.</li>
+</ul>
+
+<p class="small" style="margin-top:2.5rem">End of teacher guide. Companion files in the same folder:
+<code>simulation.html</code> (the lab) and <code>validation_report.html</code> (independent test evidence).</p>
+
+</main>
+</body>
+</html>

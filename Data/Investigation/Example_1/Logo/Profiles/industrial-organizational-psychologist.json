@@ -1,0 +1,33 @@
+{
+  "role": "Industrial-Organizational Psychologists",
+  "display_name": "工业与组织心理学家",
+  "onet_code": "19-3032.00",
+  "onet_title": "Industrial-Organizational Psychologists",
+  "summary": "运用心理学原理研究工作场所中的人员、组织和流程问题，以改进绩效、培训和组织运行。",
+  "tasks": [
+    "分析工作流程与组织行为",
+    "评估培训、能力和绩效记录",
+    "设计或审查组织控制措施",
+    "解释工作条件对人员行为的影响"
+  ],
+  "work_activities": [
+    "人因与组织数据分析",
+    "培训和控制措施评估",
+    "研究结论沟通"
+  ],
+  "knowledge": [
+    "心理学",
+    "教育与培训",
+    "行政与管理",
+    "客户与个人服务"
+  ],
+  "avatar": "industrial-organizational-psychologist.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/19-3032.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务分析访谈、在岗培训记录、审计通信和维修重建，区分已记录的组织条件与推测，并评估其对错误产生、持续或发现的影响。"
+  }
+}

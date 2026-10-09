@@ -1,0 +1,33 @@
+{
+  "role": "Statisticians",
+  "display_name": "统计学家",
+  "onet_code": "15-2041.00",
+  "onet_title": "Statisticians",
+  "summary": "运用统计理论和方法收集、分析及解释数据，为研究、评估和决策提供量化证据。",
+  "tasks": [
+    "设计数据收集和分析方法",
+    "计算和解释统计指标",
+    "识别数据缺失、偏差和不确定性",
+    "编制统计分析和结果说明"
+  ],
+  "work_activities": [
+    "数据分析与建模",
+    "统计质量控制",
+    "结果解释与报告"
+  ],
+  "knowledge": [
+    "数学",
+    "计算机与电子",
+    "教育与培训",
+    "英语"
+  ],
+  "avatar": "statistician.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/15-2041.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务审核候选方案的人口和绩效指标、分母、数据抑制规则及缺失情况。"
+  }
+}

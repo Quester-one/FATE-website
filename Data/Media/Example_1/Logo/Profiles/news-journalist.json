@@ -1,0 +1,33 @@
+{
+  "role": "News Analysts, Reporters, and Journalists",
+  "display_name": "新闻分析师、记者与新闻工作者",
+  "onet_code": "27-3023.00",
+  "onet_title": "News Analysts, Reporters, and Journalists",
+  "summary": "调查和报道新闻事件，核实信息来源，并通过文字、音频、视频或数字媒体向公众清晰传达事实。",
+  "tasks": [
+    "调查和核实新闻线索",
+    "采访并整理来源材料",
+    "撰写和编辑新闻报道",
+    "核对事实、引述和发布时间信息"
+  ],
+  "work_activities": [
+    "新闻研究与事实核验",
+    "信息收集和采访",
+    "新闻写作与编辑"
+  ],
+  "knowledge": [
+    "通信与媒体",
+    "英语",
+    "客户与个人服务",
+    "计算机与电子"
+  ],
+  "avatar": "news-journalist.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/27-3023.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务根据提供证据建立符合发布日期要求的事实记录。"
+  }
+}

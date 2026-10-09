@@ -85,7 +85,7 @@ async function start() {
   $('status').textContent = '正在读取评测结果…';
   $('function-status').hidden = true;
   try {
-    const { task, dataURL, occupations, logoURL, createAvatar, tokenize } = await import('./shared.mjs?v=taskview-4');
+    const { task, dataURL, occupations, logoURL, createAvatar, tokenize } = await import('./shared.mjs?v=taskview-5');
     $('example').textContent = task.label;
     document.title = task.label + ' · 评测结果 | FATE';
     if (!task.evaluationPath) {

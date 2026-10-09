@@ -1,0 +1,12 @@
+{
+  "role": "Technical Writers",
+  "display_name": "技术写作者",
+  "onet_code": "27-3042.00",
+  "onet_title": "Technical Writers",
+  "summary": "将经过统计和医学审查的结果转化为清晰、可引用且符合发布规范的公共健康文本。",
+  "tasks": ["组织发布文案", "准确转述统计结果", "维护来源与限制说明", "根据先例统一表达"],
+  "work_activities": ["技术写作", "编辑校对", "信息组织"],
+  "knowledge": ["英语", "传播与媒体", "行政与管理", "社会学与人类学"],
+  "avatar": "technical-writer.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/27-3042.00", "accessed": "2026-10-09", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名和头像是项目字段。", "mapping_note": "职业名称直接对应 O*NET。"}
+}

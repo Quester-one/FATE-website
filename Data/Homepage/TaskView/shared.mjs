@@ -14,7 +14,10 @@ export const dataURL = path => new URL(path, new URL('../../', import.meta.url))
 export const occupations = task.occupations || domain.occupations;
 export function logoURL(file) {
   // Some example profiles store just the avatar filename, others include Avatars/.
-  const asset = /^[^/]+\.(?:png|webp|jpe?g|svg)$/i.test(file) ? 'Avatars/' + file : file;
+  // A missing avatar intentionally resolves to a missing resource so the browser
+  // renders its native broken-image state instead of substituting another avatar.
+  const requested = typeof file === 'string' && file.trim() ? file : 'Avatars/__missing-avatar__.png';
+  const asset = /^[^/]+\.(?:png|webp|jpe?g|svg)$/i.test(requested) ? 'Avatars/' + requested : requested;
   return new URL(asset, dataURL(task.logoPath || domain.logoPath)).href;
 }
 export function viewerURL(domainId, taskId) {
@@ -33,11 +36,11 @@ export function createAvatar(role) {
   node.textContent = isUser ? '我' : role.split(/\s+/).filter(word => !['and', '&'].includes(word)).slice(0, 2).map(word => word[0]).join('').toUpperCase();
   if (profile || isUser) {
     node.style.background = profile?.color || '#e4f0ff';
+    node.textContent = '';
     const image = document.createElement('img');
-    image.src = logoURL(isUser ? 'Avatars/user.png' : profile.avatar);
+    image.src = logoURL(isUser ? 'Avatars/user.png' : profile?.avatar);
     image.alt = '';
     image.addEventListener('load', () => node.classList.add('avatar-loaded'));
-    image.addEventListener('error', () => image.remove());
     node.append(image);
   }
   return node;

@@ -1,0 +1,36 @@
+{
+  "source": "claude-opus-5_claude/results_2026-09-12_21-45-14_226260.json",
+  "member": {
+    "label": "中间评估",
+    "average": 0.75,
+    "items": [
+      {"name": "News Analysts, Reporters, and Journalists 1", "score": 1},
+      {"name": "News Analysts, Reporters, and Journalists 2", "score": 1},
+      {"name": "News Analysts, Reporters, and Journalists 3", "score": 1},
+      {"name": "News Analysts, Reporters, and Journalists 4", "score": 1},
+      {"name": "Film and Video Editors 1", "score": 0},
+      {"name": "Film and Video Editors 2", "score": 1},
+      {"name": "Film and Video Editors 3", "score": 1},
+      {"name": "Graphic Designers 1", "score": 1},
+      {"name": "Graphic Designers 2", "score": 1},
+      {"name": "Court Reporters and Simultaneous Captioners 1", "score": 0},
+      {"name": "Court Reporters and Simultaneous Captioners 2", "score": 1},
+      {"name": "Producers and Directors", "score": 0}
+    ]
+  },
+  "final": {
+    "label": "最终评估",
+    "average": 0.2222222222222222,
+    "items": [
+      {"name": "Final evaluator 1", "score": 0},
+      {"name": "Final evaluator 2", "score": 1},
+      {"name": "Final evaluator 3", "score": 1},
+      {"name": "Final evaluator 4", "score": 0},
+      {"name": "Final evaluator 5", "score": 0},
+      {"name": "Final evaluator 6", "score": 0},
+      {"name": "Final evaluator 7", "score": 0},
+      {"name": "Final evaluator 8", "score": 0},
+      {"name": "Final evaluator 9", "score": 0}
+    ]
+  }
+}

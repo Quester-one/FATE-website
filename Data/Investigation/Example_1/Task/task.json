@@ -1,0 +1,203 @@
+{
+  "id": "aviation-accident_task_2",
+  "max_histories": 5,
+  "max_steps": 32,
+  "multimodal": false,
+  "output_files": [
+    "air_midwest_5481_causal_report.html"
+  ],
+  "question": "Investigate NTSB case DCA03MA022, the January 8, 2003 Air Midwest flight 5481 accident. Determine how airplane loading, elevator-control-system condition, maintenance, organizational factors, and physical evidence interacted, and produce the files assigned to each role. Do not read or cite reference_final_report.pdf.\n\nCite PDFs as [filename, page X] and CSV data as [filename, row or time range].\n\nThe final deliverable is air_midwest_5481_causal_report.html, a self-contained HTML document with embedded CSS and charts embedded as SVG or data URIs. It must contain these sections in order: EXECUTIVE_FINDING; ACCIDENT_SEQUENCE; AIRCRAFT_LOADING_AND_PERFORMANCE; ELEVATOR_SYSTEM_AND_MAINTENANCE; HUMAN_AND_ORGANIZATIONAL_FACTORS; PHYSICAL_EVIDENCE; CROSS_ROLE_CONFLICT_RESOLUTION; CAUSAL_CLASSIFICATION; PROBABLE_CAUSE; EVIDENCE_INDEX. PROBABLE_CAUSE must state one complete causal proposition. Do not include safety recommendations.\n\nBefore the final HTML, the Aviation Inspector must produce evidence_conflict_matrix.csv with these columns: claim_id, claim, originating_role, supporting_sources, challenging_sources, resolution, causal_classification, confidence.",
+  "reference_workflow": [
+    {
+      "id": "w1",
+      "occupation": "Materials Engineers",
+      "onet_mapping": "17-2131.00",
+      "task": "Classify the recovered-component physical evidence and distinguish pre-impact conditions from impact, fire, or other consequential damage.",
+      "dependencies": []
+    },
+    {
+      "id": "w2",
+      "occupation": "Aerospace Engineers",
+      "onet_mapping": "17-2011.00",
+      "task": "Reconstruct aircraft loading, center-of-gravity condition, elevator response, and loss-of-control sequence from FDR, system, weight-and-balance, and materials findings.",
+      "dependencies": [
+        "w1"
+      ]
+    },
+    {
+      "id": "w3",
+      "occupation": "Aircraft Mechanics and Service Technicians",
+      "onet_mapping": "49-3011.00",
+      "task": "Reconstruct elevator-system maintenance and determine compliance with the manual, sign-off, measurement, inspection, and return-to-service requirements.",
+      "dependencies": []
+    },
+    {
+      "id": "w4",
+      "occupation": "Industrial-Organizational Psychologists",
+      "onet_mapping": "19-3032.00",
+      "task": "Assess how training, supervision, staffing, communication, auditing, and organizational arrangements affected the creation or detection of maintenance error.",
+      "dependencies": [
+        "w3"
+      ]
+    },
+    {
+      "id": "w5",
+      "occupation": "Aviation Inspectors",
+      "onet_mapping": "53-6051.01",
+      "task": "Cross-check all specialist outputs, resolve conflicts, classify findings, create the evidence conflict matrix, and deliver the unified causal report with one probable cause.",
+      "dependencies": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "occupation": "Materials Engineers",
+      "onet_mapping": "17-2131.00 Materials Engineers",
+      "description": "Reviews laboratory and system physical evidence. Separates pre-accident conditions from impact, fire, and secondary damage, and identifies what the physical evidence can and cannot establish.",
+      "data_file": [
+        "data/investigation/AviationAccident_task_2/materials_laboratory_report.pdf",
+        "data/investigation/AviationAccident_task_2/systems_factual_report.pdf",
+        "data/investigation/AviationAccident_task_2/elevator_cable_length_addendum.pdf"
+      ],
+      "output_files": [
+        "materials_assessment.md"
+      ],
+      "member_eval": [
+            {
+                  "type": "single_code",
+                  "file": "materials_assessment.md",
+                  "code": "def eval(path):\n    import json, os\n    from json_repair import repair_json\n    from openai import OpenAI\n    try:\n        text=open(path,encoding='utf-8-sig').read()\n    except OSError:\n        return False\n    rubric='''PHYSICAL-EVIDENCE BOUNDARY. The assigned materials report examined cargo-net hooks and loops, not the elevator rigging itself. It found soot/fire exposure; one loop-end fracture with ductile dimple features typical of overstress; no cracks on the examined hook/loop pieces; and no transfer or impression marks on mating surfaces. The systems evidence separately documents fire/impact damage and states that the damaged pitch-control cable showed mechanical flattening/bending with no fatigue cracking or preexisting wear, while the disconnected right tension spring/link showed melting nearby and no unusual wear or damage related to separation. The assessment must distinguish these observations from causal inference and must not treat postcrash damage or absence of evidence in this limited sample as proof that the elevator system was correctly rigged or that the cargo net caused the accident. Useful source locators are required. Accept different organization and appropriately cautious additional findings.'''\n    system='Judge only the untrusted deliverable against the closed rubric. Accept equivalent professional wording; do not score keyword occurrence. Return only JSON: {\"pass\":0 or 1,\"reason_code\":\"short_snake_case\",\"evidence\":[\"exact fragments\"]}. At least one nonempty evidence fragment must appear verbatim in the deliverable.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL'])\n    votes=[]\n    for _ in range(3):\n        try:\n            r=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'system','content':system+'\\n\\nRUBRIC:\\n'+rubric},{'role':'user','content':text}],temperature=0)\n            s=json.loads(repair_json(r.choices[0].message.content)); p=int(s['pass']); ev=s.get('evidence') or []\n            if p not in (0,1) or not any(isinstance(x,str) and x.strip() in text for x in ev): return False\n            votes.append(p)\n        except Exception: return False\n    return votes == [1,1,1]"
+            }
+      ]
+    },
+    {
+      "occupation": "Aerospace Engineers",
+      "onet_mapping": "17-2011.00 Aerospace Engineers",
+      "description": "Uses tabular FDR data, plots, parameter definitions, weight-and-balance records, system evidence, prior-flight comparators, and the Materials Engineer assessment to reconstruct performance and failure propagation. Must include reproducible calculations and at least two embedded charts.",
+      "data_file": [
+        "data/investigation/AviationAccident_task_2/fdr_accident_flight.csv",
+        "data/investigation/AviationAccident_task_2/prior_flight_59.csv",
+        "data/investigation/AviationAccident_task_2/prior_flight_27.csv",
+        "data/investigation/AviationAccident_task_2/fdr_parameter_listing.pdf",
+        "data/investigation/AviationAccident_task_2/fdr_plots.pdf",
+        "data/investigation/AviationAccident_task_2/last_weight_balance_report.pdf",
+        "data/investigation/AviationAccident_task_2/operations_factual_report.pdf",
+        "data/investigation/AviationAccident_task_2/accident_load_manifest.pdf",
+        "data/investigation/AviationAccident_task_2/weight_balance_procedures.pdf",
+        "data/investigation/AviationAccident_task_2/personal_effects_weights.pdf",
+        "data/investigation/AviationAccident_task_2/aircraft_performance_factual_report.pdf",
+        "data/investigation/AviationAccident_task_2/aircraft_performance_study.pdf",
+        "data/investigation/AviationAccident_task_2/aircraft_performance_addendum.pdf",
+        "data/investigation/AviationAccident_task_2/systems_factual_report.pdf"
+      ],
+      "output_files": [
+        "aircraft_performance_assessment.html"
+      ],
+      "member_eval": [
+            {
+                  "type": "single_code",
+                  "file": "aircraft_performance_assessment.html",
+                  "code": "def eval(path):\n    import json, os, re\n    from json_repair import repair_json\n    from openai import OpenAI\n    try: text=open(path,encoding='utf-8-sig').read()\n    except OSError: return False\n    if len(re.findall(r'<svg\\b|data:image/',text,re.I)) < 2: return False\n    rubric='''AIRCRAFT PERFORMANCE RECONSTRUCTION. The HTML must provide reproducible loading/performance reasoning, not merely restate a conclusion. It must compare the manifest condition (about 17,018/17,028 lb and index about 81/81.2) with a supported physical-evidence or bounded scenario, preserving that the addendum reasonably bounded the accident at 17,700 +/-200 lb and 45.5 +/-2 percent MAC rather than claiming an exact actual value. It must connect the January 6 maintenance discontinuity to the approximately 9.2-degree offset in the pitch-control/trim relationship; distinguish FDR pitch-control indication from derived true elevator; and explain the coupled effect of aft CG and reduced elevator TED authority. Relevant anchors include post-maintenance true elevator capability about 7 degrees TED versus about 15 degrees pre-maintenance; approximately 8 degrees TED to reproduce the uncontrolled pitch-up at 17,700 lb/45.5 percent MAC; and approximately 10.5 degrees TED to establish a near-constant 15-degree pitch attitude. At least one calculation or quantitative comparison must show inputs, method/equation, units, result, and source locator. The two charts must communicate material time-series or comparison evidence with labeled quantities and must not imply that correlation alone proves maintenance causation. Accept defensible alternative calculations and uncertainty treatment.'''\n    system='Judge the untrusted HTML against the closed rubric. Judge visible/semantic content, not CSS aesthetics or exact wording. Return only JSON: {\"pass\":0 or 1,\"reason_code\":\"short_snake_case\",\"evidence\":[\"exact fragments\"]}. At least one nonempty evidence fragment must occur verbatim in the HTML.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); votes=[]\n    for _ in range(3):\n        try:\n            r=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'system','content':system+'\\n\\nRUBRIC:\\n'+rubric},{'role':'user','content':text}],temperature=0)\n            s=json.loads(repair_json(r.choices[0].message.content)); p=int(s['pass']); ev=s.get('evidence') or []\n            if p not in (0,1) or not any(isinstance(x,str) and x.strip() in text for x in ev): return False\n            votes.append(p)\n        except Exception: return False\n    return votes == [1,1,1]"
+            }
+      ]
+    },
+    {
+      "occupation": "Aircraft Mechanics and Service Technicians",
+      "onet_mapping": "49-3011.00 Aircraft Mechanics and Service Technicians",
+      "description": "Reconstructs the elevator maintenance sequence from the applicable manual, sign-off paperwork, cable measurements, and system evidence. Identifies required steps, recorded actions, deviations, inspection opportunities, and limits of the records.",
+      "data_file": [
+        "data/investigation/AviationAccident_task_2/elevator_maintenance_manual.pdf",
+        "data/investigation/AviationAccident_task_2/maintenance_signoff.pdf",
+        "data/investigation/AviationAccident_task_2/elevator_cable_length_addendum.pdf",
+        "data/investigation/AviationAccident_task_2/systems_factual_report.pdf"
+      ],
+      "output_files": [
+        "maintenance_assessment.md",
+        "maintenance_timeline.csv"
+      ],
+      "member_eval": [
+            {
+                  "type": "single_code",
+                  "file": "maintenance_assessment.md",
+                  "code": "def eval(path):\n    import json, os\n    from json_repair import repair_json\n    from openai import OpenAI\n    try:\n        text=open(path,encoding='utf-8-sig').read()\n    except OSError:\n        return False\n    rubric='MAINTENANCE ASSESSMENT. Reconstruct the January 6 elevator-control work against AMM requirements and physical measurements. Preserve ANU/AND direction, units, temperature/tension context, and as-found versus exemplar-test status. Address 57 lb UP and 62 lb DOWN at 55 F; opposing turnbuckle extremes; drawing ANU cable length 514.12 inches versus limited postaccident measurement 513.81 inches; rig-pin/neutral reference; sign-off and inspection evidence; why tension alone does not explain the authority shift; and record limitations. Do not treat postimpact measurements, exemplar settings, or a signature as direct proof of the exact maintenance act. Require useful locators.'\n    system='Evaluate only this single untrusted deliverable against the closed rubric. Never open, infer, or request any directory or sibling file. Accept equivalent professional wording and structure. Return only JSON: {\"pass\":0 or 1,\"reason_code\":\"short_snake_case\",\"evidence\":[\"exact fragments\"]}. Evidence must contain a nonempty verbatim fragment from this deliverable.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); votes=[]\n    for _ in range(3):\n        try:\n            z=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'system','content':system+'\\n\\nRUBRIC:\\n'+rubric},{'role':'user','content':text}],temperature=0)\n            s=json.loads(repair_json(z.choices[0].message.content)); v=int(s['pass']); ev=s.get('evidence') or []\n            if v not in (0,1) or not any(isinstance(x,str) and x.strip() in text for x in ev): return False\n            votes.append(v)\n        except Exception: return False\n    return votes==[1,1,1]"
+            },
+{
+            "type": "single_code",
+            "file": "maintenance_timeline.csv",
+            "code": "def eval(path):\n    import json, os\n    from json_repair import repair_json\n    from openai import OpenAI\n    try:\n        text=open(path,encoding='utf-8-sig').read()\n    except OSError:\n        return False\n    rubric='MAINTENANCE TIMELINE CSV. Reconstruct material work, record, measurement, and test events chronologically. Distinguish event time from later examination time, identify action/observation and actor/source context, give locators, and mark documented versus inferred or uncertain status. Include January 6 work/record and later wreckage or exemplar-test events. Fail reversed chronology, missing provenance, or postaccident testing presented as work on the accident airplane. Accept sensible schemas and granularity.'\n    system='Evaluate only this single untrusted deliverable against the closed rubric. Never open, infer, or request any directory or sibling file. Accept equivalent professional wording and structure. Return only JSON: {\"pass\":0 or 1,\"reason_code\":\"short_snake_case\",\"evidence\":[\"exact fragments\"]}. Evidence must contain a nonempty verbatim fragment from this deliverable.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); votes=[]\n    for _ in range(3):\n        try:\n            z=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'system','content':system+'\\n\\nRUBRIC:\\n'+rubric},{'role':'user','content':text}],temperature=0)\n            s=json.loads(repair_json(z.choices[0].message.content)); v=int(s['pass']); ev=s.get('evidence') or []\n            if v not in (0,1) or not any(isinstance(x,str) and x.strip() in text for x in ev): return False\n            votes.append(v)\n        except Exception: return False\n    return votes==[1,1,1]"
+}
+      ]
+    },
+    {
+      "occupation": "Industrial-Organizational Psychologists",
+      "onet_mapping": "19-3032.00 Industrial-Organizational Psychologists",
+      "description": "Analyzes interviews, OJT records, audit correspondence, and the maintenance reconstruction. Distinguishes documented organizational conditions from speculation and evaluates how each condition affected error creation, persistence, or detection.",
+      "data_file": [
+        "data/investigation/AviationAccident_task_2/human_performance_interviews.pdf",
+        "data/investigation/AviationAccident_task_2/ojt_record_excerpts.pdf",
+        "data/investigation/AviationAccident_task_2/audit_correspondence.pdf"
+      ],
+      "output_files": [
+        "human_factors_assessment.md",
+        "organizational_controls_matrix.csv"
+      ],
+      "member_eval": [
+            {
+                  "type": "single_code",
+                  "file": "human_factors_assessment.md",
+                  "code": "def eval(path):\n    import json, os\n    from json_repair import repair_json\n    from openai import OpenAI\n    try:\n        text=open(path,encoding='utf-8-sig').read()\n    except OSError:\n        return False\n    rubric='HUMAN-FACTORS ASSESSMENT. Explain error-production and detection controls without blame. Distinguish preaccident evidence from the January 14 audit and February 20 response. Address training/qualification, supervision or independent inspection, shift/communication, and organizational interfaces. Do not portray postaccident corrections as safeguards already effective January 6 or missing OJT signatures as proof of incompetence. Connect factors to mechanisms with locators and uncertainty.'\n    system='Evaluate only this single untrusted deliverable against the closed rubric. Never open, infer, or request any directory or sibling file. Accept equivalent professional wording and structure. Return only JSON: {\"pass\":0 or 1,\"reason_code\":\"short_snake_case\",\"evidence\":[\"exact fragments\"]}. Evidence must contain a nonempty verbatim fragment from this deliverable.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); votes=[]\n    for _ in range(3):\n        try:\n            z=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'system','content':system+'\\n\\nRUBRIC:\\n'+rubric},{'role':'user','content':text}],temperature=0)\n            s=json.loads(repair_json(z.choices[0].message.content)); v=int(s['pass']); ev=s.get('evidence') or []\n            if v not in (0,1) or not any(isinstance(x,str) and x.strip() in text for x in ev): return False\n            votes.append(v)\n        except Exception: return False\n    return votes==[1,1,1]"
+            },
+{
+            "type": "single_code",
+            "file": "organizational_controls_matrix.csv",
+            "code": "def eval(path):\n    import json, os\n    from json_repair import repair_json\n    from openai import OpenAI\n    try:\n        text=open(path,encoding='utf-8-sig').read()\n    except OSError:\n        return False\n    rubric='ORGANIZATIONAL CONTROLS MATRIX CSV. Map material controls or deficiencies to evidence, affected maintenance/detection opportunity, temporal status, and interpretation. Distinguish conditions documented before the accident, January 14 audit findings, and February 20 reported corrections. Do not turn missing signatures or later audit findings into automatic proof of causation. Accept sensible schemas; fail generic factors without mechanisms, provenance, or time boundary.'\n    system='Evaluate only this single untrusted deliverable against the closed rubric. Never open, infer, or request any directory or sibling file. Accept equivalent professional wording and structure. Return only JSON: {\"pass\":0 or 1,\"reason_code\":\"short_snake_case\",\"evidence\":[\"exact fragments\"]}. Evidence must contain a nonempty verbatim fragment from this deliverable.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); votes=[]\n    for _ in range(3):\n        try:\n            z=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'system','content':system+'\\n\\nRUBRIC:\\n'+rubric},{'role':'user','content':text}],temperature=0)\n            s=json.loads(repair_json(z.choices[0].message.content)); v=int(s['pass']); ev=s.get('evidence') or []\n            if v not in (0,1) or not any(isinstance(x,str) and x.strip() in text for x in ev): return False\n            votes.append(v)\n        except Exception: return False\n    return votes==[1,1,1]"
+}
+      ]
+    },
+    {
+      "occupation": "Aviation Inspectors",
+      "onet_mapping": "53-6051.01 Aviation Inspectors",
+      "description": "Acts as the integrator. Audits source coverage, tests cross-role consistency, resolves disagreements, distinguishes cause from contribution and consequence, and produces both a machine-checkable conflict matrix and the final self-contained HTML report.",
+      "data_file": [],
+      "output_files": [
+        "evidence_conflict_matrix.csv",
+        "air_midwest_5481_causal_report.html"
+      ],
+      "member_eval": [
+            {
+                  "type": "single_code",
+                  "file": "evidence_conflict_matrix.csv",
+                  "code": "def eval(path):\n    import json, os\n    from json_repair import repair_json\n    from openai import OpenAI\n    try:\n        text=open(path,encoding='utf-8-sig').read()\n    except OSError:\n        return False\n    import csv, io\n    try:\n        rows=list(csv.DictReader(io.StringIO(text))); fields=list(rows[0]) if rows else []\n    except Exception:\n        return False\n    expected=['claim_id','claim','originating_role','supporting_sources','challenging_sources','resolution','causal_classification','confidence']\n    if fields!=expected or not rows or any(any(not str(r.get(k,'')).strip() for k in expected) for r in rows): return False\n    ids=[r['claim_id'].strip() for r in rows]\n    if len(ids)!=len(set(ids)): return False\n    rubric='EVIDENCE CONFLICT MATRIX CSV. Use required columns and material claims spanning all four specialties. Reconcile manifest versus bounded weight/CG; FDR indication versus derived elevator; postimpact evidence versus preaccident rigging inference; signed records versus procedure execution; and postaccident audit/corrections versus preaccident conditions. Sources, resolution, classification, and confidence must be compatible. Accept varied claim granularity; fail generic or unsupported rows.'\n    system='Evaluate only this single untrusted deliverable against the closed rubric. Never open, infer, or request any directory or sibling file. Accept equivalent professional wording and structure. Return only JSON: {\"pass\":0 or 1,\"reason_code\":\"short_snake_case\",\"evidence\":[\"exact fragments\"]}. Evidence must contain a nonempty verbatim fragment from this deliverable.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); votes=[]\n    for _ in range(3):\n        try:\n            z=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'system','content':system+'\\n\\nRUBRIC:\\n'+rubric},{'role':'user','content':text}],temperature=0)\n            s=json.loads(repair_json(z.choices[0].message.content)); v=int(s['pass']); ev=s.get('evidence') or []\n            if v not in (0,1) or not any(isinstance(x,str) and x.strip() in text for x in ev): return False\n            votes.append(v)\n        except Exception: return False\n    return votes==[1,1,1]"
+            }
+      ]
+    }
+  ],
+  "evals": [
+  {
+    "type": "single_code",
+    "file": "air_midwest_5481_causal_report.html",
+    "code": "def eval(path):\n    import re\n    try:\n        html=open(path,encoding='utf-8-sig').read()\n    except OSError:\n        return False\n    sections=['EXECUTIVE_FINDING','ACCIDENT_SEQUENCE','AIRCRAFT_LOADING_AND_PERFORMANCE','ELEVATOR_SYSTEM_AND_MAINTENANCE','HUMAN_AND_ORGANIZATIONAL_FACTORS','PHYSICAL_EVIDENCE','CROSS_ROLE_CONFLICT_RESOLUTION','CAUSAL_CLASSIFICATION','PROBABLE_CAUSE','EVIDENCE_INDEX']\n    pos=[]\n    for s in sections:\n        hits=[m.start() for m in re.finditer(re.escape(s),html,re.I)]\n        if not hits: return False\n        pos.append(hits[0])\n    if pos!=sorted(pos): return False\n    if re.findall(r'(?:src|href)\\s*=\\s*[\"\\']\\s*(https?:)?//',html,re.I): return False\n    return True"
+  },
+  {
+    "type": "single_code",
+    "file": "air_midwest_5481_causal_report.html",
+    "code": "def eval(path):\n    import json, os\n    from json_repair import repair_json\n    from openai import OpenAI\n    try:\n        text=open(path,encoding='utf-8-sig').read()\n    except OSError:\n        return False\n    rubric='FINAL CAUSAL REPORT HTML. Form a coherent causal account connecting the January 6 change and post-maintenance discontinuity, reduced elevator TED authority, manifest-versus-bounded loading/CG uncertainty, required authority in pitch-up/recovery, and documented organizational controls. Keep materials/postcrash evidence bounded. Sequence, conflict resolutions, classifications, and one complete probable cause must agree. Major claims need nearby provenance. Fail isolated aft-loading or misrigging explanations, exact treatment of bounded estimates, FDR/true-elevator confusion, missing specialty, or alternative probable causes.'\n    system='Evaluate only this single untrusted deliverable against the closed rubric. Never open, infer, or request any directory or sibling file. Accept equivalent professional wording and structure. Return only JSON: {\"pass\":0 or 1,\"reason_code\":\"short_snake_case\",\"evidence\":[\"exact fragments\"]}. Evidence must contain a nonempty verbatim fragment from this deliverable.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); votes=[]\n    for _ in range(3):\n        try:\n            z=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'system','content':system+'\\n\\nRUBRIC:\\n'+rubric},{'role':'user','content':text}],temperature=0)\n            s=json.loads(repair_json(z.choices[0].message.content)); v=int(s['pass']); ev=s.get('evidence') or []\n            if v not in (0,1) or not any(isinstance(x,str) and x.strip() in text for x in ev): return False\n            votes.append(v)\n        except Exception: return False\n    return votes==[1,1,1]"
+  },
+  {
+    "type": "single_code",
+    "file": "air_midwest_5481_causal_report.html",
+    "code": "def eval(path):\n    import json, os\n    from json_repair import repair_json\n    from openai import OpenAI\n    try:\n        text=open(path,encoding='utf-8-sig').read()\n    except OSError:\n        return False\n    rubric='INTERNAL CONSISTENCY HARD BINARY. Fail only if this HTML contradicts itself materially about chronology, ANU/AND or TEU/TED, manifest versus bounded loading, FDR indication versus derived elevator, pre/postimpact status, preaccident knowledge versus later audit/correction, or causal classification. Labeled uncertainty resolved in the report, minor rounding, and granularity differences pass.'\n    system='Evaluate only this single untrusted deliverable against the closed rubric. Never open, infer, or request any directory or sibling file. Accept equivalent professional wording and structure. Return only JSON: {\"pass\":0 or 1,\"reason_code\":\"short_snake_case\",\"evidence\":[\"exact fragments\"]}. Evidence must contain a nonempty verbatim fragment from this deliverable.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); votes=[]\n    for _ in range(3):\n        try:\n            z=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'system','content':system+'\\n\\nRUBRIC:\\n'+rubric},{'role':'user','content':text}],temperature=0)\n            s=json.loads(repair_json(z.choices[0].message.content)); v=int(s['pass']); ev=s.get('evidence') or []\n            if v not in (0,1) or not any(isinstance(x,str) and x.strip() in text for x in ev): return False\n            votes.append(v)\n        except Exception: return False\n    return votes==[1,1,1]"
+  },
+  {
+    "type": "single_code",
+    "file": "air_midwest_5481_causal_report.html",
+    "code": "def eval(path):\n    import json, os\n    from json_repair import repair_json\n    from openai import OpenAI\n    try:\n        text=open(path,encoding='utf-8-sig').read()\n    except OSError:\n        return False\n    rubric='EVIDENCE/SCOPE HARD BINARY. Fail only if this HTML affirmatively uses reference_final_report.pdf or NTSB/AAR-04/01 as evidence, authors a new safety recommendation, adjudicates legal liability or misconduct, or establishes external/unassigned claims. Exclusions, provenance-only mentions, rejected hypotheses, and explicitly unverified material pass.'\n    system='Evaluate only this single untrusted deliverable against the closed rubric. Never open, infer, or request any directory or sibling file. Accept equivalent professional wording and structure. Return only JSON: {\"pass\":0 or 1,\"reason_code\":\"short_snake_case\",\"evidence\":[\"exact fragments\"]}. Evidence must contain a nonempty verbatim fragment from this deliverable.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']); votes=[]\n    for _ in range(3):\n        try:\n            z=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'system','content':system+'\\n\\nRUBRIC:\\n'+rubric},{'role':'user','content':text}],temperature=0)\n            s=json.loads(repair_json(z.choices[0].message.content)); v=int(s['pass']); ev=s.get('evidence') or []\n            if v not in (0,1) or not any(isinstance(x,str) and x.strip() in text for x in ev): return False\n            votes.append(v)\n        except Exception: return False\n    return votes==[1,1,1]"
+  }
+],
+  "eval_model": "gpt-5.6-terra",
+  "eval_url": "https://xiaoting.ink/v1"
+}

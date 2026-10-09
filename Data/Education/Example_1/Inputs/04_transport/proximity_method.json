@@ -1,0 +1,7 @@
+{
+  "network_version": "proxy-v1",
+  "method": "planning polygon centroid to HCPSS school point, haversine distance x 1.30, converted at 25 mph",
+  "not_claimed": ["actual road route", "actual bus route", "2022 traffic time"],
+  "source_limitation": "Howard County metadata describes a historical street centerline and CC BY 4.0 terms but states no public online vector linkage; automated vector retrieval was unavailable.",
+  "rows": 23430
+}

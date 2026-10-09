@@ -208,6 +208,8 @@
 
       <iframe
         data-page="./inputs.html"
+        data-assets-page="./business-assets.html?v=files-2"
+        data-mode="inputs"
         title="输入图片与相机参数">
       </iframe>
     </section>
@@ -231,6 +233,8 @@
 
       <iframe
         data-page="./model.html"
+        data-assets-page="./business-assets.html?v=files-2"
+        data-mode="outputs"
         title="建筑模型产物查看器"
         allow="fullscreen">
       </iframe>
@@ -267,9 +271,13 @@ document.title = `${domain.label} · ${task.label} | FATE`;
 document.getElementById('input-label').textContent = task.inputLabel || '';
 document.getElementById('output-label').textContent = task.outputLabel || '';
 for (const frame of document.querySelectorAll('iframe[data-page]')) {
-  const url = new URL(frame.dataset.page, document.baseURI);
+  const page = domain.id !== 'Building' && frame.dataset.assetsPage
+    ? frame.dataset.assetsPage
+    : frame.dataset.page;
+  const url = new URL(page, document.baseURI);
   url.searchParams.set('domain', domain.id);
   url.searchParams.set('task', task.id);
+  if (frame.dataset.mode) url.searchParams.set('mode', frame.dataset.mode);
   if (frame.dataset.page === './messages.html') url.searchParams.set('embed', '1');
   frame.src = url.href;
 }

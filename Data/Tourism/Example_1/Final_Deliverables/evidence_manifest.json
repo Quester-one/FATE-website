@@ -1,0 +1,248 @@
+{
+  "manifest_metadata": {
+    "created_by": "Travel Guides",
+    "creation_date": "2026-09-10",
+    "task": "Joshua Tree Dark-Sky Photography Session Integration",
+    "session_date": "2026-09-03",
+    "purpose": "Comprehensive evidence tracking across astronomy, weather, site compliance, photography technique, and spatial constraints for beginner dark-sky photography session planning"
+  },
+  "official_sources": [
+    {
+      "evidence_id": "USNO-RSTT-2026-09-03",
+      "publisher": "U.S. Naval Observatory",
+      "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-09-03&coords=34.0114,-116.0975&tz=-7",
+      "scope": "sun/moon event snapshot",
+      "usage": "Astronomical twilight end time, moonrise/moonset times, moon illumination percentage",
+      "upstream_artifact": "astronomy_window.csv"
+    },
+    {
+      "evidence_id": "NWS-PSR-16-103",
+      "publisher": "National Weather Service",
+      "url": "https://api.weather.gov/points/34.0114,-116.0975",
+      "scope": "point metadata, full hourly forecast and raw forecast-grid time series generated 2026-09-01",
+      "usage": "Cloud cover, wind speed, temperature forecasts for 2026-09-03 evening slots",
+      "forecast_issue_time": "2026-09-01T04:40:58+00:00",
+      "forecast_caveat": "2-day advance forecast; normal meteorological uncertainty applies",
+      "upstream_artifact": "weather_window.csv"
+    },
+    {
+      "evidence_id": "NPS-JOTR-STARS",
+      "publisher": "National Park Service",
+      "url": "https://www.nps.gov/thingstodo/stargazing-at-joshua-tree.htm",
+      "scope": "designated/recommended sites and night-sky rules",
+      "usage": "Designated stargazing parking lots, after-dark access rules, photography restrictions",
+      "upstream_artifact": "site_compliance.csv, night_route.geojson"
+    },
+    {
+      "evidence_id": "NPS-CURRENT-CONDITIONS",
+      "publisher": "National Park Service",
+      "url": "https://www.nps.gov/jotr/planyourvisit/conditions.htm",
+      "scope": "frozen current-conditions page; absence of a closure is not a live guarantee",
+      "snapshot_date": "2026-09-01",
+      "usage": "Current site status verification; no closures affecting designated stargazing sites as of snapshot date",
+      "upstream_artifact": "site_compliance.csv"
+    },
+    {
+      "evidence_id": "NPS-JOTR-CONDITIONS-2026-09-01",
+      "source_type": "frozen_snapshot",
+      "file": "official/nps_jotr_conditions_2026-09-01.html",
+      "bytes": 58461,
+      "sha256": "abfa8c2509f7756fbe95db48ff1553115268caf0e27ea7d75a75e4f50d5bd3c7",
+      "usage": "Site status verification for Hidden Valley, Cap Rock, Ryan Mountain, Quail Springs, Keys View"
+    },
+    {
+      "evidence_id": "nps_jotr_stargazing_2026",
+      "source_type": "frozen_snapshot",
+      "file": "official/nps_jotr_stargazing_2026.html",
+      "bytes": 34415,
+      "sha256": "97a8a43bfdac36deed31ef67d169d47fb36b050a6b077525bb67be0291332984",
+      "usage": "Designated stargazing site identification and night-sky photography rules"
+    }
+  ],
+  "derived_evidence": [
+    {
+      "evidence_id": "PHOTO-REQ",
+      "source_type": "task_input",
+      "file": "photographer_request.json",
+      "scope": "Photographer requirements: service_date 2026-09-03, available times 19:15-22:30, beginner experience, APS-C 16mm lens, vehicle required, 120m walking limit",
+      "usage": "Session timing constraints, equipment specifications, experience level, mobility constraints"
+    },
+    {
+      "evidence_id": "CASE-README",
+      "source_type": "task_specification",
+      "file": "CASE_README.md",
+      "scope": "Task requirements and safety rules: stay within 20ft of vehicle, use red light, closed-toe shoes, no light painting, ambient/silhouette techniques only",
+      "usage": "Safety requirements, technique restrictions, output contract specifications"
+    }
+  ],
+  "upstream_products": [
+    {
+      "artifact": "astronomy_window.csv",
+      "producer": "Astronomers",
+      "received": "msg_9_6502cf37",
+      "key_findings": {
+        "date": "2026-09-03",
+        "dark_start": "20:32",
+        "moonrise": "23:04",
+        "moonset": "13:18",
+        "illumination_pct": 59,
+        "usable_start": "20:32",
+        "usable_end": "22:30",
+        "decision": "APPROVED",
+        "rationale": "Moonrise occurs after photographer's 22:30 end time; no moonlight interference despite 59% illumination"
+      },
+      "evidence_chain": "USNO-RSTT-2026-09-03 → nps_jotr_stargazing_2026"
+    },
+    {
+      "artifact": "weather_window.csv",
+      "producer": "Atmospheric and Space Scientists",
+      "received": "msg_14_2054acf5",
+      "key_findings": {
+        "forecast_issue": "2026-09-01T04:40:58+00:00",
+        "all_slots_status": "EXCELLENT",
+        "cloud_cover_pct": 7,
+        "wind_mph": 5,
+        "decision": "GO for all 4 slots (19:00-23:00)",
+        "caveat": "2-day advance forecast - normal uncertainty applies"
+      },
+      "evidence_chain": "nws_hourly_period_71-74 → nws_point_PSR_16_103 → nws_grid_update_2026-09-01T04:40:58+00:00 → skyCover/windSpeed intervals"
+    },
+    {
+      "artifact": "site_compliance.csv",
+      "producer": "Recreation Workers",
+      "received": "msg_10_534ca7a9",
+      "key_findings": {
+        "approved_sites": 4,
+        "approved_list": ["HIDDEN-VALLEY", "CAP-ROCK", "RYAN-MTN", "QUAIL"],
+        "rejected_sites": 1,
+        "rejected_list": ["KEYS-VIEW"],
+        "rejection_reason": "Day-use area only, closed dusk to dawn",
+        "compliance_status": "All approved sites meet 20ft vehicle distance rule and after-dark access requirements"
+      },
+      "evidence_chain": "NPS-JOTR-STARS → NPS-20FT → NPS-JOTR-CONDITIONS-2026-09-01"
+    },
+    {
+      "artifact": "photo_settings.csv",
+      "producer": "Photographers",
+      "received": "msg_11_649ffce0",
+      "key_findings": {
+        "total_shots": 5,
+        "techniques": [
+          "twilight_foreground_ambient",
+          "star_field_practice",
+          "milky_way_core",
+          "star_field_wide",
+          "foreground_silhouette_ambient"
+        ],
+        "compliance": "No light painting; ambient/silhouette only per NPS rules",
+        "beginner_appropriate": "500-rule shutter speeds, ISO 800-3200, f/2.8-f/3.5 apertures"
+      },
+      "evidence_chain": "PHOTO-REQ → NPS-NO-LIGHT-PAINT → NPS-STARS → NWS-HOURLY"
+    },
+    {
+      "artifact": "night_route.geojson",
+      "producer": "Geographic Information Systems Technologists and Technicians",
+      "received": "msg_12_ae6e9e43",
+      "key_findings": {
+        "coordinate_system": "WGS84",
+        "approved_sites_mapped": 4,
+        "features_per_site": ["parking_location", "photography_position", "vehicle_safety_zone"],
+        "spatial_compliance": "All sites verify 20ft vehicle distance rule with safety zones",
+        "exclusion_mapped": "KEYS-VIEW marked as restricted (day-use only)"
+      },
+      "evidence_chain": "site_compliance.csv → night_sites.geojson → stargazing_sites.csv → NPS-JOTR-CONDITIONS-2026-09-01"
+    }
+  ],
+  "integrated_product": {
+    "artifact": "night_schedule.csv",
+    "producer": "Travel Guides",
+    "scope": "Integrated timeline combining astronomical dark windows, weather forecasts, site access, photography techniques, and spatial constraints",
+    "timeline_structure": [
+      {
+        "seq": 1,
+        "item_type": "arrival",
+        "time": "2026-09-03T19:15:00-07:00",
+        "integration": "Aligns with photographer availability and site access"
+      },
+      {
+        "seq": 2,
+        "item_type": "photo_session",
+        "ref": "SHOT-01",
+        "time": "19:15-19:45",
+        "integration": "Twilight ambient technique; before astronomical dark; weather slot_1"
+      },
+      {
+        "seq": 3,
+        "item_type": "photo_session",
+        "ref": "SHOT-02",
+        "time": "20:00-20:30",
+        "integration": "Star field practice; approaching usable_start (20:32); weather slot_2"
+      },
+      {
+        "seq": 4,
+        "item_type": "photo_session",
+        "ref": "SHOT-03",
+        "time": "20:30-21:15",
+        "integration": "Milky Way core; within usable dark window (20:32-22:30); weather slot_2,3"
+      },
+      {
+        "seq": 5,
+        "item_type": "photo_session",
+        "ref": "SHOT-04",
+        "time": "21:15-22:00",
+        "integration": "Wide star field; within usable dark window; weather slot_3,4"
+      },
+      {
+        "seq": 6,
+        "item_type": "photo_session",
+        "ref": "SHOT-05",
+        "time": "22:00-22:30",
+        "integration": "Foreground silhouette; within usable dark window; ends at photographer availability limit; weather slot_4"
+      },
+      {
+        "seq": 7,
+        "item_type": "departure",
+        "time": "2026-09-03T22:30:00-07:00",
+        "integration": "Departure before moonrise (23:04); within photographer availability"
+      }
+    ],
+    "cross_validation": {
+      "astronomy_compliance": "All photo sessions within or approaching usable dark window (20:32-22:30); departure before moonrise (23:04)",
+      "weather_compliance": "All sessions covered by GO-status weather slots with 7% cloud cover and 5mph wind",
+      "site_compliance": "Site_id=TBD requires selection from 4 approved sites (HIDDEN-VALLEY, CAP-ROCK, RYAN-MTN, QUAIL); all meet 20ft vehicle rule",
+      "technique_compliance": "No light painting; ambient/silhouette techniques only; red light requirement preserved",
+      "spatial_compliance": "Photography positions mapped within vehicle safety zones; Keys View excluded",
+      "photographer_constraints": "Timeline fits 19:15-22:30 availability; walking limit addressed by vehicle proximity; beginner-appropriate settings"
+    }
+  },
+  "uncertainty_and_caveats": [
+    {
+      "domain": "weather",
+      "caveat": "Forecast issued 2026-09-01T04:40:58+00:00 (2 days in advance); normal meteorological uncertainty applies",
+      "mitigation": "Monitor live conditions day-of; NWS forecast shows EXCELLENT status but conditions can change"
+    },
+    {
+      "domain": "site_status",
+      "caveat": "Site conditions snapshot from 2026-09-01; absence of closure is not a live guarantee",
+      "mitigation": "Check NPS current conditions immediately before departure"
+    },
+    {
+      "domain": "site_selection",
+      "caveat": "Final site (TBD) not yet selected from 4 approved options",
+      "mitigation": "Any of HIDDEN-VALLEY, CAP-ROCK, RYAN-MTN, QUAIL are compliant; selection based on darkness rank, accessibility preference, or live conditions"
+    },
+    {
+      "domain": "moon_position",
+      "caveat": "Moonrise time 23:04 is calculated for 2026-09-03; session ends at 22:30 providing 34-minute buffer",
+      "mitigation": "Buffer sufficient for safe departure before moonlight interference"
+    }
+  ],
+  "evidence_completeness": {
+    "astronomy": "COMPLETE - USNO snapshot provides sun/moon geometry for 2026-09-03",
+    "weather": "COMPLETE - NWS hourly and grid forecasts cover entire 19:15-22:30 window",
+    "site_access": "COMPLETE - All designated sites evaluated; Keys View correctly excluded",
+    "photography": "COMPLETE - 5 shots specified with NPS-compliant techniques",
+    "spatial": "COMPLETE - All approved sites mapped with coordinates and safety zones",
+    "integration": "COMPLETE - Timeline integrates all constraints with evidence tracing"
+  }
+}

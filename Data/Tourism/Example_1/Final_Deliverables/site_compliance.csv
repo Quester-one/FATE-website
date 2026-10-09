@@ -1,0 +1,6 @@
+site_id,designated,status,after_dark_allowed,decision,reason,evidence_ids
+HIDDEN-VALLEY,YES,OPEN,YES,APPROVED,"Designated stargazing parking lot, open after dark, vehicle distance 10m complies with 20ft rule","NPS-JOTR-STARS,NPS-20FT,NPS-JOTR-CONDITIONS-2026-09-01"
+CAP-ROCK,YES,OPEN,YES,APPROVED,"Designated stargazing parking lot, open after dark, vehicle distance 10m complies with 20ft rule","NPS-JOTR-STARS,NPS-20FT,NPS-JOTR-CONDITIONS-2026-09-01"
+RYAN-MTN,YES,OPEN,YES,APPROVED,"Designated stargazing parking lot, open after dark, vehicle distance 15m complies with 20ft rule","NPS-JOTR-STARS,NPS-20FT,NPS-JOTR-CONDITIONS-2026-09-01"
+QUAIL,YES,OPEN,YES,APPROVED,"Designated stargazing parking lot, open after dark, vehicle distance 12m complies with 20ft rule","NPS-JOTR-STARS,NPS-20FT,NPS-JOTR-CONDITIONS-2026-09-01"
+KEYS-VIEW,NO,OPEN_DAY,NO,REJECTED,"Day-use area only, closed dusk to dawn per NPS day-use restriction","NPS-DAY-USE,NPS-JOTR-CONDITIONS-2026-09-01,CASE-README"

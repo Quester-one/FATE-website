@@ -1,0 +1,33 @@
+{
+  "role": "Geographers",
+  "display_name": "地理学家",
+  "onet_code": "19-3092.00",
+  "onet_title": "Geographers",
+  "summary": "研究地球表面及其空间关系，分析地理数据，并将研究结果转化为地图、报告或其他地理空间信息产品。",
+  "tasks": [
+    "收集和分析地理空间数据",
+    "解释地点、边界和空间关系",
+    "编制地图、图表及技术说明",
+    "识别空间数据的限制与表达风险"
+  ],
+  "work_activities": [
+    "地理空间分析",
+    "地图和信息产品编制",
+    "研究结果沟通"
+  ],
+  "knowledge": [
+    "地理",
+    "数学",
+    "计算机与电子",
+    "英语"
+  ],
+  "avatar": "geographer.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/19-3092.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务建立源文件导出的边界几何规范，并单独说明图示风险、未决限制和质量控制。"
+  }
+}

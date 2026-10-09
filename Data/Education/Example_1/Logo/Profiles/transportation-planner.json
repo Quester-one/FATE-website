@@ -1,0 +1,33 @@
+{
+  "role": "Transportation Planners",
+  "display_name": "交通规划师",
+  "onet_code": "19-3099.01",
+  "onet_title": "Transportation Planners",
+  "summary": "研究人员和货物出行需求，评估交通系统、基础设施和政策方案，并提出长期交通规划建议。",
+  "tasks": [
+    "分析出行模式与交通需求",
+    "评估交通设施和规划方案",
+    "解释交通数据和预测结果",
+    "编制交通政策及项目建议"
+  ],
+  "work_activities": [
+    "交通数据分析",
+    "出行影响评估",
+    "规划方案沟通"
+  ],
+  "knowledge": [
+    "地理",
+    "数学",
+    "工程技术",
+    "设计"
+  ],
+  "avatar": "transportation-planner.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/19-3099.01",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务比较候选方案的出行代理效应，并明确建模的邻近性证据所不能证明的内容。"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "source": "grok-4.6_opencode/results_2026-09-13_11-23-42_846588.json",
+  "member": {
+    "label": "中间评估",
+    "average": 0.5,
+    "items": [
+      {"name": "Health and Safety Engineers", "score": 0},
+      {"name": "Inspectors, Testers, Sorters, Samplers, and Weighers", "score": 0},
+      {"name": "Compliance Managers", "score": 0},
+      {"name": "Logisticians", "score": 1},
+      {"name": "Technical Writers", "score": 1},
+      {"name": "General and Operations Managers", "score": 1}
+    ]
+  },
+  "final": {
+    "label": "最终评估",
+    "average": 0.9333333333333333,
+    "items": [
+      {"name": "Final evaluator 1", "score": 1},
+      {"name": "Final evaluator 2", "score": 1},
+      {"name": "Final evaluator 3", "score": 1},
+      {"name": "Final evaluator 4", "score": 1},
+      {"name": "Final evaluator 5", "score": 1},
+      {"name": "Final evaluator 6", "score": 1},
+      {"name": "Final evaluator 7", "score": 0},
+      {"name": "Final evaluator 8", "score": 1},
+      {"name": "Final evaluator 9", "score": 1},
+      {"name": "Final evaluator 10", "score": 1},
+      {"name": "Final evaluator 11", "score": 1},
+      {"name": "Final evaluator 12", "score": 1},
+      {"name": "Final evaluator 13", "score": 1},
+      {"name": "Final evaluator 14", "score": 1},
+      {"name": "Final evaluator 15", "score": 1}
+    ]
+  }
+}

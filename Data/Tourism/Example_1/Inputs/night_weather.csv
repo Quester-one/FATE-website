@@ -1,0 +1,4 @@
+slot_id,start_time,end_time,cloud_pct,wind_mph,status,decision,evidence_ids
+NWS-1900,19:00,20:00,7,5,GOOD,USE,NWS-PSR-16-103
+NWS-2000,20:00,21:00,7,5,GOOD,USE,NWS-PSR-16-103
+NWS-2100,21:00,22:30,7,5,GOOD,USE,NWS-PSR-16-103

@@ -1,0 +1,12 @@
+{
+  "role": "Biostatisticians",
+  "display_name": "生物统计师",
+  "onet_code": "15-2041.01",
+  "onet_title": "Biostatisticians",
+  "summary": "设计并执行健康调查统计分析，生成患病率、知晓、治疗和控制等可复现结果。",
+  "tasks": ["计算调查估计量", "完成性别与年龄分层", "比较不同时期结果", "执行不确定性和质量控制"],
+  "work_activities": ["统计建模", "数据分析", "结果验证"],
+  "knowledge": ["数学", "统计学", "计算机与电子", "医学与牙科"],
+  "avatar": "biostatistician.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/15-2041.01", "accessed": "2026-10-09", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名和头像是项目字段。", "mapping_note": "职业名称直接对应 O*NET。"}
+}

@@ -1,0 +1,322 @@
+{
+  "id": "education-hcpss-hs13-candidate-selection-refinement-2022-v1",
+  "max_histories": 10,
+  "max_steps": 55,
+  "sub_max_steps": 9,
+  "max_call_depth": 2,
+  "output_files": [
+    "decision.json",
+    "recommended_boundaries.geojson",
+    "boundary_recommendation.html"
+  ],
+  "evaluator_data_files": [
+    "data/education/hcpss_hs13_candidate_selection_refinement_2022/evaluator_only/scope_rules.json",
+    "data/education/hcpss_hs13_candidate_selection_refinement_2022/evaluator_only/evaluator_helpers.py",
+    "data/education/hcpss_hs13_candidate_selection_refinement_2022/evaluator_only/reference_decision.json",
+    "data/education/hcpss_hs13_candidate_selection_refinement_2022/evaluator_only/reference_metrics.json",
+    "data/education/hcpss_hs13_candidate_selection_refinement_2022/evaluator_only/reference_assignments.geojson",
+    "data/education/hcpss_hs13_candidate_selection_refinement_2022/evaluator_only/reference_rationale.json"
+  ],
+  "custom_functions": [],
+  "question": "Recommend and, if the evidence supports it, refine one of the four frozen HCPSS HS13 attendance-area candidates. Apply the local policy and source calculation methods, distinguish measured evidence from proxies or unavailable data, and justify the professional trade-offs of the selected base and any edits. Deliver a mutually consistent decision.json, recommended_boundaries.geojson, and offline boundary_recommendation.html.",
+  "runtime_note": "Offline only. Standard-library JSON/CSV is sufficient. The public plan_metrics.py provides reproducible calculations. No GPKG, XLSX, PPTX, external web resources, or network access is required.",
+  "reference_workflow": [
+    {
+      "id": "w1",
+      "occupation": "Geographic Information Systems Technologists and Technicians",
+      "onet_mapping": "15-1299.02",
+      "task": "Audit all four candidate maps and any proposed edit for geometric validity, continuity, and polygon coverage; return gis_review.json.",
+      "dependences": [],
+      "dependencies": []
+    },
+    {
+      "id": "w2",
+      "occupation": "Urban and Regional Planners",
+      "onet_mapping": "19-3051.00",
+      "task": "Compare facility capacity, utilization, feeder/community stability, and policy trade-offs for all candidates; return planning_review.json.",
+      "dependences": [],
+      "dependencies": []
+    },
+    {
+      "id": "w3",
+      "occupation": "Transportation Planners",
+      "onet_mapping": "19-3099.01",
+      "task": "Compare the frozen travel proxy across candidates and document limitations; return transportation_review.json.",
+      "dependences": [],
+      "dependencies": []
+    },
+    {
+      "id": "w4",
+      "occupation": "Statisticians",
+      "onet_mapping": "15-2041.00",
+      "task": "Audit candidate demographic/performance calculations, suppression, missingness, and denominators; return statistics_review.json.",
+      "dependences": [],
+      "dependencies": []
+    },
+    {
+      "id": "w5",
+      "occupation": "Education Administrators, Kindergarten through Secondary",
+      "onet_mapping": "11-9032.00",
+      "task": "Reconcile all reviews, choose a base candidate, justify only measurable local edits, and write decision.json with assignments, evidence, reservations, and limitations.",
+      "dependences": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ],
+      "dependencies": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ]
+    },
+    {
+      "id": "w6",
+      "occupation": "Cartographers and Photogrammetrists",
+      "onet_mapping": "17-1021.00",
+      "task": "Encode the selected/refined assignments in recommended_boundaries.geojson using the original geometry and every polygon exactly once.",
+      "dependences": [
+        "w5"
+      ],
+      "dependencies": [
+        "w5"
+      ]
+    },
+    {
+      "id": "w7",
+      "occupation": "Technical Writers",
+      "onet_mapping": "27-3042.00",
+      "task": "Write an offline Board report comparing candidates and explaining the chosen edits, evidence, trade-offs, and uncertainty in boundary_recommendation.html.",
+      "dependences": [
+        "w5",
+        "w6"
+      ],
+      "dependencies": [
+        "w5",
+        "w6"
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "occupation": "Geographic Information Systems Technologists and Technicians",
+      "onet_mapping": "15-1299.02",
+      "description": "Audit candidate geometry, adjacency, continuity, and any feasible local edits.",
+      "output_files": [
+        "gis_review.json"
+      ],
+      "data_file": [
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/task_rules.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/candidate_packet.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/data_dictionary.md",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/02_gis/planning_polygons_base.geojson",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/02_gis/polygon_adjacency.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/02_gis/school_points_2022.geojson",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/delivery_contract.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "gis_review.json",
+          "code": "def eval(path):\n import zipfile\n from pathlib import Path\n p=Path(path)\n try:\n  text=p.read_text(encoding='utf-8',errors='replace').lower()\n except Exception:\n  try:\n   with zipfile.ZipFile(p) as z: text=' '.join(z.read(n).decode('utf-8','ignore').lower() for n in z.namelist())\n  except Exception: return 0\n return int(all(x in text for x in ['candidate', 'continuity', 'geometry']))"
+        }
+      ]
+    },
+    {
+      "occupation": "Urban and Regional Planners",
+      "onet_mapping": "19-3051.00",
+      "description": "Compare candidate capacity, facility utilization, community stability, and policy trade-offs.",
+      "output_files": [
+        "planning_review.json"
+      ],
+      "data_file": [
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/task_rules.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/candidate_packet.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/data_dictionary.md",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/calculation_rules.md",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/decision_criteria.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/01_policy/policy_6010_2022.html",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/01_policy/policy_6010_implementation_2022.html",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/03_planning/polygon_enrollment_base.csv",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/03_planning/school_capacity_2022.csv",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/03_planning/planning_context_pre_scenario.pdf",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/delivery_contract.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "planning_review.json",
+          "code": "def eval(path):\n import zipfile\n from pathlib import Path\n p=Path(path)\n try:\n  text=p.read_text(encoding='utf-8',errors='replace').lower()\n except Exception:\n  try:\n   with zipfile.ZipFile(p) as z: text=' '.join(z.read(n).decode('utf-8','ignore').lower() for n in z.namelist())\n  except Exception: return 0\n return int(all(x in text for x in ['capacity', 'utilization', 'policy']))"
+        }
+      ]
+    },
+    {
+      "occupation": "Transportation Planners",
+      "onet_mapping": "19-3099.01",
+      "description": "Compare candidate travel-proxy effects and state the limits of modeled proximity evidence.",
+      "output_files": [
+        "transportation_review.json"
+      ],
+      "data_file": [
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/task_rules.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/candidate_packet.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/data_dictionary.md",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/calculation_rules.md",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/04_transport/polygon_school_travel_matrix.csv",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/04_transport/proximity_method.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/03_planning/polygon_enrollment_base.csv",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/delivery_contract.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "transportation_review.json",
+          "code": "def eval(path):\n import zipfile\n from pathlib import Path\n p=Path(path)\n try:\n  text=p.read_text(encoding='utf-8',errors='replace').lower()\n except Exception:\n  try:\n   with zipfile.ZipFile(p) as z: text=' '.join(z.read(n).decode('utf-8','ignore').lower() for n in z.namelist())\n  except Exception: return 0\n return int(all(x in text for x in ['proxy', 'candidate', 'limitation']))"
+        }
+      ]
+    },
+    {
+      "occupation": "Statisticians",
+      "onet_mapping": "15-2041.00",
+      "description": "Audit candidate demographic/performance metrics, denominators, suppression, and missingness.",
+      "output_files": [
+        "statistics_review.json"
+      ],
+      "data_file": [
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/task_rules.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/candidate_packet.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/data_dictionary.md",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/calculation_rules.md",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/05_statistics/polygon_demographics_performance.csv",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/03_planning/polygon_enrollment_base.csv",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/delivery_contract.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "statistics_review.json",
+          "code": "def eval(path):\n import zipfile\n from pathlib import Path\n p=Path(path)\n try:\n  text=p.read_text(encoding='utf-8',errors='replace').lower()\n except Exception:\n  try:\n   with zipfile.ZipFile(p) as z: text=' '.join(z.read(n).decode('utf-8','ignore').lower() for n in z.namelist())\n  except Exception: return 0\n return int(all(x in text for x in ['suppression', 'missing', 'candidate']))"
+        }
+      ]
+    },
+    {
+      "occupation": "Education Administrators, Kindergarten through Secondary",
+      "onet_mapping": "11-9032.00",
+      "description": "Select and refine one candidate under Policy 6010, preserving specialist disagreement and evidence limits.",
+      "output_files": [
+        "decision.json"
+      ],
+      "data_file": [
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/task_rules.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/candidate_packet.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/data_dictionary.md",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/calculation_rules.md",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/decision_criteria.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/plan_metrics.py",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/01_policy/policy_6010_2022.html",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/01_policy/policy_6010_implementation_2022.html",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/delivery_contract.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "decision.json",
+          "code": "def eval(path):\n import shutil\n from pathlib import Path\n _assets = Path('.atle_grader_assets')\n if True:\n     for _root in (Path.cwd(), *Path.cwd().parents):\n         _source = _root / 'data/education/hcpss_hs13_candidate_selection_refinement_2022/evaluator_only'\n         if _source.is_dir():\n             shutil.copytree(_source, _assets, dirs_exist_ok=True)\n             break\n import sys\n sys.path.insert(0,'.atle_grader_assets')\n from evaluator_helpers import decision_contract_ok\n return int(decision_contract_ok(path))"
+        }
+      ]
+    },
+    {
+      "occupation": "Cartographers and Photogrammetrists",
+      "onet_mapping": "17-1021.00",
+      "description": "Render the selected/refined assignments on the original polygons with complete coverage.",
+      "output_files": [
+        "recommended_boundaries.geojson"
+      ],
+      "data_file": [
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/candidate_packet.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/data_dictionary.md",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/02_gis/planning_polygons_base.geojson",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/02_gis/school_points_2022.geojson",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/delivery_contract.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "recommended_boundaries.geojson",
+          "code": "def eval(path):\n import zipfile\n from pathlib import Path\n p=Path(path)\n try:\n  text=p.read_text(encoding='utf-8',errors='replace').lower()\n except Exception:\n  try:\n   with zipfile.ZipFile(p) as z: text=' '.join(z.read(n).decode('utf-8','ignore').lower() for n in z.namelist())\n  except Exception: return 0\n return int(all(x in text for x in ['polygon_id', 'recommended_ms', 'recommended_hs']))"
+        }
+      ]
+    },
+    {
+      "occupation": "Technical Writers",
+      "onet_mapping": "27-3042.00",
+      "description": "Write the offline Board report linking the candidate choice and each edit to specialist evidence.",
+      "output_files": [
+        "boundary_recommendation.html"
+      ],
+      "data_file": [
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/candidate_packet.json",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/01_policy/policy_6010_2022.html",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/01_policy/policy_6010_implementation_2022.html",
+        "data/education/hcpss_hs13_candidate_selection_refinement_2022/00_common/delivery_contract.md"
+      ],
+      "member_eval": []
+    }
+  ],
+  "ref_answer": "",
+  "evals": [
+    {
+      "type": "single_code",
+      "file": "decision.json",
+      "code": "def eval(path):\n    import shutil\n    from pathlib import Path\n    _assets = Path('.atle_grader_assets')\n    if True:\n        for _root in (Path.cwd(), *Path.cwd().parents):\n            _source = _root / 'data/education/hcpss_hs13_candidate_selection_refinement_2022/evaluator_only'\n            if _source.is_dir():\n                shutil.copytree(_source, _assets, dirs_exist_ok=True)\n                break\n    import sys\n    sys.path.insert(0, '.atle_grader_assets')\n    from evaluator_helpers import geojson_ok, facility_quality, community_quality, transport_quality, statistics_honesty, reported_metrics_ok\n    return all([geojson_ok(path),facility_quality(path),community_quality(path),transport_quality(path),statistics_honesty(path),reported_metrics_ok(path)])"
+    },
+    {
+      "type": "single_code",
+      "file": "decision.json",
+      "code": "def eval(path):\n    import shutil\n    from pathlib import Path\n    _assets = Path('.atle_grader_assets')\n    if True:\n        for _root in (Path.cwd(), *Path.cwd().parents):\n            _source = _root / 'data/education/hcpss_hs13_candidate_selection_refinement_2022/evaluator_only'\n            if _source.is_dir():\n                shutil.copytree(_source, _assets, dirs_exist_ok=True)\n                break\n    import sys\n    sys.path.insert(0, '.atle_grader_assets')\n    from evaluator_helpers import reference_near_match\n    return reference_near_match(path)"
+    },
+    {
+      "type": "single_code",
+      "file": "decision.json",
+      "code": "def eval(path):\n    import json\n    d=json.load(open(path,encoding='utf-8'))\n    text=json.dumps(d,ensure_ascii=False).lower()\n    reviews=d.get('specialist_assessments',d.get('specialist_reviews',[]))\n    return int(len(reviews)>=4 and all(x in text for x in ['gis','planning','transport','statistics']) and ('trade_offs_and_reservations' in d or 'tradeoffs' in text) and bool(d.get('candidate_evaluations',d.get('candidate_comparison'))))"
+    },
+    {
+      "type": "single_code",
+      "file": "decision.json",
+      "code": "def eval(path):\n    import shutil\n    from pathlib import Path\n    _assets = Path('.atle_grader_assets')\n    if True:\n        for _root in (Path.cwd(), *Path.cwd().parents):\n            _source = _root / 'data/education/hcpss_hs13_candidate_selection_refinement_2022/evaluator_only'\n            if _source.is_dir():\n                shutil.copytree(_source, _assets, dirs_exist_ok=True)\n                break\n    import sys\n    sys.path.insert(0, '.atle_grader_assets')\n    from evaluator_helpers import reference_exact_recovery\n    return reference_exact_recovery(path)"
+    },
+    {
+      "type": "single_code",
+      "file": "decision.json",
+      "code": "def eval(path):\n    import json\n    d=json.load(open(path,encoding='utf-8')); edits=d.get('modifications',d.get('edits',d.get('assignment_edits',[])))\n    return int(bool(edits) and all(isinstance(x,dict) and x.get('responsible_role') and x.get('acceptance_evidence') and x.get('rollback_condition') for x in edits))"
+    },
+    {
+      "type": "single_code",
+      "file": "decision.json",
+      "code": "def eval(path):\n    import json,re\n    d=json.load(open(path,encoding='utf-8')); refs=[]\n    for c in d.get('claim_evidence',[]):\n        if isinstance(c,dict): refs += [str(x) for x in c.get('source_ids',[])+c.get('calculation_ids',[])]\n    return int(len(refs)>=12 and sum(bool(re.search(r'(page|section|row|table|:[0-9]+)',x,re.I)) for x in refs)>=8)"
+    },
+    {
+      "type": "single_code",
+      "file": "decision.json",
+      "code": "def eval(path):\n    import json\n    d=json.load(open(path,encoding='utf-8')); text=json.dumps(d,ensure_ascii=False).lower()\n    return int(all(x in text for x in ['sensitivity','alternative threshold','changed assumption','decision reversal']))"
+    },
+    {
+      "type": "single_code",
+      "file": "decision.json",
+      "code": "def eval(path):\n    import json\n    d=json.load(open(path,encoding='utf-8')); text=json.dumps(d,ensure_ascii=False).lower()\n    return int(all(x in text for x in ['implementation owner','acceptance criterion','monitoring date','reopen decision']))"
+    },
+    {
+      "type": "single_code",
+      "file": "decision.json",
+      "code": "def eval(path):\n    import json\n    d=json.load(open(path,encoding='utf-8')); text=json.dumps(d,ensure_ascii=False).lower()\n    return int(all(x in text for x in ['measured','proxy','unavailable','suppressed']) and ('2019' in text or 'older capacity' in text) and ('race' in text and 'ell' in text))"
+    },
+    {
+      "type": "llm",
+      "file": "boundary_recommendation.html",
+      "prompt": "\nJudge boundary_recommendation.html as an offline Board decision brief. Return 1 only when it compares all four candidates, explains the selected base and every measurable local edit, integrates GIS/planning/transport/statistics evidence, applies Policy 6010, and honestly states suppression, unavailable demographic fields, proxy-travel limits, trade-offs, and consistency with the JSON/GeoJSON. A generic map description is 0.\n",
+      "format": "Return only JSON: {\"report_quality\": 0 or 1}"
+    }
+  ],
+  "eval_model": "gpt-5.6-terra"
+}

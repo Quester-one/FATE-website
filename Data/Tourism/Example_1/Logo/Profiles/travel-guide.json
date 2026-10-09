@@ -1,0 +1,33 @@
+{
+  "role": "Travel Guides",
+  "display_name": "旅行导游",
+  "onet_code": "39-7012.00",
+  "onet_title": "Travel Guides",
+  "summary": "陪同和引导旅行者游览地点，提供行程、景点、安全和现场条件等实用信息。",
+  "tasks": [
+    "规划和协调旅行行程",
+    "向旅行者说明地点和活动安排",
+    "协调交通、时间和集合要求",
+    "处理现场条件变化和安全事项"
+  ],
+  "work_activities": [
+    "行程组织与引导",
+    "游客信息沟通",
+    "现场风险协调"
+  ],
+  "knowledge": [
+    "客户与个人服务",
+    "地理",
+    "公共安全与安保",
+    "英语"
+  ],
+  "avatar": "travel-guide.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/39-7012.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务取得上游成果并整合合规的夜间行程、证据与交接记录。"
+  }
+}

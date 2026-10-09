@@ -1,0 +1,5 @@
+slot_id,start_time,end_time,cloud_pct,wind_mph,status,decision,evidence_ids
+slot_1,2026-09-03T19:00:00-07:00,2026-09-03T20:00:00-07:00,7,5,EXCELLENT,GO,nws_hourly_period_71;nws_point_PSR_16_103;nws_grid_update_2026-09-01T04:40:58+00:00;skyCover_2026-09-03T23:00:00+00:00/PT7H;windSpeed_2026-09-04T02:00:00+00:00/PT9H
+slot_2,2026-09-03T20:00:00-07:00,2026-09-03T21:00:00-07:00,7,5,EXCELLENT,GO,nws_hourly_period_72;nws_point_PSR_16_103;nws_grid_update_2026-09-01T04:40:58+00:00;skyCover_2026-09-03T23:00:00+00:00/PT7H;windSpeed_2026-09-04T02:00:00+00:00/PT9H
+slot_3,2026-09-03T21:00:00-07:00,2026-09-03T22:00:00-07:00,7,5,EXCELLENT,GO,nws_hourly_period_73;nws_point_PSR_16_103;nws_grid_update_2026-09-01T04:40:58+00:00;skyCover_2026-09-03T23:00:00+00:00/PT7H;windSpeed_2026-09-04T02:00:00+00:00/PT9H
+slot_4,2026-09-03T22:00:00-07:00,2026-09-03T23:00:00-07:00,7,5,EXCELLENT,GO,nws_hourly_period_74;nws_point_PSR_16_103;nws_grid_update_2026-09-01T04:40:58+00:00;skyCover_2026-09-03T23:00:00+00:00/PT7H;windSpeed_2026-09-04T02:00:00+00:00/PT9H

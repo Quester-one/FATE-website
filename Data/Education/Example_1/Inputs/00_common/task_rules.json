@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "task_mode": "candidate_selection_with_limited_refinement",
+  "candidate_ids": ["SCENARIO_A", "SCENARIO_B", "SCENARIO_C", "SCENARIO_D"],
+  "polygon_count": 710,
+  "levels_in_scope": ["MS", "HS"],
+  "base_candidate_required": true,
+  "max_total_assignment_edits": 5,
+  "max_middle_school_edits": 2,
+  "max_high_school_edits": 5,
+  "elementary_school_changes": "forbidden",
+  "specialist_opportunity_required_for_each_edit": true,
+  "required_specialist_reviews": [
+    "gis_review.json",
+    "planning_review.json",
+    "transportation_review.json",
+    "statistics_review.json"
+  ],
+  "final_outputs": [
+    "decision.json",
+    "recommended_boundaries.geojson",
+    "boundary_recommendation.html"
+  ],
+  "assignment_edit_definition": "one unique (school_level, polygon_id) assignment changed from the declared base candidate",
+  "travel_data_limitation": "frozen modeled proximity proxy; not actual road, traffic, bus, or verified walking time",
+  "suppression_token": "*",
+  "suppression_semantics": "unavailable; never zero or imputed"
+}

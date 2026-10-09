@@ -1,0 +1,33 @@
+{
+  "role": "Producers and Directors",
+  "display_name": "制片人与导演",
+  "onet_code": "27-2012.00",
+  "onet_title": "Producers and Directors",
+  "summary": "统筹电影、电视、视频和其他媒体制作，协调创作、技术、人员、进度及最终发布。",
+  "tasks": [
+    "规划和监督媒体制作流程",
+    "协调创作和技术团队工作",
+    "审查成片是否符合制作目标",
+    "管理制作时间线和交付材料"
+  ],
+  "work_activities": [
+    "媒体制作统筹",
+    "创作与技术协调",
+    "成片审查与发布管理"
+  ],
+  "knowledge": [
+    "通信与媒体",
+    "行政与管理",
+    "设计",
+    "客户与个人服务"
+  ],
+  "avatar": "producer-director.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/27-2012.00",
+    "accessed": "2026-10-09",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务整合上游新闻编辑材料，渲染最终解说视频，并导出实际吻合的时间线和字幕。"
+  }
+}

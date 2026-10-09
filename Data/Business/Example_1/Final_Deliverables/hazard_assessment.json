@@ -1,0 +1,77 @@
+{
+  "case_id": "CPSC-24-014",
+  "citation": "CPSC-24-014",
+  "role": "Health and Safety Engineers",
+  "evidence_basis": {
+    "assigned_packet": "data/business/cpsc_recall_customer_complaints_variant/role_inputs/safety_incident_packet.md",
+    "packet_stated_source": "CPSC recall 24-014; see SOURCES.md",
+    "sources_md_status": "SOURCES.md is cited by safety_incident_packet.md but is not present in the assigned safety packet; no facts are taken from it.",
+    "scope_note": "This file uses only the assigned safety incident packet. It does not invent product models, unit counts, serial-number ranges, sales channels, sales periods, or consumer remedies."
+  },
+  "mechanism": {
+    "hazard_type": "fall from product following suspension-strap failure",
+    "product_construction": "The product has a circular hoop base and three poles. A child seat with a play tray is suspended by three straps. The product can be adjusted to three heights.",
+    "failure_mode": "Straps detaching or breaking while a child is in an activity center.",
+    "consequence": "The reported failure can lead to a child falling from the product.",
+    "citations": [
+      "safety_incident_packet.md",
+      "CPSC-24-014"
+    ]
+  },
+  "exposed_user": {
+    "population": "A child occupying the activity-center seat (a child in the product when straps detach or break).",
+    "exposure_condition": "Use of the suspended child seat while the seat is supported by the three straps.",
+    "age_or_weight_limits": "Not stated in the assigned safety incident packet.",
+    "citations": [
+      "safety_incident_packet.md",
+      "CPSC-24-014"
+    ]
+  },
+  "incidents": {
+    "count": 141,
+    "description": "The firm received 141 reports of strap detachment or breakage.",
+    "what_was_reported": "strap detachment or breakage",
+    "reporter": "the firm",
+    "citations": [
+      "safety_incident_packet.md",
+      "CPSC-24-014"
+    ]
+  },
+  "injuries": {
+    "count": 38,
+    "severity": "minor",
+    "types": [
+      "bumps",
+      "bruises",
+      "scratches"
+    ],
+    "description": "The reports include 38 minor injuries: bumps, bruises, and scratches.",
+    "injury_to_report_ratio": {
+      "numerator": 38,
+      "denominator": 141,
+      "value_approximate_percent": 27,
+      "label": "descriptive report ratio rather than a population risk estimate",
+      "note": "38/141 is calculated from the packet's injury count and report count only; it is not a population risk estimate."
+    },
+    "citations": [
+      "safety_incident_packet.md",
+      "CPSC-24-014"
+    ]
+  },
+  "interim_control": {
+    "continued_use_pending_investigation_acceptable": false,
+    "control": "Stop use. Do not continue using the activity center pending investigation or remedy.",
+    "rationale": "The assigned packet states that straps detach or break while a child is in the activity center and that the reported failure can lead to a child falling from the product. Because the failure occurs during occupied use and can produce a fall, continued use pending investigation is not acceptable.",
+    "what_is_not_specified": "The assigned safety packet does not specify a consumer remedy (repair, replacement, refund), a stop-sale instruction, a retailer channel, or a unit-level isolation procedure. Those items are out of scope for this file.",
+    "citations": [
+      "safety_incident_packet.md",
+      "CPSC-24-014"
+    ]
+  },
+  "evidence_limitations": [
+    "All factual claims above are limited to safety_incident_packet.md as assigned evidence for CPSC-24-014.",
+    "The packet does not identify model names or numbers, serial-number ranges, unit counts, sales channels, or sales periods.",
+    "The packet describes injuries as minor (bumps, bruises, and scratches) and does not report more severe injuries.",
+    "No incident narratives, dates of failure, or laboratory test results are included in the assigned packet."
+  ]
+}

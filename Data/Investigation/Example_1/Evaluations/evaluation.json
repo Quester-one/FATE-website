@@ -1,0 +1,26 @@
+{
+  "source": "claude-opus-5_claude/results_2026-09-11_11-07-40_918085.json",
+  "member": {
+    "label": "中间评估",
+    "average": 0.5714285714285714,
+    "items": [
+      {"name": "Materials Engineers", "score": 1},
+      {"name": "Aerospace Engineers", "score": 1},
+      {"name": "Aircraft Mechanics and Service Technicians", "score": 1},
+      {"name": "Aircraft Mechanics and Service Technicians", "score": 0},
+      {"name": "Industrial-Organizational Psychologists", "score": 0},
+      {"name": "Industrial-Organizational Psychologists", "score": 1},
+      {"name": "Aviation Inspectors", "score": 0}
+    ]
+  },
+  "final": {
+    "label": "最终评估",
+    "average": 0.5,
+    "items": [
+      {"name": "Final evaluator 1", "score": 1},
+      {"name": "Final evaluator 2", "score": 0},
+      {"name": "Final evaluator 3", "score": 0},
+      {"name": "Final evaluator 4", "score": 1}
+    ]
+  }
+}
