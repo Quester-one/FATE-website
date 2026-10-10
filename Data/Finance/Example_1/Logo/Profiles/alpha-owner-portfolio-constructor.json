@@ -1,0 +1,12 @@
+{
+  "role": "Alpha Owner and Portfolio Constructor",
+  "display_name": "Alpha 负责人兼组合构建师",
+  "onet_code": "13-2051.00",
+  "onet_title": "Financial and Investment Analysts",
+  "summary": "研究金融和投资信息，评估证券、市场及投资策略，为投资组合和资金配置决策提供建议。",
+  "tasks": ["分析证券和投资策略", "评估风险、收益和组合配置", "比较候选投资方案", "编制投资分析和决策说明"],
+  "work_activities": ["投资研究与分析", "投资组合构建", "风险与收益评估"],
+  "knowledge": ["经济学与会计", "数学", "计算机与电子", "行政与管理"],
+  "avatar": "alpha-owner-portfolio-constructor.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/13-2051.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务复现候选因子，检查内部冗余和相关性，选择唯一 Alpha 并确定中性化、衰减和截断设置，再冻结已选配置。"}
+}

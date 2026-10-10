@@ -1,0 +1,12 @@
+{
+  "role": "Technical Alpha Researcher",
+  "display_name": "技术 Alpha 研究员",
+  "onet_code": "15-2031.00",
+  "onet_title": "Operations Research Analysts",
+  "summary": "运用数学建模、统计分析和优化方法研究复杂业务问题，并提出可验证的决策与资源配置方案。",
+  "tasks": ["建立和评估量化分析模型", "分析价格、成交量和流动性数据", "比较候选策略和约束条件", "记录模型假设、证据和限制"],
+  "work_activities": ["运筹分析与建模", "数据解释与优化", "技术研究报告编制"],
+  "knowledge": ["数学", "计算机与电子", "经济学与会计", "工程技术"],
+  "avatar": "technical-alpha-researcher.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/15-2031.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务在接收数据平台发布后研究价格、成交量、流动性和市场状态的因果 Alpha 表达式，提供多样候选、可见证据与被拒绝变体。"}
+}

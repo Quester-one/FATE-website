@@ -1,0 +1,12 @@
+{
+  "role": "Statisticians",
+  "display_name": "统计师",
+  "onet_code": "15-2041.00",
+  "onet_title": "Statisticians",
+  "summary": "运用统计理论和方法收集、分析及解释数据，为研究、评估和决策提供量化证据。",
+  "tasks": ["设计和执行数据分析", "计算统计量并解释结果", "核验算术和数据一致性", "记录可复现的分析过程"],
+  "work_activities": ["统计分析", "数据质量核验", "结果解释与报告"],
+  "knowledge": ["数学", "计算机与电子", "英语", "教育与培训"],
+  "avatar": "statistician.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/15-2041.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务针对 30 个定量问题进行可见算术与档案证据核对，产出定量答案文件。"}
+}

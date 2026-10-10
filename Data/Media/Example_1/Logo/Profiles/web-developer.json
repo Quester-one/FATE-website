@@ -1,0 +1,19 @@
+{
+  "role": "Web Developers",
+  "display_name": "网页开发人员",
+  "onet_code": "15-1254.00",
+  "onet_title": "Web Developers",
+  "summary": "开发和维护网站及网页应用，实现界面、功能、数据集成和发布所需的技术组件。",
+  "tasks": ["编写和测试网页应用代码", "集成数据、内容和界面组件", "实现交互、可访问性与响应式行为", "部署和维护网页产品"],
+  "work_activities": ["网页应用开发", "数据与内容集成", "软件测试与发布"],
+  "knowledge": ["计算机与电子", "设计", "通信与媒体", "英语"],
+  "avatar": "web-developer.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/15-1254.00",
+    "accessed": "2026-10-10",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务整合离线互动产品，将权威数据快照和编辑内容本地打包，实现既定交互并保留可核验的清单。"
+  }
+}

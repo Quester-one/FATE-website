@@ -1,0 +1,12 @@
+{
+  "role": "Head of Systematic Equity Research",
+  "display_name": "系统化权益研究负责人",
+  "onet_code": "13-2051.00",
+  "onet_title": "Financial and Investment Analysts",
+  "summary": "研究金融和投资信息，评估证券、市场及投资策略，为投资组合和资金配置决策提供建议。",
+  "tasks": ["统筹投资研究和策略评审", "审查量化研究证据与风险", "协调研究、选择和验证结论", "编制投资决策与治理材料"],
+  "work_activities": ["投资研究与分析", "研究治理与决策", "风险与收益评估"],
+  "knowledge": ["经济学与会计", "数学", "行政与管理", "计算机与电子"],
+  "avatar": "head-systematic-equity-research.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/13-2051.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务整合数据发布、研究、选择和验证交接，解决发现事项，保持批准的冻结 Alpha 不变，并生成最终提交包和基于可见证据的得分归因叙事。"}
+}

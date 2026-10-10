@@ -1,0 +1,107 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       polyBoundaryMesh;
+    location    "constant/polyMesh";
+    object      boundary;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+13
+(
+    front
+    {
+        type            patch;
+        nFaces          1210;
+        startFace       3887899;
+    }
+    rear
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          550;
+        startFace       3889109;
+    }
+    bottom
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          78876;
+        startFace       3889659;
+    }
+    top
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          57432;
+        startFace       3968535;
+    }
+    left
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          3225;
+        startFace       4025967;
+    }
+    right
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          3225;
+        startFace       4029192;
+    }
+    obstacles
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          198557;
+        startFace       4032417;
+    }
+    fan_pos0
+    {
+        type            patch;
+        nFaces          110;
+        startFace       4230974;
+    }
+    fan_pos1
+    {
+        type            patch;
+        nFaces          110;
+        startFace       4231084;
+    }
+    fan_pos2
+    {
+        type            patch;
+        nFaces          110;
+        startFace       4231194;
+    }
+    fan_pos3
+    {
+        type            patch;
+        nFaces          110;
+        startFace       4231304;
+    }
+    fan_pos4
+    {
+        type            patch;
+        nFaces          110;
+        startFace       4231414;
+    }
+    fan_pos5
+    {
+        type            patch;
+        nFaces          110;
+        startFace       4231524;
+    }
+)
+
+// ************************************************************************* //

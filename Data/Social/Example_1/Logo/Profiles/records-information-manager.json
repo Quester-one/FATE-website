@@ -1,0 +1,12 @@
+{
+  "role": "Records and Information Managers",
+  "display_name": "记录与信息经理",
+  "onet_code": "11-9199.02",
+  "onet_title": "Compliance Managers",
+  "summary": "制定和监督记录、信息与合规控制，确保组织信息按适用要求被保存、保护、处置和审计。",
+  "tasks": ["制定记录保存和处置规则", "评估信息管理合规要求", "规划法律保全与隐私控制", "维护记录管理文档"],
+  "work_activities": ["记录治理", "合规控制设计", "信息风险评估"],
+  "knowledge": ["法律与政府", "行政与管理", "计算机与电子", "客户与个人服务"],
+  "avatar": "records-information-manager.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/11-9199.02", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "任务角色 Records and Information Managers 按任务给定映射使用 Compliance Managers 编码；负责所有权、保存期限、捕获、法律保全、删除授权和 PII 控制计划。"}
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS13 Attendance-Area Recommendation</title>
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#51606d;--line:#c9d2da;--blue:#174a6e;--pale:#eef5f8;--warn:#fff5dc}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:#f7f9fa}
+main{max-width:1120px;margin:auto;background:#fff;min-height:100vh;padding:34px 46px 64px}h1{margin:0 0 6px;color:var(--blue);font-size:32px;line-height:1.15}h2{margin:32px 0 10px;padding-bottom:5px;border-bottom:2px solid var(--blue);color:var(--blue);font-size:22px}h3{margin:21px 0 6px;color:var(--blue);font-size:17px}p{margin:7px 0 11px}.dek{font-size:18px;color:var(--muted);margin:0 0 18px}.banner{border-left:6px solid var(--blue);background:var(--pale);padding:14px 18px;margin:18px 0}.caution{border-left-color:#b57900;background:var(--warn)}.meta{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{border:1px solid var(--line);padding:12px;background:#fff}.stat b{display:block;color:var(--blue);font-size:23px}.stat span{color:var(--muted);font-size:13px}table{border-collapse:collapse;width:100%;margin:9px 0 15px;font-size:13px}th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:#e9f0f4;color:#173d56}tbody tr:nth-child(even){background:#fafcfd}.small{font-size:13px}.tag{display:inline-block;border:1px solid #a7bac7;padding:1px 6px;margin-right:4px;font-size:12px;color:#244c65;background:#f4f8fa}.refs li{margin:4px 0}.nowrap{white-space:nowrap}footer{margin-top:36px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12px}@media(max-width:760px){main{padding:22px 18px}.grid{grid-template-columns:1fr}table{display:block;overflow-x:auto;white-space:normal}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="meta">Offline Board report | HCPSS HS13 attendance-area candidate selection and refinement | Source packet version 1.0</div>
+<h1>Recommendation: SCENARIO_D, with no assignment edits</h1>
+<p class="dek">Select exactly one frozen candidate: <strong>SCENARIO_D</strong>. Preserve every SCENARIO_D middle-school and high-school assignment for all 710 source polygons. No local refinement is adopted.</p>
+<div class="banner"><strong>Decision statement.</strong> SCENARIO_D is the final base candidate. It has the lowest modeled average travel-proxy value (7.0151 minutes), no high school above 110% in the 2023-24 candidate calculation, four low-feed relationships, and the fewest moved HS available students (2,414) among the candidates with no HS over 110%. The selection accepts meaningful trade-offs: weaker HS13 observed performance proxies than SCENARIO_A, a disconnected HS13 geometry, and a 2023-24 HS13 utilization below the 90-100% target range.</div>
+<p class="meta">Serialization contract: this report is intended to agree with <code>decision.json</code> and <code>recommended_boundaries.geojson</code>. The authoritative team decision supplied for this report is SCENARIO_D / no modifications.</p>
+</header>
+
+<h2>1. Selection and comparison</h2>
+<p>The four supplied alternatives are complete frozen maps; candidate labels do not imply a preferred plan. The table reports the packet's canonical metrics. Percentages are shown as percentages, not fractions.</p>
+<table>
+<thead><tr><th>Candidate</th><th>HS13 util. 23-24</th><th>HS13 util. 25-26</th><th>Max HS util. 23-24</th><th>HS/MS schools over 110%</th><th>Low feeds</th><th>Average travel proxy (min)</th><th>Moved HS polygons / available students</th><th>HS13 DCERT / Math / ELA</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>88.1%</td><td>92.7%</td><td>116.9%</td><td>1 / 1</td><td>6</td><td>7.0802</td><td>81 / 2,735</td><td>15.1% / 32.2% / 58.3%</td></tr>
+<tr><td>B</td><td>93.4%</td><td>95.4%</td><td>105.8%</td><td>0 / 1</td><td>4</td><td>7.1231</td><td>106 / 3,070</td><td>17.7% / 29.6% / 53.1%</td></tr>
+<tr><td>C</td><td>98.9%</td><td>102.9%</td><td>116.9%</td><td>1 / 1</td><td>3</td><td>7.1458</td><td>80 / 2,781</td><td>21.3% / 24.7% / 48.6%</td></tr>
+<tr><td><strong>D (selected)</strong></td><td><strong>88.5%</strong></td><td><strong>90.9%</strong></td><td><strong>105.8%</strong></td><td><strong>0 / 1</strong></td><td><strong>4</strong></td><td><strong>7.0151</strong></td><td><strong>84 / 2,414</strong></td><td><strong>17.7% / 28.0% / 53.1%</strong></td></tr>
+</tbody></table>
+<p><span class="tag">Measured packet output</span> Values above are candidate-calculation outputs, not new observations. The decision is a multi-factor professional judgment under Policy 6010; no single metric was treated as dispositive.</p>
+<h3>Why D</h3>
+<ul>
+<li><strong>Facility utilization:</strong> D avoids a 2023-24 HS above 110% and has a 90.9% HS13 projection for 2025-26, while A and C each have one HS above 110%. D still has one MS above 110% and HS13 is 88.5% in 2023-24, so this is a balancing choice, not a claim that all schools meet target.</li>
+<li><strong>Community and implementation burden:</strong> D moves 84 HS polygons / 2,414 available students, fewer available students than A, B, or C. It has four low feeds, tied with B and above C's three.</li>
+<li><strong>Travel:</strong> D has the lowest average modeled proximity value by about 0.065 minutes versus C and 0.108 minutes versus B. This difference is small and is a proxy, not a route-time measurement.</li>
+<li><strong>Equity/performance caution:</strong> A is the statistics-only preferred candidate (A &gt; B &gt; D &gt; C), with the lowest HS13 DCERT proxy and the highest math/ELA proxies. D was retained because Policy 6010 requires consideration of all factors, and race/ethnicity and ELL evidence is unavailable.</li>
+</ul>
+
+<h2>2. Refinement decision</h2>
+<p><strong>Accepted edits: none.</strong> The final assignments are exactly the SCENARIO_D maps. No proposed edit has sufficient cross-domain support to justify changing the frozen candidate.</p>
+<table><thead><tr><th>Specialist opportunity or issue</th><th>Potential benefit</th><th>Trade-off / disposition</th></tr></thead>
+<tbody>
+<tr><td>GIS-C-1171-MR: in SCENARIO_C, move HS polygon 1171 from Glenelg HS to Marriotts Ridge HS.</td><td>GIS review estimates removal of a one-polygon Glenelg component and reduction of total HS components 15 to 14 / maximum components 3 to 2.</td><td>It applies to C, not selected D. It is GIS-only evidence and would change the selected base. Not adopted.</td></tr>
+<tr><td>SCENARIO_D HS13 topology: two exact shared-edge components, 31 + 18 polygons.</td><td>Disclosure supports implementation and map QA.</td><td>Repairing it without an assignment case could increase reassignment and travel or undermine the frozen candidate. No topology-only edit is adopted.</td></tr>
+</tbody></table>
+<p>Thus the professional trade-off is explicit: preserve D's lower modeled travel and lower reassignment burden while accepting its disconnected HS13 area and less favorable statistics-only ranking. Any future edit should be proposed as a new auditable alternative, with rechecked capacity, feed, travel, demographics, and geometry.</p>
+
+<h2>3. Policy findings</h2>
+<h3>Facility utilization</h3>
+<p><strong>Finding:</strong> D is within the 2023-24 high-school over-110% count of zero and projects HS13 at 90.9% in 2025-26, but HS13 is 88.5% in 2023-24 and one middle school remains over 110%.</p>
+<p><strong>Decision effect:</strong> Supports D over A/C, but does not establish universal target utilization. <strong>Trade-off:</strong> D accepts near-term underutilization at HS13 to avoid a high-school over-capacity result and reduce reassignment relative to B/C.</p>
+<h3>Community stability</h3>
+<p><strong>Finding:</strong> D has four low-feed relationships (the packet's rule uses a receiving-school share below 15%), 84 moved HS polygons, and 2,414 moved HS available students. GIS finds HS13 split into two components of 31 and 18 polygons; A/B/C are connected at HS13.</p>
+<p><strong>Decision effect:</strong> Lower reassignment burden supports D; the disconnected HS13 area is a material implementation and community-stability weakness. <strong>Trade-off:</strong> No unsupported boundary repair is preferable to an untested edit that could increase reassignment or worsen other policy factors.</p>
+<h3>Demographic characteristics</h3>
+<p><strong>Finding:</strong> The available academic fields are weighted observed proxies. D's HS13 values are DCERT 17.72%, math 28.04%, and ELA 53.07%; all race/ethnicity and ELL fields are absent. DCERT direction/semantics are not defined in the packet.</p>
+<p><strong>Decision effect:</strong> D cannot be represented as the strongest demographic or performance choice. <strong>Trade-off:</strong> A's stronger statistics-only profile is weighed against D's capacity, travel proxy, and reassignment profile. No equity conclusion is inferred from DCERT.</p>
+
+<h2>4. Specialist evidence and disagreement</h2>
+<table><thead><tr><th>Discipline</th><th>Evidence used</th><th>Conclusion, limit, or disagreement</th></tr></thead><tbody>
+<tr><td>Education administration</td><td>Policy 6010 multi-factor standards; candidate packet metrics and frozen-map semantics.</td><td>Select D/no edits. The recommendation is professional judgment under the policy, not an optimization claim.</td></tr>
+<tr><td>Urban and regional planning</td><td><code>planning_review.json</code>; independent reproduction of all 396 candidate school-metric aggregates and 12 HS13 canonical metrics, plus HS13 utilization, maximum HS utilization, over-110 counts, low-feed counts, and moved-polygon/student measures in <code>CALC-CANDIDATE-METRICS-V1</code>.</td><td>D balances utilization and implementation burden. Planning's domain-only ranking is A &gt; B &gt; D &gt; C because A leads available math/ELA; the whole-policy recommendation remains D/no edits. Capacity data are an older local-capacity reference, not a 2022 observation; projections are estimates.</td></tr>
+<tr><td>Transportation planning</td><td><code>SRC-TRAVEL</code>; <code>average_proxy_minutes_2324</code>: D 7.0151, A 7.0802, B 7.1231, C 7.1458.</td><td>D ranks best on this measure. It is a frozen modeled proximity proxy, not measured bus time, walking time, route distance, traffic, or service reliability. The packet has no road/traffic/bus/walking fields.</td></tr>
+<tr><td>Statistics</td><td><code>statistics_review.json</code>; independent recomputation of all 396 candidate school-metric aggregates and all 12 HS13 canonical metrics using visible performance percentages weighted by relevant 2023-24 enrollment, omitting suppressed cells. D: 49 assigned HS13 polygons; 38 numeric rows; denominator 1,467; 11 enrollment-unavailable rows; performance suppressions DCERT/Math/ELA 0/1/2.</td><td>Statistics-only ranking is A &gt; B &gt; D &gt; C. Rates are coverage-limited observed weighted proxies, not full-population rates. Suppressed cells are unavailable, not zero; no race/ELL inference. No statistics-supported refinement overturns D.</td></tr>
+<tr><td>GIS / cartography</td><td>Source geometry audit: 710 unique Polygon features; candidate maps cover all 710. D HS13 has components 31 + 18; source geometry and feature order are preserved in the boundary deliverable.</td><td>GIS ranks C &gt; A &gt; B &gt; D and proposed GIS-C-1171-MR for C. This disagrees with the adopted D decision. Four source ring near-duplicate/self-touch artifacts (IDs 171, 173, 77, 1077) are preserved and flagged, not silently repaired.</td></tr>
+</tbody></table>
+
+<h2>5. Evidence classes, assumptions, and unavailable data</h2>
+<table><thead><tr><th>Class</th><th>Items in this report</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>Measured / supplied records</td><td>Source polygon geometries and IDs; assigned enrollment rows; visible performance percentages; candidate maps.</td><td>Auditable records in the supplied packet/source geometry. They are dated or scoped as identified in the source, not necessarily current.</td></tr>
+<tr><td>Calculated metrics</td><td>Utilization, low feeds, moved polygons/students, weighted performance values, component counts.</td><td>Reproducible outputs from <code>CALC-CANDIDATE-METRICS-V1</code>; they inherit source coverage, denominator, and age limitations.</td></tr>
+<tr><td>Proxies</td><td>Average travel minutes; weighted DCERT/math/ELA percentages.</td><td>Useful for comparison only. They do not measure actual route operations, causal outcomes, or complete student-population rates.</td></tr>
+<tr><td>Assumptions / judgment</td><td>Multi-factor selection of D; treating lower reassignment and travel proxy as meaningful tie-breakers; declining topology-only edits.</td><td>Professional judgment documented for review; not a measured fact.</td></tr>
+<tr><td>Unavailable / suppressed</td><td>Race/ethnicity, ELL, road/traffic/bus/walking data; asterisk cells; complete performance coverage; current 2022 capacity observation.</td><td>Asterisk cells are unavailable, not zero. The absence prevents a full Policy 6010 demographic/equity and transportation analysis.</td></tr>
+</tbody></table>
+
+<h2>6. Implementation, acceptance, and reopening</h2>
+<p><strong>Implementation owner:</strong> HCPSS Office of School Planning / Superintendent-designee, with transportation, GIS, school-based administrators, and communications staff.</p>
+<p><strong>Acceptance criterion:</strong> Before implementation, verify that the serialized D assignments in <code>decision.json</code> and <code>recommended_boundaries.geojson</code> match SCENARIO_D for all 710 polygon IDs; preserve geometry and complete MS/HS coverage; confirm map locator, transportation routes, school communication, and individualized transition supports.</p>
+<p><strong>Monitoring date:</strong> Review after the first implemented enrollment projection cycle and before the next annual attendance-area planning cycle; the policy procedures make new attendance areas effective in September after approval and require post-decision map, locator, route, communication, and transition work.</p>
+<p><strong>Reopen condition:</strong> Reopen if updated projections place a relevant school outside the applicable utilization range, if the HS13 split creates an operational or community-stability problem, if route/service data materially contradict the travel proxy, or if complete race/ethnicity/ELL data reveal a material equity effect. Recompute all candidate metrics before any edit.</p>
+<p><strong>Sensitivity:</strong> If the decision gave statistics-only performance priority, A would win (A &gt; B &gt; D &gt; C). If HS13 2025-26 utilization below 90% were disqualifying, D (90.9%) would remain eligible while A (92.7%) and B (95.4%) also remain eligible, and C (102.9%) would be less attractive; the decision would still require the other policy factors. If HS13 contiguity were a hard constraint, D would fail and A/B/C would require a new comparison. Therefore the chosen judgment is sensitive to a hard topology rule, but not reversed by a reasonable performance-only or utilization-focused threshold.</p>
+
+<h2>7. Audit references</h2>
+<ol class="refs">
+<li><code>SRC-CANDIDATE-WORKBOOK</code>, <code>candidate_packet.json</code>, candidate metric records: SCENARIO_A lines 1448-1460; SCENARIO_B lines 4220-4232; SCENARIO_C lines 7000-7012; SCENARIO_D lines 9749-9761.</li>
+<li><code>SRC-BASE-GEOMETRY</code>, source feature audit: 710 unique Polygon records; preserved in <code>recommended_boundaries.geojson</code>.</li>
+<li><code>SRC-CAPACITY</code>, candidate packet <code>school_metrics_2324</code> and <code>school_metrics_2526</code>: school capacity, available enrollment, suppression counts, and utilization records.</li>
+<li><code>SRC-TRAVEL</code>, candidate packet field <code>reported_metrics.average_proxy_minutes_2324</code>: A 7.080198143, B 7.123070671, C 7.145758426, D 7.015096696.</li>
+<li><code>SRC-STATISTICS</code> and specialist file <code>statistics_review.json</code>, candidate packet <code>demographics.HS</code> and reported metrics: D HS13 weighted DCERT/math/ELA 17.723244717 / 28.036809816 / 53.067484663; 396 aggregates and 12 canonical metrics independently reproduced with zero mismatches.</li>
+<li>Specialist file <code>planning_review.json</code>: independent planning audit preserves the qualified A &gt; B &gt; D &gt; C domain ranking while retaining the integrated D/no-edits recommendation.</li>
+<li><code>CALC-CANDIDATE-METRICS-V1</code>, candidate packet reported metrics and components: moved counts, over-110 counts, low feeds, and topology component counts.</li>
+<li>Policy 6010 (effective February 10, 2022), Sections I-II: quality/equity, capacity balance, diversity, and public advice; Section III.A: utilization trigger range 90-110% and available capacity; Section III.B.1: facility utilization and 90-100% target where reasonable.</li>
+<li>Policy 6010, Section III.B.2: feeds, contiguous communities, and limiting repeated reassignment; Section III.B.3: racial/ethnic, socioeconomic, academic, ELL, and reassignment considerations.</li>
+<li>Policy 6010, Section III.C.4: Superintendent plan includes data on policy factors to the extent reliable measures can be obtained; Section III.C.5-9: public testimony, alternatives, and final action.</li>
+<li>Policy 6010, Sections IV-VI: responsibilities, delegation, and definitions of capacity utilization, feed, program capacity, projections, and target utilization.</li>
+<li>Policy 6010 Implementation Procedures, Section I, Calendar Year 2 March-May: scenario testing data/tools/reports made available; June/July: AAC training and review against Policy 6010 standards.</li>
+<li>Policy 6010 Implementation Procedures, Section I, Calendar Year 2 August-Year 3 January: hearings, alternatives, final plan, maps, school locator, transportation routes, communications, articulation, and transition supports; Calendar Year 3 September: effective date.</li>
+<li>Policy 6010 Implementation Procedures, Sections III-IV and VI: AAC representation/responsibilities, appeals, and Division of Operations monitoring.</li>
+<li><code>delivery_contract.md</code>: required HTML consistency with <code>decision.json</code> and <code>recommended_boundaries.geojson</code>; canonical metric names and evidence/limitation requirements.</li>
+</ol>
+
+<footer>Prepared for offline review. This report does not replace Board approval, public participation, legal review, updated projections, or operational transportation planning.</footer>
+</main>
+</body>
+</html>

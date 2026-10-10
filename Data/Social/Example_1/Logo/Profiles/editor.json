@@ -1,0 +1,12 @@
+{
+  "role": "Editors",
+  "display_name": "编辑",
+  "onet_code": "27-3041.00",
+  "onet_title": "Editors",
+  "summary": "审查、修订和组织内容，确保其准确、清晰、一致，并符合发布或质量标准。",
+  "tasks": ["整合多来源内容", "审查事实和证据一致性", "编辑文本的清晰度与结构", "执行独立质量保证"],
+  "work_activities": ["内容编辑与校对", "事实和来源审查", "出版质量控制"],
+  "knowledge": ["英语", "通信与媒体", "教育与培训", "计算机与电子"],
+  "avatar": "editor.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/27-3041.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务整合四条专业答案分支为统一答案登记表，并对每项答案独立执行质量检查。"}
+}

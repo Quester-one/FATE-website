@@ -38,7 +38,10 @@ export function createAvatar(role) {
     node.style.background = profile?.color || '#e4f0ff';
     node.textContent = '';
     const image = document.createElement('img');
-    image.src = logoURL(isUser ? 'Avatars/user.png' : profile?.avatar);
+    // Task-level occupation entries often identify only their Profile JSON.
+    // Profile and avatar names share a basename across the data directory.
+    const inferredAvatar = profile?.file?.replace(/^Profiles\//, '').replace(/\.json$/i, '.png');
+    image.src = logoURL(isUser ? 'Avatars/user.png' : (profile?.avatar || inferredAvatar));
     image.alt = '';
     image.addEventListener('load', () => node.classList.add('avatar-loaded'));
     node.append(image);

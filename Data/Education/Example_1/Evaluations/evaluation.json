@@ -1,39 +1,31 @@
 {
-  "source": "deepseek_codex/results_2026-09-09_07-23-36_106797.json",
+  "source": "gpt-5.6-terra_codex/results_2026-09-09_02-22-06_961341.json",
   "member": {
     "label": "中间评估",
-    "average": 0.5,
+    "average": 0.8333333333333334,
     "items": [
-      {"name": "Secondary School Teachers, Except Special and Career/Technical Education", "score": 1},
-      {"name": "Physicists", "score": 0},
-      {"name": "Instructional Coordinators", "score": 0},
-      {"name": "Web and Digital Interface Designers", "score": 1}
+      {"name": "Geographic Information Systems Technologists and Technicians", "score": 1},
+      {"name": "Urban and Regional Planners", "score": 1},
+      {"name": "Transportation Planners", "score": 1},
+      {"name": "Statisticians", "score": 1},
+      {"name": "Education Administrators, Kindergarten through Secondary", "score": 0},
+      {"name": "Cartographers and Photogrammetrists", "score": 1}
     ]
   },
   "final": {
     "label": "最终评估",
-    "average": 0.15,
+    "average": 0.2,
     "items": [
-      {"name": "Final evaluator 1", "score": 1},
+      {"name": "Final evaluator 1", "score": 0},
       {"name": "Final evaluator 2", "score": 0},
       {"name": "Final evaluator 3", "score": 0},
       {"name": "Final evaluator 4", "score": 0},
       {"name": "Final evaluator 5", "score": 0},
       {"name": "Final evaluator 6", "score": 0},
       {"name": "Final evaluator 7", "score": 0},
-      {"name": "Final evaluator 8", "score": 1},
-      {"name": "Final evaluator 9", "score": 0},
-      {"name": "Final evaluator 10", "score": 1},
-      {"name": "Final evaluator 11", "score": 0},
-      {"name": "Final evaluator 12", "score": 0},
-      {"name": "Final evaluator 13", "score": 0},
-      {"name": "Final evaluator 14", "score": 0},
-      {"name": "Final evaluator 15", "score": 0},
-      {"name": "Final evaluator 16", "score": 0},
-      {"name": "Final evaluator 17", "score": 0},
-      {"name": "Final evaluator 18", "score": 0},
-      {"name": "Final evaluator 19", "score": 0},
-      {"name": "Final evaluator 20", "score": 0}
+      {"name": "Final evaluator 8", "score": 0},
+      {"name": "Final evaluator 9", "score": 1},
+      {"name": "Final evaluator 10", "score": 1}
     ]
   }
 }

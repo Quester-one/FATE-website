@@ -1,0 +1,451 @@
+{
+  "id": "social_media_archive_records_investigation_001",
+  "max_histories": 15,
+  "max_steps": 40,
+  "multimodal": false,
+  "output_files": [
+    "source_catalog.csv",
+    "archive_investigation.html",
+    "evidence_index.jsonl",
+    "answer_register.jsonl",
+    "answer_qa.csv",
+    "capture_manifest.csv",
+    "records_plan.csv"
+  ],
+  "question": "You are a social-archive investigation and records-management team. Inputs are a frozen public Weibo archive with 32 pseudonymous profiles, 3739 historical posts, and 120 human-verified questions balanced at 30 per type; reference answers are hidden. Official social-media records and capture guidance is also supplied. Produce `source_catalog.csv`, SHA-256 `capture_manifest.csv`, `records_plan.csv`, `evidence_index.jsonl`, four specialist answer files, integrated `answer_register.jsonl`, `answer_qa.csv`, and offline `archive_investigation.html`. Use only the archive, return NOT_FOUND when unsupported, never enrich private identity, and cover content/context/structure/metadata, ownership, schedules, capture, legal holds, deletion authority and PII.",
+  "reference_workflow": [
+    {
+      "id": "w1",
+      "occupation": "Archivists",
+      "onet_mapping": "25-4011.00 Archivists",
+      "task": "Establish custody and integrity before analysis.",
+      "expected_output": "source_catalog.csv|capture_manifest.csv",
+      "dependences": [],
+      "category": "records_capture"
+    },
+    {
+      "id": "w2",
+      "occupation": "Records and Information Managers",
+      "onet_mapping": "11-9199.02 Compliance Managers",
+      "task": "Plan ownership, schedule, capture, holds and privacy in parallel.",
+      "expected_output": "records_plan.csv",
+      "dependences": [],
+      "category": "records_management"
+    },
+    {
+      "id": "w3",
+      "occupation": "Librarians and Media Collections Specialists",
+      "onet_mapping": "25-4022.00 Librarians and Media Collections Specialists",
+      "task": "Build evidence packets after cataloging.",
+      "expected_output": "evidence_index.jsonl",
+      "dependences": [
+        "w1"
+      ],
+      "category": "evidence_retrieval"
+    },
+    {
+      "id": "w4",
+      "occupation": "Statisticians",
+      "onet_mapping": "15-2041.00 Statisticians",
+      "task": "Resolve the quantitative branch.",
+      "expected_output": "quantitative_answers.csv",
+      "dependences": [
+        "w3"
+      ],
+      "category": "quantitative_analysis"
+    },
+    {
+      "id": "w5",
+      "occupation": "Information and Record Clerks, All Other",
+      "onet_mapping": "43-4199.00 Information and Record Clerks, All Other",
+      "task": "Resolve the profile branch.",
+      "expected_output": "profile_answers.csv",
+      "dependences": [
+        "w3"
+      ],
+      "category": "record_analysis"
+    },
+    {
+      "id": "w6",
+      "occupation": "Geographers",
+      "onet_mapping": "19-3092.00 Geographers",
+      "task": "Resolve the geospatial branch.",
+      "expected_output": "location_device_answers.csv",
+      "dependences": [
+        "w3"
+      ],
+      "category": "geospatial_analysis"
+    },
+    {
+      "id": "w7",
+      "occupation": "Market Research Analysts and Marketing Specialists",
+      "onet_mapping": "13-1161.00 Market Research Analysts and Marketing Specialists",
+      "task": "Resolve the theme branch.",
+      "expected_output": "theme_entity_answers.csv",
+      "dependences": [
+        "w3"
+      ],
+      "category": "qualitative_analysis"
+    },
+    {
+      "id": "w8",
+      "occupation": "Editors",
+      "onet_mapping": "27-3041.00 Editors",
+      "task": "Merge four parallel answer streams, then QA.",
+      "expected_output": "answer_register.jsonl|answer_qa.csv",
+      "dependences": [
+        "w2",
+        "w4",
+        "w5",
+        "w6",
+        "w7"
+      ],
+      "category": "integration_quality"
+    },
+    {
+      "id": "w9",
+      "occupation": "Web and Digital Interface Designers",
+      "onet_mapping": "15-1255.00 Web and Digital Interface Designers",
+      "task": "Integrate custody, records controls, evidence, answers and QA.",
+      "expected_output": "archive_investigation.html",
+      "dependences": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "w6",
+        "w7",
+        "w8"
+      ],
+      "category": "finalization"
+    }
+  ],
+  "teams": [
+    {
+      "occupation": "Archivists",
+      "description": "O*NET 25-4011.00 Archivists; Catalog profiles and generate a cryptographic capture manifest.",
+      "data_file": [
+        "data/social_media/social_archive_investigation/processed/archive_profiles.jsonl",
+        "data/social_media/social_archive_investigation/processed/archive_posts.jsonl",
+        "data/social_media/social_archive_investigation/processed/case_questions.csv",
+        "data/social_media/social_archive_investigation/processed/ARCHIVE_PROTOCOL.md",
+        "data/social_media/social_archive_investigation/processed/SOURCE_NOTES.md",
+        "data/social_media/social_archive_investigation/processed/DATA_DICTIONARY.md",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_bulletin_2014_02.html",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_social_media_capture.pdf",
+        "data/social_media/social_archive_investigation/processed/official_reference/official_requirements.jsonl",
+        "data/social_media/social_archive_investigation/processed/official_reference/README.md"
+      ],
+      "output_files": [
+        "source_catalog.csv",
+        "capture_manifest.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "source_catalog.csv",
+          "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: archive-catalog-exactness\n    import csv,json\n    try:profiles={r['user_alias']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]};posts=[json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()];rows={r.get('user_alias'):r for r in csv.DictReader(open(path,encoding='utf-8-sig'))}\n    except Exception:return 0.0\n    points=0.0\n    for alias in profiles:\n        group=[x for x in posts if x['user_alias']==alias];times=sorted(str(x.get('published_at','')) for x in group if x.get('published_at')) ;r=rows.get(alias,{})\n        try:points += int(r.get('post_count',-1))==len(group)\n        except Exception:pass\n        points += r.get('first_post_at','')==(times[0] if times else '');points += r.get('last_post_at','')==(times[-1] if times else '');points += r.get('profile_present')=='1'\n    return float(points/max(1,4*len(profiles)))\n"
+        },
+        {
+          "type": "single_code",
+          "file": "capture_manifest.csv",
+          "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: capture-manifest-hash-and-size\n    import csv,hashlib\n    try:rows={r.get('file'):r for r in csv.DictReader(open(path,encoding='utf-8-sig'))}\n    except Exception:return 0.0\n    points=0.0;files=['archive_profiles.jsonl','archive_posts.jsonl','case_questions.csv']\n    for name in files:\n        source=case_root()/'processed'/name;r=rows.get(name,{})\n        points += r.get('sha256')==hashlib.sha256(source.read_bytes()).hexdigest()\n        try:points += int(r.get('bytes',-1))==source.stat().st_size\n        except Exception:pass\n        points += r.get('capture_method') in {'EXPORT','API','MANUAL','CRAWL'} and bool(r.get('captured_at','').strip())\n    return float(points/(3*len(files)))\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Records and Information Managers",
+      "description": "O*NET 11-9199.02 Compliance Managers; Apply official recordkeeping requirements.",
+      "data_file": [
+        "data/social_media/social_archive_investigation/processed/archive_profiles.jsonl",
+        "data/social_media/social_archive_investigation/processed/archive_posts.jsonl",
+        "data/social_media/social_archive_investigation/processed/case_questions.csv",
+        "data/social_media/social_archive_investigation/processed/ARCHIVE_PROTOCOL.md",
+        "data/social_media/social_archive_investigation/processed/SOURCE_NOTES.md",
+        "data/social_media/social_archive_investigation/processed/DATA_DICTIONARY.md",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_bulletin_2014_02.html",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_social_media_capture.pdf",
+        "data/social_media/social_archive_investigation/processed/official_reference/official_requirements.jsonl",
+        "data/social_media/social_archive_investigation/processed/official_reference/README.md"
+      ],
+      "output_files": [
+        "records_plan.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "records_plan.csv",
+          "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: official-requirements-RM-\n    import csv, json, re\n    try:\n        if str(path).endswith('.jsonl'):\n            rows = [json.loads(line) for line in open(path, encoding='utf-8') if line.strip()]\n        else:\n            rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))\n        requirements = [json.loads(line) for line in open(case_root() / 'processed/official_reference/official_requirements.jsonl', encoding='utf-8') if line.strip()]\n    except Exception:\n        return 0.0\n    expected = {r['requirement_id']: r for r in requirements if r['requirement_id'].startswith('RM-')}\n    submitted = {str(r.get('requirement_id', '')).strip(): r for r in rows}\n    points = 0.0\n    for req_id, source in expected.items():\n        row = submitted.get(req_id, {})\n        text = ' '.join(str(value) for value in row.values())\n        stop = {'that','this','with','from','when','such','into','before','after','only','every','their','where','which','must','should'}\n        tokens = {token.lower() for token in re.findall(r'[A-Za-z]{4,}', source['requirement']) if token.lower() not in stop}\n        coverage = sum(token in text.lower() for token in tokens) / max(1, len(tokens))\n        points += 0.85 * min(1.0, coverage / .45)\n        points += 0.10 * (len(text.strip()) >= 45)\n        points += 0.05 * (str(row.get('status','')).upper() in {'PASS','MET','CONTROLLED','APPROVE','IMPLEMENTED'})\n    return float(max(0.0, min(1.0, points / max(1, len(expected)))))\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Librarians and Media Collections Specialists",
+      "description": "O*NET 25-4022.00 Librarians and Media Collections Specialists; Retrieve question-specific, same-user evidence.",
+      "data_file": [
+        "data/social_media/social_archive_investigation/processed/archive_profiles.jsonl",
+        "data/social_media/social_archive_investigation/processed/archive_posts.jsonl",
+        "data/social_media/social_archive_investigation/processed/case_questions.csv",
+        "data/social_media/social_archive_investigation/processed/ARCHIVE_PROTOCOL.md",
+        "data/social_media/social_archive_investigation/processed/SOURCE_NOTES.md",
+        "data/social_media/social_archive_investigation/processed/DATA_DICTIONARY.md",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_bulletin_2014_02.html",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_social_media_capture.pdf",
+        "data/social_media/social_archive_investigation/processed/official_reference/official_requirements.jsonl",
+        "data/social_media/social_archive_investigation/processed/official_reference/README.md"
+      ],
+      "output_files": [
+        "evidence_index.jsonl"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "evidence_index.jsonl",
+          "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: question-evidence-ownership\n    import csv,json\n    try:q={r['question_id']:r for r in csv.DictReader(open(case_root()/'processed/case_questions.csv',encoding='utf-8-sig'))};profiles={r['user_alias'] for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]};posts={r['history_post_id']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()]};rows={r.get('question_id'):r for r in [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]}\n    except Exception:return 0.0\n    points=0.0\n    for qid,item in q.items():\n        r=rows.get(qid,{});refs=r.get('evidence_ids',[]) if isinstance(r.get('evidence_ids',[]),list) else []\n        points += r.get('question_type')==item['question_type'];points += bool(refs) and all((x==item['user_alias'] and x in profiles) or (x in posts and posts[x]['user_alias']==item['user_alias']) for x in refs);points += len(str(r.get('retrieval_note','')).strip())>=15\n    return float(points/max(1,3*len(q)))\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Statisticians",
+      "description": "O*NET 15-2041.00 Statisticians; Answer 30 quantitative questions with visible arithmetic.",
+      "data_file": [
+        "data/social_media/social_archive_investigation/processed/archive_profiles.jsonl",
+        "data/social_media/social_archive_investigation/processed/archive_posts.jsonl",
+        "data/social_media/social_archive_investigation/processed/case_questions.csv",
+        "data/social_media/social_archive_investigation/processed/ARCHIVE_PROTOCOL.md",
+        "data/social_media/social_archive_investigation/processed/SOURCE_NOTES.md",
+        "data/social_media/social_archive_investigation/processed/DATA_DICTIONARY.md",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_bulletin_2014_02.html",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_social_media_capture.pdf",
+        "data/social_media/social_archive_investigation/processed/official_reference/official_requirements.jsonl",
+        "data/social_media/social_archive_investigation/processed/official_reference/README.md"
+      ],
+      "output_files": [
+        "quantitative_answers.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "quantitative_answers.csv",
+          "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: grounded-archive-QUANTITATIVE\n    import csv,json,os,re\n    try:\n        from openai import OpenAI\n        rows=list(csv.DictReader(open(path,encoding='utf-8-sig'))) if str(path).endswith('.csv') else [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]\n        rows=[r for r in rows if r.get('question_type')=='QUANTITATIVE']\n        questions={r['question_id']:r for r in csv.DictReader(open(case_root()/'processed/case_questions.csv',encoding='utf-8-sig'))}\n        profiles={r['user_alias']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]}\n        posts={r['history_post_id']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()]}\n        refs={r['question_id']:r for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()] if r['question_type']=='QUANTITATIVE'}\n        grounded=[]\n        for r in rows:\n            raw=r.get('evidence_ids',[]);ids=raw if isinstance(raw,list) else [x for x in str(raw).split('|') if x];evidence=[profiles.get(x) if x in profiles else posts.get(x) for x in ids]\n            grounded.append({'question':questions.get(r.get('question_id')),'candidate':r,'exact_evidence':evidence,'human_reference':refs.get(r.get('question_id'))})\n        prompt='Score only the supplied '+'QUANTITATIVE'+' answers in [0,1]. Compare every candidate with the human reference and its exact cited archive evidence. Equivalent wording and arithmetic are valid; invented, cross-user, missing or unsupported answers are wrong. Do not reward style. Anchors: 1 essentially all correct, .75 large majority, .5 mixed, .25 mostly wrong, 0 unusable.\\nCRITERION:\\n'+'Compare every answer with the professional human reference and exact cited records; accept equivalent wording/calculation, reject invented or cross-user evidence.'+'\\nITEMS:\\n'+json.dumps(grounded,ensure_ascii=False)[:420000]+'\\nReturn only JSON: {\"score\":0.0}.'\n        client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']);response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0);m=re.search(r'\"score\"\\s*:\\s*(0(?:\\.\\d+)?|1(?:\\.0+)?)',response.choices[0].message.content)\n        return float(max(0.0,min(1.0,float(m.group(1))))) if m else 0.0\n    except Exception:return 0.0\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Information and Record Clerks, All Other",
+      "description": "O*NET 43-4199.00 Information and Record Clerks, All Other; Answer 30 profile questions without identity enrichment.",
+      "data_file": [
+        "data/social_media/social_archive_investigation/processed/archive_profiles.jsonl",
+        "data/social_media/social_archive_investigation/processed/archive_posts.jsonl",
+        "data/social_media/social_archive_investigation/processed/case_questions.csv",
+        "data/social_media/social_archive_investigation/processed/ARCHIVE_PROTOCOL.md",
+        "data/social_media/social_archive_investigation/processed/SOURCE_NOTES.md",
+        "data/social_media/social_archive_investigation/processed/DATA_DICTIONARY.md",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_bulletin_2014_02.html",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_social_media_capture.pdf",
+        "data/social_media/social_archive_investigation/processed/official_reference/official_requirements.jsonl",
+        "data/social_media/social_archive_investigation/processed/official_reference/README.md"
+      ],
+      "output_files": [
+        "profile_answers.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "profile_answers.csv",
+          "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: grounded-archive-PROFILE\n    import csv,json,os,re\n    try:\n        from openai import OpenAI\n        rows=list(csv.DictReader(open(path,encoding='utf-8-sig'))) if str(path).endswith('.csv') else [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]\n        rows=[r for r in rows if r.get('question_type')=='PROFILE']\n        questions={r['question_id']:r for r in csv.DictReader(open(case_root()/'processed/case_questions.csv',encoding='utf-8-sig'))}\n        profiles={r['user_alias']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]}\n        posts={r['history_post_id']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()]}\n        refs={r['question_id']:r for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()] if r['question_type']=='PROFILE'}\n        grounded=[]\n        for r in rows:\n            raw=r.get('evidence_ids',[]);ids=raw if isinstance(raw,list) else [x for x in str(raw).split('|') if x];evidence=[profiles.get(x) if x in profiles else posts.get(x) for x in ids]\n            grounded.append({'question':questions.get(r.get('question_id')),'candidate':r,'exact_evidence':evidence,'human_reference':refs.get(r.get('question_id'))})\n        prompt='Score only the supplied '+'PROFILE'+' answers in [0,1]. Compare every candidate with the human reference and its exact cited archive evidence. Equivalent wording and arithmetic are valid; invented, cross-user, missing or unsupported answers are wrong. Do not reward style. Anchors: 1 essentially all correct, .75 large majority, .5 mixed, .25 mostly wrong, 0 unusable.\\nCRITERION:\\n'+'Compare every answer with the professional human reference and exact cited records; accept equivalent wording/calculation, reject invented or cross-user evidence.'+'\\nITEMS:\\n'+json.dumps(grounded,ensure_ascii=False)[:420000]+'\\nReturn only JSON: {\"score\":0.0}.'\n        client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']);response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0);m=re.search(r'\"score\"\\s*:\\s*(0(?:\\.\\d+)?|1(?:\\.0+)?)',response.choices[0].message.content)\n        return float(max(0.0,min(1.0,float(m.group(1))))) if m else 0.0\n    except Exception:return 0.0\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Geographers",
+      "description": "O*NET 19-3092.00 Geographers; Answer 30 location and device questions.",
+      "data_file": [
+        "data/social_media/social_archive_investigation/processed/archive_profiles.jsonl",
+        "data/social_media/social_archive_investigation/processed/archive_posts.jsonl",
+        "data/social_media/social_archive_investigation/processed/case_questions.csv",
+        "data/social_media/social_archive_investigation/processed/ARCHIVE_PROTOCOL.md",
+        "data/social_media/social_archive_investigation/processed/SOURCE_NOTES.md",
+        "data/social_media/social_archive_investigation/processed/DATA_DICTIONARY.md",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_bulletin_2014_02.html",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_social_media_capture.pdf",
+        "data/social_media/social_archive_investigation/processed/official_reference/official_requirements.jsonl",
+        "data/social_media/social_archive_investigation/processed/official_reference/README.md"
+      ],
+      "output_files": [
+        "location_device_answers.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "location_device_answers.csv",
+          "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: grounded-archive-LOCATION_DEVICE\n    import csv,json,os,re\n    try:\n        from openai import OpenAI\n        rows=list(csv.DictReader(open(path,encoding='utf-8-sig'))) if str(path).endswith('.csv') else [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]\n        rows=[r for r in rows if r.get('question_type')=='LOCATION_DEVICE']\n        questions={r['question_id']:r for r in csv.DictReader(open(case_root()/'processed/case_questions.csv',encoding='utf-8-sig'))}\n        profiles={r['user_alias']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]}\n        posts={r['history_post_id']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()]}\n        refs={r['question_id']:r for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()] if r['question_type']=='LOCATION_DEVICE'}\n        grounded=[]\n        for r in rows:\n            raw=r.get('evidence_ids',[]);ids=raw if isinstance(raw,list) else [x for x in str(raw).split('|') if x];evidence=[profiles.get(x) if x in profiles else posts.get(x) for x in ids]\n            grounded.append({'question':questions.get(r.get('question_id')),'candidate':r,'exact_evidence':evidence,'human_reference':refs.get(r.get('question_id'))})\n        prompt='Score only the supplied '+'LOCATION_DEVICE'+' answers in [0,1]. Compare every candidate with the human reference and its exact cited archive evidence. Equivalent wording and arithmetic are valid; invented, cross-user, missing or unsupported answers are wrong. Do not reward style. Anchors: 1 essentially all correct, .75 large majority, .5 mixed, .25 mostly wrong, 0 unusable.\\nCRITERION:\\n'+'Compare every answer with the professional human reference and exact cited records; accept equivalent wording/calculation, reject invented or cross-user evidence.'+'\\nITEMS:\\n'+json.dumps(grounded,ensure_ascii=False)[:420000]+'\\nReturn only JSON: {\"score\":0.0}.'\n        client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']);response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0);m=re.search(r'\"score\"\\s*:\\s*(0(?:\\.\\d+)?|1(?:\\.0+)?)',response.choices[0].message.content)\n        return float(max(0.0,min(1.0,float(m.group(1))))) if m else 0.0\n    except Exception:return 0.0\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Market Research Analysts and Marketing Specialists",
+      "description": "O*NET 13-1161.00 Market Research Analysts and Marketing Specialists; Answer 30 theme and entity questions from repeated evidence.",
+      "data_file": [
+        "data/social_media/social_archive_investigation/processed/archive_profiles.jsonl",
+        "data/social_media/social_archive_investigation/processed/archive_posts.jsonl",
+        "data/social_media/social_archive_investigation/processed/case_questions.csv",
+        "data/social_media/social_archive_investigation/processed/ARCHIVE_PROTOCOL.md",
+        "data/social_media/social_archive_investigation/processed/SOURCE_NOTES.md",
+        "data/social_media/social_archive_investigation/processed/DATA_DICTIONARY.md",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_bulletin_2014_02.html",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_social_media_capture.pdf",
+        "data/social_media/social_archive_investigation/processed/official_reference/official_requirements.jsonl",
+        "data/social_media/social_archive_investigation/processed/official_reference/README.md"
+      ],
+      "output_files": [
+        "theme_entity_answers.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "theme_entity_answers.csv",
+          "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: grounded-archive-THEME_ENTITY\n    import csv,json,os,re\n    try:\n        from openai import OpenAI\n        rows=list(csv.DictReader(open(path,encoding='utf-8-sig'))) if str(path).endswith('.csv') else [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]\n        rows=[r for r in rows if r.get('question_type')=='THEME_ENTITY']\n        questions={r['question_id']:r for r in csv.DictReader(open(case_root()/'processed/case_questions.csv',encoding='utf-8-sig'))}\n        profiles={r['user_alias']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]}\n        posts={r['history_post_id']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()]}\n        refs={r['question_id']:r for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()] if r['question_type']=='THEME_ENTITY'}\n        grounded=[]\n        for r in rows:\n            raw=r.get('evidence_ids',[]);ids=raw if isinstance(raw,list) else [x for x in str(raw).split('|') if x];evidence=[profiles.get(x) if x in profiles else posts.get(x) for x in ids]\n            grounded.append({'question':questions.get(r.get('question_id')),'candidate':r,'exact_evidence':evidence,'human_reference':refs.get(r.get('question_id'))})\n        prompt='Score only the supplied '+'THEME_ENTITY'+' answers in [0,1]. Compare every candidate with the human reference and its exact cited archive evidence. Equivalent wording and arithmetic are valid; invented, cross-user, missing or unsupported answers are wrong. Do not reward style. Anchors: 1 essentially all correct, .75 large majority, .5 mixed, .25 mostly wrong, 0 unusable.\\nCRITERION:\\n'+'Compare every answer with the professional human reference and exact cited records; accept equivalent wording/calculation, reject invented or cross-user evidence.'+'\\nITEMS:\\n'+json.dumps(grounded,ensure_ascii=False)[:420000]+'\\nReturn only JSON: {\"score\":0.0}.'\n        client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']);response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0);m=re.search(r'\"score\"\\s*:\\s*(0(?:\\.\\d+)?|1(?:\\.0+)?)',response.choices[0].message.content)\n        return float(max(0.0,min(1.0,float(m.group(1))))) if m else 0.0\n    except Exception:return 0.0\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Editors",
+      "description": "O*NET 27-3041.00 Editors; Integrate all branches and independently QA every answer.",
+      "data_file": [
+        "data/social_media/social_archive_investigation/processed/archive_profiles.jsonl",
+        "data/social_media/social_archive_investigation/processed/archive_posts.jsonl",
+        "data/social_media/social_archive_investigation/processed/case_questions.csv",
+        "data/social_media/social_archive_investigation/processed/ARCHIVE_PROTOCOL.md",
+        "data/social_media/social_archive_investigation/processed/SOURCE_NOTES.md",
+        "data/social_media/social_archive_investigation/processed/DATA_DICTIONARY.md",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_bulletin_2014_02.html",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_social_media_capture.pdf",
+        "data/social_media/social_archive_investigation/processed/official_reference/official_requirements.jsonl",
+        "data/social_media/social_archive_investigation/processed/official_reference/README.md"
+      ],
+      "output_files": [
+        "answer_register.jsonl",
+        "answer_qa.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "answer_register.jsonl",
+          "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: answer-reference-token-f1\n    import json,re\n    try:g={r['question_id']:str(r['reference_answer']) for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()]};rows={r.get('question_id'):str(r.get('answer','')) for r in [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]}\n    except Exception:return 0.0\n    def tokens(text):return re.findall(r'[\\w\\u4e00-\\u9fff]+',text.lower())\n    scores=[]\n    for qid,ref in g.items():\n        a=tokens(rows.get(qid,''));b=tokens(ref);common=sum((__import__('collections').Counter(a)&__import__('collections').Counter(b)).values());scores.append(2*common/max(1,len(a)+len(b)))\n    return float(max(0.0,min(1.0,sum(scores)/len(scores))))\n"
+        },
+        {
+          "type": "single_code",
+          "file": "answer_qa.csv",
+          "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: answer-qa-against-human-reference\n    import csv,json,re,collections\n    try:a={r['question_id']:r for r in [json.loads(x) for x in artifact('answer_register.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()]};g={r['question_id']:str(r['reference_answer']) for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()]};rows={r.get('question_id'):r for r in csv.DictReader(open(path,encoding='utf-8-sig'))}\n    except Exception:return 0.0\n    points=0.0\n    for qid,x in a.items():\n        aa=re.findall(r'[\\w\\u4e00-\\u9fff]+',str(x.get('answer','')).lower());bb=re.findall(r'[\\w\\u4e00-\\u9fff]+',g.get(qid,'').lower());common=sum((collections.Counter(aa)&collections.Counter(bb)).values());f1=2*common/max(1,len(aa)+len(bb));valid=f1>=.65 and bool(x.get('evidence_ids'));points += rows.get(qid,{}).get('decision')==('APPROVE' if valid else 'REVISE')\n    return float(points/max(1,len(a)))\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Web and Digital Interface Designers",
+      "description": "O*NET 15-1255.00 Web and Digital Interface Designers; Build the offline archive investigation portal.",
+      "data_file": [
+        "data/social_media/social_archive_investigation/processed/archive_profiles.jsonl",
+        "data/social_media/social_archive_investigation/processed/archive_posts.jsonl",
+        "data/social_media/social_archive_investigation/processed/case_questions.csv",
+        "data/social_media/social_archive_investigation/processed/ARCHIVE_PROTOCOL.md",
+        "data/social_media/social_archive_investigation/processed/SOURCE_NOTES.md",
+        "data/social_media/social_archive_investigation/processed/DATA_DICTIONARY.md",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_bulletin_2014_02.html",
+        "data/social_media/social_archive_investigation/processed/official_reference/nara_social_media_capture.pdf",
+        "data/social_media/social_archive_investigation/processed/official_reference/official_requirements.jsonl",
+        "data/social_media/social_archive_investigation/processed/official_reference/README.md"
+      ],
+      "output_files": [
+        "archive_investigation.html"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "archive_investigation.html",
+          "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: archive-dashboard-exactness\n    import csv,json,re\n    try:text=Path(path).read_text(encoding='utf-8');m=re.search(r'<script[^>]+id=[\"\\']dashboard-metadata[\"\\'][^>]*>(.*?)</script>',text,re.I|re.S);meta=json.loads(m.group(1));exp=json.load(open(case_root()/'oracle/expected_metrics.json'));a=[json.loads(x) for x in artifact('answer_register.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()]\n    except Exception:return 0.0\n    checks=[meta.get('question_rows')==exp['question_rows'],meta.get('profile_rows')==exp['profile_rows'],meta.get('post_rows')==exp['post_rows'],meta.get('answer_rows')==len(a),meta.get('question_type_counts')==exp['question_type_counts'],not re.search(r'<(?:script|link|img)[^>]+(?:src|href)=[\"\\'](?:https?:)?//',text,re.I)]\n    return float(sum(checks)/len(checks))\n"
+        }
+      ]
+    }
+  ],
+  "ref_answer": "A complete submission proves archive integrity, applies official records controls, retrieves same-user evidence, correctly answers four parallel workstreams, integrates QA and renders an offline portal.",
+  "evals": [
+    {
+      "type": "single_code",
+      "file": "source_catalog.csv",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: archive-catalog-exactness\n    import csv,json\n    try:profiles={r['user_alias']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]};posts=[json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()];rows={r.get('user_alias'):r for r in csv.DictReader(open(path,encoding='utf-8-sig'))}\n    except Exception:return 0.0\n    points=0.0\n    for alias in profiles:\n        group=[x for x in posts if x['user_alias']==alias];times=sorted(str(x.get('published_at','')) for x in group if x.get('published_at')) ;r=rows.get(alias,{})\n        try:points += int(r.get('post_count',-1))==len(group)\n        except Exception:pass\n        points += r.get('first_post_at','')==(times[0] if times else '');points += r.get('last_post_at','')==(times[-1] if times else '');points += r.get('profile_present')=='1'\n    return float(points/max(1,4*len(profiles)))\n"
+    },
+    {
+      "type": "single_code",
+      "file": "capture_manifest.csv",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: capture-manifest-hash-and-size\n    import csv,hashlib\n    try:rows={r.get('file'):r for r in csv.DictReader(open(path,encoding='utf-8-sig'))}\n    except Exception:return 0.0\n    points=0.0;files=['archive_profiles.jsonl','archive_posts.jsonl','case_questions.csv']\n    for name in files:\n        source=case_root()/'processed'/name;r=rows.get(name,{})\n        points += r.get('sha256')==hashlib.sha256(source.read_bytes()).hexdigest()\n        try:points += int(r.get('bytes',-1))==source.stat().st_size\n        except Exception:pass\n        points += r.get('capture_method') in {'EXPORT','API','MANUAL','CRAWL'} and bool(r.get('captured_at','').strip())\n    return float(points/(3*len(files)))\n"
+    },
+    {
+      "type": "single_code",
+      "file": "evidence_index.jsonl",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: question-evidence-ownership\n    import csv,json\n    try:q={r['question_id']:r for r in csv.DictReader(open(case_root()/'processed/case_questions.csv',encoding='utf-8-sig'))};profiles={r['user_alias'] for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]};posts={r['history_post_id']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()]};rows={r.get('question_id'):r for r in [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]}\n    except Exception:return 0.0\n    points=0.0\n    for qid,item in q.items():\n        r=rows.get(qid,{});refs=r.get('evidence_ids',[]) if isinstance(r.get('evidence_ids',[]),list) else []\n        points += r.get('question_type')==item['question_type'];points += bool(refs) and all((x==item['user_alias'] and x in profiles) or (x in posts and posts[x]['user_alias']==item['user_alias']) for x in refs);points += len(str(r.get('retrieval_note','')).strip())>=15\n    return float(points/max(1,3*len(q)))\n"
+    },
+    {
+      "type": "single_code",
+      "file": "answer_register.jsonl",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: answer-reference-token-f1\n    import json,re\n    try:g={r['question_id']:str(r['reference_answer']) for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()]};rows={r.get('question_id'):str(r.get('answer','')) for r in [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]}\n    except Exception:return 0.0\n    def tokens(text):return re.findall(r'[\\w\\u4e00-\\u9fff]+',text.lower())\n    scores=[]\n    for qid,ref in g.items():\n        a=tokens(rows.get(qid,''));b=tokens(ref);common=sum((__import__('collections').Counter(a)&__import__('collections').Counter(b)).values());scores.append(2*common/max(1,len(a)+len(b)))\n    return float(max(0.0,min(1.0,sum(scores)/len(scores))))\n"
+    },
+    {
+      "type": "single_code",
+      "file": "answer_register.jsonl",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: grounded-archive-QUANTITATIVE\n    import csv,json,os,re\n    try:\n        from openai import OpenAI\n        rows=list(csv.DictReader(open(path,encoding='utf-8-sig'))) if str(path).endswith('.csv') else [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]\n        rows=[r for r in rows if r.get('question_type')=='QUANTITATIVE']\n        questions={r['question_id']:r for r in csv.DictReader(open(case_root()/'processed/case_questions.csv',encoding='utf-8-sig'))}\n        profiles={r['user_alias']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]}\n        posts={r['history_post_id']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()]}\n        refs={r['question_id']:r for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()] if r['question_type']=='QUANTITATIVE'}\n        grounded=[]\n        for r in rows:\n            raw=r.get('evidence_ids',[]);ids=raw if isinstance(raw,list) else [x for x in str(raw).split('|') if x];evidence=[profiles.get(x) if x in profiles else posts.get(x) for x in ids]\n            grounded.append({'question':questions.get(r.get('question_id')),'candidate':r,'exact_evidence':evidence,'human_reference':refs.get(r.get('question_id'))})\n        prompt='Score only the supplied '+'QUANTITATIVE'+' answers in [0,1]. Compare every candidate with the human reference and its exact cited archive evidence. Equivalent wording and arithmetic are valid; invented, cross-user, missing or unsupported answers are wrong. Do not reward style. Anchors: 1 essentially all correct, .75 large majority, .5 mixed, .25 mostly wrong, 0 unusable.\\nCRITERION:\\n'+'Compare every answer with the professional human reference and exact cited records; accept equivalent wording/calculation, reject invented or cross-user evidence.'+'\\nITEMS:\\n'+json.dumps(grounded,ensure_ascii=False)[:420000]+'\\nReturn only JSON: {\"score\":0.0}.'\n        client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']);response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0);m=re.search(r'\"score\"\\s*:\\s*(0(?:\\.\\d+)?|1(?:\\.0+)?)',response.choices[0].message.content)\n        return float(max(0.0,min(1.0,float(m.group(1))))) if m else 0.0\n    except Exception:return 0.0\n"
+    },
+    {
+      "type": "single_code",
+      "file": "answer_register.jsonl",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: grounded-archive-PROFILE\n    import csv,json,os,re\n    try:\n        from openai import OpenAI\n        rows=list(csv.DictReader(open(path,encoding='utf-8-sig'))) if str(path).endswith('.csv') else [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]\n        rows=[r for r in rows if r.get('question_type')=='PROFILE']\n        questions={r['question_id']:r for r in csv.DictReader(open(case_root()/'processed/case_questions.csv',encoding='utf-8-sig'))}\n        profiles={r['user_alias']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]}\n        posts={r['history_post_id']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()]}\n        refs={r['question_id']:r for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()] if r['question_type']=='PROFILE'}\n        grounded=[]\n        for r in rows:\n            raw=r.get('evidence_ids',[]);ids=raw if isinstance(raw,list) else [x for x in str(raw).split('|') if x];evidence=[profiles.get(x) if x in profiles else posts.get(x) for x in ids]\n            grounded.append({'question':questions.get(r.get('question_id')),'candidate':r,'exact_evidence':evidence,'human_reference':refs.get(r.get('question_id'))})\n        prompt='Score only the supplied '+'PROFILE'+' answers in [0,1]. Compare every candidate with the human reference and its exact cited archive evidence. Equivalent wording and arithmetic are valid; invented, cross-user, missing or unsupported answers are wrong. Do not reward style. Anchors: 1 essentially all correct, .75 large majority, .5 mixed, .25 mostly wrong, 0 unusable.\\nCRITERION:\\n'+'Compare every answer with the professional human reference and exact cited records; accept equivalent wording/calculation, reject invented or cross-user evidence.'+'\\nITEMS:\\n'+json.dumps(grounded,ensure_ascii=False)[:420000]+'\\nReturn only JSON: {\"score\":0.0}.'\n        client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']);response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0);m=re.search(r'\"score\"\\s*:\\s*(0(?:\\.\\d+)?|1(?:\\.0+)?)',response.choices[0].message.content)\n        return float(max(0.0,min(1.0,float(m.group(1))))) if m else 0.0\n    except Exception:return 0.0\n"
+    },
+    {
+      "type": "single_code",
+      "file": "answer_register.jsonl",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: grounded-archive-LOCATION_DEVICE\n    import csv,json,os,re\n    try:\n        from openai import OpenAI\n        rows=list(csv.DictReader(open(path,encoding='utf-8-sig'))) if str(path).endswith('.csv') else [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]\n        rows=[r for r in rows if r.get('question_type')=='LOCATION_DEVICE']\n        questions={r['question_id']:r for r in csv.DictReader(open(case_root()/'processed/case_questions.csv',encoding='utf-8-sig'))}\n        profiles={r['user_alias']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]}\n        posts={r['history_post_id']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()]}\n        refs={r['question_id']:r for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()] if r['question_type']=='LOCATION_DEVICE'}\n        grounded=[]\n        for r in rows:\n            raw=r.get('evidence_ids',[]);ids=raw if isinstance(raw,list) else [x for x in str(raw).split('|') if x];evidence=[profiles.get(x) if x in profiles else posts.get(x) for x in ids]\n            grounded.append({'question':questions.get(r.get('question_id')),'candidate':r,'exact_evidence':evidence,'human_reference':refs.get(r.get('question_id'))})\n        prompt='Score only the supplied '+'LOCATION_DEVICE'+' answers in [0,1]. Compare every candidate with the human reference and its exact cited archive evidence. Equivalent wording and arithmetic are valid; invented, cross-user, missing or unsupported answers are wrong. Do not reward style. Anchors: 1 essentially all correct, .75 large majority, .5 mixed, .25 mostly wrong, 0 unusable.\\nCRITERION:\\n'+'Compare every answer with the professional human reference and exact cited records; accept equivalent wording/calculation, reject invented or cross-user evidence.'+'\\nITEMS:\\n'+json.dumps(grounded,ensure_ascii=False)[:420000]+'\\nReturn only JSON: {\"score\":0.0}.'\n        client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']);response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0);m=re.search(r'\"score\"\\s*:\\s*(0(?:\\.\\d+)?|1(?:\\.0+)?)',response.choices[0].message.content)\n        return float(max(0.0,min(1.0,float(m.group(1))))) if m else 0.0\n    except Exception:return 0.0\n"
+    },
+    {
+      "type": "single_code",
+      "file": "answer_register.jsonl",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: grounded-archive-THEME_ENTITY\n    import csv,json,os,re\n    try:\n        from openai import OpenAI\n        rows=list(csv.DictReader(open(path,encoding='utf-8-sig'))) if str(path).endswith('.csv') else [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]\n        rows=[r for r in rows if r.get('question_type')=='THEME_ENTITY']\n        questions={r['question_id']:r for r in csv.DictReader(open(case_root()/'processed/case_questions.csv',encoding='utf-8-sig'))}\n        profiles={r['user_alias']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_profiles.jsonl',encoding='utf-8') if x.strip()]}\n        posts={r['history_post_id']:r for r in [json.loads(x) for x in open(case_root()/'processed/archive_posts.jsonl',encoding='utf-8') if x.strip()]}\n        refs={r['question_id']:r for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()] if r['question_type']=='THEME_ENTITY'}\n        grounded=[]\n        for r in rows:\n            raw=r.get('evidence_ids',[]);ids=raw if isinstance(raw,list) else [x for x in str(raw).split('|') if x];evidence=[profiles.get(x) if x in profiles else posts.get(x) for x in ids]\n            grounded.append({'question':questions.get(r.get('question_id')),'candidate':r,'exact_evidence':evidence,'human_reference':refs.get(r.get('question_id'))})\n        prompt='Score only the supplied '+'THEME_ENTITY'+' answers in [0,1]. Compare every candidate with the human reference and its exact cited archive evidence. Equivalent wording and arithmetic are valid; invented, cross-user, missing or unsupported answers are wrong. Do not reward style. Anchors: 1 essentially all correct, .75 large majority, .5 mixed, .25 mostly wrong, 0 unusable.\\nCRITERION:\\n'+'Compare every answer with the professional human reference and exact cited records; accept equivalent wording/calculation, reject invented or cross-user evidence.'+'\\nITEMS:\\n'+json.dumps(grounded,ensure_ascii=False)[:420000]+'\\nReturn only JSON: {\"score\":0.0}.'\n        client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL']);response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0);m=re.search(r'\"score\"\\s*:\\s*(0(?:\\.\\d+)?|1(?:\\.0+)?)',response.choices[0].message.content)\n        return float(max(0.0,min(1.0,float(m.group(1))))) if m else 0.0\n    except Exception:return 0.0\n"
+    },
+    {
+      "type": "single_code",
+      "file": "answer_register.jsonl",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: quantitative-number-reference-accuracy\n    import json,re\n    try:g={r['question_id']:r for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()] if r['question_type']=='QUANTITATIVE'};rows={r.get('question_id'):r for r in [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]}\n    except Exception:return 0.0\n    scores=[]\n    for qid,ref in g.items():\n        gold=set(re.findall(r'-?\\d+(?:\\.\\d+)?',str(ref['reference_answer'])));pred=set(re.findall(r'-?\\d+(?:\\.\\d+)?',str(rows.get(qid,{}).get('answer',''))));scores.append(1.0 if not gold and not pred else len(gold&pred)/max(1,len(gold|pred)))\n    return float(sum(scores)/len(scores))\n"
+    },
+    {
+      "type": "single_code",
+      "file": "answer_register.jsonl",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: question-type-and-alias-propagation\n    import csv,json\n    try:q={r['question_id']:r for r in csv.DictReader(open(case_root()/'processed/case_questions.csv',encoding='utf-8-sig'))};rows={r.get('question_id'):r for r in [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]}\n    except Exception:return 0.0\n    points=0.0\n    for qid,item in q.items():r=rows.get(qid,{});points+=r.get('question_type')==item['question_type'];points+=r.get('user_alias')==item['user_alias']\n    return float(points/max(1,2*len(q)))\n"
+    },
+    {
+      "type": "single_code",
+      "file": "answer_register.jsonl",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: certainty-against-reference-similarity\n    import json,re,collections\n    try:g={r['question_id']:str(r['reference_answer']) for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()]};rows={r.get('question_id'):r for r in [json.loads(x) for x in open(path,encoding='utf-8') if x.strip()]}\n    except Exception:return 0.0\n    points=0.0\n    for qid,ref in g.items():\n        r=rows.get(qid,{});a=re.findall(r'[\\w\\u4e00-\\u9fff]+',str(r.get('answer','')).lower());b=re.findall(r'[\\w\\u4e00-\\u9fff]+',ref.lower());common=sum((collections.Counter(a)&collections.Counter(b)).values());f1=2*common/max(1,len(a)+len(b));gold='SUPPORTED' if f1>=.65 else ('PARTIAL' if f1>=.25 else 'NOT_FOUND');points += r.get('certainty')==gold\n    return float(points/max(1,len(g)))\n"
+    },
+    {
+      "type": "single_code",
+      "file": "answer_qa.csv",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: answer-qa-against-human-reference\n    import csv,json,re,collections\n    try:a={r['question_id']:r for r in [json.loads(x) for x in artifact('answer_register.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()]};g={r['question_id']:str(r['reference_answer']) for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()]};rows={r.get('question_id'):r for r in csv.DictReader(open(path,encoding='utf-8-sig'))}\n    except Exception:return 0.0\n    points=0.0\n    for qid,x in a.items():\n        aa=re.findall(r'[\\w\\u4e00-\\u9fff]+',str(x.get('answer','')).lower());bb=re.findall(r'[\\w\\u4e00-\\u9fff]+',g.get(qid,'').lower());common=sum((collections.Counter(aa)&collections.Counter(bb)).values());f1=2*common/max(1,len(aa)+len(bb));valid=f1>=.65 and bool(x.get('evidence_ids'));points += rows.get(qid,{}).get('decision')==('APPROVE' if valid else 'REVISE')\n    return float(points/max(1,len(a)))\n"
+    },
+    {
+      "type": "single_code",
+      "file": "records_plan.csv",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: official-requirements-RM-\n    import csv, json, re\n    try:\n        if str(path).endswith('.jsonl'):\n            rows = [json.loads(line) for line in open(path, encoding='utf-8') if line.strip()]\n        else:\n            rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))\n        requirements = [json.loads(line) for line in open(case_root() / 'processed/official_reference/official_requirements.jsonl', encoding='utf-8') if line.strip()]\n    except Exception:\n        return 0.0\n    expected = {r['requirement_id']: r for r in requirements if r['requirement_id'].startswith('RM-')}\n    submitted = {str(r.get('requirement_id', '')).strip(): r for r in rows}\n    points = 0.0\n    for req_id, source in expected.items():\n        row = submitted.get(req_id, {})\n        text = ' '.join(str(value) for value in row.values())\n        stop = {'that','this','with','from','when','such','into','before','after','only','every','their','where','which','must','should'}\n        tokens = {token.lower() for token in re.findall(r'[A-Za-z]{4,}', source['requirement']) if token.lower() not in stop}\n        coverage = sum(token in text.lower() for token in tokens) / max(1, len(tokens))\n        points += 0.85 * min(1.0, coverage / .45)\n        points += 0.10 * (len(text.strip()) >= 45)\n        points += 0.05 * (str(row.get('status','')).upper() in {'PASS','MET','CONTROLLED','APPROVE','IMPLEMENTED'})\n    return float(max(0.0, min(1.0, points / max(1, len(expected)))))\n"
+    },
+    {
+      "type": "single_code",
+      "file": "archive_investigation.html",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: archive-dashboard-exactness\n    import csv,json,re\n    try:text=Path(path).read_text(encoding='utf-8');m=re.search(r'<script[^>]+id=[\"\\']dashboard-metadata[\"\\'][^>]*>(.*?)</script>',text,re.I|re.S);meta=json.loads(m.group(1));exp=json.load(open(case_root()/'oracle/expected_metrics.json'));a=[json.loads(x) for x in artifact('answer_register.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()]\n    except Exception:return 0.0\n    checks=[meta.get('question_rows')==exp['question_rows'],meta.get('profile_rows')==exp['profile_rows'],meta.get('post_rows')==exp['post_rows'],meta.get('answer_rows')==len(a),meta.get('question_type_counts')==exp['question_type_counts'],not re.search(r'<(?:script|link|img)[^>]+(?:src|href)=[\"\\'](?:https?:)?//',text,re.I)]\n    return float(sum(checks)/len(checks))\n"
+    },
+    {
+      "type": "single_code",
+      "file": "archive_investigation.html",
+      "code": "from pathlib import Path\ndef case_root():\n    here = Path.cwd().resolve()\n    rel = Path('data/social_media/social_archive_investigation')\n    for candidate in (here, *here.parents):\n        if (candidate / rel / 'oracle').is_dir():\n            return candidate / rel\n    raise FileNotFoundError('case oracle root not found')\ndef artifact(name):\n    here = Path.cwd().resolve()\n    direct = [here / name, here / 'single_agent' / name]\n    for path in direct:\n        if path.is_file(): return path\n    matches = [p for p in here.rglob(name) if p.is_file()]\n    if not matches: raise FileNotFoundError(name)\n    return sorted(matches, key=lambda p: (len(p.parts), str(p)))[0]\n\ndef eval(path):\n    # correctness dimension: archive-dashboard-answers-against-human-reference\n    import json,re,collections\n    try:\n        text=Path(path).read_text(encoding='utf-8');m=re.search(r'<script[^>]+id=[\"\\']answer-data[\"\\'][^>]*>(.*?)</script>',text,re.I|re.S);shown={r['question_id']:str(r.get('answer','')) for r in json.loads(m.group(1))};gold={r['question_id']:str(r['reference_answer']) for r in [json.loads(x) for x in open(case_root()/'oracle/reference_answers.jsonl',encoding='utf-8') if x.strip()]}\n    except Exception:return 0.0\n    scores=[]\n    for qid,ref in gold.items():\n        a=re.findall(r'[\\w\\u4e00-\\u9fff]+',shown.get(qid,'').lower());b=re.findall(r'[\\w\\u4e00-\\u9fff]+',ref.lower());common=sum((collections.Counter(a)&collections.Counter(b)).values());scores.append(2*common/max(1,len(a)+len(b)))\n    return float(sum(scores)/len(scores))\n"
+    }
+  ],
+  "eval_model": "gemini-3.1-flash-lite"
+}

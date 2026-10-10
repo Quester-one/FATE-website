@@ -16,6 +16,7 @@
     .preview { position: relative; flex: 1; min-height: 0; overflow: hidden; }
     #text { display: block; width: 100%; height: 100%; margin: 0; overflow: auto; padding: 14px; color: #d5e2ed; background: #151c24; font: 12px/1.65 Consolas, "SFMono-Regular", monospace; white-space: pre-wrap; tab-size: 2; }
     #image { display: block; width: 100%; height: 100%; object-fit: contain; background: repeating-conic-gradient(#f4f5f3 0 25%, #ecefe9 0 50%) 50% / 20px 20px; }
+    #video { display: block; width: 100%; height: 100%; background: #111; }
     #html-wrap { width: 100%; height: 100%; overflow: auto; padding: 12px; background: #e5e9e5; }
     #html-stage { width: 100%; min-height: 100%; transform-origin: top left; }
     #html { display: block; width: 100%; height: max(100%, 560px); min-height: 560px; border: 0; background: white; box-shadow: 0 1px 7px #1a2d2026; }
@@ -49,7 +50,7 @@
     <a id="original" target="_blank" rel="noopener">打开原文件 ↗</a>
   </div>
   <div class="preview">
-    <pre id="text" hidden></pre><img id="image" alt="" hidden>
+    <pre id="text" hidden></pre><img id="image" alt="" hidden><video id="video" controls preload="metadata" hidden></video>
     <div id="html-wrap" hidden><div id="html-stage"><iframe id="html" title="HTML 文件预览" sandbox="allow-same-origin"></iframe></div></div>
     <iframe id="pdf" title="PDF 文件预览" hidden></iframe>
     <div id="workbook" aria-label="Excel 工作簿内容" hidden></div>
@@ -63,7 +64,7 @@
     const basePath = mode === 'outputs' ? task.outputPath : task.inputPath;
     const files = mode === 'outputs' ? task.outputs : task.inputs;
     const select = document.getElementById('file'); const text = document.getElementById('text');
-    const image = document.getElementById('image'); const htmlWrap = document.getElementById('html-wrap'); const pdf = document.getElementById('pdf'); const workbook = document.getElementById('workbook');
+    const image = document.getElementById('image'); const video = document.getElementById('video'); const htmlWrap = document.getElementById('html-wrap'); const pdf = document.getElementById('pdf'); const workbook = document.getElementById('workbook');
     const html = document.getElementById('html'); const stage = document.getElementById('html-stage');
     const status = document.getElementById('status'); const kind = document.getElementById('kind');
     const smaller = document.getElementById('smaller'); const larger = document.getElementById('larger');
@@ -75,8 +76,8 @@
     let xlsxModule, xlsxModulePromise;
     const urlFor = name => new URL(name.split('/').map(encodeURIComponent).join('/'), dataURL(basePath)).href;
     const extension = name => (name.split('.').pop() || '').toLowerCase();
-    const typeLabel = ext => ({ json: 'JSON', geojson: 'GeoJSON', md: 'Markdown', txt: '文本', csv: 'CSV', html: 'HTML 网页', htm: 'HTML 网页', pdf: 'PDF', png: '图片', jpg: '图片', jpeg: '图片', webp: '图片', gif: '图片', xlsx: 'Excel', xls: 'Excel' }[ext] || ext.toUpperCase());
-    function reset() { text.hidden = image.hidden = htmlWrap.hidden = pdf.hidden = workbook.hidden = true; smaller.hidden = larger.hidden = worksheetLabel.hidden = worksheet.hidden = true; worksheet.replaceChildren(); workbook.replaceChildren(); spreadsheet = undefined; }
+    const typeLabel = ext => ({ json: 'JSON', jsonl: 'JSON Lines', geojson: 'GeoJSON', md: 'Markdown', txt: '文本', csv: 'CSV', html: 'HTML 网页', htm: 'HTML 网页', pdf: 'PDF', png: '图片', jpg: '图片', jpeg: '图片', webp: '图片', gif: '图片', mp4: '视频', docx: 'Word', xlsx: 'Excel', xls: 'Excel', xpt: 'SAS XPORT', py: 'Python', pyc: 'Python 字节码', r: 'R 脚本', sh: 'Shell 脚本', bash: 'Shell 脚本' }[ext] || ext.toUpperCase());
+    function reset() { video.pause(); video.removeAttribute('src'); video.load(); text.hidden = image.hidden = video.hidden = htmlWrap.hidden = pdf.hidden = workbook.hidden = true; smaller.hidden = larger.hidden = worksheetLabel.hidden = worksheet.hidden = true; worksheet.replaceChildren(); workbook.replaceChildren(); spreadsheet = undefined; }
     function setZoom(next) { zoom = Math.min(1.5, Math.max(.5, next)); stage.style.transform = `scale(${zoom})`; stage.style.width = `${100 / zoom}%`; stage.style.minHeight = `${100 / zoom}%`; }
     smaller.onclick = () => setZoom(zoom - .1); larger.onclick = () => setZoom(zoom + .1);
     async function loadXlsx() {
@@ -105,6 +106,63 @@
       }
       table.append(body); workbook.append(table); workbook.hidden = false;
     }
+    function renderTable(headers, rows) {
+      workbook.replaceChildren();
+      const table = document.createElement('table'); const head = document.createElement('thead'); const headerRow = document.createElement('tr');
+      const corner = document.createElement('th'); corner.className = 'corner'; headerRow.append(corner);
+      headers.forEach(header => { const cell = document.createElement('th'); cell.textContent = header; headerRow.append(cell); });
+      head.append(headerRow); table.append(head); const body = document.createElement('tbody');
+      rows.forEach((row, index) => { const tr = document.createElement('tr'); const rowNumber = document.createElement('th'); rowNumber.className = 'row-number'; rowNumber.scope = 'row'; rowNumber.textContent = String(index + 1); tr.append(rowNumber); row.forEach(value => { const cell = document.createElement('td'); cell.textContent = value; tr.append(cell); }); body.append(tr); });
+      table.append(body); workbook.append(table); workbook.hidden = false;
+    }
+    function decodeIbmFloat(bytes, offset) {
+      const first = bytes[offset]; if (first === 0 || first === 46) return '';
+      const sign = (first & 0x80) ? -1 : 1; const exponent = (first & 0x7f) - 64;
+      let fraction = 0; for (let index = 1; index < 8; index++) fraction = fraction * 256 + bytes[offset + index];
+      return String(sign * (fraction / 2 ** 56) * 16 ** exponent);
+    }
+    function parseXpt(bytes) {
+      const decoder = new TextDecoder('windows-1252'); const ascii = decoder.decode(bytes);
+      const header = ascii.indexOf('NAMESTR HEADER RECORD!!!!!!!'); if (header < 0) throw new Error('未识别到 SAS XPORT 变量描述区');
+      const count = Number.parseInt(ascii.slice(header + 34, header + 38), 10); if (!Number.isInteger(count) || count < 1) throw new Error('变量数量无效');
+      const namesHeader = ascii.lastIndexOf('HEADER RECORD*******', header); if (namesHeader < 0) throw new Error('未识别到 SAS XPORT 变量区记录头');
+      const namesOffset = namesHeader + 80; const variables = [];
+      for (let index = 0; index < count; index++) {
+        const offset = namesOffset + index * 140; const view = new DataView(bytes.buffer, bytes.byteOffset + offset, 140);
+        variables.push({ type: view.getUint16(0), length: view.getUint16(4), name: decoder.decode(bytes.subarray(offset + 8, offset + 16)).trim(), label: decoder.decode(bytes.subarray(offset + 16, offset + 56)).trim(), position: view.getUint32(84) });
+      }
+      const obsHeader = ascii.indexOf('HEADER RECORD*******OBS     HEADER RECORD!!!!!!!', namesOffset + count * 140); if (obsHeader < 0) throw new Error('未识别到 SAS XPORT 观测区');
+      const recordLength = variables.reduce((length, variable) => Math.max(length, variable.position + variable.length), 0); const dataOffset = obsHeader + 80;
+      const rowCount = Math.floor((bytes.length - dataOffset) / recordLength); const rows = [];
+      for (let row = 0; row < Math.min(rowCount, 100); row++) {
+        const offset = dataOffset + row * recordLength;
+        rows.push(variables.map(variable => variable.type === 1 ? decodeIbmFloat(bytes, offset + variable.position) : decoder.decode(bytes.subarray(offset + variable.position, offset + variable.position + variable.length)).trim()));
+      }
+      return { variables, rows, rowCount };
+    }
+    async function loadScript(url, globalName) {
+      if (window[globalName]) return;
+      await new Promise((resolve, reject) => { const script = document.createElement('script'); script.src = url; script.onload = resolve; script.onerror = () => reject(new Error('资源解析器加载失败')); document.head.append(script); });
+    }
+    async function renderDocx(url, request) {
+      await loadScript('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js', 'JSZip');
+      await loadScript('https://cdn.jsdelivr.net/npm/docx-preview@0.3.6/dist/docx-preview.min.js', 'docx');
+      const response = await fetch(url); if (!response.ok) throw new Error(`HTTP ${response.status}`); const arrayBuffer = await response.arrayBuffer(); if (request !== version) return;
+      html.srcdoc = '<!doctype html><html><head><style>body{margin:0;background:#fff}#docx{padding:20px}</style></head><body><main id="docx"></main></body></html>';
+      await new Promise(resolve => html.addEventListener('load', resolve, { once: true })); if (request !== version) return;
+      const frame = html.contentDocument; if (!frame) throw new Error('Word 预览容器不可用');
+      await window.docx.renderAsync(arrayBuffer, frame.getElementById('docx'), frame.head, { inWrapper: true, breakPages: true, renderHeaders: true, renderFooters: true, renderFootnotes: true, renderEndnotes: true });
+      if (request !== version) return;
+      htmlWrap.hidden = false; smaller.hidden = larger.hidden = false; setZoom(1);
+    }
+    async function renderMarkdown(url, request) {
+      await loadScript('https://cdn.jsdelivr.net/npm/marked@15.0.7/lib/marked.umd.min.js', 'marked');
+      await loadScript('https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js', 'DOMPurify');
+      const response = await fetch(url); if (!response.ok) throw new Error(`HTTP ${response.status}`); const raw = await response.text(); if (request !== version) return;
+      const rendered = window.DOMPurify.sanitize(window.marked.parse(raw));
+      html.srcdoc = `<!doctype html><html><head><style>body{max-width:920px;margin:0 auto;padding:28px;color:#26312b;font:15px/1.7 system-ui,sans-serif}h1,h2,h3{line-height:1.3;margin:1.45em 0 .6em}h1{font-size:1.9em}h2{font-size:1.45em}h3{font-size:1.18em}p,ul,ol,blockquote{margin:.7em 0}code{padding:.1em .3em;background:#f1f4ef;font:12px Consolas,monospace}pre{overflow:auto;padding:12px;background:#151c24;color:#d5e2ed}pre code{padding:0;background:transparent;color:inherit}table{border-collapse:collapse;max-width:100%;overflow:auto}th,td{padding:6px 9px;border:1px solid #dfe5dc;text-align:left;vertical-align:top}th{background:#f1f5ef}blockquote{padding-left:14px;border-left:3px solid #8da891;color:#536057}img{max-width:100%;height:auto}</style></head><body>${rendered}</body></html>`;
+      htmlWrap.hidden = false; smaller.hidden = larger.hidden = false; setZoom(1);
+    }
     async function show(index) {
       const request = ++version; const [name, label] = files[index]; const ext = extension(name); const url = urlFor(name);
       select.value = String(index); document.getElementById('original').href = url; kind.textContent = typeLabel(ext); reset(); status.textContent = '正在加载……';
@@ -112,6 +170,30 @@
       fileStrip.children[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
       if (['png', 'jpg', 'jpeg', 'webp', 'gif'].includes(ext)) {
         const loaded = new Image(); loaded.onload = () => { if (request !== version) return; image.src = url; image.alt = label; image.hidden = false; status.textContent = ''; }; loaded.onerror = () => { if (request === version) status.textContent = `无法加载 ${name}`; }; loaded.src = url; return;
+      }
+      if (ext === 'mp4') {
+        video.src = url; video.hidden = false; status.textContent = ''; return;
+      }
+      if (ext === 'docx') {
+        try { status.textContent = '正在转换 Word 文档……'; await renderDocx(url, request); if (request === version) status.textContent = ''; } catch (error) { if (request === version) status.textContent = `无法转换 Word 文档：${error.message}`; } return;
+      }
+      if (ext === 'md') {
+        try { status.textContent = '正在渲染 Markdown……'; await renderMarkdown(url, request); if (request === version) status.textContent = ''; } catch (error) { if (request === version) status.textContent = `无法渲染 Markdown：${error.message}`; } return;
+      }
+      if (ext === 'xpt') {
+        try {
+          status.textContent = '正在解析 SAS XPORT 数据……'; const response = await fetch(url); if (!response.ok) throw new Error(`HTTP ${response.status}`); const bytes = new Uint8Array(await response.arrayBuffer()); if (request !== version) return;
+          const dataset = parseXpt(bytes); renderTable(dataset.variables.map(variable => variable.label ? `${variable.name} · ${variable.label}` : variable.name), dataset.rows);
+          status.textContent = `已显示 ${dataset.rows.length} / ${dataset.rowCount} 条记录 · ${dataset.variables.length} 个字段`;
+        } catch (error) { if (request === version) status.textContent = `无法解析 SAS XPORT 数据：${error.message}`; } return;
+      }
+      if (ext === 'pyc') {
+        try {
+          const response = await fetch(url); if (!response.ok) throw new Error(`HTTP ${response.status}`); const bytes = new Uint8Array(await response.arrayBuffer()); if (request !== version) return;
+          const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength); const magic = [...bytes.slice(0, 4)].map(byte => byte.toString(16).padStart(2, '0')).join(' '); const flags = bytes.length >= 8 ? view.getUint32(4, true) : 0;
+          const timestamp = bytes.length >= 12 && !(flags & 1) ? new Date(view.getUint32(8, true) * 1000).toISOString() : '基于哈希或不可用';
+          text.textContent = `Python 已编译字节码（.pyc）\n\n文件大小: ${bytes.length.toLocaleString()} bytes\nMagic number: ${magic}\nFlags: 0x${flags.toString(16)}\n编译时间: ${timestamp}\n\n.pyc 是 Python 虚拟机字节码，不能安全地还原为原始源码；请使用“打开原文件”下载。`; text.hidden = false; status.textContent = '';
+        } catch (error) { if (request === version) status.textContent = `无法读取 Python 字节码：${error.message}`; } return;
       }
       if (['html', 'htm'].includes(ext)) {
         try {
@@ -139,7 +221,17 @@
         } catch (error) { if (request === version) status.textContent = `无法读取 Excel 工作簿：${error.message}`; }
         return;
       }
-      if (!['json', 'geojson', 'md', 'txt', 'csv'].includes(ext)) { status.textContent = `此文件类型不支持内嵌预览，请使用“打开原文件”。`; return; }
+      if (ext === 'csv') {
+        try {
+          status.textContent = '正在读取 CSV 表格……'; const [response, XLSX] = await Promise.all([fetch(url), loadXlsx()]);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`); const raw = await response.text(); if (request !== version) return;
+          spreadsheet = XLSX.read(raw, { type: 'string', cellFormula: false, cellText: true });
+          worksheet.replaceChildren(...spreadsheet.SheetNames.map(name => new Option(name, name)));
+          worksheetLabel.hidden = worksheet.hidden = true; renderWorksheet(spreadsheet.SheetNames[0]); status.textContent = '';
+        } catch (error) { if (request === version) status.textContent = `无法读取 CSV 表格：${error.message}`; }
+        return;
+      }
+      if (!['json', 'jsonl', 'geojson', 'txt', 'py', 'r', 'sh', 'bash'].includes(ext)) { status.textContent = `此文件类型不支持内嵌预览，请使用“打开原文件”。`; return; }
       try {
         const response = await fetch(url); if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const raw = await response.text(); if (request !== version) return;

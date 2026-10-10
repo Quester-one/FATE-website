@@ -1,0 +1,19 @@
+{
+  "role": "Quality Control Analysts",
+  "display_name": "质量控制分析员",
+  "onet_code": "19-4099.01",
+  "onet_title": "Quality Control Analysts",
+  "summary": "对产品、材料和流程执行检验、测试与分析，识别质量问题并记录是否符合既定标准。",
+  "tasks": ["检查产品和工艺质量数据", "执行测试与合规验证", "分析缺陷、偏差和风险", "编制质量控制报告和放行记录"],
+  "work_activities": ["质量测试与检验", "数据分析", "质量记录与审查"],
+  "knowledge": ["生产与加工", "工程技术", "数学", "计算机与电子"],
+  "avatar": "quality-control-analyst.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/19-4099.01",
+    "accessed": "2026-10-10",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务独立验证冻结交接件和 PCB，复运行 KiCad DRC 与契约检查，保持制图员板文件字节不变，并负责放行门、清单、验证报告和交付包集成。"
+  }
+}

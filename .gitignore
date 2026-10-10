@@ -220,4 +220,6 @@ __marimo__/
 
 .privacy.json
 
+test.py
+
 tmp/

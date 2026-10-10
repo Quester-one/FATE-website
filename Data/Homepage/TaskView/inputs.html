@@ -34,7 +34,7 @@
 (async () => {
   try {
 const { task, dataURL } = await import('./shared.mjs?v=taskview-4');
-const files = task.inputs;
+const files = Array.isArray(task.inputs) ? task.inputs : [];
 const select = document.getElementById('file');
 const image = document.getElementById('image');
 const json = document.getElementById('json');
@@ -42,6 +42,12 @@ const status = document.getElementById('status');
 const thumbnails = document.getElementById('thumbnails');
 let version = 0;
 const urlFor = name => new URL(encodeURIComponent(name), dataURL(task.inputPath)).href;
+if (!files.length) {
+  status.textContent = '此示例的输入资料暂时缺失。';
+  select.disabled = true;
+  document.getElementById('original').hidden = true;
+  throw new Error('输入资料缺失');
+}
 async function show(index) {
   const request = ++version;
   const [name, label] = files[index];

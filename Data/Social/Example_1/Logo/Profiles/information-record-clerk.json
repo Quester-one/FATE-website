@@ -1,0 +1,12 @@
+{
+  "role": "Information and Record Clerks, All Other",
+  "display_name": "信息与记录文员",
+  "onet_code": "43-4199.00",
+  "onet_title": "Information and Record Clerks, All Other",
+  "summary": "收集、整理、核验和维护信息与记录，支持准确的检索、归档和事务处理。",
+  "tasks": ["核对和整理记录字段", "检索档案中的个人资料", "维护记录准确性", "按规则处理信息请求"],
+  "work_activities": ["记录维护", "信息核验", "文件检索与归档"],
+  "knowledge": ["行政与管理", "客户与个人服务", "计算机与电子", "英语"],
+  "avatar": "information-record-clerk.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/43-4199.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务基于冻结档案回答 30 个资料类问题，不对匿名用户进行身份扩充或外部关联。"}
+}

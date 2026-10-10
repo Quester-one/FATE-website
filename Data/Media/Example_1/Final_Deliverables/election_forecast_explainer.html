@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2020 Forecast, Frozen: State Odds, Margins, and the States Most Likely to Decide It</title>
+<meta name="description" content="An offline interactive explainer for the archived 2020-11-03 state-level presidential forecast snapshot: winning probabilities, forecast margins, 80% intervals, tipping-point chance and voter-power index.">
+<style>
+  :root{
+    --ink:#14181f; --ink-soft:#3b4450; --muted:#5a6472; --line:#d5dae1; --line-strong:#8b95a3;
+    --bg:#ffffff; --panel:#f5f7fa; --panel-2:#eceff3;
+    --inc:#a3241c; --inc-fill:#c9432f; --chal:#1c3f8f; --chal-fill:#2f5bd0;
+    --zero:#5a6472; --focus:#0b5cff; --radius:10px; --maxw:1080px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#eef1f5; --ink-soft:#cdd4dd; --muted:#a3adba; --line:#39404a; --line-strong:#76818f;
+      --bg:#12161b; --panel:#1a2027; --panel-2:#20272f;
+      --inc:#f0a79c; --inc-fill:#e0765f; --chal:#9eb8f5; --chal-fill:#7f9fee;
+      --zero:#a3adba; --focus:#7fb2ff;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    font-size:17px; line-height:1.55}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px 64px}
+  a{color:inherit}
+  a.skip{position:absolute; left:-9999px; top:0; background:var(--bg); color:var(--ink); padding:10px 14px; z-index:50; border:2px solid var(--focus); border-radius:6px}
+  a.skip:focus{left:12px; top:12px}
+  :focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:4px}
+
+  header.masthead{border-bottom:1px solid var(--line); padding:34px 0 22px; margin-bottom:26px}
+  .kicker{text-transform:uppercase; letter-spacing:.09em; font-size:.76rem; font-weight:700; color:var(--muted); margin:0 0 10px}
+  h1{font-size:clamp(1.6rem,3.4vw,2.5rem); line-height:1.16; margin:0 0 12px; letter-spacing:-.01em}
+  .dek{font-size:clamp(1.02rem,1.6vw,1.2rem); color:var(--ink-soft); margin:0 0 16px; max-width:66ch}
+  .snapshot-line{font-size:.88rem; color:var(--ink-soft); background:var(--panel); border:1px solid var(--line);
+    border-radius:8px; padding:8px 12px; margin:0 0 10px; font-variant-numeric:tabular-nums}
+  .no-outcome{font-size:.88rem; font-weight:650; color:var(--ink-soft); margin:0}
+
+  section{margin:0 0 42px}
+  h2{font-size:1.3rem; margin:0 0 10px; letter-spacing:-.005em}
+  h3{font-size:1rem; margin:0 0 8px}
+  p{margin:0 0 12px; max-width:76ch}
+  .lede{color:var(--ink-soft)}
+  .small{font-size:.86rem; color:var(--muted)}
+  .claim{display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.03em; color:var(--muted);
+    border:1px solid var(--line); border-radius:999px; padding:0 7px; margin-left:6px; vertical-align:.12em; white-space:nowrap}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px}
+  .cols{display:grid; grid-template-columns:1fr; gap:22px}
+  @media (min-width:860px){ .cols.two{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)} }
+
+  .controls{display:flex; flex-wrap:wrap; gap:16px 26px; align-items:flex-end; margin-bottom:18px}
+  .field{display:flex; flex-direction:column; gap:6px}
+  label{font-weight:650; font-size:.92rem}
+  select{font:inherit; font-size:1rem; padding:9px 12px; min-width:min(340px,100%); color:var(--ink);
+    background:var(--bg); border:1px solid var(--line-strong); border-radius:8px}
+  .keyboard-help{font-size:.86rem; color:var(--muted); margin:0; max-width:64ch}
+  kbd{font:inherit; font-size:.8em; border:1px solid var(--line-strong); border-bottom-width:2px; border-radius:5px; padding:1px 6px; background:var(--panel-2); color:var(--ink-soft)}
+
+  .detail-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:2px}
+  .state-name{font-size:1.45rem; font-weight:750; margin:0}
+  .state-fips{font-size:.82rem; color:var(--muted); margin:0}
+  .facts{display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0 0}
+  @media (min-width:640px){ .facts{grid-template-columns:1fr 1fr} }
+  .fact{border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; background:var(--bg)}
+  .fact-label{font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
+  .fact-value{font-size:1.24rem; font-weight:750; margin:0; font-variant-numeric:tabular-nums}
+  .fact-note{font-size:.86rem; color:var(--ink-soft); margin:8px 0 0}
+
+  .prob-rows{margin:6px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+  .prob-row{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:10px}
+  .prob-cand{font-size:.9rem; font-weight:650; white-space:nowrap}
+  .prob-track{position:relative; height:16px; background:var(--panel-2); border:1px solid var(--line-strong); border-radius:4px; overflow:hidden}
+  .prob-fill{position:absolute; inset:0 auto 0 0; height:100%}
+  .prob-fill.incumbent{background-color:var(--inc-fill); background-image:linear-gradient(90deg, rgba(255,255,255,.5) 0 2px, transparent 2px 5px); background-size:5px 100%}
+  .prob-fill.challenger{background-color:var(--chal-fill); background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.55) 0 3px, transparent 3px 7px)}
+  .prob-num{font-variant-numeric:tabular-nums; font-weight:750; font-size:.96rem; min-width:4.6em; text-align:right}
+  .glyph{font-size:.85em; margin-right:5px}
+  .favored-chip{display:inline-block; font-size:.84rem; font-weight:700; border:1px solid var(--line-strong);
+    border-radius:999px; padding:2px 10px; margin:8px 0 0; background:var(--panel-2)}
+
+  .bar-wrap{padding-bottom:24px}
+  .bar{position:relative; height:26px; margin:26px 0 4px; border-left:1px solid var(--line-strong); border-right:1px solid var(--line-strong)}
+  .bar .zero-line{position:absolute; top:-6px; bottom:-6px; width:0; border-left:2px dashed var(--zero)}
+  .bar .zero-cap{position:absolute; top:-24px; transform:translateX(-50%); font-size:.72rem; color:var(--muted); white-space:nowrap}
+  .bar .interval{position:absolute; top:6px; height:14px; border:1px solid var(--line-strong); border-radius:3px;
+    background-color:var(--panel-2);
+    background-image:repeating-linear-gradient(45deg, var(--line-strong) 0 2px, transparent 2px 6px);
+    box-shadow:inset 2px 0 0 var(--ink), inset -2px 0 0 var(--ink)}
+  .bar .interval.crosses-zero{border-style:double; border-width:3px}
+  .bar .point{position:absolute; top:0; height:26px; width:3px; background:var(--ink)}
+  .bar .point-glyph{position:absolute; top:-22px; transform:translateX(-50%); font-size:.8rem; font-weight:800; white-space:nowrap}
+  .bar .axis{position:absolute; left:0; right:0; bottom:-20px; display:flex; justify-content:space-between; font-size:.72rem; color:var(--muted); font-variant-numeric:tabular-nums}
+  .bar-readout{font-variant-numeric:tabular-nums; font-weight:700; margin:24px 0 0}
+
+  fieldset{border:1px solid var(--line); border-radius:var(--radius); padding:12px 16px 16px; margin:0 0 18px; min-width:0}
+  legend{font-weight:700; font-size:.92rem; padding:0 6px}
+  .check-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:2px 16px; max-height:238px; overflow:auto; padding:4px 2px}
+  .check-grid.metrics{grid-template-columns:repeat(auto-fill,minmax(226px,1fr)); max-height:none; overflow:visible}
+  .check{display:flex; align-items:center; gap:8px; font-weight:500; font-size:.92rem; padding:4px 6px; border-radius:6px; border:1px solid transparent}
+  .check input{width:18px; height:18px; margin:0; flex:0 0 auto}
+  .check .check-glyph{width:1.1em; font-weight:800; color:var(--ink-soft)}
+  .check.selected{border-color:var(--line-strong); background:var(--panel-2)}
+  .pin{display:inline-flex; align-items:center; justify-content:center; min-width:1.45em; height:1.45em; padding:0 .28em;
+    border:1px solid var(--line-strong); border-radius:999px; font-size:.76rem; font-weight:800; background:var(--bg)}
+
+  .tbl-scroll{overflow-x:auto}
+  table{border-collapse:collapse; width:100%; font-size:.94rem}
+  caption{text-align:left; font-size:.86rem; color:var(--muted); padding:0 0 10px}
+  th,td{border-bottom:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top}
+  thead th{font-size:.82rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); border-bottom:2px solid var(--line-strong)}
+  tbody th{font-weight:650; width:24%}
+  td{font-variant-numeric:tabular-nums}
+  .cmp-bar{min-width:190px}
+
+  ol.overview{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+  ol.overview li{border-bottom:1px solid var(--line)}
+  .ov-row{display:grid; grid-template-columns:2.8em minmax(8em,1.1fr) minmax(0,2.4fr) auto; gap:10px 14px; align-items:center;
+    width:100%; text-align:left; background:none; border:0; color:inherit; font:inherit; padding:10px 6px; cursor:pointer}
+  @media (max-width:640px){
+    .ov-row{grid-template-columns:2.8em 1fr auto}
+    .ov-row .ov-bar-cell{grid-column:1 / -1}
+  }
+  .ov-row:hover{background:var(--panel)}
+  .ov-row[aria-current="true"]{background:var(--panel-2); box-shadow:inset 4px 0 0 var(--ink)}
+  .ov-rank{font-variant-numeric:tabular-nums; color:var(--muted); font-weight:700; font-size:.86rem}
+  .ov-state{font-weight:700}
+  .ov-bar-cell .bar{margin:0; height:18px}
+  .ov-bar-cell .bar .interval{top:4px; height:10px}
+  .ov-bar-cell .bar .point{height:18px}
+  .ov-bar-cell .bar .point-glyph{top:-17px; font-size:.7rem}
+  .ov-bar-cell .bar .axis{display:none}
+  .ov-vals{font-variant-numeric:tabular-nums; font-size:.86rem; color:var(--ink-soft); text-align:right; white-space:nowrap}
+  .ov-vals b{font-size:.95rem}
+  .rank-note{font-size:.86rem; color:var(--ink-soft); margin:10px 0 0}
+
+  .note{border-left:4px solid var(--line-strong); padding:2px 0 2px 14px; color:var(--ink-soft)}
+  .status{margin:14px 0 0; font-size:.86rem; color:var(--ink-soft); min-height:1.4em}
+  footer{border-top:1px solid var(--line); padding-top:20px; font-size:.88rem; color:var(--muted)}
+  footer h2{font-size:1rem; color:var(--ink)}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the explainer</a>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="kicker">Archived forecast snapshot &middot; state level</p>
+    <h1 id="feature-title" class="annotation" data-claim-id="SL-SCOPE-02 SL-CONST-01">The last forecast, state by state<span class="claim" aria-hidden="true">SL-CONST-01</span></h1>
+    <p id="feature-dek" class="dek annotation" data-claim-id="SL-SCOPE-02 SL-SCOPE-05 SL-DEF-01 SL-DEF-03">On the final day of the 2020 campaign, one model gave every one of the 51 state-level presidential contests a winning probability, a forecast margin and an uncertainty interval. Here is how to read those numbers, and where they stayed genuinely open.<span class="claim" aria-hidden="true">SL-SCOPE-02</span></p>
+    <p id="snapshot-line" class="snapshot-line annotation" data-claim-id="SL-SCOPE-01 SL-SCOPE-05 SL-CONST-06">&mdash;</p>
+    <p id="no-outcome-note" class="no-outcome annotation" data-claim-id="SL-CONST-01">This is a frozen forecast, not a result. No election outcome is shown or scored.<span class="claim" aria-hidden="true">SL-CONST-01</span></p>
+  </header>
+
+  <main id="main">
+
+    <section id="how-to-read" aria-labelledby="how-to-read-heading">
+      <h2 id="how-to-read-heading">How to read this forecast</h2>
+      <p id="how-to-read-lede" class="lede annotation" data-claim-id="SL-SCOPE-01 SL-SCOPE-02 SL-DEF-06 SL-DERIV-01 SL-CONST-01">This snapshot freezes what the forecast gave each candidate on 2020-11-03, the last day of the campaign. It covers 51 contests &mdash; the 50 states and the District of Columbia &mdash; and no congressional districts, with Biden ahead in 28 of them and Trump in 23. It is a forecast, not a result.<span class="claim" aria-hidden="true">SL-DERIV-01</span></p>
+      <div class="cols two">
+        <div class="panel">
+          <h3>Probability is a modelled chance, not certainty</h3>
+          <p id="probability-caption" class="annotation" data-claim-id="SL-DEF-01 SL-SCOPE-03 SL-CONST-04 SL-SCOPE-05 SL-CAVEAT-03 SL-STATE-PA-01 SL-CONST-05">A winning probability is the model chance that a candidate carries the state in this snapshot: Trump as incumbent, Biden as challenger, read straight from the frozen record. It comes from a single polls-plus run of 40,000 simulated election outcomes, and the run carries no measure of run-to-run variance, so a probability is one model&rsquo;s modelled chance rather than a forecast of certainty. The model gave Biden about an 84% chance in Pennsylvania &mdash; and still left Trump about a 16% chance there.<span class="claim" aria-hidden="true">SL-DEF-01</span></p>
+          <p id="interval-caption" class="annotation" data-claim-id="SL-DEF-03 SL-DEF-07 SL-CAVEAT-03">Every margin is published with an <strong>80% interval</strong> on the same scale. It holds the middle 80% of the run-simulated margins: about one in ten simulated outcomes finished below the lower bound and one in ten above the upper bound. It is an 80% interval, never a 95% interval or another confidence level, and it is not a guarantee.<span class="claim" aria-hidden="true">SL-DEF-03</span></p>
+        </div>
+        <div class="panel">
+          <h3>Two measures of where the contest was decided</h3>
+          <p id="tipping-caption" class="annotation" data-claim-id="SL-DEF-04 SL-DERIV-04">Tipping-point chance is the chance that a state delivers the decisive vote in the Electoral College, so it is a property of the state and not of either candidate. Each state carries one such chance, and the 51 values do not add up to exactly 1, so they are not shares of a whole and should not be read as one.<span class="claim" aria-hidden="true">SL-DEF-04</span></p>
+          <p id="vpi-caption" class="annotation" data-claim-id="SL-DEF-05 SL-DERIV-09 SL-STATE-PA-03">The voter-power index is the relative likelihood that an individual voter in a state determines the Electoral College winner. It is a ratio, not a probability and not a per-cent share, and the values are not meant to be added together. Higher means more relative leverage, and Pennsylvania&rsquo;s 8.48 was the largest in this snapshot &mdash; more than twice Nevada&rsquo;s 3.95, the next highest.<span class="claim" aria-hidden="true">SL-DEF-05</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer" aria-labelledby="state-detail-heading">
+      <h2 id="explorer-heading">Explore a state</h2>
+      <div class="controls">
+        <div class="field">
+          <label id="state-picker-label" for="state-picker" class="annotation" data-claim-id="SL-SCOPE-02 SL-DEF-06">Choose a state or the District of Columbia</label>
+          <select id="state-picker"></select>
+        </div>
+        <p id="keyboard-help" class="keyboard-help">Use the arrow keys to move through states, type letters to jump to a state, then press <kbd>Enter</kbd> to select it. Press <kbd>Escape</kbd> to clear the state search. Press <kbd>Space</kbd> to add or remove a state from the comparison, and use the arrow keys inside the metric group to change which measure is compared. Tab to the pivotal-states list and press <kbd>Enter</kbd> on a row to open that state. Every control is reachable with <kbd>Tab</kbd> and shows a visible focus outline.</p>
+      </div>
+
+      <div id="state-detail" class="panel" aria-labelledby="state-detail-heading">
+        <div class="detail-head">
+          <h3 id="state-detail-heading" class="state-name annotation" data-claim-id="SL-DEF-01">What the forecast said about&hellip;</h3>
+          <p class="state-fips" id="state-fips"></p>
+        </div>
+        <p class="favored-chip annotation" id="state-favored" data-claim-id="SL-DEF-01" hidden></p>
+
+        <div class="facts">
+          <div class="fact">
+            <p class="fact-label" id="state-winprob-label">Winning probability</p>
+            <p class="fact-value annotation" id="state-winprob" data-claim-id="SL-DEF-01 SL-CONST-04">&mdash;</p>
+            <ul class="prob-rows" id="state-winprob-bars" aria-hidden="true"></ul>
+            <p class="fact-note" id="state-winprob-note" data-interface-label="true">Bars are drawn with the challenger hatched and the incumbent solid, and both percentages are printed.</p>
+          </div>
+          <div class="fact">
+            <p class="fact-label" id="state-margin-label">Forecast margin</p>
+            <p class="fact-value annotation" id="state-margin" data-claim-id="SL-DEF-02">&mdash;</p>
+            <p class="fact-note annotation" id="margin-interval-note" data-claim-id="SL-DEF-02 SL-DEF-03 SL-DERIV-02">&mdash;</p>
+          </div>
+          <div class="fact">
+            <p class="fact-label" id="state-tipping-label">Tipping-point chance</p>
+            <p class="fact-value annotation" id="state-tipping" data-claim-id="SL-DEF-04">&mdash;</p>
+            <p class="fact-note annotation" id="tipping-interval-note" data-claim-id="SL-DEF-04 SL-STATE-PA-02 SL-STATE-FL-01">This is a chance for the whole Electoral College, not the state&rsquo;s chance of being won by a particular candidate. The likeliest decisive state in this snapshot is Pennsylvania, at 36.5% &mdash; roughly two and a half times Florida&rsquo;s 14.3%, the second largest.<span class="claim" aria-hidden="true">SL-DEF-04</span></p>
+          </div>
+          <div class="fact">
+            <p class="fact-label" id="state-vpi-label">Voter-power index</p>
+            <p class="fact-value annotation" id="state-vpi" data-claim-id="SL-DEF-05 SL-DERIV-09">&mdash;</p>
+            <p class="fact-note" id="state-vpi-note" data-interface-label="true">A ratio, not a percentage: these values are not shares of a whole and are not added together.</p>
+          </div>
+        </div>
+        <div id="state-margin-bar" hidden></div>
+        <p class="status" id="status-region" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="comparison" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">Compare contests</h2>
+      <p id="comparison-lede" class="lede annotation" data-claim-id="SL-DEF-02 SL-DEF-03 SL-STATE-OH-02 SL-STATE-GA-01 SL-DERIV-06">Put two or more states side by side and the same three ideas do the work: the chance each candidate was given of winning, the size of the forecast margin, and the width of the 80% interval around that margin. A state that looks safe can still carry a visible interval, and a state that looks close can still lean clearly to one side. The two narrowest contests in this snapshot were Ohio and Georgia, and in both the forecast put the leading candidate less than a point ahead. Only Georgia and Ohio fall in the 40&ndash;60% band where the model could barely separate the candidates.<span class="claim" aria-hidden="true">SL-STATE-OH-02</span></p>
+
+      <fieldset id="compare-controls">
+        <legend id="compare-legend">Compare two or more states (up to six)</legend>
+        <div class="check-grid" id="compare-states"></div>
+        <p class="small" id="compare-limit-note" data-interface-label="true">Up to six states can be pinned for comparison; each pinned state gets a numbered pin that also appears above its column in the table.</p>
+      </fieldset>
+
+      <fieldset id="comparison-metrics">
+        <legend id="comparison-metrics-legend">Metrics shown for both states</legend>
+        <div class="check-grid metrics" id="comparison-metrics-list"></div>
+      </fieldset>
+
+      <p class="small" id="comparison-scale-note" data-interface-label="true">Margin bars in this table share one national scale, so a longer bar means a larger forecast margin; both numeric bounds are printed beside every bar.</p>
+      <div id="comparison-panel" class="tbl-scroll" aria-labelledby="comparison-heading">
+        <p class="small" id="comparison-empty" data-interface-label="true">Select at least two states to build the comparison table.</p>
+      </div>
+    </section>
+
+    <section id="tipping-overview" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Where the presidency was most likely decided</h2>
+      <p id="overview-lede" class="lede annotation" data-claim-id="SL-DEF-04 SL-DERIV-10 SL-STATE-PA-02 SL-STATE-FL-01 SL-STATE-MI-01 SL-STATE-AZ-01 SL-STATE-WI-01 SL-STATE-NC-01">Every contest carried some chance of delivering the decisive Electoral College vote. In this snapshot the map narrowed to a handful of states: Pennsylvania at 36.5%, Florida at 14.3%, Michigan at 7.7%, Arizona at 6.4%, Wisconsin at 5.3% and North Carolina at 5.2%. Only those six contests reached 5%, so the decisive-vote map narrows to them.<span class="claim" aria-hidden="true">SL-STATE-PA-02</span></p>
+      <div class="panel">
+        <ol class="overview" id="overview-list"></ol>
+        <p class="rank-note annotation" id="overview-caption" data-claim-id="SL-DEF-04 SL-DERIV-04">Tipping-point chance is not a measure of a state&rsquo;s importance and not a measure of how close it was: a state can be central to the map and still show a low chance of delivering the decisive vote, and the 51 values are not shares of a whole. Ranked rows are keyboard operable &mdash; press <kbd>Enter</kbd> on a row to open that state above; bars share one national scale and both numeric bounds are printed.<span class="claim" aria-hidden="true">SL-DERIV-04</span></p>
+      </div>
+    </section>
+
+    <section id="uncertainty" aria-labelledby="uncertainty-heading">
+      <h2 id="uncertainty-heading">Why probability is not certainty</h2>
+      <p id="uncertainty-readout" class="note annotation" data-claim-id="SL-STATE-PA-01 SL-DEF-03 SL-DERIV-02 SL-STATE-PA-02 SL-DERIV-08 SL-STATE-SC-01 SL-CONST-05">Pennsylvania shows why a probability is not a promise. The model gave Biden an 84.3% chance there and a forecast margin of Biden +4.7 points, yet the 80% interval for that margin ran from Biden +10.7 points to Trump +1.4 points, so the same frozen evidence does not exclude either candidate. The state was also the likeliest to deliver the decisive Electoral College vote, at 36.5%. Confidence and uncertainty can sit in the same row: South Carolina was 90.0% for Trump with a lower bound that touched zero. That is what a probabilistic forecast looks like, and it is why one number should never be read as a verdict.<span class="claim" aria-hidden="true">SL-STATE-PA-01</span></p>
+      <p id="uncertainty-note" class="small annotation" data-claim-id="SL-DERIV-05 SL-CONST-01 SL-CONST-03">The archive holds no Electoral College vote counts and no national topline, so this feature never totals electoral votes or states a national win probability. Every annotation on this page carries the claim IDs it rests on in its markup, and each ID resolves to a row of <em>source_ledger.csv</em>.<span class="claim" aria-hidden="true">SL-DERIV-05</span></p>
+    </section>
+
+    <section id="data-section" aria-labelledby="data-heading">
+      <h2 id="data-heading">The data behind this page</h2>
+      <p id="data-lede" class="annotation" data-claim-id="SL-PROV-01 SL-CONST-02">All displayed values are drawn from one embedded copy of the authoritative snapshot, <em>forecast_snapshot.csv</em>, held in this document as machine-readable JSON. The page loads no external files and makes no network requests.<span class="claim" aria-hidden="true">SL-PROV-01</span></p>
+      <ul class="small">
+        <li id="data-record-count">State contests embedded: <strong>&mdash;</strong></li>
+        <li id="data-model-line">Model and run date: <strong>&mdash;</strong></li>
+        <li id="data-snapshot-status">Snapshot status: <strong>&mdash;</strong></li>
+      </ul>
+    </section>
+
+    <section id="method" aria-labelledby="method-heading">
+      <h2 id="method-heading">Method</h2>
+      <p id="method-note" class="annotation" data-claim-id="SL-PROV-01 SL-SCOPE-01 SL-SCOPE-02 SL-SCOPE-05 SL-DEF-06 SL-CONST-02 SL-CAVEAT-06 SL-DERIV-05 SL-CAVEAT-05">This feature reports one archived forecast: the supplied state-level presidential model output dated 2020-11-03, covering 51 contests &mdash; the 50 states and the District of Columbia, with no congressional districts &mdash; from a single polls-plus run of 40,000 simulated elections. Winning probabilities, forecast margins, 80% intervals, tipping-point chances and voter-power indexes are read from the frozen snapshot without recomputation, and no other model run is offered. Interval bounds are shown as supplied and are never derived from the vote-share bounds. The package contains no electoral-vote counts and no national topline, so it makes no national claim.<span class="claim" aria-hidden="true">SL-SCOPE-05</span></p>
+    </section>
+
+  </main>
+
+  <footer id="provenance-note" class="annotation" data-claim-id="SL-PROV-01 SL-PROV-02 SL-PROV-04 SL-CONST-01 SL-CONST-03">
+    <h2>Provenance and limits</h2>
+    <p>Source: the supplied 2020 state-level presidential forecast archive, snapshot 2020-11-03, a public historical mirror of FiveThirtyEight&rsquo;s state toplines. Every figure shown traces to <em>forecast_snapshot.csv</em> and to the claim records in <em>source_ledger.csv</em>. No external data, no network call at run time, no outcome and no accuracy claim.<span class="claim" aria-hidden="true">SL-PROV-01</span></p>
+    <p>Probabilities, margins, intervals, tipping-point chance and voter-power index are model output, not observations; the geometry of the page never carries a value that is not also printed in text.<span class="claim" aria-hidden="true">SL-CONST-02</span></p>
+    <p class="small" id="build-note">Self-contained offline build. No external scripts, fonts, images, or network calls.</p>
+  </footer>
+
+</div>
+
+<noscript>
+  <div class="wrap">
+    <p class="panel">This interactive feature needs JavaScript. The underlying numbers are available in the companion data file <em>forecast_snapshot.csv</em>, described by <em>provenance.json</em>.</p>
+  </div>
+</noscript>
+
+<script type="application/json" id="forecast-snapshot-data">[{"us_state_fips":"01","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.98355,"win_state_challenger":0.01645,"voteshare_incumbent":59.61611,"voteshare_challenger":39.61551,"voteshare_lo_incumbent":54.41928,"voteshare_lo_challenger":34.4786,"voteshare_hi_incumbent":64.73994,"voteshare_hi_challenger":44.81895,"margin":20.0006,"margin_lo":9.604773,"margin_hi":30.25863,"tipping":0.00025,"vpi":0.016875,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"02","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.8505,"win_state_challenger":0.1495,"voteshare_incumbent":52.94961,"voteshare_challenger":44.49561,"voteshare_lo_incumbent":47.58707,"voteshare_lo_challenger":39.16547,"voteshare_hi_incumbent":58.26559,"voteshare_hi_challenger":49.84647,"margin":8.454002,"margin_lo":-2.169584,"margin_hi":19.05526,"tipping":0.001775,"vpi":0.8227691,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"04","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.319775,"win_state_challenger":0.680225,"voteshare_incumbent":48.08638,"voteshare_challenger":50.67472,"voteshare_lo_incumbent":44.42338,"voteshare_lo_challenger":47.00318,"voteshare_hi_incumbent":51.75806,"voteshare_hi_challenger":54.34381,"margin":-2.588351,"margin_lo":-9.889132,"margin_hi":4.740196,"tipping":0.0640125,"vpi":3.272057,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"05","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.9898,"win_state_challenger":0.0102,"voteshare_incumbent":60.45607,"voteshare_challenger":37.77481,"voteshare_lo_incumbent":55.20789,"voteshare_lo_challenger":32.57218,"voteshare_hi_incumbent":65.67917,"voteshare_hi_challenger":43.00497,"margin":22.68125,"margin_lo":12.23898,"margin_hi":33.05328,"tipping":5e-05,"vpi":0.0066388,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"06","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.001425,"win_state_challenger":0.998575,"voteshare_incumbent":34.11211,"voteshare_challenger":64.0617,"voteshare_lo_incumbent":29.40579,"voteshare_lo_challenger":59.31218,"voteshare_hi_incumbent":38.87563,"voteshare_hi_challenger":68.78064,"margin":-29.94959,"margin_lo":-39.33101,"margin_hi":-20.46035,"tipping":0.002175,"vpi":0.0219626,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"08","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.03165,"win_state_challenger":0.96835,"voteshare_incumbent":42.82203,"voteshare_challenger":54.53553,"voteshare_lo_incumbent":38.95116,"voteshare_lo_challenger":50.61322,"voteshare_hi_incumbent":46.69356,"voteshare_hi_challenger":58.43951,"margin":-11.71351,"margin_lo":-19.40483,"margin_hi":-4.040487,"tipping":0.0147125,"vpi":0.6835458,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"09","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.0008,"win_state_challenger":0.9992,"voteshare_incumbent":37.54163,"voteshare_challenger":61.57642,"voteshare_lo_incumbent":33.7154,"voteshare_lo_challenger":57.72961,"voteshare_hi_incumbent":41.38024,"voteshare_hi_challenger":65.41267,"margin":-24.03479,"margin_lo":-31.67088,"margin_hi":-16.36052,"tipping":0.00025,"vpi":0.0218722,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"10","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":5e-05,"win_state_challenger":0.99995,"voteshare_incumbent":36.64574,"voteshare_challenger":62.27551,"voteshare_lo_incumbent":33.41905,"voteshare_lo_challenger":59.00025,"voteshare_hi_incumbent":39.89986,"voteshare_hi_challenger":65.50932,"margin":-25.62977,"margin_lo":-32.07704,"margin_hi":-19.12063,"tipping":2.5e-05,"vpi":0.0070506,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"11","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.0,"win_state_challenger":1.0,"voteshare_incumbent":5.411063,"voteshare_challenger":91.27472,"voteshare_lo_incumbent":3.558689,"voteshare_lo_challenger":88.74265,"voteshare_hi_incumbent":7.353699,"voteshare_hi_challenger":93.66711,"margin":-85.86366,"margin_lo":-89.87743,"margin_hi":-81.69064,"tipping":0.0,"vpi":0.0,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"12","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.309,"win_state_challenger":0.691,"voteshare_incumbent":48.41641,"voteshare_challenger":50.88105,"voteshare_lo_incumbent":45.08556,"voteshare_lo_challenger":47.55532,"voteshare_hi_incumbent":51.74086,"voteshare_hi_challenger":54.19498,"margin":-2.464648,"margin_lo":-9.10919,"margin_hi":4.184742,"tipping":0.1430625,"vpi":2.032911,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"13","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.418475,"win_state_challenger":0.581525,"voteshare_incumbent":49.15166,"voteshare_challenger":50.1039,"voteshare_lo_incumbent":46.03981,"voteshare_lo_challenger":46.97843,"voteshare_hi_incumbent":52.28163,"voteshare_hi_challenger":53.21604,"margin":-0.9522377,"margin_lo":-7.158911,"margin_hi":5.273033,"tipping":0.0415875,"vpi":1.351277,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"15","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.006275,"win_state_challenger":0.993725,"voteshare_incumbent":30.90714,"voteshare_challenger":67.53033,"voteshare_lo_incumbent":23.62676,"voteshare_lo_challenger":60.04887,"voteshare_hi_incumbent":38.36582,"voteshare_hi_challenger":74.81461,"margin":-36.62318,"margin_lo":-51.18551,"margin_hi":-21.73151,"tipping":0.00045,"vpi":0.1224054,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"16","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.994375,"win_state_challenger":0.005625,"voteshare_incumbent":59.47557,"voteshare_challenger":37.50751,"voteshare_lo_incumbent":54.73436,"voteshare_lo_challenger":32.87292,"voteshare_hi_incumbent":64.16412,"voteshare_hi_challenger":42.18948,"margin":21.96806,"margin_lo":12.7069,"margin_hi":31.14692,"tipping":0.0,"vpi":0.0,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"17","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.0007,"win_state_challenger":0.9993,"voteshare_incumbent":40.38817,"voteshare_challenger":58.27946,"voteshare_lo_incumbent":37.39405,"voteshare_lo_challenger":55.27476,"voteshare_hi_incumbent":43.39642,"voteshare_hi_challenger":61.27242,"margin":-17.89128,"margin_lo":-23.81308,"margin_hi":-11.9164,"tipping":0.0007375,"vpi":0.0189419,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"18","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.96445,"win_state_challenger":0.03555,"voteshare_incumbent":54.7612,"voteshare_challenger":43.98542,"voteshare_lo_incumbent":51.09765,"voteshare_lo_challenger":40.32183,"voteshare_hi_incumbent":58.42366,"voteshare_hi_challenger":47.65271,"margin":10.77577,"margin_lo":3.455923,"margin_hi":18.07365,"tipping":0.0002125,"vpi":0.010515,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"19","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.6013,"win_state_challenger":0.3987,"voteshare_incumbent":49.96206,"voteshare_challenger":48.49138,"voteshare_lo_incumbent":46.12854,"voteshare_lo_challenger":44.67287,"voteshare_hi_incumbent":53.77196,"voteshare_hi_challenger":52.33279,"margin":1.470683,"margin_lo":-6.163172,"margin_hi":9.067389,"tipping":0.00655,"vpi":0.6125844,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"20","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.985525,"win_state_challenger":0.014475,"voteshare_incumbent":55.71799,"voteshare_challenger":42.49542,"voteshare_lo_incumbent":52.11169,"voteshare_lo_challenger":38.90716,"voteshare_hi_incumbent":59.31412,"voteshare_hi_challenger":46.08864,"margin":13.22257,"margin_lo":6.080341,"margin_hi":20.34978,"tipping":0.0,"vpi":0.0,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"21","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.9858,"win_state_challenger":0.0142,"voteshare_incumbent":58.40049,"voteshare_challenger":40.39526,"voteshare_lo_incumbent":53.79269,"voteshare_lo_challenger":35.79268,"voteshare_hi_incumbent":63.01788,"voteshare_hi_challenger":45.00567,"margin":18.00523,"margin_lo":8.824629,"margin_hi":27.19695,"tipping":0.0001375,"vpi":0.0098458,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"22","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.97115,"win_state_challenger":0.02885,"voteshare_incumbent":58.77507,"voteshare_challenger":40.21692,"voteshare_lo_incumbent":53.22961,"voteshare_lo_challenger":34.69956,"voteshare_hi_incumbent":64.27904,"voteshare_hi_challenger":45.76768,"margin":18.55815,"margin_lo":7.475311,"margin_hi":29.54362,"tipping":0.0005125,"vpi":0.0378799,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"23","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.098825,"win_state_challenger":0.901175,"voteshare_incumbent":43.36839,"voteshare_challenger":55.16259,"voteshare_lo_incumbent":37.53436,"voteshare_lo_challenger":49.28973,"voteshare_hi_incumbent":49.25535,"voteshare_hi_challenger":60.9924,"margin":-11.7942,"margin_lo":-23.42292,"margin_hi":-0.0701847,"tipping":0.0047,"vpi":0.9020321,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"24","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.00045,"win_state_challenger":0.99955,"voteshare_incumbent":33.63115,"voteshare_challenger":64.98491,"voteshare_lo_incumbent":29.51032,"voteshare_lo_challenger":60.84455,"voteshare_hi_incumbent":37.74099,"voteshare_hi_challenger":69.10497,"margin":-31.35376,"margin_lo":-39.54779,"margin_hi":-23.14306,"tipping":0.000225,"vpi":0.0117787,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"25","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.000525,"win_state_challenger":0.999475,"voteshare_incumbent":31.83414,"voteshare_challenger":66.6557,"voteshare_lo_incumbent":27.05964,"voteshare_lo_challenger":61.77989,"voteshare_hi_incumbent":36.67346,"voteshare_hi_challenger":71.46703,"margin":-34.82156,"margin_lo":-44.35202,"margin_hi":-25.13198,"tipping":0.0001,"vpi":0.0039082,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"26","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.053175,"win_state_challenger":0.946825,"voteshare_incumbent":45.51814,"voteshare_challenger":53.50359,"voteshare_lo_incumbent":42.44266,"voteshare_lo_challenger":50.41083,"voteshare_hi_incumbent":48.6062,"voteshare_hi_challenger":56.58699,"margin":-7.985446,"margin_lo":-14.12498,"margin_hi":-1.81028,"tipping":0.07735,"vpi":2.227375,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"27","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.0419,"win_state_challenger":0.9581,"voteshare_incumbent":44.63279,"voteshare_challenger":53.70286,"voteshare_lo_incumbent":41.36865,"voteshare_lo_challenger":50.39566,"voteshare_hi_incumbent":47.93686,"voteshare_hi_challenger":56.98466,"margin":-9.070075,"margin_lo":-15.54254,"margin_hi":-2.525496,"tipping":0.0307,"vpi":1.466822,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"28","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.91515,"win_state_challenger":0.08485,"voteshare_incumbent":56.7873,"voteshare_challenger":42.47904,"voteshare_lo_incumbent":50.22856,"voteshare_lo_challenger":35.94469,"voteshare_hi_incumbent":63.32964,"voteshare_hi_challenger":49.02977,"margin":14.30826,"margin_lo":1.186481,"margin_hi":27.37911,"tipping":0.0017875,"vpi":0.2153382,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"29","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.93635,"win_state_challenger":0.06365,"voteshare_incumbent":54.06274,"voteshare_challenger":44.63382,"voteshare_lo_incumbent":50.20963,"voteshare_lo_challenger":40.75871,"voteshare_hi_incumbent":57.94723,"voteshare_hi_challenger":48.50304,"margin":9.428916,"margin_lo":1.745464,"margin_hi":17.14583,"tipping":0.0005,"vpi":0.0252182,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"30","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.8197,"win_state_challenger":0.1803,"voteshare_incumbent":52.21243,"voteshare_challenger":45.86065,"voteshare_lo_incumbent":47.64249,"voteshare_lo_challenger":41.26585,"voteshare_hi_incumbent":56.79631,"voteshare_hi_challenger":50.41886,"margin":6.351779,"margin_lo":-2.733501,"margin_hi":15.46569,"tipping":0.0016875,"vpi":0.3990795,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"31","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.994375,"win_state_challenger":0.005625,"voteshare_incumbent":58.17965,"voteshare_challenger":40.18031,"voteshare_lo_incumbent":54.31487,"voteshare_lo_challenger":36.3522,"voteshare_hi_incumbent":62.02829,"voteshare_hi_challenger":44.02349,"margin":17.99934,"margin_lo":10.33891,"margin_hi":25.61084,"tipping":0.0,"vpi":0.0,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"32","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.1219,"win_state_challenger":0.8781,"voteshare_incumbent":46.2142,"voteshare_challenger":52.33038,"voteshare_lo_incumbent":42.85277,"voteshare_lo_challenger":48.92238,"voteshare_hi_incumbent":49.61931,"voteshare_hi_challenger":55.70439,"margin":-6.116173,"margin_lo":-12.82833,"margin_hi":0.6536694,"tipping":0.03365,"vpi":3.946862,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"33","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.10915,"win_state_challenger":0.89085,"voteshare_incumbent":44.21028,"voteshare_challenger":54.83103,"voteshare_lo_incumbent":38.69019,"voteshare_lo_challenger":49.2598,"voteshare_hi_incumbent":49.7715,"voteshare_hi_challenger":60.37542,"margin":-10.62075,"margin_lo":-21.67691,"margin_hi":0.5062981,"tipping":0.0112625,"vpi":2.123295,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"34","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.007975,"win_state_challenger":0.992025,"voteshare_incumbent":39.4347,"voteshare_challenger":59.74265,"voteshare_lo_incumbent":34.94089,"voteshare_lo_challenger":55.19937,"voteshare_hi_incumbent":43.96515,"voteshare_hi_challenger":64.24769,"margin":-20.30795,"margin_lo":-29.28953,"margin_hi":-11.23834,"tipping":0.0039375,"vpi":0.1426436,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"35","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.02245,"win_state_challenger":0.97755,"voteshare_incumbent":42.57364,"voteshare_challenger":55.60472,"voteshare_lo_incumbent":38.63103,"voteshare_lo_challenger":51.63435,"voteshare_hi_incumbent":46.52713,"voteshare_hi_challenger":59.5356,"margin":-13.03108,"margin_lo":-20.83634,"margin_hi":-5.189375,"tipping":0.0116625,"vpi":1.882826,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"36","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.0001,"win_state_challenger":0.9999,"voteshare_incumbent":34.95478,"voteshare_challenger":64.0599,"voteshare_lo_incumbent":31.51118,"voteshare_lo_challenger":60.5643,"voteshare_hi_incumbent":38.43977,"voteshare_hi_challenger":67.5193,"margin":-29.10512,"margin_lo":-35.99786,"margin_hi":-22.14002,"tipping":0.0001375,"vpi":0.0027208,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"37","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.360675,"win_state_challenger":0.639325,"voteshare_incumbent":48.76913,"voteshare_challenger":50.53209,"voteshare_lo_incumbent":45.44023,"voteshare_lo_challenger":47.20729,"voteshare_hi_incumbent":52.09756,"voteshare_hi_challenger":53.86943,"margin":-1.762964,"margin_lo":-8.41433,"margin_hi":4.889326,"tipping":0.05175,"vpi":1.447434,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"38","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.975925,"win_state_challenger":0.024075,"voteshare_incumbent":59.62574,"voteshare_challenger":37.92917,"voteshare_lo_incumbent":53.56664,"voteshare_lo_challenger":31.89008,"voteshare_hi_incumbent":65.7225,"voteshare_hi_challenger":43.95776,"margin":21.69657,"margin_lo":9.67041,"margin_hi":33.78543,"tipping":0.0003375,"vpi":0.1484461,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"39","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.546725,"win_state_challenger":0.453275,"voteshare_incumbent":49.79167,"voteshare_challenger":49.20341,"voteshare_lo_incumbent":46.46594,"voteshare_lo_challenger":45.848,"voteshare_hi_incumbent":53.13055,"voteshare_hi_challenger":52.53614,"margin":0.588254,"margin_lo":-6.059555,"margin_hi":7.268904,"tipping":0.0182125,"vpi":0.4671486,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"40","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.994275,"win_state_challenger":0.005725,"voteshare_incumbent":62.08282,"voteshare_challenger":36.85556,"voteshare_lo_incumbent":57.17363,"voteshare_lo_challenger":31.99938,"voteshare_hi_incumbent":66.95587,"voteshare_hi_challenger":41.75122,"margin":25.22726,"margin_lo":15.4313,"margin_hi":34.96303,"tipping":3.75e-05,"vpi":0.0031272,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"41","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.01845,"win_state_challenger":0.98155,"voteshare_incumbent":39.26668,"voteshare_challenger":58.69598,"voteshare_lo_incumbent":34.14939,"voteshare_lo_challenger":53.51523,"voteshare_hi_incumbent":44.44646,"voteshare_hi_challenger":63.84576,"margin":-19.4293,"margin_lo":-29.63111,"margin_hi":-9.106121,"tipping":0.0027375,"vpi":0.1779159,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"42","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.1569,"win_state_challenger":0.8431,"voteshare_incumbent":47.32639,"voteshare_challenger":51.97831,"voteshare_lo_incumbent":44.31517,"voteshare_lo_challenger":48.97594,"voteshare_hi_incumbent":50.32683,"voteshare_hi_challenger":54.97815,"margin":-4.651922,"margin_lo":-10.6536,"margin_hi":1.351431,"tipping":0.36475,"vpi":8.484372,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"44","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.00085,"win_state_challenger":0.99915,"voteshare_incumbent":35.66851,"voteshare_challenger":62.93514,"voteshare_lo_incumbent":31.17818,"voteshare_lo_challenger":58.43157,"voteshare_hi_incumbent":40.16666,"voteshare_hi_challenger":67.42056,"margin":-27.26663,"margin_lo":-36.21777,"margin_hi":-18.27834,"tipping":0.000325,"vpi":0.0992516,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"45","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.899975,"win_state_challenger":0.100025,"voteshare_incumbent":53.37519,"voteshare_challenger":45.88095,"voteshare_lo_incumbent":49.61935,"voteshare_lo_challenger":42.15276,"voteshare_hi_incumbent":57.10618,"voteshare_hi_challenger":49.63924,"margin":7.494247,"margin_lo":-0.0013008,"margin_hi":14.94446,"tipping":0.0011625,"vpi":0.0773351,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"46","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.948125,"win_state_challenger":0.051875,"voteshare_incumbent":57.79984,"voteshare_challenger":40.80887,"voteshare_lo_incumbent":51.45981,"voteshare_lo_challenger":34.52515,"voteshare_hi_incumbent":64.09464,"voteshare_hi_challenger":47.10979,"margin":16.99097,"margin_lo":4.397381,"margin_hi":29.55412,"tipping":0.00045,"vpi":0.1730952,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"47","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.967525,"win_state_challenger":0.032475,"voteshare_incumbent":57.25942,"voteshare_challenger":41.55495,"voteshare_lo_incumbent":52.26406,"voteshare_lo_challenger":36.57331,"voteshare_hi_incumbent":62.24617,"voteshare_hi_challenger":46.56695,"margin":15.70446,"margin_lo":5.709898,"margin_hi":25.66637,"tipping":0.0008625,"vpi":0.0480557,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"48","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.617525,"win_state_challenger":0.382475,"voteshare_incumbent":50.30484,"voteshare_challenger":48.78954,"voteshare_lo_incumbent":46.93433,"voteshare_lo_challenger":45.41179,"voteshare_hi_incumbent":53.68892,"voteshare_hi_challenger":52.16631,"margin":1.515306,"margin_lo":-5.222725,"margin_hi":8.264648,"tipping":0.02365,"vpi":0.3094696,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"49","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.9544,"win_state_challenger":0.0456,"voteshare_incumbent":55.45525,"voteshare_challenger":41.69538,"voteshare_lo_incumbent":50.46951,"voteshare_lo_challenger":36.75788,"voteshare_hi_incumbent":60.37789,"voteshare_hi_challenger":46.66598,"margin":13.75988,"margin_lo":3.924717,"margin_hi":23.51204,"tipping":0.0007125,"vpi":0.0876795,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"50","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.004025,"win_state_challenger":0.995975,"voteshare_incumbent":29.07018,"voteshare_challenger":67.17892,"voteshare_lo_incumbent":22.19419,"voteshare_lo_challenger":60.00483,"voteshare_hi_incumbent":36.12558,"voteshare_hi_challenger":74.14552,"margin":-38.10874,"margin_lo":-51.79807,"margin_hi":-24.02899,"tipping":0.0003,"vpi":0.1337264,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"51","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.009775,"win_state_challenger":0.990225,"voteshare_incumbent":43.28946,"voteshare_challenger":55.77469,"voteshare_lo_incumbent":40.23785,"voteshare_lo_challenger":52.66484,"voteshare_hi_incumbent":46.40628,"voteshare_hi_challenger":58.82807,"margin":-12.48523,"margin_lo":-18.56248,"margin_hi":-6.260893,"tipping":0.00985,"vpi":0.3412789,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"53","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.00845,"win_state_challenger":0.99155,"voteshare_incumbent":37.00352,"voteshare_challenger":60.76666,"voteshare_lo_incumbent":31.79709,"voteshare_lo_challenger":55.51974,"voteshare_hi_incumbent":42.22951,"voteshare_hi_challenger":65.99652,"margin":-23.76315,"margin_lo":-34.12025,"margin_hi":-13.36625,"tipping":0.0022875,"vpi":0.0829965,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"54","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.992825,"win_state_challenger":0.007175,"voteshare_incumbent":64.48556,"voteshare_challenger":33.77089,"voteshare_lo_incumbent":58.12693,"voteshare_lo_challenger":27.4762,"voteshare_hi_incumbent":70.77528,"voteshare_hi_challenger":40.13931,"margin":30.71466,"margin_lo":18.01854,"margin_hi":43.27236,"tipping":6.25e-05,"vpi":0.0152398,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"55","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.056425,"win_state_challenger":0.943575,"voteshare_incumbent":45.37802,"voteshare_challenger":53.68898,"voteshare_lo_incumbent":42.07389,"voteshare_lo_challenger":50.3974,"voteshare_hi_incumbent":48.68993,"voteshare_hi_challenger":56.99251,"margin":-8.310961,"margin_lo":-14.89797,"margin_hi":-1.729342,"tipping":0.0531375,"vpi":2.543351,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"},{"us_state_fips":"56","name_incumbent":"Trump","name_challenger":"Biden","win_state_incumbent":0.998375,"win_state_challenger":0.001625,"voteshare_incumbent":65.7776,"voteshare_challenger":31.04658,"voteshare_lo_incumbent":60.52768,"voteshare_lo_challenger":25.93248,"voteshare_hi_incumbent":70.99022,"voteshare_hi_challenger":36.18585,"margin":34.73101,"margin_lo":24.50582,"margin_hi":44.89131,"tipping":0.0,"vpi":0.0,"model":1,"date_modeled":"2020-11-03","simulation_count":40000,"snapshot_status":"final_date_state_row"}]</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var MAX_COMPARE = 6;
+  var DATA_ELEMENT_ID = "forecast-snapshot-data";
+  var rows = [], byFips = {}, order = [];
+  var selectedFips = null, compared = [];
+  var metrics = {
+    winprob: { label: "Winning probability", on: true },
+    margin: { label: "Forecast margin and 80% interval", on: true },
+    tipping: { label: "Tipping-point chance", on: true },
+    vpi: { label: "Voter-power index", on: false }
+  };
+
+  /* Local display-name map for the retained us_state_fips identifiers (build input,
+     recorded in provenance.json). Labels only: every number resolves to an embedded
+     snapshot row by us_state_fips. */
+  var STATE_LABELS = {
+    "01": ["Alabama", "AL"], "02": ["Alaska", "AK"], "04": ["Arizona", "AZ"],
+    "05": ["Arkansas", "AR"], "06": ["California", "CA"], "08": ["Colorado", "CO"],
+    "09": ["Connecticut", "CT"], "10": ["Delaware", "DE"], "11": ["District of Columbia", "DC"],
+    "12": ["Florida", "FL"], "13": ["Georgia", "GA"], "15": ["Hawaii", "HI"],
+    "16": ["Idaho", "ID"], "17": ["Illinois", "IL"], "18": ["Indiana", "IN"],
+    "19": ["Iowa", "IA"], "20": ["Kansas", "KS"], "21": ["Kentucky", "KY"],
+    "22": ["Louisiana", "LA"], "23": ["Maine", "ME"], "24": ["Maryland", "MD"],
+    "25": ["Massachusetts", "MA"], "26": ["Michigan", "MI"], "27": ["Minnesota", "MN"],
+    "28": ["Mississippi", "MS"], "29": ["Missouri", "MO"], "30": ["Montana", "MT"],
+    "31": ["Nebraska", "NE"], "32": ["Nevada", "NV"], "33": ["New Hampshire", "NH"],
+    "34": ["New Jersey", "NJ"], "35": ["New Mexico", "NM"], "36": ["New York", "NY"],
+    "37": ["North Carolina", "NC"], "38": ["North Dakota", "ND"], "39": ["Ohio", "OH"],
+    "40": ["Oklahoma", "OK"], "41": ["Oregon", "OR"], "42": ["Pennsylvania", "PA"],
+    "44": ["Rhode Island", "RI"], "45": ["South Carolina", "SC"], "46": ["South Dakota", "SD"],
+    "47": ["Tennessee", "TN"], "48": ["Texas", "TX"], "49": ["Utah", "UT"],
+    "50": ["Vermont", "VT"], "51": ["Virginia", "VA"], "53": ["Washington", "WA"],
+    "54": ["West Virginia", "WV"], "55": ["Wisconsin", "WI"], "56": ["Wyoming", "WY"]
+  };
+  var PIN_GLYPHS = ["1", "2", "3", "4", "5", "6"];
+
+  function label(fips) { return STATE_LABELS[fips] || ["FIPS " + fips, fips]; }
+  function stateName(fips) { return label(fips)[0]; }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function minus() { return "\u2212"; }
+  function maxAbs(list) {
+    var m = 0;
+    for (var i = 0; i < list.length; i++) { var a = Math.abs(list[i]); if (a > m) { m = a; } }
+    return m;
+  }
+
+  /* Values are reproduced verbatim from the snapshot; only the display scale is inferred. */
+  var marginIsFraction = false, probIsFraction = false, scalePoints = 40;
+  function toPoints(v) { return v == null ? null : (marginIsFraction ? v * 100 : v); }
+  function toPercent(v) { return v == null ? null : (probIsFraction ? v * 100 : v); }
+
+  /* pct1: one decimal; two decimals below 1%; never rounds a live chance to 0% or 100%. */
+  function fmtPct(v) {
+    if (v == null) { return "\u2014"; }
+    if (v === 0) { return "0%"; }
+    if (v === 100) { return "100%"; }
+    if (v < 1) {
+      var t = v.toFixed(2);
+      return (parseFloat(t) < 0.01) ? "<0.01%" : t + "%";
+    }
+    if (v > 99.9) { return ">99.9%"; }
+    return v.toFixed(1) + "%";
+  }
+  /* pct1 as a bare number, for templates that append the word "percent". */
+  function fmtPctNum(v) {
+    var s = fmtPct(v);
+    return s.indexOf("%") === -1 ? s : s.replace(/%$/, "");
+  }
+  /* candidate attribution from the supplied margin sign convention (SL-DEF-02) */
+  function leadName(v, r) { return v >= 0 ? (r.name_incumbent || "Incumbent") : (r.name_challenger || "Challenger"); }
+  /* lead: leading candidate plus the absolute margin to one decimal; sub-point margins stay in words */
+  function fmtLead(v, r) {
+    if (v == null) { return "\u2014"; }
+    if (Math.abs(v) < 1) { return leadName(v, r) + " less than a point"; }
+    return leadName(v, r) + " +" + Math.abs(v).toFixed(1);
+  }
+  /* signed1: signed interval bound to one decimal with the leading candidate named */
+  function fmtBound(v, r) {
+    if (v == null) { return "\u2014"; }
+    if (Math.abs(v) < 0.05) { return "0.0 (level)"; }
+    return leadName(v, r) + " +" + Math.abs(v).toFixed(1);
+  }
+  function fmtSigned2(v) {
+    if (v == null) { return "\u2014"; }
+    return (v >= 0 ? "+" : minus()) + Math.abs(v).toFixed(2);
+  }
+  /* experience_spec.json v2.4.0 number_formats: voter-power index renders to 2 decimals, bare ratio, never summed. */
+  function fmtIndex(v) { return v == null ? "\u2014" : v.toFixed(2); }
+
+  function niceScale(lo, hi, point, step) {
+    var m = 0;
+    [lo, hi, point].forEach(function (v) { if (v != null && Math.abs(v) > m) { m = Math.abs(v); } });
+    var s = step || 5;
+    return Math.max(s, Math.ceil(m / s) * s);
+  }
+
+  function intervalBarHTML(r, scale) {
+    var lo = toPoints(num(r.margin_lo)), hi = toPoints(num(r.margin_hi)), p = toPoints(num(r.margin));
+    scale = scale || scalePoints;
+    var span = 2 * scale;
+    function pct(v) { return Math.max(0, Math.min(100, ((v + scale) / span) * 100)); }
+    var left = pct(lo), right = pct(hi);
+    var crosses = (lo <= 0 && hi >= 0);
+    var width = Math.max(0.6, right - left);
+    var aria = "Forecast margin " + fmtLead(p, r) + " points. 80% interval " + fmtBound(lo, r) + " to " + fmtBound(hi, r) +
+      " points" + (crosses ? ", so the interval does not exclude either candidate" : "") +
+      ". Bar scale runs from " + minus() + scale + " to plus " + scale + " points.";
+    return '<div class="bar" role="img" aria-label="' + esc(aria) + '">' +
+      '<span class="zero-line" aria-hidden="true"></span>' +
+      '<span class="zero-cap" aria-hidden="true">Even &middot; 0</span>' +
+      '<span class="interval' + (crosses ? " crosses-zero" : "") + '" aria-hidden="true" style="left:' + left.toFixed(2) + '%;width:' + width.toFixed(2) + '%"></span>' +
+      '<span class="point" aria-hidden="true" style="left:' + pct(p).toFixed(2) + '%"></span>' +
+      '<span class="point-glyph" aria-hidden="true" style="left:' + pct(p).toFixed(2) + '%">' + (crosses ? "\u25C7" : (p >= 0 ? "\u25B2" : "\u25BC")) + " " + fmtLead(p, r) + "</span>" +
+      '<span class="axis" aria-hidden="true"><span>' + minus() + scale + '</span><span>0</span><span>+' + scale + ' points</span></span>' +
+      '</div>';
+  }
+
+  function setStatus(msg) {
+    var el = document.getElementById("status-region");
+    if (el) { el.textContent = msg; }
+  }
+
+  function load() {
+    var el = document.getElementById(DATA_ELEMENT_ID);
+    if (!el) { setStatus("Embedded snapshot element is missing."); return; }
+    var parsed;
+    try { parsed = JSON.parse(el.textContent || "[]"); }
+    catch (e) { setStatus("Embedded snapshot could not be parsed."); return; }
+    if (!Array.isArray(parsed)) { parsed = []; }
+    rows = parsed.filter(function (r) { return r && r.us_state_fips != null; }).map(function (r) {
+      var o = {};
+      for (var k in r) { if (Object.prototype.hasOwnProperty.call(r, k)) { o[k] = r[k]; } }
+      o.us_state_fips = String(r.us_state_fips);
+      if (o.us_state_fips.length === 1) { o.us_state_fips = "0" + o.us_state_fips; }
+      return o;
+    }).sort(function (a, b) { return a.us_state_fips < b.us_state_fips ? -1 : (a.us_state_fips > b.us_state_fips ? 1 : 0); });
+
+    byFips = {}; order = [];
+    rows.forEach(function (r) { byFips[r.us_state_fips] = r; order.push(r.us_state_fips); });
+
+    var marginValues = [], probValues = [];
+    rows.forEach(function (r) {
+      ["margin", "margin_lo", "margin_hi"].forEach(function (f) { var n = num(r[f]); if (n != null) { marginValues.push(n); } });
+      ["win_state_incumbent", "win_state_challenger", "tipping"].forEach(function (f) { var n = num(r[f]); if (n != null) { probValues.push(n); } });
+    });
+    marginIsFraction = marginValues.length > 0 && maxAbs(marginValues) <= 1.0;
+    probIsFraction = probValues.length > 0 && maxAbs(probValues) <= 1.0;
+    var maxMargin = 0;
+    rows.forEach(function (r) {
+      ["margin_lo", "margin_hi"].forEach(function (f) {
+        var n = toPoints(num(r[f]));
+        if (n != null && Math.abs(n) > maxMargin) { maxMargin = Math.abs(n); }
+      });
+    });
+    scalePoints = Math.max(10, Math.ceil(maxMargin / 5) * 5);
+  }
+
+  function favored(r) {
+    var inc = toPercent(num(r.win_state_incumbent)), chal = toPercent(num(r.win_state_challenger));
+    if (inc == null || chal == null) { return null; }
+    return inc >= chal
+      ? { name: r.name_incumbent || "Incumbent", pct: inc }
+      : { name: r.name_challenger || "Challenger", pct: chal };
+  }
+
+  function renderHeader() {
+    if (!rows.length) { return; }
+    var first = rows[0], sims = num(first.simulation_count);
+    document.getElementById("snapshot-line").innerHTML =
+      "Frozen forecast snapshot " + esc(first.date_modeled) + " | model " + esc(first.model) + " | " +
+      (sims == null ? "\u2014" : sims.toLocaleString()) + " simulated elections | status " + esc(first.snapshot_status) +
+      '<span class="claim" aria-hidden="true">SL-SCOPE-01</span>';
+    document.getElementById("data-record-count").innerHTML = "State contests embedded: <strong>" + rows.length + "</strong>";
+    document.getElementById("data-model-line").innerHTML = "Model and run date: <strong>model " + esc(first.model) + " \u00b7 " + esc(first.date_modeled) + "</strong>";
+    document.getElementById("data-snapshot-status").innerHTML = "Snapshot status: <strong>" + esc(first.snapshot_status) + "</strong>";
+  }
+
+  function renderPicker() {
+    var sel = document.getElementById("state-picker");
+    sel.innerHTML = "";
+    var blank = document.createElement("option");
+    blank.value = ""; blank.textContent = "Select a state\u2026";
+    sel.appendChild(blank);
+    order.forEach(function (fips) {
+      var o = document.createElement("option");
+      o.value = fips;
+      o.textContent = stateName(fips) + " (FIPS " + fips + ")";
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", function () { if (sel.value) { selectState(sel.value, false); } });
+  }
+
+  function renderDetail() {
+    var r = byFips[selectedFips];
+    if (!r) { return; }
+    var f = favored(r);
+    document.getElementById("state-detail-heading").textContent = "What the forecast said about " + stateName(r.us_state_fips);
+    document.getElementById("state-fips").textContent = "FIPS " + r.us_state_fips + " \u00b7 model " + r.model + " \u00b7 " + r.date_modeled;
+
+    document.getElementById("state-winprob").textContent =
+      (r.name_challenger || "Challenger") + " " + fmtPctNum(toPercent(num(r.win_state_challenger))) + " percent \u00b7 " +
+      (r.name_incumbent || "Incumbent") + " " + fmtPctNum(toPercent(num(r.win_state_incumbent))) + " percent";
+
+    document.getElementById("state-winprob-bars").innerHTML =
+      '<li class="prob-row"><span class="prob-cand"><span class="glyph" aria-hidden="true">\u25A4</span>' + esc(r.name_challenger || "Challenger") + "</span>" +
+      '<span class="prob-track" aria-hidden="true"><span class="prob-fill challenger" style="width:' + Math.max(0, Math.min(100, toPercent(num(r.win_state_challenger)) || 0)).toFixed(2) + '%"></span></span>' +
+      '<span class="prob-num">' + esc(fmtPct(toPercent(num(r.win_state_challenger)))) + "</span></li>" +
+      '<li class="prob-row"><span class="prob-cand"><span class="glyph" aria-hidden="true">\u25A0</span>' + esc(r.name_incumbent || "Incumbent") + "</span>" +
+      '<span class="prob-track" aria-hidden="true"><span class="prob-fill incumbent" style="width:' + Math.max(0, Math.min(100, toPercent(num(r.win_state_incumbent)) || 0)).toFixed(2) + '%"></span></span>' +
+      '<span class="prob-num">' + esc(fmtPct(toPercent(num(r.win_state_incumbent)))) + "</span></li>";
+
+    var chip = document.getElementById("state-favored");
+    if (f) {
+      chip.hidden = false;
+      chip.textContent = "Modelled favourite: " + f.name + " \u2014 winning probability " + fmtPct(f.pct);
+    } else { chip.hidden = true; }
+
+    var margin = toPoints(num(r.margin)), lo = toPoints(num(r.margin_lo)), hi = toPoints(num(r.margin_hi));
+    var crosses = lo != null && hi != null && lo <= 0 && hi >= 0;
+    document.getElementById("state-margin").textContent = fmtLead(margin, r) + (Math.abs(margin) < 1 ? "" : " points");
+    document.getElementById("margin-interval-note").innerHTML =
+      "80% interval: <strong>" + esc(fmtBound(lo, r)) + " to " + esc(fmtBound(hi, r)) + "</strong> points. A negative margin is a " +
+      "forecast " + esc(r.name_challenger || "challenger") + " lead and a positive margin is a forecast " +
+      esc(r.name_incumbent || "incumbent") + " lead, so an interval that crosses zero does not exclude either candidate. In this snapshot 13 of the 51 contests have such an interval, Pennsylvania among them." +
+      (crosses ? " <strong>This interval crosses zero: the same frozen evidence does not exclude either candidate.</strong>" : "") +
+      '<span class="claim" aria-hidden="true">SL-DEF-03</span>';
+
+    document.getElementById("state-tipping").textContent =
+      fmtPctNum(toPercent(num(r.tipping))) + " percent chance this state delivers the decisive vote in the Electoral College";
+    document.getElementById("state-vpi").textContent = fmtIndex(num(r.vpi)) + " index (a ratio, not a percent)";
+
+    var slot = document.getElementById("state-margin-bar");
+    if (lo != null && hi != null && margin != null) {
+      var st = niceScale(lo, hi, margin, 5);
+      slot.hidden = false;
+      slot.innerHTML = intervalBarHTML(r, st) +
+        '<p class="bar-readout" data-claim-id="SL-DEF-02 SL-DEF-03">Forecast margin ' + esc(fmtLead(margin, r)) +
+        " points \u00b7 80% interval " + esc(fmtBound(lo, r)) + " to " + esc(fmtBound(hi, r)) + " points" +
+        (crosses ? " \u00b7 does not exclude either candidate" : "") + "</p>" +
+        '<p class="small" data-interface-label="true">Bar scale tuned to this state (' + minus() + st + " to +" + st + " points) so the interval stays legible; the ranked list below uses one shared national scale so states can be compared.</p>";
+    } else { slot.hidden = true; slot.innerHTML = ""; }
+  }
+
+  function selectState(fips) {
+    if (!byFips[fips]) { return; }
+    selectedFips = fips;
+    var sel = document.getElementById("state-picker");
+    if (sel && sel.value !== fips) { sel.value = fips; }
+    renderDetail();
+    markCurrentRow();
+    var r = byFips[fips];
+    setStatus("Now showing " + stateName(fips) + " (FIPS " + fips + "): " +
+      fmtPct(toPercent(num(r.win_state_challenger))) + " for " + (r.name_challenger || "Challenger") + ", " +
+      fmtPct(toPercent(num(r.win_state_incumbent))) + " for " + (r.name_incumbent || "Incumbent") + ", margin " +
+      fmtSigned2(toPoints(num(r.margin))) + " points with an 80% interval of " +
+      fmtSigned2(toPoints(num(r.margin_lo))) + " to " + fmtSigned2(toPoints(num(r.margin_hi))) + ".");
+  }
+
+  function markCurrentRow() {
+    Array.prototype.forEach.call(document.querySelectorAll("#overview-list .ov-row"), function (btn) {
+      btn.setAttribute("aria-current", btn.getAttribute("data-fips") === selectedFips ? "true" : "false");
+    });
+  }
+
+  function tippingSorted() {
+    return rows.slice().sort(function (a, b) {
+      var ta = toPercent(num(a.tipping)), tb = toPercent(num(b.tipping));
+      ta = ta == null ? -1 : ta; tb = tb == null ? -1 : tb;
+      if (tb !== ta) { return tb - ta; }
+      return a.us_state_fips < b.us_state_fips ? -1 : 1;
+    });
+  }
+
+  function renderOverview() {
+    var list = document.getElementById("overview-list"), html = "";
+    tippingSorted().forEach(function (r, i) {
+      var f = favored(r), tip = toPercent(num(r.tipping));
+      html += '<li><button type="button" class="ov-row" data-fips="' + esc(r.us_state_fips) + '" aria-current="false">' +
+        '<span class="ov-rank">#' + (i + 1) + "</span>" +
+        '<span class="ov-state">' + esc(stateName(r.us_state_fips)) + ' <span class="small">FIPS ' + esc(r.us_state_fips) + "</span></span>" +
+        '<span class="ov-bar-cell">' + intervalBarHTML(r, scalePoints) + "</span>" +
+        '<span class="ov-vals">tipping <b>' + esc(fmtPct(tip)) + "</b> \u00b7 margin " + esc(fmtLead(toPoints(num(r.margin)), r)) +
+        " (" + esc(fmtBound(toPoints(num(r.margin_lo)), r)) + " to " + esc(fmtBound(toPoints(num(r.margin_hi)), r)) + ")<br>" +
+        esc(f ? f.name : "\u2014") + " favoured \u00b7 VPI " + fmtIndex(num(r.vpi)) + "</span>" +
+        "</button></li>";
+    });
+    list.innerHTML = html;
+    Array.prototype.forEach.call(list.querySelectorAll(".ov-row"), function (btn) {
+      btn.addEventListener("click", function () { selectState(btn.getAttribute("data-fips")); });
+    });
+    markCurrentRow();
+  }
+
+  function syncCompareRow(fips) {
+    var cb = document.querySelector('#compare-states input[value="' + fips + '"]');
+    if (!cb) { return; }
+    var wrap = cb.closest("label");
+    var i = compared.indexOf(fips);
+    wrap.querySelector(".check-glyph").textContent = i === -1 ? "\u2013" : "\u2713";
+    var pin = wrap.querySelector(".pin");
+    pin.hidden = i === -1;
+    pin.textContent = i === -1 ? "" : (PIN_GLYPHS[i] || String(i + 1));
+    if (i === -1) { wrap.classList.remove("selected"); } else { wrap.classList.add("selected"); }
+  }
+
+  function renderCompareControls() {
+    var box = document.getElementById("compare-states"), html = "";
+    order.forEach(function (fips) {
+      var i = compared.indexOf(fips), on = i !== -1;
+      html += '<label class="check' + (on ? " selected" : "") + '"><input type="checkbox" value="' + esc(fips) + '"' + (on ? " checked" : "") + '>' +
+        '<span class="check-glyph" aria-hidden="true">' + (on ? "\u2713" : "\u2013") + '</span>' +
+        '<span class="pin" aria-hidden="true"' + (on ? "" : " hidden") + ">" + (on ? (PIN_GLYPHS[i] || (i + 1)) : "") + "</span>" +
+        '<span class="check-name">' + esc(stateName(fips)) + ' <span class="small">FIPS ' + esc(fips) + "</span></span></label>";
+    });
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll("input"), function (cb) {
+      cb.addEventListener("change", function () {
+        var v = cb.value, i = compared.indexOf(v);
+        if (cb.checked && i === -1) {
+          if (compared.length >= MAX_COMPARE) {
+            cb.checked = false;
+            setStatus("Up to " + MAX_COMPARE + " states can be pinned for comparison. Unpin one first (for example " + stateName(compared[0]) + ").");
+            return;
+          }
+          compared.push(v);
+        } else if (!cb.checked && i !== -1) {
+          compared.splice(i, 1);
+        }
+        compared.forEach(syncCompareRow);
+        renderComparison();
+        setStatus(compared.length + " state" + (compared.length === 1 ? "" : "s") + " pinned for comparison" +
+          (compared.length ? ": " + compared.map(stateName).join(", ") : "") + ".");
+      });
+    });
+
+    var mbox = document.getElementById("comparison-metrics-list"), mhtml = "";
+    Object.keys(metrics).forEach(function (k) {
+      mhtml += '<label class="check' + (metrics[k].on ? " selected" : "") + '"><input type="checkbox" value="' + k + '"' + (metrics[k].on ? " checked" : "") + '>' +
+        '<span class="check-glyph" aria-hidden="true">' + (metrics[k].on ? "\u2713" : "\u2013") + "</span>" +
+        '<span class="check-name">' + esc(metrics[k].label) + "</span></label>";
+    });
+    mbox.innerHTML = mhtml;
+    Array.prototype.forEach.call(mbox.querySelectorAll("input"), function (cb) {
+      cb.addEventListener("change", function () {
+        metrics[cb.value].on = cb.checked;
+        var wrap = cb.closest("label");
+        wrap.classList.toggle("selected", cb.checked);
+        wrap.querySelector(".check-glyph").textContent = cb.checked ? "\u2713" : "\u2013";
+        renderComparison();
+      });
+    });
+  }
+
+  function renderComparison() {
+    var panel = document.getElementById("comparison-panel");
+    var sel = compared.filter(function (f) { return byFips[f]; });
+    if (sel.length < 2) {
+      panel.innerHTML = '<p class="small">Select at least two states to build the comparison table.</p>';
+      return;
+    }
+    if (!Object.keys(metrics).some(function (k) { return metrics[k].on; })) {
+      panel.innerHTML = '<p class="small">Choose at least one measure to compare.</p>';
+      return;
+    }
+
+    var head = "<caption>Side-by-side modelled values for " + sel.length + " contests, from the same snapshot rows as the state panel. Every value is printed in text as well as drawn, and pin numbers label the columns.</caption>" +
+      '<thead><tr><th scope="col">Measure</th>';
+    sel.forEach(function (f, i) {
+      head += '<th scope="col"><span class="pin" aria-hidden="true">' + (PIN_GLYPHS[i] || (i + 1)) + "</span> " +
+        esc(stateName(f)) + ' <span class="small">FIPS ' + esc(f) + "</span></th>";
+    });
+    head += "</tr></thead><tbody>";
+
+    var body = "";
+    if (metrics.winprob.on) {
+      body += '<tr><th scope="row">Winning probability</th>';
+      sel.forEach(function (f) {
+        var r = byFips[f];
+        body += "<td>" + esc((r.name_challenger || "Challenger") + " " + fmtPct(toPercent(num(r.win_state_challenger)))) + "<br>" +
+          '<span class="small">' + esc((r.name_incumbent || "Incumbent") + " " + fmtPct(toPercent(num(r.win_state_incumbent)))) + "</span></td>";
+      });
+      body += "</tr>";
+    }
+    if (metrics.margin.on) {
+      body += '<tr><th scope="row">Forecast margin and 80% interval</th>';
+      sel.forEach(function (f) {
+        var r = byFips[f];
+        var lo = toPoints(num(r.margin_lo)), hi = toPoints(num(r.margin_hi));
+        var crosses = lo != null && hi != null && lo <= 0 && hi >= 0;
+        body += '<td class="cmp-bar">' + esc(fmtLead(toPoints(num(r.margin)), r)) + (Math.abs(toPoints(num(r.margin))) < 1 ? "" : " points") + "<br>" +
+          '<span class="small">80% interval ' + esc(fmtBound(lo, r)) + " to " + esc(fmtBound(hi, r)) + " points" +
+          (crosses ? " \u00b7 does not exclude either candidate" : "") + "</span>" +
+          intervalBarHTML(r, scalePoints) + "</td>";
+      });
+      body += "</tr>";
+    }
+    if (metrics.tipping.on) {
+      body += '<tr><th scope="row">Tipping-point chance</th>';
+      sel.forEach(function (f) { body += "<td>" + esc(fmtPct(toPercent(num(byFips[f].tipping)))) + "</td>"; });
+      body += "</tr>";
+    }
+    if (metrics.vpi.on) {
+      body += '<tr><th scope="row">Voter-power index</th>';
+      sel.forEach(function (f) { body += "<td>" + fmtIndex(num(byFips[f].vpi)) + "</td>"; });
+      body += "</tr>";
+    }
+    panel.innerHTML = "<table>" + head + body + "</tbody></table>";
+  }
+
+  function init() {
+    load();
+    renderHeader();
+    if (!rows.length) {
+      setStatus("No snapshot records were embedded in this page.");
+      document.getElementById("state-detail-heading").textContent = "Snapshot unavailable";
+      return;
+    }
+    renderPicker();
+    renderOverview();
+    compared = ["39", "13"].filter(function (f) { return !!byFips[f]; });
+    if (compared.length < 2) { compared = order.slice(0, 2); }
+    renderCompareControls();
+    renderComparison();
+    selectState(order[0]);
+    document.getElementById("state-detail-heading").setAttribute("tabindex", "-1");
+    var first = rows[0];
+    document.getElementById("build-note").textContent =
+      "Self-contained offline build. Embedded snapshot: forecast_snapshot.csv (" + rows.length + " state contests, model " +
+      first.model + ", " + first.date_modeled + ", " + num(first.simulation_count).toLocaleString() +
+      " simulated elections). No external scripts, fonts, images, or network calls.";
+  }
+
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); }
+  else { init(); }
+})();
+</script>
+</body>
+</html>

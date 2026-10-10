@@ -1,0 +1,12 @@
+{
+  "role": "Market Research Analysts and Marketing Specialists",
+  "display_name": "市场研究分析师",
+  "onet_code": "13-1161.00",
+  "onet_title": "Market Research Analysts and Marketing Specialists",
+  "summary": "研究市场、消费者和竞争信息，分析主题、偏好和行为模式，为沟通与决策提供证据。",
+  "tasks": ["收集和分析主题信息", "识别重复出现的实体和趋势", "解释受众与内容模式", "编制研究发现和建议"],
+  "work_activities": ["市场与受众研究", "定性信息分析", "研究结果报告"],
+  "knowledge": ["销售与市场营销", "客户与个人服务", "数学", "英语"],
+  "avatar": "market-research-analyst.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/13-1161.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务从可重复核验的档案证据中回答 30 个主题与实体问题，不将推断扩展为个人身份或未支持事实。"}
+}

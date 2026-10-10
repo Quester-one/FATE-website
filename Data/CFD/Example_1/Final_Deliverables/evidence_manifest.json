@@ -1,0 +1,100 @@
+{
+  "artifacts": [
+    {
+      "basename": "system_screening_requirements.json",
+      "path_in_archive": "hardware/system_screening_requirements.json",
+      "responsible": "Computer Hardware Engineers",
+      "occupation": "Computer Hardware Engineers",
+      "sha256": "ca29293a6d0e61c563e96d7c8c36757850bdcf7a5258ccde8afbd7f8d1e14fde",
+      "bytes": 17618
+    },
+    {
+      "basename": "thermal_management_architecture.csv",
+      "path_in_archive": "hardware/thermal_management_architecture.csv",
+      "responsible": "Computer Hardware Engineers",
+      "occupation": "Computer Hardware Engineers",
+      "sha256": "45ab4102e0298aac8fdc1dfe3e4ab95ad17fb576b0b55d6df370455d98536d6a",
+      "bytes": 9642
+    },
+    {
+      "basename": "fan_control_detection_matrix.csv",
+      "path_in_archive": "electrical/fan_control_detection_matrix.csv",
+      "responsible": "Electrical Engineers",
+      "occupation": "Electrical Engineers",
+      "sha256": "5d72fc91244783cea83ddcdbc7cd891d2f40e12d5cd52c44855a0de295910ec8",
+      "bytes": 11255
+    },
+    {
+      "basename": "electrical_fault_detection_review.md",
+      "path_in_archive": "electrical/electrical_fault_detection_review.md",
+      "responsible": "Electrical Engineers",
+      "occupation": "Electrical Engineers",
+      "sha256": "8bf49e9d0bf3eb43b1d8208d31413b0739beee66212e4ab6b4d60a7ff235ddef",
+      "bytes": 14427
+    },
+    {
+      "basename": "cfd_case_bundle.tar.gz",
+      "path_in_archive": "mechanical/cfd_case_bundle.tar.gz",
+      "responsible": "Mechanical Engineers",
+      "occupation": "Mechanical Engineers",
+      "sha256": "33536f1efcefabe8b8cf3fba82e7703fa012e1ba9f811e735319d6c4fd0ad622",
+      "bytes": 514536710
+    },
+    {
+      "basename": "cfd_execution_summary.csv",
+      "path_in_archive": "mechanical/cfd_execution_summary.csv",
+      "responsible": "Mechanical Engineers",
+      "occupation": "Mechanical Engineers",
+      "sha256": "e9fea7d84d39e68c87eca4a585515f1d852c1441f98ccbf038b3389d4df51710",
+      "bytes": 2359
+    },
+    {
+      "basename": "cfd_qoi.csv",
+      "path_in_archive": "mechanical/cfd_qoi.csv",
+      "responsible": "Mechanical Engineers",
+      "occupation": "Mechanical Engineers",
+      "sha256": "ee2a72676feb0e72d5222585050bad51e3b089b47b81e39a7fb93244d0995475",
+      "bytes": 7196
+    },
+    {
+      "basename": "fan_failure_fmeca.csv",
+      "path_in_archive": "reliability/fan_failure_fmeca.csv",
+      "responsible": "Validation Engineers",
+      "occupation": "Validation Engineers",
+      "sha256": "2bd1a646e3ec963f12cddb928b89f18682dbe6a85f68b2d1dfe4ef2178b02318",
+      "bytes": 14835
+    },
+    {
+      "basename": "reliability_assessment.md",
+      "path_in_archive": "reliability/reliability_assessment.md",
+      "responsible": "Validation Engineers",
+      "occupation": "Validation Engineers",
+      "sha256": "7533ad034cee904142287d114808dcc5e3212ec2459acfb10534a4f2f1bff2ab",
+      "bytes": 18162
+    },
+    {
+      "basename": "cooling_resilience_decision.json",
+      "path_in_archive": "cooling_resilience_decision.json",
+      "responsible": "Architectural and Engineering Managers",
+      "occupation": "Architectural and Engineering Managers",
+      "sha256": "65aa16fb857baa12d556ea9b7f0ff63789c1bf9a40dac5014a9da25a0d69133d",
+      "bytes": 11414
+    },
+    {
+      "basename": "Olympus_Cooling_Resilience_Review.html",
+      "path_in_archive": "Olympus_Cooling_Resilience_Review.html",
+      "responsible": "Architectural and Engineering Managers",
+      "occupation": "Architectural and Engineering Managers",
+      "sha256": "a914101f328e96cbf29127be4efc91d463c4cabaa0250370a5108dfbe0c21333",
+      "bytes": 17640
+    },
+    {
+      "basename": "Olympus_Cooling_Resilience_Summary.png",
+      "path_in_archive": "Olympus_Cooling_Resilience_Summary.png",
+      "responsible": "Architectural and Engineering Managers",
+      "occupation": "Architectural and Engineering Managers",
+      "sha256": "68ac7608eedc4a463b867ad8d67ac2401a6e06d035ebac1d8696050a35eed06a",
+      "bytes": 242969
+    }
+  ]
+}

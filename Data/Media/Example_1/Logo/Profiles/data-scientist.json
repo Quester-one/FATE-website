@@ -1,0 +1,19 @@
+{
+  "role": "Data Scientists",
+  "display_name": "数据科学家",
+  "onet_code": "15-2051.00",
+  "onet_title": "Data Scientists",
+  "summary": "运用统计、计算和领域知识收集、处理、分析及解释数据，为决策和产品提供可复现的量化依据。",
+  "tasks": ["清理、整合和分析数据", "建立数据处理和质量检查流程", "维护数据来源、变换和谱系记录", "为产品提供可复现的数据接口"],
+  "work_activities": ["数据处理与分析", "数据质量和谱系管理", "计算结果沟通"],
+  "knowledge": ["数学", "计算机与电子", "工程技术", "英语"],
+  "avatar": "data-scientist.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/15-2051.00",
+    "accessed": "2026-10-10",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务维护权威的本地数据产品及其谱系，交付唯一供互动专题使用的数值接口。"
+  }
+}

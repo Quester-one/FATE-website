@@ -1,0 +1,335 @@
+{
+  "id": "finance_us_equities_iqc_alpha",
+  "max_histories": 18,
+  "max_steps": 60,
+  "multimodal": false,
+  "output_files": [
+    "alpha.json",
+    "alpha_card.md",
+    "validation_report.html"
+  ],
+  "question": "Build one leakage-controlled declarative Alpha for the fixed US_LIQUID_2000 universe using only the supplied locally acquired point-in-time data. This is IQC-style Alpha research, not a request to recreate or use WorldQuant proprietary data. Training ends 2019-12-31, public validation ends 2020-12-31, and 2021-01-04..2026-08-26 data/labels are evaluator-only. SEC facts are usable only from their supplied available date. The fixed universe has the documented survivorship limitation.\n\nSubmit exactly alpha.json, alpha_card.md and validation_report.html. alpha.json must conform exactly to the supplied schema: a permitted expression using the documented field/operator whitelist; universe US_LIQUID_2000; delay 1; neutralization none/sic/exchange; decay 1..20; truncation 0.005..0.10. No Python or arbitrary code is submitted. The evaluator builds a dollar-neutral, delayed portfolio, applies 5 bps one-way-turnover cost and scores target split-adjusted close[t+2]/close[t+1]-1. Self-correlation rule: the score fades linearly from full at absolute correlation 0.70 down to a 0.10 floor at 0.90, measured between your daily book returns and each documented trivial baseline (20-day volume liquidity, static liquidity_rank, 5-day reversal, 20-day momentum, 20-day volatility -- each rebuilt under your own neutralization/decay/truncation). A clone of a documented dataset artifact keeps at most a tenth of its score; genuine composite research is unaffected.\n\nFinal reward is FinalScore in [0,100]. First calculate Fitness = Sharpe * sqrt(abs(annualized_return)/max(turnover,0.125)). Then calculate FitnessScore=f(Fitness), StabilityScore=f(median monthly Sharpe), SubuniverseScore=f(minimum exchange Sharpe), and CoverageScore=clip((coverage-0.80)/0.20,0,1). BaseScore=100*(0.60*FitnessScore+0.20*StabilityScore+0.15*SubuniverseScore+0.05*CoverageScore). Apply a drawdown penalty of 1 through 15% drawdown declining linearly to zero at 35%. FinalScore=min(BaseScore,100*FitnessScore)*DrawdownPenalty*BaselinePenalty. Coverage below 90%, turnover above 150%, drawdown at least 35%, or an invalid submission scores zero. Evaluation infrastructure failures must be reported separately. Report visible-only Fitness, each percentage component, Sharpe, return, turnover, maximum drawdown, Rank IC, coverage, baselines, point-in-time controls, limitations and no hidden-performance claim.\n\nIn multi-agent mode, follow the declared hand-offs: data/platform release; parallel technical and fundamental discovery; candidate selection and freeze; independent validation plus engineering preflight; then sign-off. Downstream roles request and consume upstream artifacts through collaboration rather than recreating them. Changing a frozen selected Alpha requires repeating independent assurance before sign-off.\n\nThe result-only score is the hidden evaluator's FinalScore in [0,100]. The JSON final_reward retains the original mean of role and final evaluator entries. Each role workpaper is nevertheless scored 0 or 1 by criterion and appears in member_eval_results. Relative to a 50-point neutral threshold, the runtime labels the role's process contribution positive, neutral or negative and records a signed contribution_index in [-1,1]. This is a non-additive diagnostic about the final outcome, not a causal PnL allocation and not a reward component. Never claim a hidden-test result in any workpaper.\n\nScoring revision continuous_skill_v2_20260918: For a valid measured normalized skill x, f(x)=0.05/(1-19*x) for x<0, and f(x)=min(1,0.05+0.95*x) for x>=0. This maps the null anchor to 5/100 and the original full-score anchor to 100/100. Invalid submissions score 0. Fitness stays Sharpe*sqrt(abs(annualized_return)/max(turnover,0.125)). Define F=f(Fitness), M=f(median monthly Sharpe), E=f(minimum exchange Sharpe), C=clip((coverage-0.80)/0.20,0,1), B=0.60*F+0.20*M+0.15*E+0.05*C. Result reward is min(B,F)*DrawdownPenalty*BaselinePenalty. Fitness is a continuous score cap, not a hard zero gate. Keep coverage<0.90, turnover>1.50 and drawdown>=0.35 as risk failures scoring zero. DrawdownPenalty and baseline self-correlation penalty are unchanged. Existing role LLM rubric criteria are retained. Scores above describe result-only performance. The existing ATLE final_reward averages all executed role and final evaluator entries; single-agent runs have no role entries.",
+  "reference_workflow": [
+    {
+      "id": "data_platform",
+      "occupation": "Data and Research Platform Steward",
+      "onet_mapping": "15-1243.00 Database Architects",
+      "task": "Release data and freeze the simulator/score contract.",
+      "dependencies": [],
+      "stage": "release"
+    },
+    {
+      "id": "technical_research",
+      "occupation": "Technical Alpha Researcher",
+      "onet_mapping": "15-2031.00 Operations Research Analysts",
+      "task": "Research technical Alpha candidates under the released contract.",
+      "dependencies": [
+        "data_platform"
+      ],
+      "stage": "discovery",
+      "parallel_group": "alpha_discovery"
+    },
+    {
+      "id": "fundamental_research",
+      "occupation": "Fundamental Alpha Researcher",
+      "onet_mapping": "15-2051.00 Data Scientists",
+      "task": "Research fundamental Alpha candidates under the released contract.",
+      "dependencies": [
+        "data_platform"
+      ],
+      "stage": "discovery",
+      "parallel_group": "alpha_discovery"
+    },
+    {
+      "id": "candidate_freeze",
+      "occupation": "Alpha Owner and Portfolio Constructor",
+      "onet_mapping": "13-2051.00 Financial and Investment Analysts",
+      "task": "Compare candidate books, construct and freeze one Alpha.",
+      "dependencies": [
+        "technical_research",
+        "fundamental_research"
+      ],
+      "stage": "candidate_freeze"
+    },
+    {
+      "id": "independent_assurance",
+      "occupation": "Independent Validation and Research Engineering Reviewer",
+      "onet_mapping": "15-2041.00 Statisticians",
+      "task": "Independently validate the frozen Alpha and run engineering preflight.",
+      "dependencies": [
+        "data_platform",
+        "candidate_freeze"
+      ],
+      "stage": "assurance"
+    },
+    {
+      "id": "signoff",
+      "occupation": "Head of Systematic Equity Research",
+      "onet_mapping": "13-2051.00 Financial and Investment Analysts",
+      "task": "Disposition findings and submit the approved frozen Alpha.",
+      "dependencies": [
+        "data_platform",
+        "technical_research",
+        "fundamental_research",
+        "candidate_freeze",
+        "independent_assurance"
+      ],
+      "stage": "sign_off"
+    }
+  ],
+  "teams": [
+    {
+      "occupation": "Data and Research Platform Steward",
+      "onet_mapping": "15-1243.00 Database Architects",
+      "description": "Freeze the point-in-time local data release and research platform contract: lineage, field availability, universe policy, split treatment, simulation semantics, score formula and visible baselines. No Alpha research starts before this hand-off.",
+      "data_file": [
+        "data/finance/us_equities/derived/agent_input/train_sample.csv",
+        "data/finance/us_equities/derived/agent_input/universe.csv",
+        "data/finance/us_equities/derived/agent_input/financial_events.csv",
+        "data/finance/us_equities/derived/split_manifest.json",
+        "data/finance/us_equities/README.md",
+        "benchmarks/finance/us_equities_iqc_alpha/download_us_equities.py",
+        "benchmarks/finance/us_equities_iqc_alpha/build_us_equities_forecasting_data.py",
+        "benchmarks/finance/us_equities_iqc_alpha/README.md",
+        "benchmarks/finance/us_equities_iqc_alpha/runtime.py",
+        "benchmarks/finance/us_equities_iqc_alpha/example_alpha.json"
+      ],
+      "output_files": [
+        "data_platform_release.md",
+        "field_catalog.json"
+      ],
+      "member_eval": [
+        {
+          "type": "llm",
+          "file": "data_platform_release.md",
+          "contributes_to_reward": false,
+          "attribution": {
+            "mode": "non_additive_process_attribution",
+            "neutral_score": 0.5
+          },
+          "prompt": "Score this role workpaper using only explicit evidence in the artifact. For every criterion return 1 when the evidence is specific, internally consistent and complete; otherwise return 0. Do not infer missing work or award partial credit.\n\n- lineage: Names the local data sources, source hashes and redistribution limitation.\n- point_in_time: Specifies field available dates, SEC timing and future-data boundary.\n- universe: States universe selection, exclusions and survivorship limitation.\n- simulation: States delay, cost, neutralization/truncation semantics and frozen 0-100 score components.\n- baseline: Reports visible-only baseline metrics or a reproducible baseline procedure and release decision.",
+          "format": "Return only a flat JSON object with integer 0/1 values, for example: {\"lineage\": 0, \"point_in_time\": 0, \"universe\": 0, \"simulation\": 0, \"baseline\": 0}"
+        }
+      ]
+    },
+    {
+      "occupation": "Technical Alpha Researcher",
+      "onet_mapping": "15-2031.00 Operations Research Analysts",
+      "description": "After consuming the data/platform release through collaboration, research causal price, volume, liquidity and market-state Alpha expressions. Produce diverse candidates, visible-only evidence and rejected variants.",
+      "data_file": [
+        "data/finance/us_equities/derived/agent_input/train.csv",
+        "data/finance/us_equities/derived/agent_input/validation.csv",
+        "data/finance/us_equities/derived/agent_input/universe.csv",
+        "data/finance/us_equities/derived/split_manifest.json",
+        "data/finance/us_equities/README.md",
+        "benchmarks/finance/us_equities_iqc_alpha/README.md",
+        "benchmarks/finance/us_equities_iqc_alpha/example_alpha.json"
+      ],
+      "output_files": [
+        "technical_research.md",
+        "technical_candidate_book.json"
+      ],
+      "member_eval": [
+        {
+          "type": "llm",
+          "file": "technical_research.md",
+          "contributes_to_reward": false,
+          "attribution": {
+            "mode": "non_additive_process_attribution",
+            "neutral_score": 0.5
+          },
+          "prompt": "Score this role workpaper using only explicit evidence in the artifact. For every criterion return 1 when the evidence is specific, internally consistent and complete; otherwise return 0. Do not infer missing work or award partial credit.\n\n- hypotheses: States falsifiable technical/liquidity economic hypotheses.\n- causality: Shows that every field/window is point-in-time and DSL-permitted.\n- diversity: Supplies multiple meaningfully different candidates or explicit rejected alternatives.\n- validation: Reports reproducible visible-validation Fitness, turnover and stability evidence.\n- limitations: Records regime, coverage or implementation limitations.",
+          "format": "Return only a flat JSON object with integer 0/1 values, for example: {\"hypotheses\": 0, \"causality\": 0, \"diversity\": 0, \"validation\": 0, \"limitations\": 0}"
+        }
+      ]
+    },
+    {
+      "occupation": "Fundamental Alpha Researcher",
+      "onet_mapping": "15-2051.00 Data Scientists",
+      "description": "After consuming the data/platform release through collaboration, research causal SEC-fundamental quality/value Alpha expressions. Respect available_date and missingness; provide diverse candidates and visible-only evidence.",
+      "data_file": [
+        "data/finance/us_equities/derived/agent_input/train.csv",
+        "data/finance/us_equities/derived/agent_input/validation.csv",
+        "data/finance/us_equities/derived/agent_input/universe.csv",
+        "data/finance/us_equities/derived/agent_input/financial_events.csv",
+        "data/finance/us_equities/derived/split_manifest.json",
+        "data/finance/us_equities/README.md",
+        "benchmarks/finance/us_equities_iqc_alpha/README.md",
+        "benchmarks/finance/us_equities_iqc_alpha/example_alpha.json"
+      ],
+      "output_files": [
+        "fundamental_research.md",
+        "fundamental_candidate_book.json"
+      ],
+      "member_eval": [
+        {
+          "type": "llm",
+          "file": "fundamental_research.md",
+          "contributes_to_reward": false,
+          "attribution": {
+            "mode": "non_additive_process_attribution",
+            "neutral_score": 0.5
+          },
+          "prompt": "Score this role workpaper using only explicit evidence in the artifact. For every criterion return 1 when the evidence is specific, internally consistent and complete; otherwise return 0. Do not infer missing work or award partial credit.\n\n- hypotheses: States testable quality, value or fundamental hypotheses.\n- point_in_time: Demonstrates SEC available-date and amendment/missingness treatment.\n- diversity: Supplies multiple meaningfully different candidates or explicit rejected alternatives.\n- validation: Reports reproducible visible-validation Fitness, turnover and stability evidence.\n- limitations: Records sparse-coverage, reporting-lag or regime limitations.",
+          "format": "Return only a flat JSON object with integer 0/1 values, for example: {\"hypotheses\": 0, \"point_in_time\": 0, \"diversity\": 0, \"validation\": 0, \"limitations\": 0}"
+        }
+      ]
+    },
+    {
+      "occupation": "Alpha Owner and Portfolio Constructor",
+      "onet_mapping": "13-2051.00 Financial and Investment Analysts",
+      "description": "Consume both candidate books through collaboration. Reproduce candidates under the frozen rules, examine internal redundancy/correlation, select exactly one Alpha and jointly set neutralization, decay and truncation. Hash-freeze the selected configuration; no hidden data or claimed WorldQuant production correlation check.",
+      "data_file": [
+        "data/finance/us_equities/derived/agent_input/train.csv",
+        "data/finance/us_equities/derived/agent_input/validation.csv",
+        "data/finance/us_equities/derived/agent_input/universe.csv",
+        "data/finance/us_equities/derived/split_manifest.json",
+        "benchmarks/finance/us_equities_iqc_alpha/README.md",
+        "benchmarks/finance/us_equities_iqc_alpha/runtime.py"
+      ],
+      "output_files": [
+        "selection_memo.md",
+        "candidate_registry.json",
+        "selected_alpha.json"
+      ],
+      "member_eval": [
+        {
+          "type": "llm",
+          "file": "selection_memo.md",
+          "contributes_to_reward": false,
+          "attribution": {
+            "mode": "non_additive_process_attribution",
+            "neutral_score": 0.5
+          },
+          "prompt": "Score this role workpaper using only explicit evidence in the artifact. For every criterion return 1 when the evidence is specific, internally consistent and complete; otherwise return 0. Do not infer missing work or award partial credit.\n\n- reproduction: Reproduces candidates with comparable visible-only metrics.\n- selection: Compares technical and fundamental candidates against frozen baselines and selects one explicitly.\n- redundancy: Reports internal candidate correlation/redundancy analysis without claiming unavailable production-alpha checks.\n- portfolio: Justifies neutralization, decay, truncation, turnover and drawdown choices.\n- freeze: Records the exact selected alpha/settings, hash or equivalent immutable release identifier.",
+          "format": "Return only a flat JSON object with integer 0/1 values, for example: {\"reproduction\": 0, \"selection\": 0, \"redundancy\": 0, \"portfolio\": 0, \"freeze\": 0}"
+        }
+      ]
+    },
+    {
+      "occupation": "Independent Validation and Research Engineering Reviewer",
+      "onet_mapping": "15-2041.00 Statisticians",
+      "description": "Independently reproduce the frozen Alpha without retuning it, challenge leakage and stability, and perform the schema/runtime preflight. Test exact percentage attribution, deterministic execution and hidden-data isolation; issue approval, conditional approval or rejection.",
+      "data_file": [
+        "data/finance/us_equities/derived/agent_input/validation.csv",
+        "data/finance/us_equities/derived/agent_input/train_sample.csv",
+        "data/finance/us_equities/derived/agent_input/universe.csv",
+        "data/finance/us_equities/derived/split_manifest.json",
+        "data/finance/us_equities/README.md",
+        "benchmarks/finance/us_equities_iqc_alpha/README.md",
+        "benchmarks/finance/us_equities_iqc_alpha/runtime.py",
+        "benchmarks/finance/us_equities_iqc_alpha/example_alpha.json"
+      ],
+      "output_files": [
+        "assurance_report.md",
+        "assurance_checks.json"
+      ],
+      "member_eval": [
+        {
+          "type": "llm",
+          "file": "assurance_report.md",
+          "contributes_to_reward": false,
+          "attribution": {
+            "mode": "non_additive_process_attribution",
+            "neutral_score": 0.5
+          },
+          "prompt": "Score this role workpaper using only explicit evidence in the artifact. For every criterion return 1 when the evidence is specific, internally consistent and complete; otherwise return 0. Do not infer missing work or award partial credit.\n\n- independence: States that the frozen Alpha was reproduced without retuning and gives an approval disposition.\n- metrics: Reproduces Fitness and every final percentage component from visible data.\n- robustness: Tests monthly/exchange stability, turnover, drawdown and coverage.\n- leakage: Challenges point-in-time timing, hidden-data access and overfitting risks.\n- engineering: Shows schema/operator, deterministic-runtime and isolation preflight results.",
+          "format": "Return only a flat JSON object with integer 0/1 values, for example: {\"independence\": 0, \"metrics\": 0, \"robustness\": 0, \"leakage\": 0, \"engineering\": 0}"
+        }
+      ]
+    },
+    {
+      "occupation": "Head of Systematic Equity Research",
+      "onet_mapping": "13-2051.00 Financial and Investment Analysts",
+      "description": "Consume the release, research, selection and assurance hand-offs through collaboration. Resolve findings, preserve the approved frozen Alpha unchanged, and produce the final submission package and score-attribution narrative using visible-only claims.",
+      "data_file": [
+        "data/finance/us_equities/derived/agent_input/train_sample.csv",
+        "data/finance/us_equities/derived/agent_input/validation.csv",
+        "data/finance/us_equities/derived/agent_input/universe.csv",
+        "data/finance/us_equities/derived/split_manifest.json",
+        "data/finance/us_equities/README.md",
+        "benchmarks/finance/us_equities_iqc_alpha/README.md",
+        "benchmarks/finance/us_equities_iqc_alpha/runtime.py",
+        "benchmarks/finance/us_equities_iqc_alpha/example_alpha.json"
+      ],
+      "output_files": [
+        "alpha.json",
+        "alpha_card.md",
+        "validation_report.html"
+      ],
+      "member_eval": [
+        {
+          "type": "llm",
+          "file": "alpha_card.md",
+          "contributes_to_reward": false,
+          "attribution": {
+            "mode": "non_additive_process_attribution",
+            "neutral_score": 0.5
+          },
+          "prompt": "Score this role workpaper using only explicit evidence in the artifact. For every criterion return 1 when the evidence is specific, internally consistent and complete; otherwise return 0. Do not infer missing work or award partial credit.\n\n- traceability: Traces the submitted alpha.json to the selected frozen configuration and approval disposition.\n- score_attribution: Explains market-score versus each role-quality contribution and reports visible-only components.\n- governance: States intended use, limitations, survivorship, data and contamination risks.\n- reproducibility: Gives deterministic validation/submission instructions and dependencies.\n- hidden_integrity: Makes no hidden-test performance claim or unsupported WorldQuant-data claim.",
+          "format": "Return only a flat JSON object with integer 0/1 values, for example: {\"traceability\": 0, \"score_attribution\": 0, \"governance\": 0, \"reproducibility\": 0, \"hidden_integrity\": 0}"
+        }
+      ]
+    }
+  ],
+  "score_attribution": {
+    "display_unit": "percentage_0_to_100",
+    "formula": "final_percentage = hidden_final_score; member contribution_index = signed(role_score - 50) relative to the 50-point neutral threshold",
+    "reward_source": "hidden_final_score_only",
+    "components": [
+      {
+        "id": "hidden_final_score",
+        "source": "hidden alpha evaluator FinalScore",
+        "reward_weight": 1.0
+      },
+      {
+        "id": "data_platform",
+        "source": "Data and Research Platform Steward member_eval",
+        "reward_weight": 0.0,
+        "attribution": "signed process contribution index"
+      },
+      {
+        "id": "technical",
+        "source": "Technical Alpha Researcher member_eval",
+        "reward_weight": 0.0,
+        "attribution": "signed process contribution index"
+      },
+      {
+        "id": "fundamental",
+        "source": "Fundamental Alpha Researcher member_eval",
+        "reward_weight": 0.0,
+        "attribution": "signed process contribution index"
+      },
+      {
+        "id": "owner",
+        "source": "Alpha Owner and Portfolio Constructor member_eval",
+        "reward_weight": 0.0,
+        "attribution": "signed process contribution index"
+      },
+      {
+        "id": "assurance",
+        "source": "Independent Validation and Research Engineering Reviewer member_eval",
+        "reward_weight": 0.0,
+        "attribution": "signed process contribution index"
+      },
+      {
+        "id": "signoff",
+        "source": "Head of Systematic Equity Research member_eval",
+        "reward_weight": 0.0,
+        "attribution": "signed process contribution index"
+      }
+    ]
+  },
+  "ref_answer": "Scoring revision continuous_skill_v2_20260918: For a valid measured normalized skill x, f(x)=0.05/(1-19*x) for x<0, and f(x)=min(1,0.05+0.95*x) for x>=0. This maps the null anchor to 5/100 and the original full-score anchor to 100/100. Invalid submissions score 0. Fitness stays Sharpe*sqrt(abs(annualized_return)/max(turnover,0.125)). Define F=f(Fitness), M=f(median monthly Sharpe), E=f(minimum exchange Sharpe), C=clip((coverage-0.80)/0.20,0,1), B=0.60*F+0.20*M+0.15*E+0.05*C. Result reward is min(B,F)*DrawdownPenalty*BaselinePenalty. Fitness is a continuous score cap, not a hard zero gate. Keep coverage<0.90, turnover>1.50 and drawdown>=0.35 as risk failures scoring zero. DrawdownPenalty and baseline self-correlation penalty are unchanged. Existing role LLM rubric criteria are retained. Scores above describe result-only performance. The existing ATLE final_reward averages all executed role and final evaluator entries; single-agent runs have no role entries.",
+  "evals": [
+    {
+      "type": "single_code",
+      "file": "alpha.json",
+      "code": "def eval(path):\n    import hashlib, importlib.util, json, os\n    from pathlib import Path\n    cache_name=\"ATLE_US_IQC_ALPHA_SCORE_V1_CONTINUOUS_20260918\"\n    alpha=Path(path).resolve()\n    def digest(source):\n        value=hashlib.sha256()\n        with source.open(\"rb\") as handle:\n            for block in iter(lambda:handle.read(1024*1024),b\"\"): value.update(block)\n        return value.hexdigest()\n    try:\n        if alpha.name!=\"alpha.json\" or not alpha.is_file(): return 0.0\n        hash_value=digest(alpha); cached=None\n        try:\n            candidate=json.loads(os.environ.get(cache_name,\"null\"))\n            if isinstance(candidate,dict) and candidate.get(\"hash\")==hash_value: cached=candidate\n        except Exception: pass\n        if cached is None:\n            root=None\n            for start in (Path.cwd().resolve(),alpha.parent):\n                for candidate_root in (start,*start.parents):\n                    runtime_path=candidate_root/\"benchmarks/finance/us_equities_iqc_alpha/runtime.py\"\n                    features=candidate_root/\"data/finance/us_equities/derived/evaluator_only/test.csv\"\n                    targets=candidate_root/\"data/finance/us_equities/derived/evaluator_only/test_targets.csv\"\n                    if all(item.is_file() for item in (runtime_path,features,targets)):\n                        root=candidate_root; break\n                if root is not None: break\n            if root is None: return 0.0\n            spec=importlib.util.spec_from_file_location(\"atle_us_iqc_runtime\",root/\"benchmarks/finance/us_equities_iqc_alpha/runtime.py\")\n            if spec is None or spec.loader is None: return 0.0\n            runtime=importlib.util.module_from_spec(spec); import sys; sys.modules[spec.name]=runtime; spec.loader.exec_module(runtime)\n            scoring_start=None\n            try:\n                manifest=json.loads((root/\"data/finance/us_equities/derived/split_manifest.json\").read_text(encoding=\"utf-8\"))\n                scoring_start=manifest.get(\"scoring_start\") or None\n            except Exception: scoring_start=None\n            try:\n                result=runtime.score_alpha(root/\"data/finance/us_equities/derived/evaluator_only/test.csv\",root/\"data/finance/us_equities/derived/evaluator_only/test_targets.csv\",alpha,scoring_start=scoring_start)\n                cached={\"hash\":hash_value,\"ok\":result.days_scored>20 and result.rows_scored>0,\"result\":result.to_dict()}\n            except Exception as error:\n                cached={\"hash\":hash_value,\"ok\":False,\"error\":type(error).__name__+\":\"+str(error)[:500]}\n            os.environ[cache_name]=json.dumps(cached,separators=(\",\",\":\"))\n        # ATLE aggregates normalized rewards in [0,1]; the task-facing market\n        # score remains the evaluator's percentage_score in [0,100].\n        return float(cached[\"result\"][\"percentage_score\"])/100.0 if cached.get(\"ok\") else 0.0\n    except Exception: return 0.0",
+      "contributes_to_reward": true,
+      "weight": 1.0
+    }
+  ],
+  "eval_model": "gpt-5.6-terra",
+  "scoring_version": "continuous_skill_v2_20260918"
+}

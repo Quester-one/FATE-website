@@ -1,0 +1,12 @@
+{
+  "role": "Limitation & Future Direction Analyst",
+  "display_name": "局限与未来方向分析师",
+  "onet_code": "15-1211.00",
+  "onet_title": "Computer Systems Analysts",
+  "summary": "研究和分析信息系统及其需求，评估技术方案并提出提升系统能力和效率的建议。",
+  "tasks": ["识别技术局限和失效模式", "分析尚未解决的问题", "比较开放研究问题", "提出可辩护的研究议程"],
+  "work_activities": ["系统与方法分析", "技术需求解释", "技术方案文档化"],
+  "knowledge": ["计算机与电子", "工程技术", "数学", "英语"],
+  "avatar": "limitations-future-directions-analyst.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/15-1211.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务识别局限、未解决问题、失效模式、开放研究问题和未来趋势，并形成可辩护的未来研究议程。"}
+}

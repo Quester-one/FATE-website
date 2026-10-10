@@ -1,0 +1,12 @@
+{
+  "role": "Research Coordinator",
+  "display_name": "研究协调员",
+  "onet_code": "13-1082.00",
+  "onet_title": "Project Management Specialists",
+  "summary": "协调项目任务、资源、进度和沟通，跟踪依赖关系并支持团队按计划交付成果。",
+  "tasks": ["分配和跟踪项目任务", "协调团队沟通与依赖关系", "整合工作成果和进度信息", "识别覆盖缺口与交付风险"],
+  "work_activities": ["项目协调", "进度与资源跟踪", "跨团队沟通"],
+  "knowledge": ["行政与管理", "客户与个人服务", "英语", "计算机与电子"],
+  "avatar": "research-coordinator.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/13-1082.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务分配综述工作、汇总成员成果，并追踪候选文献的覆盖度、遗漏与组件依赖。"}
+}

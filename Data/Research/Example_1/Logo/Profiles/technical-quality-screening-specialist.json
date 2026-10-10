@@ -1,0 +1,12 @@
+{
+  "role": "Technical Quality Screening Specialist",
+  "display_name": "技术质量筛选专员",
+  "onet_code": "19-3022.00",
+  "onet_title": "Survey Researchers",
+  "summary": "设计和开展调查研究，收集、评估并解释信息，以支持对目标群体、主题或证据的系统性判断。",
+  "tasks": ["制定和应用质量筛选标准", "评估研究方法和实验依据", "审查技术贡献的清晰度", "记录文献质量判断"],
+  "work_activities": ["调查与文献研究", "信息筛选与编码", "研究记录维护"],
+  "knowledge": ["教育与培训", "英语", "数学", "计算机与电子"],
+  "avatar": "technical-quality-screening-specialist.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/19-3022.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务根据发表场所、方法严谨性、实验依据、清晰度和实质贡献评估候选论文是否达到技术质量门槛。"}
+}

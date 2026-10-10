@@ -1,0 +1,12 @@
+{
+  "role": "Methodology Specialist",
+  "display_name": "方法学筛选专员",
+  "onet_code": "19-3022.00",
+  "onet_title": "Survey Researchers",
+  "summary": "设计和开展调查研究，收集、评估并解释信息，以支持对目标群体、主题或证据的系统性判断。",
+  "tasks": ["识别研究的技术贡献", "分析问题设定和假设", "评估方法创新性", "记录技术意义判断"],
+  "work_activities": ["调查与文献研究", "信息筛选与编码", "研究记录维护"],
+  "knowledge": ["教育与培训", "英语", "数学", "计算机与电子"],
+  "avatar": "methodology-specialist.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/19-3022.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务判断论文是否有真正的技术贡献，并描述其新颖性、问题设定、假设与技术意义。"}
+}

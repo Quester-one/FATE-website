@@ -1,0 +1,12 @@
+{
+  "role": "Archivists",
+  "display_name": "档案管理员",
+  "onet_code": "25-4011.00",
+  "onet_title": "Archivists",
+  "summary": "评估、保存、组织和维护具有持久价值的记录与档案，使其可被安全、准确地检索和使用。",
+  "tasks": ["编目档案与来源材料", "建立保管和完整性记录", "维护档案元数据", "制定档案访问与保存流程"],
+  "work_activities": ["档案整理与编目", "记录保全", "来源与完整性核验"],
+  "knowledge": ["历史与考古", "行政与管理", "计算机与电子", "英语"],
+  "avatar": "archivist.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/25-4011.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务编目冻结的微博档案资料，并生成带 SHA-256、字节数和捕获信息的来源目录与保全清单。"}
+}

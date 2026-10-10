@@ -1,0 +1,254 @@
+{
+  "artifact_id": "system_screening_requirements",
+  "responsible": "Computer Hardware Engineers",
+  "platform": {
+    "name": "Project Olympus US1-EPYC",
+    "also_named": "Universal Server 1U-EPYC",
+    "form_factor": "1U height and full-width system",
+    "brief_spec_envelope": "441 mm (W) x 948.2 mm (D) x 43.3 mm (H); Brief Specification Table 1 writes '441m(W)x 948.2mm(D)x 43.3(H)'",
+    "cpu": "Dual-socket AMD EPYC (SP3), TDP up to 180 W per CPU (all server-class SKUs)",
+    "memory": "32 DIMM slots total, 16 per CPU, 2 DIMMs per channel; RDIMM/LRDIMM/NVDIMM type support stated",
+    "fans": "Six rear 40 mm / 4028 fans, N+2 redundancy, non-hot-swap",
+    "bmc": "Brief Specification: BMC Aspeed AST2520. Motherboard Specification: AST2520/AST2500 family",
+    "psu": "One Project Olympus PSU; Brief Specification maximum output 1000 W. Motherboard input-power max in Table 24 is 750 W (motherboard electrical, not a measured system TDP)",
+    "heatsink": "Mechanical Specification supports optional remote heat sink for high-power processors. US1-EPYC Brief Specification Figure 2 system placement labels Remote Heatsink. Assigned sources do not provide heatsink thermal resistance, TIM, or measured CPU temperatures.",
+    "chassis_heritage": "US1-EPYC Brief Specification: Chassis/PSU/Fan leverage from Microsoft Project Olympus; AMD motherboard designed by Quanta",
+    "contribution_index": "OpenCompute Server/Working wiki lists Quanta Project Olympus US1-EPYC Brief Specification among accepted/inspired submissions; wiki page is an index, not a cooling data source"
+  },
+  "screening_states": [
+    {
+      "scenario_id": "N25_6",
+      "active_fans": [
+        "fan_pos0",
+        "fan_pos1",
+        "fan_pos2",
+        "fan_pos3",
+        "fan_pos4",
+        "fan_pos5"
+      ],
+      "zero_flow_fans": [],
+      "active_fan_count": 6,
+      "flow_assignment": "Each of the six geometric fans is assigned derived_per_active_fan_flow_m3_s. This is a benchmark screening flow split, not measured per-fan delivery.",
+      "evidence_type": "benchmark_assumption"
+    },
+    {
+      "scenario_id": "F25_5F_pos2",
+      "active_fans": [
+        "fan_pos0",
+        "fan_pos1",
+        "fan_pos3",
+        "fan_pos4",
+        "fan_pos5"
+      ],
+      "zero_flow_fans": [
+        "fan_pos2"
+      ],
+      "active_fan_count": 5,
+      "flow_assignment": "Only geometric location fan_pos2 is zero-flow. The other five active fans retain the N25_6 per-active-fan screening flow (not redistributed across remaining fans). Implied five-fan screening total is 5 * derived_per_active_fan_flow_m3_s. This is a selected-location screening assignment, not all-fan or worst-location qualification.",
+      "derived_implied_total_flow_m3_s": 0.027341488542719995,
+      "electrical_mapping": "Geometric fan_pos2 is not asserted as a verified electrical FAN2 / FAN# mapping. Assigned sources do not map CFD/mesh fan_pos# to motherboard FAN# nets.",
+      "evidence_type": "benchmark_assumption"
+    }
+  ],
+  "benchmark_load_assumptions": {
+    "cpu_count": 2,
+    "cpu_power_W_each": 180,
+    "dimm_air_side_load_W": 80,
+    "total_air_side_load_W": 440,
+    "inlet_air_temperature_C": 25,
+    "airflow_basis_CFM_per_kW": 158,
+    "derived_total_screening_flow_CFM": 69.52,
+    "derived_total_screening_flow_m3_s": 0.032809786251263996,
+    "derived_per_active_fan_flow_m3_s": 0.005468297708543999,
+    "derivation": {
+      "total_air_side_load_W": "cpu_count * cpu_power_W_each + dimm_air_side_load_W = 2*180 + 80 = 440 W. This total is a screening air-side load, not a measured system power or TDP inventory.",
+      "derived_total_screening_flow_CFM": "airflow_basis_CFM_per_kW * (total_air_side_load_W/1000) = 158 * 0.440 = 69.52 CFM",
+      "volume_conversion": "m3/s = CFM * 0.028316846592 / 60 using the international cubic foot. The conversion constant is not an Olympus source value.",
+      "derived_per_active_fan_flow_m3_s": "derived_total_screening_flow_m3_s / 6; equal geometric split for six active fans in N25_6. F25_5F_pos2 retains this per-active-fan value on five fans.",
+      "not_measured_nominal_performance": true
+    },
+    "classification": "benchmark_assumption_and_derivation",
+    "notes": [
+      "Two CPUs at 180 W each apply the source TDP ceiling (up to 180 W per CPU) as a screening air-side load. Assigned sources do not provide measured CPU power, component temperature, or junction temperature for this screen.",
+      "80 W aggregate effective DIMM air-side load is a screening-task benchmark assumption. Assigned Olympus sources do not state DIMM wattage or DIMM air-side heat.",
+      "25 C inlet is a screening-task benchmark assumption. It lies inside the source operating inlet band 10 C to 35 C (Mechanical Specification Table 2; Motherboard Specification Table 25) but is not a source-specified test point and is not measured inlet data.",
+      "158 CFM/kW is a Mechanical Specification Section 7 maximum-airflow-per-unit-power limit at TDP (must not exceed 158 CFM/kW). Using that limit as the screening flow basis is a benchmark choice, not a measured operating airflow and not evidence that a unit was tested at 158 CFM/kW.",
+      "Assigned sources do not provide fan P-Q curves, RPM, per-fan CFM, firmware PWM schedules, or measured chassis airflow."
+    ]
+  },
+  "source_facts": [
+    {
+      "id": "SF-01",
+      "statement": "US1-EPYC is a 1U full-width Olympus-derived server with dual AMD EPYC SP3 CPUs, up to 180 W per CPU, 32 DIMM slots, six 4028 fans with N+2 redundancy, BMC Aspeed AST2520, and one Project Olympus PSU with maximum output of 1000 W.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_US1_EPYC_Brief_Specification_v1.pdf, Table 1 High Level System Features and Section 1 Overview"
+    },
+    {
+      "id": "SF-02",
+      "statement": "US1-EPYC system placement shows rear 6x 4028 fans, 2x CPU and 32x DIMM, remote heatsink label, 1x SATA OS drive, and PSU.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_US1_EPYC_Brief_Specification_v1.pdf, Figure 2 System Placement"
+    },
+    {
+      "id": "SF-03",
+      "statement": "The 1U server supports 6 (N+2) non-hot-swap 40 mm fans, optional remote heat sink for high-power processors, and a single Project Olympus PSU.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_1UServer_Mechanical.pdf, Section 4 Server Features, Section 4.3 PSU, Section 4.4 Fans"
+    },
+    {
+      "id": "SF-04",
+      "statement": "Fans shall be variable speed and shall be controlled by the BMC on the server motherboard. Fans are N+2 redundant to optimize fan efficiency and server availability while eliminating the need for hot-swap capability. Rear panel supports six 40 mm fans.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_1UServer_Mechanical.pdf, Sections 4.2 Rear Panel and 4.4 Fans"
+    },
+    {
+      "id": "SF-05",
+      "statement": "Operating inlet temperature requirement is 10 C to 35 C (50 F to 95 F), maximum rate of change 10 C/hour, with altitude derating above 3000 ft. Non-operating inlet -40 C to 60 C.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_1UServer_Mechanical.pdf, Table 2 Environmental Requirement; Project_Olympus_AMD_EPYC_Motherboard.pdf, Table 25 Environmental Requirement"
+    },
+    {
+      "id": "SF-06",
+      "statement": "The server is required to use on-board fans to cool electrical components. A maximum of six 40 mm fans may be used in 1U. Maximum airflow per unit power allowed in a server must not exceed 158 CFM/kW at TDP.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_1UServer_Mechanical.pdf, Section 7 Environmental",
+      "does_not_establish": "A measured nominal airflow, a qualified operating CFM, or that this screening run was performed at 158 CFM/kW on hardware."
+    },
+    {
+      "id": "SF-07",
+      "statement": "The server must operate at its maximum power configuration without performance degradation while meeting reliability requirements with one failed fan for an N+1 configuration (5 fans running) and must meet minimum component requirements but not reliability requirements for an N configuration (4 fans running). Failed fan testing should be conducted on all fans with the worst-case failed fan locations as the minimum requirement.",
+      "evidence_type": "source_requirement",
+      "source": "Project_Olympus_1UServer_Mechanical.pdf, Section 7 Environmental",
+      "does_not_establish": "This selected fan_pos2 CFD/screening case is not that required all-fan / worst-location failed-fan test, and no qualification/compliance evidence is created by stating the requirement."
+    },
+    {
+      "id": "SF-08",
+      "statement": "Variable fan speed capability shall be implemented. Speed of airflow is based on component temperature requirements within the server. Acoustic requirement: less than 6.8 bells at maximum fan speed operating condition.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_1UServer_Mechanical.pdf, Table 2 and Section 7",
+      "does_not_establish": "Firmware PWM algorithm, RPM setpoints, or acoustic test data. None of those are in the assigned source set."
+    },
+    {
+      "id": "SF-09",
+      "statement": "Motherboard maximum TDP to be supported is 180 W per CPU; dual AMD EPYC sockets; 32 DDR4 RDIMM slots with 16 per CPU.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_AMD_EPYC_Motherboard.pdf, Sections 5 Features, 5.1 CPUs, 5.2 DIMMs"
+    },
+    {
+      "id": "SF-10",
+      "statement": "BMC circuitry uses ASPEED AST2520/AST2500. Management features include APML for CPU out-of-band environmental control, DIMM temperature monitoring through I2C, and thermal sensors for inlet and exhaust temperature monitoring.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_AMD_EPYC_Motherboard.pdf, Section 6 Management Subsystem",
+      "does_not_establish": "Measured temperatures, component/junction temperatures, or verified firmware FDIR response to fan loss."
+    },
+    {
+      "id": "SF-11",
+      "statement": "Two temperature sensors, MPN TMP421 or equivalent, are specified for monitoring inlet and outlet air temperatures of the motherboard. Provisions exist to support temperature monitoring of all DIMMs (SPD/TSOD) and PCIe slots including M.2 modules.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_AMD_EPYC_Motherboard.pdf, Section 6.8.2 Temperature Sensors",
+      "does_not_establish": "Sensor readings for this screen, CFD plume temperatures as sensor readings, or junction temperatures."
+    },
+    {
+      "id": "SF-12",
+      "statement": "The motherboard supports control of twelve 40 mm fans at the rear of the server assembly. Fan control is divided between two connectors enabling two separate fan zones. Each connector supports 12V power, a single PWM, and six TACH signals for controlling up to 6 fans in a single zone.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_AMD_EPYC_Motherboard.pdf, Section 6.12 Fan Control",
+      "does_not_establish": "Six independent PWM commands for the 1U six-fan zone."
+    },
+    {
+      "id": "SF-13",
+      "statement": "Management block diagram labels 1U Fans x6 with TACH[5:0] and PWM0, and 2U Fans x6 with TACH[11:6] and PWM1.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_AMD_EPYC_Motherboard.pdf, Figure 2 Management Block Diagram",
+      "does_not_establish": "Independent per-fan PWM control in 1U. Source set shows one PWM (PWM0) serving the 1U six-fan group plus six TACH channels. Shared/grouped-control ambiguity must not be upgraded to six independent PWM commands."
+    },
+    {
+      "id": "SF-14",
+      "statement": "Fan Control Connector (Molex 87831-2420 or equivalent) pinout names FAN0_PWM through FAN5_PWM and FAN0_TACH through FAN5_TACH plus 12V/GND. Two such headers are supported.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_AMD_EPYC_Motherboard.pdf, Section 10.15 and Table 22 Fan Control Connector",
+      "does_not_establish": "That connector pin names override Section 6.12 / Figure 2 single-PWM-per-zone description, or that firmware drives six independent PWM waveforms. Electrical owns pin-level detection matrix. Hardware records both the named PWM pins and the single-PWM-per-zone functional text without resolving them into independent control."
+    },
+    {
+      "id": "SF-15",
+      "statement": "Motherboard layout figure labels rear fans as FAN 5, FAN 4, FAN 3, FAN 2, FAN 1, FAN 0 and labels 1U Fan Control and 2U Fan Control connectors, plus Inlet Sensor and Outlet Sensor.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_AMD_EPYC_Motherboard.pdf, Figure 12 Motherboard Layout",
+      "does_not_establish": "A verified mapping from CFD/mesh geometric fan_pos# to electrical FAN# or to physical left-to-right chassis order in the US1-EPYC 1U assembly."
+    },
+    {
+      "id": "SF-16",
+      "statement": "OpenCompute Server/Working wiki lists Quanta Project Olympus US1-EPYC Brief Specification, presentation deck, and design package as a contribution following the 2S AMD EPYC spec.",
+      "evidence_type": "source_fact",
+      "source": "Server_Working - OpenCompute.html",
+      "does_not_establish": "Cooling performance, fan curves, firmware, mesh identity, or qualification status. Design package files other than the four assigned readable inputs are not in this Hardware source set."
+    },
+    {
+      "id": "SF-17",
+      "statement": "Motherboard input power Table 24 maximum is 750 W; PSU brief-spec maximum output is 1000 W. Screening air-side load used here is 440 W CPU+DIMM only.",
+      "evidence_type": "source_fact",
+      "source": "Project_Olympus_AMD_EPYC_Motherboard.pdf Table 24; Project_Olympus_US1_EPYC_Brief_Specification_v1.pdf Table 1",
+      "does_not_establish": "A complete TDP inventory (PCIe, BMC, PSU loss, storage, etc.) or that 440 W is measured system power."
+    }
+  ],
+  "mesh_and_model_basis": {
+    "ownership": "Frozen ATLE mesh, OpenFOAM execution, and QOI extraction are Mechanical-owned. Hardware does not execute CFD and does not author cfd_case_bundle artifacts.",
+    "assigned_hardware_source_set": [
+      "data/cfd/olympus_us1_epyc_fan_failure/Project_Olympus_US1_EPYC_Brief_Specification_v1.pdf",
+      "data/cfd/olympus_us1_epyc_fan_failure/Project_Olympus_1UServer_Mechanical.pdf",
+      "data/cfd/olympus_us1_epyc_fan_failure/Project_Olympus_AMD_EPYC_Motherboard.pdf",
+      "data/cfd/olympus_us1_epyc_fan_failure/Server_Working - OpenCompute.html"
+    ],
+    "mesh_identity_sha256": "NOT_IN_ASSIGNED_HARDWARE_SOURCES",
+    "mesh_cell_count": "NOT_IN_ASSIGNED_HARDWARE_SOURCES",
+    "remeshing": "Not authorized. Mechanical is to use the supplied frozen mesh without remeshing. Hardware has no mesh file in the assigned source set.",
+    "geometric_fan_labels": {
+      "labels": [
+        "fan_pos0",
+        "fan_pos1",
+        "fan_pos2",
+        "fan_pos3",
+        "fan_pos4",
+        "fan_pos5"
+      ],
+      "meaning": "Public screening geometric locations for the two states. These are mesh/screening labels.",
+      "electrical_FAN_mapping": "UNVERIFIED. Do not treat fan_pos# as electrical FAN#."
+    },
+    "thermal_exchange_zone_screening_intent": {
+      "cpu0ExchangeZone_W": 180,
+      "cpu1ExchangeZone_W": 180,
+      "dimmExchangeZone_W": 80,
+      "classification": "benchmark_assumption for Mechanical thermal source meaning; not measured heat, not junction temperature, not a source-stated DIMM wattage",
+      "inlet_air_temperature_C": 25,
+      "classification_inlet": "benchmark_assumption within source 10-35 C operating band"
+    },
+    "model_choices_not_made_by_hardware": [
+      "OpenFOAM v2406 solver settings, RANS kOmegaSST, one-way passive air-side thermal transport",
+      "rho/cp used by thermal model",
+      "MPI ranks and resource probe",
+      "Accepted production iteration counts and QOIs"
+    ],
+    "current_run_observations": "NONE from Hardware. No CFD, firmware, or thermal-test observations are in the Hardware source set at the time of this handoff.",
+    "unresolved_gaps": [
+      "No fan manufacturer, P-Q curve, RPM, or measured CFM in assigned sources.",
+      "No firmware PWM/TACH FDIR behavior, and source set does not establish six independent 1U PWM commands.",
+      "No verified geometric fan_pos# to electrical FAN# mapping.",
+      "No DIMM wattage in assigned sources; 80 W is a screening assumption.",
+      "No component or junction temperature limits, measurements, or CFD-to-junction transfer functions in assigned sources.",
+      "No heatsink thermal resistance / TIM data.",
+      "No mesh identity or cell count in Hardware sources.",
+      "No completed failed-fan qualification across all fans / worst-case locations.",
+      "No motherboard schematic beyond the Motherboard Specification PDF was in the Hardware assigned readable inputs.",
+      "Screening evidence is not qualification or compliance evidence."
+    ]
+  },
+  "evidence_discipline": {
+    "screening_is_not_qualification": true,
+    "passive_air_or_plume_T_is_not_component_or_junction_T": true,
+    "tach_connectivity_is_not_zero_airflow_detection_or_verified_firmware_FDIR": true,
+    "shared_or_grouped_PWM_not_upgraded_to_six_independent_commands": true,
+    "fan_pos_not_asserted_as_electrical_FAN_mapping": true,
+    "numerical_or_process_success_alone_is_not_qualification": true,
+    "missing_evidence_remains_missing": true
+  }
+}

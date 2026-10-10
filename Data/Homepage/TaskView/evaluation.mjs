@@ -26,41 +26,65 @@ export function normalizeEvaluation(data) {
 export function attachEvaluationFunctions(groups, definition) {
   const teams = Array.isArray(definition?.teams) ? definition.teams : [];
   const finalFunctions = Array.isArray(definition?.evals) ? definition.evals : [];
-  return groups.map(group => ({
-    ...group,
-    items: group.items.map(item => {
+  const sourcesFor = definitions => definitions.flatMap(fn => {
+    if (!fn || typeof fn !== 'object') return [];
+    const file = typeof fn.file === 'string' ? fn.file : '';
+    if (typeof fn.code === 'string' && fn.code.trim()) {
+      return [{
+        kind: 'code',
+        source: fn.code,
+        file,
+        signature: fn.code.match(/^\s*(?:async\s+)?def\s+([^\n]+?)\s*:/m)?.[1] || '评测函数'
+      }];
+    }
+    if (fn.type === 'llm' && typeof fn.prompt === 'string' && fn.prompt.trim()) {
+      return [{ kind: 'prompt', source: fn.prompt.trim(), file }];
+    }
+    return [];
+  });
+  return groups.map(group => {
+    const occurrences = new Map();
+    const scoredItems = group.items.map(item => {
       let definitions = [];
       if (group.key === 'member') {
         const team = teams.find(team => team.occupation === item.name);
-        definitions = Array.isArray(team?.member_eval) ? team.member_eval : [];
+        const index = occurrences.get(item.name) || 0;
+        occurrences.set(item.name, index + 1);
+        definitions = Array.isArray(team?.member_eval) ? [team.member_eval[index]] : [];
       } else if (group.key === 'final') {
         const number = item.name.match(/^Final evaluator (\d+)$/i);
         if (number && Number(number[1]) > 0) definitions = [finalFunctions[Number(number[1]) - 1]];
       }
-      const functions = definitions.filter(fn => fn && typeof fn.code === 'string' && fn.code.trim()).map(fn => ({
-        code: fn.code,
-        file: typeof fn.file === 'string' ? fn.file : '',
-        type: typeof fn.type === 'string' ? fn.type : '',
-        signature: fn.code.match(/^\s*(?:async\s+)?def\s+([^\n]+?)\s*:/m)?.[1] || '评测函数'
-      }));
-      return { ...item, functions };
-    })
-  }));
+      const functions = sourcesFor(definitions);
+      return { name: item.name, evaluations: [{ score: item.score, functions }] };
+    });
+    if (group.key !== 'member') return { ...group, items: scoredItems };
+
+    const roles = new Map();
+    for (const item of scoredItems) {
+      const role = roles.get(item.name) || { name: item.name, evaluations: [] };
+      role.evaluations.push(...item.evaluations);
+      roles.set(item.name, role);
+    }
+    return { ...group, items: [...roles.values()] };
+  });
 }
 
 function renderFunction(fn, tokenize) {
+  const isPrompt = fn.kind === 'prompt';
   const details = element('details', undefined, 'eval-function');
-  details.append(element('summary', fn.signature + ' · 查看函数'));
+  details.append(element('summary', isPrompt ? 'LLM 评估提示词 · 查看 prompt' : fn.signature + ' · 查看函数'));
   const toolbar = element('div', undefined, 'function-toolbar');
-  const caption = element('span', 'Python · ' + fn.code.split('\n').length + ' 行');
+  const caption = element('span', (isPrompt ? 'LLM prompt' : 'Python') + ' · ' + fn.source.split('\n').length + ' 行');
   const copy = element('button', '复制代码');
+  if (isPrompt) copy.textContent = '复制 prompt';
   copy.type = 'button';
   copy.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(fn.code);
+      await navigator.clipboard.writeText(fn.source);
       copy.textContent = '已复制';
     } catch {
-      copy.textContent = '复制失败，请选择代码复制';
+      copy.textContent = '复制失败，请手动选择内容复制';
     }
   });
   toolbar.append(caption, copy);
@@ -68,8 +92,12 @@ function renderFunction(fn, tokenize) {
   if (fn.file) details.append(element('p', '评测文件：' + fn.file, 'function-file'));
   const pre = element('pre');
   const code = element('code');
-  for (const token of tokenize(fn.code, 'python')) {
-    code.append(element('span', token.text, token.kind ? 'syntax-' + token.kind : undefined));
+  if (isPrompt) {
+    code.textContent = fn.source;
+  } else {
+    for (const token of tokenize(fn.source, 'python')) {
+      code.append(element('span', token.text, token.kind ? 'syntax-' + token.kind : undefined));
+    }
   }
   pre.append(code);
   details.append(pre);
@@ -85,7 +113,7 @@ async function start() {
   $('status').textContent = '正在读取评测结果…';
   $('function-status').hidden = true;
   try {
-    const { task, dataURL, occupations, logoURL, createAvatar, tokenize } = await import('./shared.mjs?v=taskview-5');
+    const { task, dataURL, occupations, logoURL, createAvatar, tokenize } = await import('./shared.mjs?v=taskview-6');
     $('example').textContent = task.label;
     document.title = task.label + ' · 评测结果 | FATE';
     if (!task.evaluationPath) {
@@ -129,10 +157,19 @@ async function start() {
       meter.max = 1;
       meter.value = group.average;
       meter.setAttribute('aria-label', group.label + '平均得分');
-      card.append(score, meter, element('span', '平均得分 · ' + group.items.length + ' 项', 'score-caption'));
+      const groupScoreCount = group.key === 'member'
+        ? group.items.reduce((total, item) => total + item.evaluations.length, 0)
+        : group.items.length;
+      const caption = group.key === 'member'
+        ? '平均得分 · ' + group.items.length + ' 个角色 · ' + groupScoreCount + ' 项评分'
+        : '平均得分 · ' + groupScoreCount + ' 项评分';
+      card.append(score, meter, element('span', caption, 'score-caption'));
       $('overview').append(card);
       const details = element('details', undefined, 'result-group');
-      details.append(element('summary', group.label + '明细 · ' + group.items.length + ' 项'));
+      const scoreCount = group.key === 'member'
+        ? group.items.reduce((total, item) => total + item.evaluations.length, 0)
+        : group.items.length;
+      details.append(element('summary', group.label + '明细 · ' + group.items.length + ' 个' + (group.key === 'member' ? '角色 · ' : '评分项 · ') + scoreCount + ' 项评分'));
       const list = element('ul', undefined, 'result-list');
       for (const item of group.items) {
         const row = element('li', undefined, 'result-item');
@@ -140,13 +177,31 @@ async function start() {
         if (group.key === 'member') head.append(createAvatar(item.name));
         const name = element('span', names.get(item.name) || item.name, 'result-name');
         name.title = item.name;
-        const score = element('span', item.score.toFixed(2), 'item-score');
-        score.dataset.zero = String(item.score === 0);
-        score.setAttribute('aria-label', '得分 ' + item.score);
-        head.append(name, score);
+        head.append(name);
+        if (item.evaluations.length === 1) {
+          const score = element('span', item.evaluations[0].score.toFixed(2), 'item-score');
+          score.dataset.zero = String(item.evaluations[0].score === 0);
+          score.setAttribute('aria-label', '得分 ' + item.evaluations[0].score);
+          head.append(score);
+        } else {
+          head.append(element('span', item.evaluations.length + ' 项评分', 'evaluation-count'));
+        }
         row.append(head);
-        for (const fn of item.functions) row.append(renderFunction(fn, tokenize));
-        if (!item.functions.length) row.append(element('p', '未提供对应的评测函数。', 'function-unavailable'));
+        item.evaluations.forEach((evaluation, index) => {
+          const entry = element('section', undefined, item.evaluations.length > 1 ? 'member-evaluation' : 'single-evaluation');
+          if (item.evaluations.length > 1) {
+            const evaluationHead = element('div', undefined, 'member-evaluation-head');
+            evaluationHead.append(element('span', '评估 ' + (index + 1)));
+            const score = element('span', evaluation.score.toFixed(2), 'item-score');
+            score.dataset.zero = String(evaluation.score === 0);
+            score.setAttribute('aria-label', '得分 ' + evaluation.score);
+            evaluationHead.append(score);
+            entry.append(evaluationHead);
+          }
+          for (const fn of evaluation.functions) entry.append(renderFunction(fn, tokenize));
+          if (!evaluation.functions.length) entry.append(element('p', '未提供对应的评测函数。', 'function-unavailable'));
+          row.append(entry);
+        });
         list.append(row);
       }
       details.append(list);

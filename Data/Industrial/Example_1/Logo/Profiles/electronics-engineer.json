@@ -1,0 +1,19 @@
+{
+  "role": "Electronics Engineers, Except Computer",
+  "display_name": "电子工程师",
+  "onet_code": "17-2072.00",
+  "onet_title": "Electronics Engineers, Except Computer",
+  "summary": "设计、开发和测试电子设备、元件与系统，并通过技术分析和文档确保其满足既定功能与性能要求。",
+  "tasks": ["分析电子系统需求与接口", "定义元件、引脚和网络连接", "制定测试与验证要求", "编制电子设计技术文件"],
+  "work_activities": ["电子电路设计", "技术需求分析", "工程文档审查"],
+  "knowledge": ["计算机与电子", "工程技术", "设计", "数学"],
+  "avatar": "electronics-engineer.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/17-2072.00",
+    "accessed": "2026-10-10",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务负责 USB-C 低功耗传感器节点的功能网络与焊盘契约，冻结有序引脚/网络决策、证据标识、元件资格公式和声明边界。"
+  }
+}

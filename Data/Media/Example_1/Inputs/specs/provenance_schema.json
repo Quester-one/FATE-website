@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": [
+    "analysis_version",
+    "editorial_cutoff",
+    "source_files",
+    "snapshot_rule",
+    "field_mappings",
+    "artifact_lineage"
+  ],
+  "properties": {
+    "analysis_version": {"type": "string"},
+    "editorial_cutoff": {"const": "2020-11-03"},
+    "source_files": {"type": "array"},
+    "snapshot_rule": {"type": "string"},
+    "field_mappings": {"type": "object"},
+    "artifact_lineage": {"type": "object"}
+  }
+}

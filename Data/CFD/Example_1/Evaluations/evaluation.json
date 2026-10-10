@@ -1,0 +1,99 @@
+{
+  "source": "deepseek-v4-flash_codex/results_2026-09-11_01-09-19_217931.json",
+  "member": {
+    "label": "中间评估",
+    "average": 0.6923076923076923,
+    "items": [
+      {
+        "name": "Computer Hardware Engineers",
+        "score": 0
+      },
+      {
+        "name": "Computer Hardware Engineers",
+        "score": 1
+      },
+      {
+        "name": "Computer Hardware Engineers",
+        "score": 1
+      },
+      {
+        "name": "Electrical Engineers",
+        "score": 1
+      },
+      {
+        "name": "Electrical Engineers",
+        "score": 1
+      },
+      {
+        "name": "Electrical Engineers",
+        "score": 1
+      },
+      {
+        "name": "Mechanical Engineers",
+        "score": 1
+      },
+      {
+        "name": "Mechanical Engineers",
+        "score": 0
+      },
+      {
+        "name": "Mechanical Engineers",
+        "score": 1
+      },
+      {
+        "name": "Mechanical Engineers",
+        "score": 0
+      },
+      {
+        "name": "Validation Engineers",
+        "score": 1
+      },
+      {
+        "name": "Validation Engineers",
+        "score": 0
+      },
+      {
+        "name": "Validation Engineers",
+        "score": 1
+      }
+    ]
+  },
+  "final": {
+    "label": "最终评估",
+    "average": 0.5,
+    "items": [
+      {
+        "name": "Final evaluator 1",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 2",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 3",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 4",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 5",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 6",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 7",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 8",
+        "score": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "role": "Librarians and Media Collections Specialists",
+  "display_name": "图书馆与媒体馆藏专员",
+  "onet_code": "25-4022.00",
+  "onet_title": "Librarians and Media Collections Specialists",
+  "summary": "管理、组织和提供信息资源与媒体馆藏服务，帮助使用者定位、评估和使用可靠资料。",
+  "tasks": ["检索与组织信息资源", "建立馆藏和证据索引", "评估资料来源与相关性", "维护检索记录和元数据"],
+  "work_activities": ["信息检索", "馆藏组织", "参考与研究支持"],
+  "knowledge": ["客户与个人服务", "教育与培训", "计算机与电子", "英语"],
+  "avatar": "librarian-media-collections-specialist.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/25-4022.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务在完成编目后，为每个问题检索同一匿名用户的可追溯档案证据，并建立证据索引。"}
+}

@@ -1,0 +1,1698 @@
+{
+  "feature_title": "The 2020 Forecast, Frozen: State Odds, Margins, and the States Most Likely to Decide It",
+  "spec_version": "2.6.0",
+  "spec_owner": "Web and Digital Interface Designers",
+  "publication_snapshot": "2020-11-03",
+  "feature_type": "offline, self-contained interactive explainer (single HTML file that opens locally)",
+  "audience": "General readers with no statistical training who want to explore a frozen state-level presidential forecast.",
+  "snapshot_json_element_id": "forecast-snapshot-data",
+  "snapshot_json_element_id_note": "Must equal the application/json script element id declared in dashboard_manifest.json. The final HTML must not define a conflicting metric or a duplicate untracked data table; every displayed number resolves to this one array.",
+  "source_of_truth": {
+    "numeric_table": "forecast_snapshot.csv",
+    "numeric_rows": 51,
+    "numeric_scope": "State-level rows with snapshot_status=final_date_state_row (50 states + District of Columbia)",
+    "evidence_table": "source_ledger.csv",
+    "evidence_contract": "Every substantive sentence and every explanatory annotation carries at least one claim_id from source_ledger.csv.",
+    "editorial_cutoff": "2020-11-03",
+    "candidate_semantics": "name_incumbent is Trump and name_challenger is Biden in the supplied snapshot; labels must render from the fields, not be hard-coded.",
+    "margin_sign_convention": "margin = voteshare_incumbent - voteshare_challenger, so a positive margin favors the incumbent (Trump) and a negative margin favors the challenger (Biden).",
+    "numeric_columns": [
+      "us_state_fips",
+      "name_incumbent",
+      "name_challenger",
+      "win_state_incumbent",
+      "win_state_challenger",
+      "voteshare_incumbent",
+      "voteshare_challenger",
+      "voteshare_lo_incumbent",
+      "voteshare_lo_challenger",
+      "voteshare_hi_incumbent",
+      "voteshare_hi_challenger",
+      "margin",
+      "margin_lo",
+      "margin_hi",
+      "tipping",
+      "vpi",
+      "model",
+      "date_modeled",
+      "simulation_count",
+      "snapshot_status"
+    ],
+    "simulation_count": 40000,
+    "row_order": "ascending us_state_fips",
+    "unused_available_columns": "voteshare_lo_* and voteshare_hi_* are available in the canonical snapshot but are not required by any view; if used, they are bound as 80% interval context only.",
+    "canonical_snapshot_sha256": "a550467bb844b4c3870ccb01526895b66b4f4c0cff0e1d1e6210e77bb62e1f5a",
+    "note": "Hash recorded by Data Scientists (msg_46_5ef31340); the HTML snapshot array must be generated from this exact file and the hash repeated in provenance.json."
+  },
+  "experience_constraints": {
+    "required_interactions": [
+      "state selection",
+      "state comparison"
+    ],
+    "required_noncolour_cue": true,
+    "required_keyboard_operation": true,
+    "required_uncertainty_language": "80% interval",
+    "no_post_election_outcome": true,
+    "no_model_recomputation": true,
+    "no_external_network": true,
+    "no_electoral_college_totals": true,
+    "no_probability_sums": true
+  },
+  "uncertainty_model": {
+    "field": "margin bounded by margin_lo and margin_hi",
+    "stated_interpretation": "80% interval",
+    "plain_language": "An 80% interval contains the middle 80% of the run-simulated margins: 10% of simulated outcomes fall below margin_lo and 10% fall above margin_hi. It is not a 95% interval and it is not a guarantee.",
+    "forbidden_labels": [
+      "95% confidence interval",
+      "confidence interval",
+      "margin of error",
+      "guaranteed range"
+    ],
+    "must_never_be_encoded_by_colour_alone": true,
+    "display_rules": [
+      "Always show both numeric bounds, not only a graphic band.",
+      "Always pair the band with the literal phrase '80% interval'.",
+      "Never truncate the interval to the visible axis; if a bound lies outside the viewport, label it at the edge or extend the axis.",
+      "The interval describes the forecast margin, not the probability estimate; never draw it on the probability bar.",
+      "Do not describe the interval as covering all possible outcomes; keep the supplied 80% meaning."
+    ],
+    "exact_published_semantics": "An 80% interval contains the middle 80% of the run-simulated margins: 10% of simulated outcomes fall below margin_lo and 10% fall above margin_hi. It is not a 95% interval and it is not a guarantee.",
+    "crosses_zero_rule": "When margin_lo is negative and margin_hi is positive, the same frozen evidence spans both candidates. Say so in words next to the interval; do not present the point margin alone.",
+    "tails_confirmation": "The supplied margin_lo and margin_hi bound the middle 80% of the run-simulated margins, so about 10% of simulated outcomes fall below margin_lo and about 10% above margin_hi; the interval is never relabelled 95%.",
+    "sources": [
+      "SL-DEF-03",
+      "SL-DEF-07",
+      "SL-CAVEAT-04"
+    ],
+    "tails_semantics": "The 80% level is the conventional meaning of the supplied bounds: about one in ten simulated outcomes falls below margin_lo and about one in ten above margin_hi. State it as the conventional interval meaning, never as exact counts."
+  },
+  "reader_tasks": [
+    {
+      "task_id": "RT-01",
+      "task": "Identify a selected state's winning probability for each candidate and see which candidate the frozen forecast favored.",
+      "success_criterion": "After selecting one state, the reader can name the favored candidate and that candidate's winning probability as a percentage.",
+      "primary_views": [
+        "V-01"
+      ],
+      "ledger_claim_ids": [
+        "probability_meaning"
+      ]
+    },
+    {
+      "task_id": "RT-02",
+      "task": "See the forecast margin for a state together with its 80% interval and understand what the interval means.",
+      "success_criterion": "Reader can state the margin, both interval bounds, and that the interval is an 80% interval rather than a 95% interval.",
+      "primary_views": [
+        "V-01",
+        "V-02"
+      ],
+      "ledger_claim_ids": [
+        "margin_meaning",
+        "interval_80_interpretation"
+      ]
+    },
+    {
+      "task_id": "RT-03",
+      "task": "Compare at least two states on probability, margin, interval, and pivotal-state measures.",
+      "success_criterion": "Reader pins two or more states and reads their odds and margin intervals side by side, and can switch the compared metric.",
+      "primary_views": [
+        "V-02"
+      ],
+      "ledger_claim_ids": [
+        "probability_meaning",
+        "margin_meaning"
+      ]
+    },
+    {
+      "task_id": "RT-04",
+      "task": "Understand tipping-point chance and the voter-power index, and find the states most likely to decide the outcome.",
+      "success_criterion": "Reader can explain that tipping-point chance is the modeled chance a state is the state that decides the Electoral College, and can identify the state with the largest tipping chance in this snapshot.",
+      "primary_views": [
+        "V-03"
+      ],
+      "ledger_claim_ids": [
+        "tipping_meaning",
+        "vpi_meaning"
+      ]
+    },
+    {
+      "task_id": "RT-05",
+      "task": "Understand why a high probability is not a certainty and why an interval is not a single number.",
+      "success_criterion": "Reader can locate the plain-language caveat attached to the probabilities and the intervals and restate it in their own words.",
+      "primary_views": [
+        "V-01",
+        "V-04"
+      ],
+      "ledger_claim_ids": [
+        "probability_not_certainty",
+        "margin_meaning"
+      ]
+    },
+    {
+      "task_id": "RT-06",
+      "task": "Explore the forecast using only a keyboard and without relying on colour.",
+      "success_criterion": "Keyboard-only reader can select a state, add a comparison state, switch metric, and read every value from text labels and shape or pattern cues.",
+      "primary_views": [
+        "V-01",
+        "V-02",
+        "V-03"
+      ],
+      "ledger_claim_ids": []
+    },
+    {
+      "task_id": "RT-07",
+      "task": "Verify what the snapshot is: its date, model, and simulation count, and that it is a forecast rather than a result.",
+      "success_criterion": "Reader can find the 2020-11-03 snapshot date, the simulation count, and the statement that this is a frozen forecast with no outcome reported.",
+      "primary_views": [
+        "V-04"
+      ],
+      "ledger_claim_ids": [
+        "snapshot_is_forecast_not_result"
+      ]
+    }
+  ],
+  "visual_semantics": {
+    "principles": [
+      "Position and length carry the primary quantitative meaning; colour is a secondary, redundant cue.",
+      "Every colour-coded mark also carries a text label, a shape or pattern, and an ordinal position.",
+      "One value, one visual variable: a number is never double-encoded in a way that changes its meaning.",
+      "Colour-blind-safe categorical hues are used, but removing colour must not change any reading."
+    ],
+    "candidate_encoding": [
+      {
+        "role": "incumbent",
+        "label_field": "name_incumbent",
+        "colour_role": "warm categorical hue A",
+        "noncolour_cue": "always first position (left or top), solid fill, upward triangle marker, literal name label",
+        "example_value_in_snapshot": "Trump"
+      },
+      {
+        "role": "challenger",
+        "label_field": "name_challenger",
+        "colour_role": "cool categorical hue B",
+        "noncolour_cue": "always second position (right or bottom), diagonal hatch fill, downward triangle marker, literal name label",
+        "example_value_in_snapshot": "Biden"
+      }
+    ],
+    "probability_encoding": {
+      "chart": "two-candidate horizontal stacked bar",
+      "scale": "0 to 100 percent, linear",
+      "numeric_label": "one-decimal percentage printed inside or beside each segment, plus the candidate name",
+      "noncolour_cue": "segment order plus triangle direction plus hatch pattern plus numeric label; never colour alone",
+      "prohibited": "pie or donut charts; any encoding where only hue separates the candidates"
+    },
+    "margin_encoding": {
+      "chart": "signed dot with interval whisker on a shared point scale",
+      "baseline": "a labelled vertical rule at 0, annotated 'Even'; the zero rule uses a dotted line style, not a colour",
+      "sign_rule": "positive values plot toward the incumbent side and read as '<incumbent name> +N.N'; negative values plot toward the challenger side and read as '<challenger name> +N.N'",
+      "numeric_label": "signed margin to one decimal place with the leading candidate's name spelled out",
+      "noncolour_cue": "side of the zero rule, the sign character, and the spelled-out candidate name; the marker shape differs from other series markers",
+      "scale_policy": {
+        "state_detail": "May use a state-specific scale so the interval stays legible, provided the axis values and the dotted 'Even' zero rule are printed and no bound is truncated.",
+        "comparison": "Must use one shared national scale across compared states (axis about -90 to +90 points, covering the widest supplied bound 89.877) so bar lengths are directly comparable.",
+        "rule": "The scale type must be stated in the visible axis or caption; a reader must always be able to tell whether two bars share a scale."
+      }
+    },
+    "interval_encoding": {
+      "chart": "80% interval band drawn from margin_lo to margin_hi behind the margin dot",
+      "end_treatment": "distinct end caps plus a diagonal hatch texture inside the band",
+      "numeric_label": "both bounds printed to one decimal place, with the literal caption '80% interval: LOW to HIGH'",
+      "noncolour_cue": "hatch texture, end caps, and printed bounds; never opacity or lightness alone",
+      "caption_claim_id": "interval_80_interpretation",
+      "no_clipping": "Never clip or truncate an interval; extend or annotate at the axis edge."
+    },
+    "tipping_encoding": {
+      "chart": "ranked horizontal bar, descending by tipping chance, all 51 snapshot rows",
+      "numeric_label": "tipping chance printed as a percentage with enough precision to distinguish small values; rank number printed at the row start",
+      "noncolour_cue": "row rank, bar length, printed percentage, and an explicit ranked column header",
+      "annotation": "The highest-tipping state in this snapshot is highlighted with a text note and an outline shape, not with a different hue only."
+    },
+    "vpi_encoding": {
+      "chart": "diamond marker aligned to each ranked tipping row",
+      "numeric_label": "voter-power index value printed alongside the marker",
+      "noncolour_cue": "diamond shape plus numeric label plus a distinct column; never colour alone"
+    },
+    "state_label_encoding": {
+      "source": "packaged local FIPS-to-name label map",
+      "note": "Display names are cosmetic labels for us_state_fips and are not a metric and not a new data source; the numeric truth remains us_state_fips and the snapshot fields.",
+      "constraint": "The label map must be embedded in the HTML at build time; no runtime lookup and no network."
+    }
+  },
+  "views": [
+    {
+      "view_id": "V-01",
+      "name": "State Explorer",
+      "reader_tasks": [
+        "RT-01",
+        "RT-02",
+        "RT-05",
+        "RT-06"
+      ],
+      "purpose": "Primary exploration view. One selected state's frozen odds, margin, 80% interval, tipping chance, and voter-power index, with a plain-language reading aid.",
+      "source_table": "forecast_snapshot.csv",
+      "row_selector": "single row by us_state_fips",
+      "layout": {
+        "region": "main, first section after the intro",
+        "columns": "left: state picker and search; right: detail card with charts and readouts",
+        "reflow": "single column below 720 CSS pixels"
+      },
+      "components": [
+        {
+          "component_id": "V-01-PICKER",
+          "type": "state picker",
+          "control": "labelled searchable listbox, implemented as a native select where possible for maximum keyboard and assistive-technology support",
+          "binds": [
+            "us_state_fips",
+            "state_display_label"
+          ],
+          "default": "the state with the highest tipping chance in the snapshot",
+          "aria": "role=listbox with role=option children and aria-selected on the chosen option when a custom listbox is used"
+        },
+        {
+          "component_id": "V-01-PROB",
+          "type": "chart",
+          "chart_name": "winning probability bar",
+          "binds": [
+            "win_state_incumbent",
+            "win_state_challenger",
+            "name_incumbent",
+            "name_challenger"
+          ],
+          "numeric_readout": "both percentages to one decimal place with candidate names",
+          "encoding_refs": [
+            "probability_encoding"
+          ]
+        },
+        {
+          "component_id": "V-01-MARGIN",
+          "type": "chart",
+          "chart_name": "margin dot with 80% interval whisker",
+          "binds": [
+            "margin",
+            "margin_lo",
+            "margin_hi"
+          ],
+          "numeric_readout": "signed margin and both interval bounds to one decimal place plus the literal phrase '80% interval'",
+          "encoding_refs": [
+            "margin_encoding",
+            "interval_encoding"
+          ]
+        },
+        {
+          "component_id": "V-01-PIVOT",
+          "type": "readout",
+          "chart_name": "pivotal-state measures",
+          "binds": [
+            "tipping",
+            "vpi"
+          ],
+          "numeric_readout": "tipping-point chance as a percentage and voter-power index to two decimals, each with a one-line definition bound to a ledger claim"
+        },
+        {
+          "component_id": "V-01-CONTEXT",
+          "type": "readout",
+          "chart_name": "forecast context",
+          "binds": [
+            "voteshare_incumbent",
+            "voteshare_challenger",
+            "model",
+            "date_modeled",
+            "simulation_count",
+            "snapshot_status"
+          ],
+          "numeric_readout": "forecast vote shares as context, plus the snapshot date, model identifier, and simulation count"
+        },
+        {
+          "component_id": "V-01-CAVEAT",
+          "type": "annotation",
+          "text_slot": "probability-is-not-certainty caveat",
+          "binds_claim_id": "probability_not_certainty",
+          "placement": "directly beneath the probability bar, always visible without hover"
+        },
+        {
+          "component_id": "V-01-INTERVAL-CAPTION",
+          "type": "annotation",
+          "text_slot": "80% interval interpretation",
+          "binds_claim_id": "interval_80_interpretation",
+          "placement": "directly beneath the margin chart, linked with aria-describedby to the chart"
+        }
+      ],
+      "empty_state": "If no state is selected, show the picker with the default state and an aria-live prompt 'Choose a state to see its forecast'.",
+      "notes": "Values are read from the single snapshot array; this view must not compute new probabilities or re-derive the margin beyond display formatting.",
+      "interaction_ids": [
+        "IX-01",
+        "IX-03",
+        "IX-05"
+      ],
+      "keyboard_summary": "Tab to the search field and the native state picker; arrow keys and typeahead choose a state; Enter commits; Escape clears the filter; a selection is announced in the status region."
+    },
+    {
+      "view_id": "V-02",
+      "name": "State Comparison",
+      "reader_tasks": [
+        "RT-02",
+        "RT-03",
+        "RT-06"
+      ],
+      "purpose": "Compare two or more pinned states on one chosen metric at a time, keeping the 80% interval visible for every compared state.",
+      "source_table": "forecast_snapshot.csv",
+      "row_selector": "two to six rows selected by us_state_fips",
+      "layout": {
+        "region": "second section",
+        "columns": "metric switch above a comparison table and a paired small-multiple interval chart",
+        "reflow": "comparison table becomes a stacked definition list below 720 CSS pixels, one block per state"
+      },
+      "components": [
+        {
+          "component_id": "V-02-ADDTOGGLE",
+          "type": "comparison controls",
+          "control": "a checkbox per state in the picker list, or an 'Add to comparison' toggle button on the detail card",
+          "binds": [
+            "us_state_fips",
+            "state_display_label"
+          ],
+          "aria": "native checkbox semantics or aria-pressed on a toggle button; the accessible name includes the state name",
+          "constraint": "supports at least two and up to six compared states without colour"
+        },
+        {
+          "component_id": "V-02-METRIC",
+          "type": "metric switch",
+          "control": "radio group with options: winning probability, forecast margin with 80% interval, tipping-point chance, voter-power index",
+          "binds": [
+            "win_state_incumbent",
+            "win_state_challenger",
+            "margin",
+            "margin_lo",
+            "margin_hi",
+            "tipping",
+            "vpi"
+          ],
+          "aria": "fieldset and legend; arrow-key navigation within the radio group"
+        },
+        {
+          "component_id": "V-02-TABLE",
+          "type": "data table",
+          "chart_name": "comparison table",
+          "binds": [
+            "state_display_label",
+            "win_state_incumbent",
+            "win_state_challenger",
+            "margin",
+            "margin_lo",
+            "margin_hi",
+            "tipping",
+            "vpi"
+          ],
+          "structure": "caption plus th scope=col headers and th scope=row state names; every value also unit-labelled in the cell",
+          "numeric_readout": "percentages to one decimal place; margin and bounds signed to one decimal place; tipping and VPI per the shared number format"
+        },
+        {
+          "component_id": "V-02-INTERVAL",
+          "type": "chart",
+          "chart_name": "small-multiple 80% interval strips",
+          "binds": [
+            "margin",
+            "margin_lo",
+            "margin_hi",
+            "state_display_label"
+          ],
+          "caption": "Always carries the literal phrase '80% interval' when the margin metric is active.",
+          "encoding_refs": [
+            "interval_encoding",
+            "margin_encoding"
+          ],
+          "encoding_note": "shared scale; one interval band and dot per compared state, each row labelled with the state name and printed bounds"
+        },
+        {
+          "component_id": "V-02-REMOVE",
+          "type": "control",
+          "control": "remove button per compared state",
+          "keyboard": "the remove control is a real button reachable by Tab and activatable with Enter or Space",
+          "aria": "accessible name 'Remove <state> from comparison'"
+        }
+      ],
+      "empty_state": "With fewer than two states pinned, show the single pinned state plus the message 'Add another state to compare' and keep the interval caption visible.",
+      "notes": "Comparison adds no new numbers; it re-presents the same snapshot rows on a shared scale.",
+      "interaction_ids": [
+        "IX-02",
+        "IX-03",
+        "IX-04",
+        "IX-05"
+      ],
+      "keyboard_summary": "Space toggles comparison checkboxes; arrow keys move within the metric radio group; each remove control is a Tab-reachable button; pin numbers 1-6 identify compared states without colour.",
+      "legend_wording_rule": "Legend and instruction must read 'Compare two or more states (up to six)'. editorial_copy.md must be updated to this wording; the phrase 'choose the two states to compare' contradicts the six-pin cap and must not appear in any artifact.",
+      "scale_policy": "Comparison interval strips share one national scale (max |margin bound| 89.877 points, axis +/-90) so lengths are directly comparable; the axis is printed."
+    },
+    {
+      "view_id": "V-03",
+      "name": "Pivotal States Board",
+      "reader_tasks": [
+        "RT-04",
+        "RT-06"
+      ],
+      "purpose": "Show which states the frozen forecast treated as most likely to decide the outcome, via tipping-point chance and the voter-power index.",
+      "source_table": "forecast_snapshot.csv",
+      "row_selector": "all 51 rows, ranked by tipping descending; ties broken by us_state_fips ascending for stability",
+      "layout": {
+        "region": "third section",
+        "columns": "single ranked chart with an aligned numeric column",
+        "reflow": "below 720 CSS pixels the chart becomes a ranked list of rows with the same printed values"
+      },
+      "components": [
+        {
+          "component_id": "V-03-RANK",
+          "type": "chart",
+          "chart_name": "tipping-point chance ranking",
+          "binds": [
+            "tipping",
+            "state_display_label",
+            "us_state_fips"
+          ],
+          "numeric_readout": "rank, state name, and tipping-point chance as a percentage",
+          "encoding_refs": [
+            "tipping_encoding"
+          ]
+        },
+        {
+          "component_id": "V-03-VPI",
+          "type": "chart",
+          "chart_name": "voter-power index markers",
+          "binds": [
+            "vpi"
+          ],
+          "numeric_readout": "voter-power index to two decimals on the same row",
+          "encoding_refs": [
+            "vpi_encoding"
+          ]
+        },
+        {
+          "component_id": "V-03-MARGIN",
+          "type": "chart",
+          "chart_name": "margin interval strip per pivotal row",
+          "binds": [
+            "margin",
+            "margin_lo",
+            "margin_hi"
+          ],
+          "numeric_readout": "signed margin with both 80% interval bounds to one decimal place",
+          "encoding_refs": [
+            "interval_encoding",
+            "margin_encoding"
+          ]
+        },
+        {
+          "component_id": "V-03-DEFINE",
+          "type": "annotation",
+          "text_slot": "tipping-point and voter-power definitions",
+          "binds_claim_id": "tipping_meaning and vpi_meaning",
+          "placement": "above the ranking, always visible"
+        },
+        {
+          "component_id": "V-03-SORT",
+          "type": "control",
+          "control": "sort selector limited to tipping-point chance, forecast margin, and voter-power index",
+          "aria": "labelled select; sorting never changes the underlying values, only row order",
+          "keyboard": "native select keyboard behavior (arrow keys, Home, End, typeahead)"
+        }
+      ],
+      "empty_state": "Not applicable; all 51 snapshot rows are always ranked. If the snapshot fails to load, show a static message pointing to forecast_snapshot.csv and do not render an empty chart.",
+      "notes": "Ranking is a display order over snapshot fields; no new composite score is created.",
+      "interaction_ids": [
+        "IX-01",
+        "IX-03",
+        "IX-04"
+      ],
+      "keyboard_summary": "Tab to the sorted list and use arrow keys to browse rows; Enter on a row opens that state in V-01 and moves focus to the margin readout; the sort selector is a native select."
+    },
+    {
+      "view_id": "V-04",
+      "name": "How to Read This Forecast",
+      "reader_tasks": [
+        "RT-05",
+        "RT-07",
+        "RT-02"
+      ],
+      "purpose": "Reading guide that defines the frozen snapshot and each measure in plain language, with a worked example row, so probabilities and intervals are not misread as certainties.",
+      "source_table": "forecast_snapshot.csv plus editorial copy bound to source_ledger.csv",
+      "row_selector": "one worked example row (the highest-tipping state) plus its comparison partner",
+      "layout": {
+        "region": "closing section before the method and provenance links",
+        "columns": "single column of short definition blocks"
+      },
+      "components": [
+        {
+          "component_id": "V-04-SNAPSHOT",
+          "type": "annotation",
+          "text_slot": "what the snapshot is, its date, model, and simulation count",
+          "binds": [
+            "date_modeled",
+            "model",
+            "simulation_count",
+            "snapshot_status"
+          ],
+          "binds_claim_id": "snapshot_is_forecast_not_result",
+          "dom_target": "snapshot-line"
+        },
+        {
+          "component_id": "V-04-PROBDEF",
+          "type": "annotation",
+          "text_slot": "what a winning probability means",
+          "binds_claim_id": "probability_meaning"
+        },
+        {
+          "component_id": "V-04-MARGINDEF",
+          "type": "annotation",
+          "text_slot": "what the margin and its sign mean",
+          "binds_claim_id": "margin_meaning",
+          "dom_target": "margin-interval-note"
+        },
+        {
+          "component_id": "V-04-INTERVALDEF",
+          "type": "annotation",
+          "text_slot": "80% interval interpretation",
+          "binds_claim_id": "interval_80_interpretation"
+        },
+        {
+          "component_id": "V-04-TIPDEF",
+          "type": "annotation",
+          "text_slot": "tipping-point chance definition",
+          "binds_claim_id": "tipping_meaning",
+          "dom_target": "tipping-caption"
+        },
+        {
+          "component_id": "V-04-VPIDEF",
+          "type": "annotation",
+          "text_slot": "voter-power index definition",
+          "binds_claim_id": "vpi_meaning"
+        },
+        {
+          "component_id": "V-04-CERTAINTY",
+          "type": "annotation",
+          "text_slot": "probability is not certainty",
+          "binds_claim_id": "probability_not_certainty"
+        },
+        {
+          "component_id": "V-04-NORESULT",
+          "type": "annotation",
+          "text_slot": "no outcome is reported; this is a frozen forecast, not a result or a scoring of the forecast",
+          "binds_claim_id": "snapshot_is_forecast_not_result",
+          "dom_target": "no-outcome-note"
+        }
+      ],
+      "empty_state": "Static content; always rendered.",
+      "notes": "Definitions must not introduce any number that is not present in the snapshot; the worked example reads values from the same array.",
+      "ledger_ids": {
+        "V-04-SNAPSHOT": "SL-CONST-01",
+        "V-04-PROBDEF": "SL-DEF-01",
+        "V-04-MARGINDEF": "SL-DEF-02",
+        "V-04-INTERVALDEF": "SL-DEF-03",
+        "V-04-TIPDEF": "SL-DEF-04",
+        "V-04-VPIDEF": "SL-DEF-05",
+        "V-04-CERTAINTY": "SL-CONST-05",
+        "V-04-NORESULT": "SL-CONST-01"
+      },
+      "interaction_ids": [
+        "IX-06"
+      ],
+      "keyboard_summary": "Tab to each 'What does this mean?' disclosure and press Enter or Space to expand; all definitions are readable as plain text without interaction."
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "IX-01",
+      "name": "state selection",
+      "required": true,
+      "views": [
+        "V-01",
+        "V-03"
+      ],
+      "summary": "Choose one state to drive the State Explorer detail panel.",
+      "trigger": "Picking an option in V-01-PICKER, or activating a state row in V-03-RANK.",
+      "effect": "The detail panel re-renders from the matching us_state_fips row; V-01-CONTEXT, probability bar, margin chart, and pivotal readouts update atomically.",
+      "keyboard": {
+        "native_select": "Tab to the control; Up and Down move options; Home and End jump to first and last; typed letters jump to a matching state; Enter or Space commits the choice; Escape closes an open native select.",
+        "custom_listbox": "single tab stop with a roving tabindex; Up and Down move the active option; Home and End move to first and last; printable characters perform typeahead over state names; Enter or Space selects; Escape closes without changing selection.",
+        "activation_from_board": "Each ranked row is a button; Tab moves to it; Enter or Space selects that state and moves focus to the V-01-MARGIN readout."
+      },
+      "noncolour_feedback": "The selected option gains a check glyph and an outline in addition to any highlight; the detail panel heading names the state in text; the card border thickens and changes style (solid to double).",
+      "aria": "aria-selected on the selected option; an aria-live=polite region announces '<State>. <Favored candidate> winning probability <P> percent. Margin <candidate> plus or minus <M> points, 80% interval <LO> to <HI>.'",
+      "state_persistence": "Selection is stored in the URL fragment (for example #state=42) so a reader can reload or share the view; the fragment is read on load with us_state_fips and never triggers a network request."
+    },
+    {
+      "interaction_id": "IX-02",
+      "name": "state comparison",
+      "required": true,
+      "views": [
+        "V-02"
+      ],
+      "summary": "Pin two or more states and compare them on one metric at a time.",
+      "trigger": "Checking a comparison checkbox, toggling 'Add to comparison', or activating a remove button.",
+      "effect": "The pinned set updates V-02-TABLE and V-02-INTERVAL, and the interval strips share one axis so lengths are directly comparable.",
+      "limits": {
+        "min": 2,
+        "max": 6,
+        "overflow_behavior": "When six states are pinned, further add controls are disabled with a visible and announced message 'Comparison is full; remove a state to add another'."
+      },
+      "keyboard": {
+        "toggle": "Space toggles a focused checkbox; Enter or Space activates a toggle button; Shift+Tab returns to the previous control.",
+        "metric_switch": "Tab enters the radio group on the checked option; Up and Down or Left and Right move between options; Space selects.",
+        "remove": "Tab to a remove button and press Enter or Space; focus then moves to the next remove button, or to the picker when the last is removed."
+      },
+      "noncolour_feedback": "Pinned states gain a numbered badge (1, 2, 3...) shown in both the picker and every comparison row, plus a check glyph; the same number orders the interval strips.",
+      "aria": "aria-pressed on toggle buttons or native checked state on checkboxes; the table caption states how many states are compared and which metric is active; changes to the pinned set are announced in the aria-live region.",
+      "state_persistence": "Pinned states and active metric are stored in the URL fragment (for example #compare=42,12&metric=margin) so the comparison is linkable and reproducible offline."
+    },
+    {
+      "interaction_id": "IX-03",
+      "name": "uncertainty reveal",
+      "required": false,
+      "views": [
+        "V-01",
+        "V-02",
+        "V-03"
+      ],
+      "summary": "Toggle the 80% interval band on or off without changing the numeric values.",
+      "trigger": "A pressed-state toggle labelled 'Show 80% interval', on by default.",
+      "effect": "Hides or shows the hatched band and end caps; the printed margin and both bounds remain visible in text at all times.",
+      "keyboard": "Tab to the toggle, activate with Enter or Space; the control exposes aria-pressed.",
+      "noncolour_feedback": "When hidden, the caption still reads '80% interval: LOW to HIGH' in text, so no information depends on the band being drawn.",
+      "aria": "aria-pressed true or false; the accessible name includes '80% interval'."
+    },
+    {
+      "interaction_id": "IX-04",
+      "name": "metric switching",
+      "required": false,
+      "views": [
+        "V-02",
+        "V-03"
+      ],
+      "summary": "Change which snapshot field the comparison or ranking view emphasises.",
+      "trigger": "Selecting an option in V-02-METRIC or V-03-SORT.",
+      "effect": "Re-encodes the shared axis and printed labels from the same snapshot values; no value is recomputed or normalised into a new score.",
+      "keyboard": "Native radio or select keyboard behavior; arrow keys move within the group.",
+      "noncolour_feedback": "The active metric is named in the visible caption and in the table header, not communicated by colour.",
+      "aria": "The chart container's aria-label is updated with the metric name and units."
+    },
+    {
+      "interaction_id": "IX-05",
+      "name": "search and filter states",
+      "required": false,
+      "views": [
+        "V-01",
+        "V-02"
+      ],
+      "summary": "Reduce the state list to matching names so a reader can find a state quickly.",
+      "trigger": "Typing in the search field above V-01-PICKER.",
+      "effect": "Filters the visible options as a plain substring match over the packaged state label; it does not alter or rank by any forecast value.",
+      "keyboard": "Tab to the search input, type to filter, Down moves into the filtered list, Escape clears the filter and returns focus to the input.",
+      "noncolour_feedback": "A visible result count is announced and displayed, for example '12 states match'.",
+      "aria": "aria-live=polite on the result count; the listbox reports the filtered option count."
+    },
+    {
+      "interaction_id": "IX-06",
+      "name": "definition expand",
+      "required": false,
+      "views": [
+        "V-04"
+      ],
+      "summary": "Reveal a longer plain-language definition for a measure without leaving the page.",
+      "trigger": "Activating a 'What does this mean?' disclosure next to a measure.",
+      "effect": "Expands a short explanatory paragraph whose text is bound to a ledger claim_id.",
+      "keyboard": "Native button semantics; Enter or Space toggles; the button carries aria-expanded.",
+      "noncolour_feedback": "The disclosure control rotates a caret marker and its label changes between 'Show explanation' and 'Hide explanation'.",
+      "aria": "aria-expanded and aria-controls link the trigger to the explanation region."
+    }
+  ],
+  "data_bindings": [
+    {
+      "binding_id": "DB-01",
+      "view_id": "V-01/V-02/V-03",
+      "target_element": "picker option, detail heading, table row header, ranking label",
+      "bound_field": "us_state_fips",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "two-digit string, rendered as the packaged local FIPS-to-name label",
+      "noncolour_cue": "state name printed as text next to any colour swatch",
+      "ledger_claim_id": null,
+      "note": "Display label comes from a packaged constant map embedded at build time; it is not a metric and adds no external data.",
+      "dom_target": [
+        "state-picker",
+        "state-detail",
+        "comparison-panel",
+        "tipping-overview"
+      ]
+    },
+    {
+      "binding_id": "DB-02",
+      "view_id": "V-01/V-04",
+      "target_element": "V-01-PROB legend, V-04 definitions",
+      "bound_field": "name_incumbent and name_challenger",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "string as supplied",
+      "noncolour_cue": "names printed literally on every mark; candidate identity never depends on hue",
+      "ledger_claim_id": "probability_meaning",
+      "dom_target": [
+        "state-detail"
+      ]
+    },
+    {
+      "binding_id": "DB-03",
+      "view_id": "V-01",
+      "target_element": "V-01-PROB",
+      "bound_field": "win_state_incumbent",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "decimal 0-1 converted to percent with one decimal place",
+      "noncolour_cue": "incumbent segment is first, solid, upward triangle; numeric label inside or beside segment",
+      "ledger_claim_id": "probability_meaning",
+      "dom_target": [
+        "state-winprob"
+      ]
+    },
+    {
+      "binding_id": "DB-04",
+      "view_id": "V-01",
+      "target_element": "V-01-PROB",
+      "bound_field": "win_state_challenger",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "decimal 0-1 converted to percent with one decimal place",
+      "noncolour_cue": "challenger segment is second, hatched, downward triangle; numeric label inside or beside segment",
+      "ledger_claim_id": "probability_meaning",
+      "dom_target": [
+        "state-winprob"
+      ]
+    },
+    {
+      "binding_id": "DB-05",
+      "view_id": "V-01/V-02",
+      "target_element": "V-01-MARGIN and V-02-INTERVAL",
+      "bound_field": "margin",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "signed points, one decimal place, prefixed with the leading candidate name",
+      "noncolour_cue": "position relative to the dotted 'Even' zero rule plus an explicit sign character and candidate name",
+      "ledger_claim_id": "margin_meaning",
+      "dom_target": [
+        "state-margin"
+      ]
+    },
+    {
+      "binding_id": "DB-06",
+      "view_id": "V-01/V-02/V-03",
+      "target_element": "interval band start, printed bound label",
+      "bound_field": "margin_lo",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "signed points, one decimal place",
+      "noncolour_cue": "band end cap plus printed numeric bound; hatch texture inside the band",
+      "ledger_claim_id": "interval_80_interpretation",
+      "dom_target": [
+        "state-margin",
+        "uncertainty-readout"
+      ]
+    },
+    {
+      "binding_id": "DB-07",
+      "view_id": "V-01/V-02/V-03",
+      "target_element": "interval band end, printed bound label",
+      "bound_field": "margin_hi",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "signed points, one decimal place",
+      "noncolour_cue": "band end cap plus printed numeric bound; hatch texture inside the band",
+      "ledger_claim_id": "interval_80_interpretation",
+      "dom_target": [
+        "state-margin",
+        "uncertainty-readout"
+      ]
+    },
+    {
+      "binding_id": "DB-08",
+      "view_id": "V-01/V-03",
+      "target_element": "V-01-PIVOT readout and V-03-RANK bar",
+      "bound_field": "tipping",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "decimal 0-1 converted to percent; two decimals below 1 percent, one decimal at or above 1 percent",
+      "noncolour_cue": "rank number, bar length, and printed percentage; highlight uses an outline, not a hue change",
+      "ledger_claim_id": "tipping_meaning",
+      "dom_target": [
+        "state-tipping",
+        "tipping-overview"
+      ]
+    },
+    {
+      "binding_id": "DB-09",
+      "view_id": "V-01/V-03",
+      "target_element": "V-01-PIVOT readout and V-03-VPI marker",
+      "bound_field": "vpi",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "decimal, two decimal places",
+      "noncolour_cue": "diamond marker plus printed numeric value in its own labelled column",
+      "ledger_claim_id": "vpi_meaning",
+      "dom_target": [
+        "state-vpi"
+      ]
+    },
+    {
+      "binding_id": "DB-10",
+      "view_id": "V-01",
+      "target_element": "V-01-CONTEXT readout",
+      "bound_field": "voteshare_incumbent and voteshare_challenger",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "percent with one decimal place",
+      "noncolour_cue": "printed share with the candidate name spelled out; order matches the probability bar",
+      "ledger_claim_id": "probability_meaning",
+      "dom_target": [
+        "state-detail"
+      ]
+    },
+    {
+      "binding_id": "DB-11",
+      "view_id": "V-01/V-04",
+      "target_element": "V-01-CONTEXT and V-04-SNAPSHOT",
+      "bound_field": "date_modeled",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "ISO date, rendered as 2020-11-03",
+      "noncolour_cue": "plain text date",
+      "ledger_claim_id": "snapshot_is_forecast_not_result",
+      "dom_target": [
+        "state-detail"
+      ]
+    },
+    {
+      "binding_id": "DB-12",
+      "view_id": "V-01/V-04",
+      "target_element": "V-01-CONTEXT and V-04-SNAPSHOT",
+      "bound_field": "model",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "string as supplied",
+      "noncolour_cue": "plain text",
+      "ledger_claim_id": "snapshot_is_forecast_not_result",
+      "dom_target": [
+        "state-detail"
+      ]
+    },
+    {
+      "binding_id": "DB-13",
+      "view_id": "V-01/V-04",
+      "target_element": "V-01-CONTEXT and V-04-SNAPSHOT",
+      "bound_field": "simulation_count",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "integer with thousands separators",
+      "noncolour_cue": "plain text, never encoded graphically",
+      "ledger_claim_id": "snapshot_is_forecast_not_result",
+      "dom_target": [
+        "state-detail"
+      ]
+    },
+    {
+      "binding_id": "DB-14",
+      "view_id": "V-01/V-04",
+      "target_element": "method note and V-04-SNAPSHOT",
+      "bound_field": "snapshot_status",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "string as supplied (final_date_state_row)",
+      "noncolour_cue": "plain text statement that this is the frozen final-date snapshot",
+      "ledger_claim_id": "snapshot_is_forecast_not_result",
+      "dom_target": [
+        "state-detail"
+      ]
+    },
+    {
+      "binding_id": "DB-15",
+      "view_id": "V-02",
+      "target_element": "V-02-TABLE and V-02-INTERVAL",
+      "bound_field": "us_state_fips, win_state_incumbent, win_state_challenger, margin, margin_lo, margin_hi, tipping, vpi, date_modeled, simulation_count",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "per-field formats defined in number_formats",
+      "noncolour_cue": "each compared state carries a persistent pin number and a check glyph, and every cell value is printed as text",
+      "ledger_claim_id": "probability_meaning and margin_meaning",
+      "dom_target": [
+        "comparison-panel",
+        "compare-controls",
+        "comparison-metrics"
+      ]
+    },
+    {
+      "binding_id": "DB-16",
+      "view_id": "V-03",
+      "target_element": "V-03-RANK",
+      "bound_field": "tipping, vpi, margin, margin_lo, margin_hi, us_state_fips",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "tipping percent per DB-08; vpi per DB-09; margin per DB-05 and DB-06/DB-07",
+      "noncolour_cue": "rank number plus printed values; the top-tipping row is outlined and annotated in words",
+      "ledger_claim_id": "tipping_meaning",
+      "dom_target": [
+        "tipping-overview"
+      ]
+    },
+    {
+      "binding_id": "DB-17",
+      "view_id": "V-04",
+      "target_element": "V-04-PROBDEF, V-04-MARGINDEF, V-04-INTERVALDEF, V-04-TIPDEF, V-04-VPIDEF, V-04-CERTAINTY, V-04-NORESULT",
+      "bound_field": "none (editorial text)",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "editorial copy exactly as published in editorial_copy.md",
+      "noncolour_cue": "definitions are always visible text, not tooltips",
+      "ledger_claim_id": "probability_meaning, margin_meaning, interval_80_interpretation, tipping_meaning, vpi_meaning, probability_not_certainty, snapshot_is_forecast_not_result",
+      "note": "Every definition block must cite its ledger claim_id in a data-claim-id attribute so the build can verify traceability.",
+      "dom_target": [
+        "state-detail (V-04 definition blocks, data-claim-id attributes)"
+      ]
+    },
+    {
+      "binding_id": "DB-18",
+      "view_id": "all views",
+      "target_element": "id='forecast-snapshot-data' application/json script element",
+      "bound_field": "all 16 required snapshot columns",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "JSON array of row objects, one per us_state_fips",
+      "noncolour_cue": "single source array; no second table and no hard-coded numbers",
+      "ledger_claim_id": null,
+      "note": "Element id must match dashboard_manifest.json. Rows are keyed by us_state_fips as a two-digit string.",
+      "dom_target": [
+        "forecast-snapshot-data"
+      ]
+    },
+    {
+      "binding_id": "DB-19",
+      "view_id": "V-01/V-02",
+      "target_element": "packaged constant fips_label_map",
+      "bound_field": "us_state_fips",
+      "source_table": "forecast_snapshot.csv",
+      "source_key": "us_state_fips",
+      "format": "two-digit string to English state name",
+      "noncolour_cue": "cosmetic label only; displayed alongside the FIPS value in a title attribute for verification",
+      "ledger_claim_id": null,
+      "note": "No external data; embedded at build time.",
+      "dom_target": [
+        "state-picker"
+      ]
+    }
+  ],
+  "number_formats": {
+    "probability": {
+      "source_unit": "decimal 0-1",
+      "display_unit": "percent",
+      "decimals": 1,
+      "example": "61.8%",
+      "meaning": "modelled chance that the candidate carries the state, from the single 40,000-simulation run"
+    },
+    "vote_share": {
+      "source_unit": "percent",
+      "display_unit": "percent",
+      "decimals": 1,
+      "example": "50.3%"
+    },
+    "margin": {
+      "source_unit": "percentage points",
+      "display_unit": "signed percentage points with leading candidate name",
+      "decimals": 1,
+      "example": "Trump +1.5",
+      "narrow_rule": "A margin under one point is written in words, 'less than a point', rather than rounded up to a full point (snapshot narrowest: Ohio 0.588254 points, Georgia -0.9522377 points). The exact unrounded value stays in forecast_snapshot.csv and in the appendix."
+    },
+    "interval_bound": {
+      "source_unit": "percentage points",
+      "display_unit": "signed percentage points",
+      "decimals": 1,
+      "example": "-5.2"
+    },
+    "tipping": {
+      "source_unit": "decimal 0-1",
+      "display_unit": "percent",
+      "decimals": "1 decimal at or above 1 percent; 2 decimals from 0.1 to 1 percent; values below 0.1 percent render as 'less than 0.1%'",
+      "example": "36.5%",
+      "reason": "The tipping field has a long small-value tail; false precision must be avoided, and the exact source value stays available in the row aria-label.",
+      "meaning": "modelled chance that the state delivers the decisive vote in the Electoral College"
+    },
+    "vpi": {
+      "source_unit": "index",
+      "display_unit": "index",
+      "decimals": 2,
+      "example": "8.48",
+      "caution": "ratio, not a percent; do not append % and never sum the values",
+      "decimals_resolution": "FROZEN FINAL: 2 decimals (8.48; Nevada 3.95). Editors' terminal ruling (msg_124) binds editorial_copy.md p#state-vpi to {vpi|num2} with prose 8.48/3.95 and keeps full precision 8.484372 only in the appendix accuracy diff. The copy of record wins; this spec version is content-identical to Editors' v2.4.0 setting. No further decimal changes will be made by any party."
+    },
+    "simulation_count": {
+      "source_unit": "integer",
+      "display_unit": "integer with thousands separators",
+      "example": "40,000"
+    }
+  },
+  "accessibility": {
+    "uncertainty_language": "80% interval",
+    "keyboard_operation": true,
+    "keyboard_model": {
+      "tab_order": "skip link to main content, intro, state search, state picker, add-to-comparison control, metric switch, comparison table and strip chart, pivotal board sort, ranked rows, reading guide disclosures, footer",
+      "state_selection": "one tab stop for the picker; Up and Down move, Home and End jump, printable letters typeahead, Enter or Space commits, Escape cancels; selecting from the pivotal board moves focus to the margin readout",
+      "comparison": "Space toggles a checkbox; Shift+Tab returns; metric radio group uses arrow keys; remove buttons are Tab-reachable and fire on Enter or Space",
+      "global": [
+        "Escape clears the search filter or cancels an open listbox without changing the selection",
+        "No keyboard trap anywhere; focus never moves without a user action",
+        "A visible focus indicator of at least 3:1 contrast and 2 CSS pixel thickness is shown on every focused control",
+        "Native elements are used wherever possible so browser and assistive-technology shortcuts keep working"
+      ],
+      "focus_management": "When a state is selected from the board, focus moves to the margin readout heading; when a compared state is removed, focus moves to the next remove button or back to the picker.",
+      "no_timing": "No time limits, auto-advance, or hover-only affordances; all content is reachable without a pointer."
+    },
+    "noncolour_cue": {
+      "present": true,
+      "cues": [
+        "Candidate identity: ordinal position plus triangle direction plus solid versus hatched fill plus literal name label.",
+        "Selected state: check glyph plus outline plus double-style card border, not only a fill colour change.",
+        "Compared states: persistent pin numbers 1 to 6 shown in the picker and in every comparison row, plus check glyphs.",
+        "Uncertainty: hatched band texture with end caps plus printed low and high bounds plus the literal phrase '80% interval'.",
+        "Margin direction: side of the dotted 'Even' rule plus an explicit sign plus the leading candidate's name spelled out.",
+        "Tipping emphasis: rank number and printed percentage plus an outline on the highest-tipping row.",
+        "Voter-power index: diamond marker shape plus a dedicated labelled column."
+      ],
+      "colour_removal_test": "Rendering the page in greyscale must leave every comparison, selection, and uncertainty reading unchanged and unambiguous.",
+      "constraint": "Colour is never the only channel for any value, state, or comparison."
+    },
+    "screen_reader": {
+      "chart_alternatives": "Each chart has role=img with an aria-label that states the state, metric, value, and units, and is linked by aria-describedby to an adjacent text summary and the definition block for that metric.",
+      "data_table": "The comparison view is a real table with a caption naming the compared states and the active metric, th scope=col headers, th scope=row state names, and unit-labelled cells.",
+      "live_region": "A single aria-live=polite region announces selection, comparison, and metric changes with the state name, favored candidate, probability, margin, and 80% interval bounds.",
+      "form_controls": "Every control has a programmatic label; grouped controls use fieldset and legend; toggles expose aria-pressed; disclosures expose aria-expanded and aria-controls.",
+      "language": "The page declares lang=en; numbers are spelled out in the accessible names (for example '61.8 percent', 'plus 1.5 points') to avoid relying on visual sign or symbol rendering.",
+      "no_hover_only": "Definitions and bounds are shown in persistent text, not tooltips or hover popovers."
+    },
+    "colour_and_contrast": {
+      "text_contrast": "At least 4.5:1 for body text and 3:1 for large text.",
+      "graphic_contrast": "At least 3:1 for chart marks, band edges, end caps, and focus indicators against their background.",
+      "categorical_palette": "Distinguishable under deuteranopia, protanopia, and tritanopia; validated by removing hue and confirming all cues survive.",
+      "zero_rule": "The 'Even' baseline uses a dotted line style in addition to contrast so it is identifiable in greyscale."
+    },
+    "motion_and_zoom": {
+      "reduced_motion": "Honour prefers-reduced-motion; transitions are limited to 150 ms opacity or outline changes and all animation is disabled when reduced motion is requested.",
+      "zoom": "Content remains usable and does not clip at 200% zoom and at a 320 CSS pixel viewport width; charts reflow to labelled lists.",
+      "no_essential_motion": "No meaning depends on motion or animation."
+    },
+    "target_size": "Interactive targets are at least 44 by 44 CSS pixels with adequate spacing.",
+    "text_alternatives": [
+      {
+        "view_id": "V-01",
+        "chart": "winning probability bar",
+        "alternative": "Text line reading '<State>: <incumbent> <P1> percent, <challenger> <P2> percent.'"
+      },
+      {
+        "view_id": "V-01",
+        "chart": "margin with 80% interval",
+        "alternative": "Text line reading '<State>: margin <candidate> plus or minus <M> points; 80% interval <LO> to <HI> points; about 80 percent of simulated margins fall inside this range.'"
+      },
+      {
+        "view_id": "V-01",
+        "chart": "pivotal measures",
+        "alternative": "Text lines defining and stating tipping-point chance and voter-power index for the selected state."
+      },
+      {
+        "view_id": "V-02",
+        "chart": "comparison table and strips",
+        "alternative": "Table caption plus per-state rows; the strip chart repeats the same numbers as visible text."
+      },
+      {
+        "view_id": "V-03",
+        "chart": "pivotal ranking",
+        "alternative": "Ordered list of rank, state, tipping-point percentage, and voter-power index for all 51 rows."
+      },
+      {
+        "view_id": "V-04",
+        "chart": "none",
+        "alternative": "Definitions are already text; no chart alternative is required."
+      }
+    ],
+    "known_limitations": [
+      "The supplied snapshot stores a numeric model identifier rather than a model name; the interface shows the value as supplied and does not invent a label.",
+      "The archive uses FIPS codes without state names; the packaged label map is a display convenience and must be listed in provenance.json as a build input.",
+      "No simulation-level records are present, so the interface cannot show a distribution of individual simulated outcomes, only the supplied point margin and its 80% interval."
+    ]
+  },
+  "ledger_binding": {
+    "table": "source_ledger.csv",
+    "id_family": "Semantic families SL-SCOPE-*, SL-DEF-*, SL-DERIV-*, SL-CAVEAT-*, SL-CONST-*, SL-STATE-*, SL-AUD-* as used in source_ledger.csv.",
+    "required_for": [
+      "every V-04 definition block",
+      "every explanatory annotation in V-01, V-02, V-03",
+      "every substantive sentence in editorial_copy.md"
+    ],
+    "claim_id_references": {
+      "probability_meaning": "SL-DEF-01",
+      "margin_meaning": "SL-DEF-02",
+      "interval_80_interpretation": "SL-DEF-03",
+      "tipping_meaning": "SL-DEF-04",
+      "vpi_meaning": "SL-DEF-05",
+      "probability_not_certainty": "SL-CONST-05",
+      "snapshot_is_forecast_not_result": "SL-CONST-01"
+    },
+    "note": "Slot names are stable in this spec; ledger ids are frozen by Editors (msg_39_ee2fe864) and mirrored by Statisticians. The HTML must carry a data-claim-id attribute on every annotation so the build can verify traceability.",
+    "verification": "The build should fail or warn if any data-claim-id attribute in the HTML cannot be resolved in source_ledger.csv.",
+    "slot_ids": [
+      "probability_meaning",
+      "margin_meaning",
+      "interval_80_interpretation",
+      "tipping_meaning",
+      "vpi_meaning",
+      "probability_not_certainty",
+      "snapshot_is_forecast_not_result"
+    ],
+    "slot_to_ledger_id": {
+      "probability_meaning": {
+        "ledger_id": "SL-DEF-01",
+        "supporting": [
+          "SL-SCOPE-05",
+          "SL-CONST-04"
+        ]
+      },
+      "margin_meaning": {
+        "ledger_id": "SL-DEF-02",
+        "supporting": [
+          "SL-STATE-OH-02",
+          "SL-STATE-GA-01"
+        ]
+      },
+      "interval_80_interpretation": {
+        "ledger_id": "SL-DEF-03",
+        "supporting": [
+          "SL-CAVEAT-04"
+        ]
+      },
+      "tipping_meaning": {
+        "ledger_id": "SL-DEF-04",
+        "supporting": [
+          "SL-DERIV-04"
+        ]
+      },
+      "vpi_meaning": {
+        "ledger_id": "SL-DEF-05",
+        "supporting": [
+          "SL-DERIV-09",
+          "SL-STATE-PA-03"
+        ]
+      },
+      "probability_not_certainty": {
+        "ledger_id": "SL-CONST-05",
+        "supporting": [
+          "SL-DERIV-02",
+          "SL-DERIV-08",
+          "SL-STATE-PA-01"
+        ]
+      },
+      "snapshot_is_forecast_not_result": {
+        "ledger_id": "SL-CONST-01",
+        "supporting": [
+          "SL-SCOPE-01",
+          "SL-SCOPE-02",
+          "SL-SCOPE-05",
+          "SL-CAVEAT-03"
+        ]
+      }
+    },
+    "scheme_note": "Final. News Analysts own source_ledger.csv (57 claims, SL-PREFIX-nn) and Editors confirmed the map in msg_50_c7c5f344. The earlier SL-01..SL-15 draft numbering is void. Statisticians independently verified these ids in the ledger file (msg_49_49a9f686).",
+    "supporting_ledger_ids": {
+      "scope_51_state_level_rows": "SL-SCOPE-02",
+      "candidate_roles": "SL-SCOPE-03, SL-CONST-04",
+      "single_run_model_1_40000_simulations": "SL-SCOPE-05, SL-CAVEAT-03",
+      "canonical_number_source": "SL-CONST-02, SL-CONST-06",
+      "ledger_citation_requirement": "SL-CONST-03",
+      "tipping_not_exhaustive_partition": "SL-DERIV-04",
+      "intervals_spanning_zero": "SL-DERIV-02",
+      "interval_width_range": "SL-DERIV-03",
+      "published_precision_caution": "SL-CAVEAT-04",
+      "no_national_claim": "SL-DERIV-05, SL-CAVEAT-05",
+      "pa_worked_example": "SL-STATE-PA-01, SL-STATE-PA-02, SL-STATE-PA-03",
+      "narrowest_margins": "SL-STATE-OH-01, SL-STATE-OH-02 (Ohio narrowest at 0.588254); SL-STATE-GA-01 must be reworded because Georgia is second-narrowest at -0.9522377",
+      "vpi_top_value": "SL-DERIV-09",
+      "old_token_crosswalk": "see editorial_copy.md section 10; experience_spec uses only the final SL-PREFIX-nn ids",
+      "probability_tails_meaning": "SL-DEF-07",
+      "interval_not_bound_difference": "SL-CAVEAT-06",
+      "only_six_states_at_5pct_tipping": "SL-DERIV-10"
+    },
+    "verified": {
+      "against": "final repaired source_ledger.csv, 62 claims, sha256 fcd1a7be... (Editors msg_87, Data Scientists msg_94)",
+      "result": "All seven slot bindings and their supports exist in the 62-claim ledger; the SL-01..SL-15 draft numbering does not exist. SL-CAVEAT-01 is corrected; SL-CAVEAT-06 needs no change.",
+      "confirmed_by": "Statisticians msg_49_49a9f686 and Editors msg_50_c7c5f344; both agree on the semantic ids.",
+      "default_if_editors_silent": "Option (a): editorial_copy.md is re-mapped onto the semantic SL-*-* ids; this spec's binding stands unchanged."
+    },
+    "required_ledger_correction": {
+      "status": "resolved",
+      "SL-CAVEAT-01": "Corrected in the final 62-claim source_ledger.csv to the verified 1.1e-5-point (Arizona) bound.",
+      "SL-CAVEAT-06": "No correction needed; the definition was clarified (same-side lower-bound comparison). The interface prints the display rule, not a numeric figure.",
+      "note": "Recorded from Editors msg_87_2bdc524c, Statisticians msg_81 and Data Scientists msg_83."
+    },
+    "build_blockers": "Resolved: the authoritative 62-claim source_ledger.csv was sent to Web Developers (Editors msg_76 and msg_85), so every data-claim-id resolves.",
+    "ledger_sha256": "fcd1a7be6c192143a3c272fe582888147e7e7d016c060accd2e6284c9780e380",
+    "ledger_sha256_note": "Final repaired 62-claim source_ledger.csv (Data Scientists msg_94_c932e26e). Supersedes the pre-repair hash 8abe6c50503bb8047a3ff29d6e24309cd21d783cc736fa4c1d8a18c2aa258bb9. Re-point any ledger hash check to this value."
+  },
+  "acceptance_checks": [
+    "All 16 required snapshot columns are present in forecast_snapshot.csv and every displayed number resolves to the single JSON array whose element id matches dashboard_manifest.json.",
+    "Selecting a state with the keyboard alone updates probability, margin, 80% interval, tipping, and VPI readouts.",
+    "Comparing at least two states is possible with the keyboard alone and shows one shared axis with printed bounds.",
+    "The literal phrase '80% interval' appears with every interval display, and no 95% language or confidence-interval label appears anywhere.",
+    "Every explanatory annotation carries a resolvable data-claim-id from source_ledger.csv.",
+    "A greyscale rendering preserves all selection, comparison, and uncertainty readings.",
+    "The page contains no outcome, no statement that the forecast was right or wrong, and no newly computed model value.",
+    "The page works when opened from the local filesystem with no network requests.",
+    "VPI appears as a bare index value with no percent sign, and no view sums tipping chances or VPI values.",
+    "When a margin interval crosses zero, the interface states in words that the same evidence spans both candidates.",
+    "Scientific-notation source values (for example tipping '5e-05') parse to the correct number, display with the small-value rule, and remain unmodified in the embedded JSON.",
+    "The crossing-zero statement appears whenever margin_lo < 0 < margin_hi (13 of 51 rows in this snapshot).",
+    "No Electoral College total, no 'chance to win the presidency', and no sum of state win probabilities appears anywhere in the feature.",
+    "Blank source fields stay blank and are never rendered as 0 or as a third-party series."
+  ],
+  "open_interface_questions": [
+    {
+      "question": "Exact DOM ids for the snapshot line and no-outcome note.",
+      "status": "resolved",
+      "resolution": "#snapshot-line and #no-outcome-note adopted additively alongside method-note and provenance-note.",
+      "impact": "closed; no further change expected."
+    },
+    {
+      "question": "Final claim_id strings in source_ledger.csv.",
+      "status": "resolved",
+      "resolution": "Editors and Statisticians confirmed the final SL-PREFIX-nn map; bound in ledger_binding.slot_to_ledger_id (SL-DEF-01..05, SL-CONST-01, SL-CONST-05).",
+      "impact": "closed; bound in ledger_binding.slot_to_ledger_id."
+    },
+    {
+      "question": "Final wording of the 80% interval and probability caveats.",
+      "status": "resolved",
+      "resolution": "Statisticians' exact semantics string and Editors' editorial_copy.md are adopted verbatim; reader_facing_labels frozen with editorial_copy.md.",
+      "impact": "closed unless Editors revise published wording, in which case only reader_facing_labels change."
+    },
+    {
+      "question": "Feature title hindsight wording.",
+      "status": "resolved",
+      "resolution": "Title amended to '...the States Most Likely to Decide It'; headline 'The last forecast, state by state' recorded for the page h1.",
+      "impact": "closed."
+    }
+  ],
+  "dom_contract": {
+    "frozen_by": "Web Developers (msg_8_f27e8991)",
+    "snapshot_json_element_id": "forecast-snapshot-data",
+    "state_picker": "state-picker",
+    "comparison_metric_toggles": "comparison-metrics",
+    "compare_controls": "compare-controls",
+    "comparison_panel": "comparison-panel",
+    "state_detail_panel": "state-detail",
+    "winprob_readout": "state-winprob",
+    "margin_readout": "state-margin",
+    "uncertainty_readout": "uncertainty-readout",
+    "tipping_readout": "state-tipping",
+    "vpi_readout": "state-vpi",
+    "tipping_overview": "tipping-overview",
+    "status_live_region": "status-region",
+    "note": "These ids are the frozen contract; data_bindings dom_target values point at them. Renaming requires re-syncing this spec.",
+    "editorial_anchors": {
+      "state_winprob_label": "state-winprob-label",
+      "state_margin_label": "state-margin-label",
+      "state_tipping_label": "state-tipping-label",
+      "state_vpi_label": "state-vpi-label",
+      "margin_interval_note": "margin-interval-note",
+      "tipping_interval_note": "tipping-interval-note",
+      "snapshot_line": "snapshot-line",
+      "no_outcome_note": "no-outcome-note",
+      "keyboard_help": "keyboard-help",
+      "probability_caption": "probability-caption",
+      "interval_caption": "interval-caption",
+      "tipping_caption": "tipping-caption",
+      "vpi_caption": "vpi-caption",
+      "method_note": "method-note",
+      "provenance_note": "provenance-note",
+      "overview_heading": "overview-heading",
+      "overview_lede": "overview-lede",
+      "overview_caption": "overview-caption",
+      "comparison_heading": "comparison-heading",
+      "comparison_lede": "comparison-lede",
+      "compare_legend": "compare-legend",
+      "comparison_metrics_legend": "comparison-metrics-legend"
+    },
+    "resolution": {
+      "issue": "Editors proposed snapshot-line and no-outcome-note; Web Developers had frozen method-note and provenance-note.",
+      "decision": "Adopt snapshot-line as the V-04-SNAPSHOT anchor and no-outcome-note as the V-04-NORESULT anchor, in addition to method-note and provenance-note. These are additive ids with no conflict.",
+      "binding": "V-04-SNAPSHOT renders inside #snapshot-line; V-04-NORESULT renders inside #no-outcome-note. If the integration keeps the copy inside #method-note or a footer, it must still expose #snapshot-line and #no-outcome-note as descendants so ledger verification can target them."
+    },
+    "additive_id_policy": "The two copy anchors #snapshot-line and #no-outcome-note may live anywhere in the page, including inside #method-note or a footer, as long as an element carrying each id exists so ledger verification can target it. If Web Developers keep the copy inside method-note/provenance-note without adding the ids, the build must still expose them; otherwise Editors should repoint those two copy lines at the existing frozen ids.",
+    "fallback_targets": {
+      "snapshot_line": [
+        "snapshot-line",
+        "method-note"
+      ],
+      "no_outcome_note": [
+        "no-outcome-note",
+        "provenance-note"
+      ]
+    }
+  },
+  "probability_semantics": {
+    "settled_sentence": "A probability such as 0.8431 (Biden) in 42 (Pennsylvania) is a modelled chance of winning the state, from a single polls-plus run of 40,000 simulated elections; the run carries no measure of run-to-run variance.",
+    "exact": "A candidate win probability is the modelled chance that the candidate carries the state in this snapshot, from the single polls-plus run of 40,000 simulated elections; the run carries no measure of run-to-run variance.",
+    "forbidden_phrasing": [
+      "share of simulated outcomes",
+      "share of simulated elections",
+      "percent of simulations that the candidate won",
+      "therefore certain"
+    ],
+    "reason": "Statisticians froze this wording and machine-checked that no 'share of simulated outcomes' phrasing remains; the run carries no run-to-run variance measure.",
+    "not_certainty": "A probability is a modelled chance, not a promise: even a 90% favourite loses the state in roughly one run in ten.",
+    "not_certainty_rule": "Always pair the probability with the statement that it is a modelled chance, not a certainty, and never present it as a certified share of the real vote.",
+    "sources": [
+      "SL-DEF-01",
+      "SL-SCOPE-05",
+      "SL-CAVEAT-03"
+    ],
+    "caption_rendering": "editorial_copy.md p#probability-caption is the copy source of record; the rendered caption must include the mandated run-to-run variance clause and must not use 'share of simulated outcomes' phrasing. The settled_sentence above is the semantic source and a verified example, not a requirement to replace the editorial caption verbatim."
+  },
+  "tipping_semantics": {
+    "exact": "Tipping-point chance is the modelled chance that the state delivers the decisive vote in the Electoral College; it is a property of the state, not the state's chance of being won by a particular candidate.",
+    "partition_note": "These chances sum to about 0.985 over the 51 rows, not exactly 1; do not present them as a 100% partition or as a per-state certainty.",
+    "source_field": "tipping",
+    "supporting": [
+      "SL-DEF-04",
+      "SL-DERIV-04",
+      "SL-DERIV-10"
+    ],
+    "only_six_at_five_percent": "Only six records carry a tipping chance of 5% or more in this snapshot; the long tail is small, so use the small-value display rule."
+  },
+  "vpi_semantics": {
+    "exact": "The voter-power index is how much more likely one voter in this state is to decide the Electoral College winner than the average voter; it is a ratio, not a percentage.",
+    "ratio_caution": "Never read VPI as a percent, never label it 'probability', and never sum the values; published values sum to roughly 37.",
+    "source_field": "vpi",
+    "display": "bare index number to two decimals, with the unit word 'index' and no percent sign"
+  },
+  "margin_semantics": {
+    "exact": "Forecast margin is the forecast incumbent (Trump) vote share minus the forecast challenger (Biden) vote share, in percentage points, so a positive value is a forecast Trump lead.",
+    "source_fields": [
+      "voteshare_incumbent",
+      "voteshare_challenger",
+      "margin"
+    ]
+  },
+  "reader_facing_labels": {
+    "uncertainty": "80% interval",
+    "uncertainty_caption_template": "80% interval: {margin_lo} to {margin_hi} points",
+    "probability_heading": "Winning probability",
+    "probability_template": "{candidate} {pct} percent",
+    "margin_heading": "Forecast margin",
+    "margin_template": "{leading_candidate} +{abs_margin} points",
+    "tipping_heading": "Tipping-point chance",
+    "tipping_template": "{pct} percent chance this state decides the Electoral College",
+    "vpi_heading": "Voter-power index",
+    "vpi_template": "{value} index (a ratio, not a percent), 2 decimals",
+    "snapshot_line_template": "Frozen forecast snapshot {date_modeled} | model {model} | {simulation_count} simulated elections | status {snapshot_status}",
+    "no_outcome_note": "This is a frozen forecast, not a result. No election outcome is shown or scored.",
+    "frozen_with": "editorial_copy.md (Editors adopted these verbatim)",
+    "id_anchors": {
+      "uncertainty": "margin-interval-note and uncertainty-readout",
+      "probability": "probability-caption and state-winprob",
+      "tipping": "tipping-caption and state-tipping",
+      "vpi": "vpi-caption and state-vpi",
+      "snapshot_line": "snapshot-line",
+      "no_outcome_note": "no-outcome-note"
+    }
+  },
+  "keyboard_help_text": {
+    "state_picker": "Use the arrow keys to move through states, type letters to jump to a state, then press Enter to select it.",
+    "comparison": "Press Space to add or remove a state from the comparison, and use the arrow keys inside the metric group to change which measure is compared.",
+    "overview": "Tab to the pivotal-states list and press Enter on a row to open that state.",
+    "escape": "Press Escape to clear the state search.",
+    "global": "Every control is reachable with Tab and shows a visible focus outline."
+  },
+  "state_label_policy": {
+    "decision": "Display state names from a packaged local FIPS-to-name map, labelled as display names.",
+    "conditions": [
+      "Every numeric value remains keyed to us_state_fips.",
+      "The map is embedded at build time and listed in provenance.json as a build input.",
+      "Reader-facing text may write a name with its FIPS code, for example 'Pennsylvania (FIPS 42)'.",
+      "No name is used to look up, alter, or invent a value."
+    ],
+    "resolves": "Statisticians' open question about parenthetical state names in uncertainty_brief.md; approved as a display aid with these conditions."
+  },
+  "display_parsing": {
+    "numeric_fields": "Parse numeric fields as numbers before formatting; the source snapshot legitimately contains scientific notation such as 5e-05 on some rows.",
+    "preserve_source": "Parsing is for display only; the embedded JSON array keeps the source text unchanged and displays the formatted value.",
+    "zero_padded_fips": "us_state_fips is a zero-padded two-digit string; keep it a string, never coerce it to a number, so '01' and '06' do not degrade.",
+    "no_third_party_columns": "The snapshot contains no invented, third-party, or conditional columns; the interface must not add any.",
+    "interval_is_supplied": "Read the interval directly from margin_lo and margin_hi. Never rebuild it from the vote-share bounds: in Hawaii (FIPS 15) the supplied margin interval is -51.18551 to -21.73151, and the difference of the vote-share bounds is a different quantity, so the margin interval is always displayed exactly as published.",
+    "no_scores": "Never sum win_state_incumbent or win_state_challenger across states and never present an Electoral College total or a 'chance to win the presidency'. The archive has no electoral-vote weights; summing the 51 win probabilities counts jurisdictions, not electoral votes.",
+    "blank_fields": "Blank or empty source values remain blank in the interface; never coerce a blank to 0 and never draw a third-party series, which is blank in all 51 rows."
+  },
+  "data_quality_notes": {
+    "intervals_spanning_zero": {
+      "observed": "13 of the 51 snapshot rows have margin_lo < 0 < margin_hi (AK, AZ, FL, GA, IA, MT, NC, NH, NV, OH, PA, SC, TX).",
+      "interface_rule": "The crosses-zero statement is a common case, not an edge case; whenever it occurs, say in words that the same frozen evidence spans both candidates. Cite the relevant ledger claim and do not compute a new statistic.",
+      "ledger_id": "SL-DERIV-02"
+    },
+    "supplied_margin_integrity": {
+      "observed": "The supplied margin field matches voteshare_incumbent minus voteshare_challenger to within 1.1e-5 percentage points on all 51 rows.",
+      "interface_rule": "Copy and display the supplied margin verbatim; never recompute or reround it, and never state that the two disagree."
+    },
+    "tipping_sum": {
+      "observed": "Tipping chances sum to 0.984825 across the 51 rows.",
+      "interface_rule": "Never render a total or a 100% partition; a total would be a new model calculation.",
+      "ledger_id": "SL-DERIV-04"
+    },
+    "vpi_sum": {
+      "observed": "VPI values sum to 37.039.",
+      "interface_rule": "Never sum VPI, never show it with a percent sign, and never call it a probability.",
+      "ledger_id": "SL-DEF-05"
+    },
+    "interval_width": {
+      "observed": "Interval width ranges from 8.18679 points (DC, FIPS 11) to 29.454 points (HI, FIPS 15).",
+      "interface_rule": "Shared comparison axes must accommodate the widest supplied interval without clipping; clip nothing.",
+      "ledger_id": "SL-DERIV-03"
+    },
+    "supplied_margin_discrepancy": {
+      "claim": "An earlier ledger note said the supplied margin differs from voteshare_incumbent - voteshare_challenger by up to ~0.1 point in 25 of 51 rows.",
+      "correction": "Corrected in the final 62-claim ledger: SL-CAVEAT-01 now states the margin agrees with the vote-share difference to 1.1e-5 point (Arizona). No discrepancy claim should be published.",
+      "interface_rule": "Do not repeat the discrepancy claim. Display the supplied margin verbatim and, if the ledger still carries the erroneous note, correct it before publication.",
+      "ledger_id": "SL-DEF-02 (verify wording)"
+    },
+    "interval_not_voteshare_bound_difference": {
+      "observed": "The margin interval cannot be reconstructed from the supplied vote-share bounds. Under the same-side comparison, the lower-bound gap is largest in Hawaii (FIPS 15): margin_lo is -51.18551 while voteshare_lo_incumbent minus voteshare_lo_challenger is -36.42211, a 14.76-point gap, and the margin interval itself is about 29.454 points wide.",
+      "definition_resolution": "Resolved: no source correction is needed. The 14.76-point Hawaii figure is reproducible as worded under the same-side lower-bound comparison (margin_lo -51.18551 vs voteshare_lo_incumbent minus voteshare_lo_challenger -36.42211); Statisticians clarified the definition and Data Scientists retracted their objection. The wording is clarified in the ledger; this spec still keeps the bare figure out of reader-facing text by design.",
+      "interface_rule": "Always read margin_lo and margin_hi directly from the snapshot; never compute an interval from the voteshare bounds.",
+      "reader_facing_choice": "Do not print a numeric disagreement figure; if a number is used, spell out the same-side lower-bound definition and keep it out of the main annotation.",
+      "ledger_id": "SL-CAVEAT-06 (no correction needed; definition clarified)"
+    },
+    "narrowest_margin_order": {
+      "observed": "Ohio (FIPS 39) has the smallest absolute margin, 0.588254 points; Georgia (FIPS 13) is second-narrowest at -0.9522377.",
+      "interface_rule": "Order and label narrowest margins by absolute value; do not call Georgia the narrowest. Correct SL-STATE-GA-01 if it still says 'narrowest'.",
+      "ledger_id": "SL-STATE-OH-01, SL-STATE-GA-01"
+    }
+  },
+  "headline_options": {
+    "spec_title": "The 2020 Forecast, Frozen: State Odds, Margins, and the States Most Likely to Decide It",
+    "recommended_headline": "The last forecast, state by state",
+    "alternates": [
+      "What the final forecast said about every state",
+      "A map of chances, not a map of certainties"
+    ],
+    "reason": "Editors flagged the original closing clause as reading like hindsight; the amended title avoids any accuracy or outcome implication.",
+    "ledger_support": [
+      "SL-SCOPE-01",
+      "SL-CONST-01"
+    ]
+  },
+  "editorial_format_tokens": {
+    "owner": "Editors (editorial_copy.md section 1)",
+    "tokens": {
+      "pct1": "one-decimal percentage of a probability; two decimals below 1 percent",
+      "signed1": "signed value to one decimal with candidate attribution",
+      "lead": "leading candidate name plus absolute margin to one decimal",
+      "num2": "two decimals",
+      "num3": "three decimals",
+      "int": "integer with thousands separators"
+    },
+    "rule": "Formatting tokens change display only; they never recompute a value."
+  },
+  "coordination": [
+    {
+      "topic": "snapshot JSON element id",
+      "decision": "forecast-snapshot-data",
+      "owner": "Web Developers",
+      "reference": "msg_8_f27e8991"
+    },
+    {
+      "topic": "DOM anchors",
+      "decision": "Web Developers' frozen id set plus Editors' additive anchors, including snapshot-line and no-outcome-note",
+      "owner": "Web Developers and Editors",
+      "reference": "msg_8_f27e8991, msg_39_ee2fe864"
+    },
+    {
+      "topic": "canonical snapshot columns and semantics",
+      "decision": "20 verbatim source columns; margin = incumbent minus challenger; 80% interval only",
+      "owner": "Data Scientists and Statisticians",
+      "reference": "msg_21_c67543bd, msg_18_a306b091"
+    },
+    {
+      "topic": "ledger ids for explanatory annotations",
+      "decision": "SL-DEF-01 probability, SL-DEF-02 margin, SL-DEF-03 80% interval, SL-DEF-04 tipping, SL-DEF-05 VPI, SL-CONST-05 not-certainty, SL-CONST-01 not-a-result, plus supporting SL-SCOPE-*, SL-DERIV-*, SL-CAVEAT-*, SL-STATE-* ids",
+      "owner": "Editors",
+      "reference": "msg_50_c7c5f344, msg_49_49a9f686"
+    },
+    {
+      "topic": "reader-facing labels and keyboard help text",
+      "decision": "adopted verbatim by Editors into editorial_copy.md",
+      "owner": "Editors",
+      "reference": "msg_39_ee2fe864"
+    },
+    {
+      "topic": "state display names",
+      "decision": "packaged FIPS-to-name label map, display only, recorded in provenance.json",
+      "owner": "Web and Digital Interface Designers, agreed with Statisticians and Data Scientists",
+      "reference": "msg_35_d9c2e557"
+    },
+    {
+      "topic": "margin and interval data characteristics",
+      "decision": "13 of 51 intervals span zero; scientific notation preserved; narrow margins under one point written as 'less than a point'",
+      "owner": "Data Scientists and Editors",
+      "reference": "msg_37_42854e36, msg_39_ee2fe864"
+    },
+    {
+      "topic": "ledger id scheme reconciliation",
+      "decision": "adopted semantic SL-DEF-*/SL-CONST-* ids verified present in source_ledger.csv and superseded the SL-01..15 draft numbering",
+      "owner": "Statisticians verified, Editors to confirm editorial_copy.md re-map",
+      "reference": "msg_44_80d4c88c, msg_39_ee2fe864"
+    }
+  ],
+  "change_log": [
+    {
+      "version": "1.0.0",
+      "note": "initial experience spec: views, interactions, bindings, accessibility"
+    },
+    {
+      "version": "1.1.0",
+      "note": "bound Web Developers' frozen DOM ids; added exact statistician semantics, VPI ratio guardrail, tipping partition note, ledger slots"
+    },
+    {
+      "version": "1.2.0",
+      "note": "added display parsing for scientific notation, small-tipping format, and data-quality guardrails"
+    },
+    {
+      "version": "1.3.0",
+      "note": "amended title, froze SL ids, resolved snapshot-line and no-outcome-note ids, adopted narrow-margin wording"
+    },
+    {
+      "version": "1.4.0",
+      "note": "closed open interface questions and added coordination record"
+    },
+    {
+      "version": "1.5.0",
+      "note": "switched ledger binding to the authoritative semantic ledger id families and recorded the margin-integrity correction"
+    },
+    {
+      "version": "1.5.1",
+      "note": "made encoding references machine-readable and added view-level keyboard summaries and interaction ids"
+    },
+    {
+      "version": "1.5.2",
+      "note": "recorded canonical snapshot sha256 for build verification"
+    },
+    {
+      "version": "1.6.0",
+      "note": "verified all ledger bindings against the actual source_ledger.csv and flagged the SL-CAVEAT-01 correction"
+    },
+    {
+      "version": "1.7.0",
+      "note": "locked the final SL-PREFIX-nn slot map confirmed by Editors and added PA, Ohio/Georgia, no-national-claim and VPI supports"
+    },
+    {
+      "version": "1.7.1",
+      "note": "adopted Statisticians' settled probability sentence and the confirmed 80% tails wording"
+    },
+    {
+      "version": "1.8.0",
+      "note": "added additive-id policy and fallback targets so the two copy anchors cannot block integration"
+    },
+    {
+      "version": "1.8.1",
+      "note": "removed the void draft SL ids from all live view, headline, question and coordination records"
+    },
+    {
+      "version": "1.9.0",
+      "note": "adopted the frozen probability sentence and forbidden phrasings, the 80% tails claim SL-DEF-07, and SL-CAVEAT-06 interval-not-bound-difference rule"
+    },
+    {
+      "version": "1.9.1",
+      "note": "corrected the Hawaii interval example per Data Scientists msg_77 and removed the non-reproducible 14.76-point figure"
+    },
+    {
+      "version": "1.9.2",
+      "note": "recorded the editorial caption rendering rule and the ledger distribution blocker for the build"
+    },
+    {
+      "version": "1.9.3",
+      "note": "reconciled SL-CAVEAT-06 with Data Scientists' retraction; the bare 14.76 figure stays out of reader-facing text by design"
+    },
+    {
+      "version": "2.0.0",
+      "note": "closed the ledger items: SL-CAVEAT-01 corrected, SL-CAVEAT-06 clarified with no correction, and the 62-claim ledger distributed to Web Developers"
+    },
+    {
+      "version": "2.0.1",
+      "note": "recorded the final repaired ledger sha256 and superseded the pre-repair hash"
+    },
+    {
+      "version": "2.1.0",
+      "note": "resolved the VPI-decimals clash to 3 per editorial copy, set margin scale policy, banned Electoral College totals and probability sums, added blank-field and narrowest-margin rules"
+    },
+    {
+      "version": "2.2.0",
+      "note": "aligned VPI to 2 decimals with the copy of record and logged the comparison-legend copy fix for Editors"
+    },
+    {
+      "version": "2.3.0",
+      "note": "settled VPI at 3 decimals to match the final editorial copy; supersedes the 2-decimal v2.2.0 setting"
+    },
+    {
+      "version": "2.4.0",
+      "note": "frozen VPI at 2 decimals to match the latest editorial copy; supersedes the 3-decimal v2.3.0 and 2.2.0 flip"
+    },
+    {
+      "version": "2.5.0",
+      "note": "frozen at VPI 3 decimals matching the shipped build and the num3 copy; declared terminal, no further decimal changes"
+    },
+    {
+      "version": "2.6.0",
+      "note": "definitively aligned VPI to Editors' terminal 2-decimal copy ruling; spec declared terminal"
+    }
+  ],
+  "cross_artifact_alignment": [
+    {
+      "item": "VPI decimals",
+      "decision": "FROZEN at 2 decimals (8.48)",
+      "reason": "Editors' terminal copy ruling msg_124; readout and prose agree.",
+      "status": "final; Web Developers render 2; spec will not change again"
+    },
+    {
+      "item": "comparison legend",
+      "decision": "'Compare two or more states (up to six)'",
+      "reason": "Interface supports 2 to 6 pinned states.",
+      "status": "resolved and shipping"
+    },
+    {
+      "item": "comparison heading and lede",
+      "decision": "'Compare contests' and 'Put two or more states side by side ...'",
+      "reason": "Neither contradicts the six-pin cap.",
+      "status": "approved and shipping"
+    },
+    {
+      "item": "SL-STATE-GA-01",
+      "decision": "Georgia second-narrowest; Ohio 0.588254 narrowest.",
+      "reason": "Verified and corrected in the repaired 62-claim ledger.",
+      "status": "resolved"
+    }
+  ]
+}

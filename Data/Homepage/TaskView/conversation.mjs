@@ -1,5 +1,5 @@
 let shared;
-try { shared = await import('./shared.mjs?v=taskview-5'); }
+try { shared = await import('./shared.mjs?v=taskview-6'); }
 catch (error) {
   document.getElementById('overview').textContent = '加载失败';
   document.getElementById('notice').textContent = location.protocol === 'file:' ? '请通过 HTTP 服务打开页面。' : '配置加载失败：' + error.message;

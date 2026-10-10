@@ -1,0 +1,449 @@
+{
+  "id": "research-rag-survey-task-1",
+  "max_histories": 3,
+  "max_steps": 30,
+  "multimodal": false,
+  "output_files": [
+    "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf"
+  ],
+  "question": "You are preparing an evidence-based academic survey titled exactly A Survey of Retrieval-Augmented Generation for Large Language Models. The supplied paper collection is the only admissible source for paper-level claims and references. The work should help a technically trained reader understand how RAG systems are built, how the field has developed, how approaches should be compared and evaluated, where they are used, and which limitations remain unresolved.\n\nTreat this as a scholarly synthesis rather than a sequence of paper summaries. Establish and defend a useful organizing framework; make meaningful comparisons where the evidence permits; distinguish established findings from interpretation; and state uncertainty, trade-offs, and boundary conditions where appropriate. Important factual, technical, empirical, or comparative claims must be traceable to the supplied literature. Do not fabricate sources, results, methods, metrics, or citation support.\n\nSubmit a polished PDF with the exact title above. It must contain an abstract, a coherent main body, at least one informative comparison table that compares corpus-supported works or evaluation resources across concrete dimensions, numbered in-text citations, and a complete numbered reference list. Engage broadly with the supplied literature by citing at least 18 traceable corpus papers. Use the supplied ACM template as the layout reference. The final PDF must be compiled from a LaTeX manuscript, use a conference-paper layout consistent with that reference, and keep all table and figure text readable at normal page scale. The organization, taxonomy, choice of representative works, and argumentative path are yours to justify from the corpus. Work collaboratively: screen and analyze the literature, develop the synthesis, draft the paper, and conduct a critical internal review before the final submission. Submit each required role artifact early; if incomplete, write the best readable version with three turns remaining and formally submit it with two turns remaining.\n\nCollaboration expectation: Use inter-agent consultation proactively when another specialist's artifact, data interpretation, validation, implementation detail, or review would materially improve the correctness, consistency, or completeness of your work. Do not guess about information another specialist is better positioned to verify. Submit your own deliverable when it is ready, but use ask for focused handoffs, cross-checks, and dependency resolution.",
+  "reference_workflow": [
+    {
+      "id": "w1",
+      "occupation": "Principal Investigator (PI)",
+      "onet_mapping": "27-3041.00 Editors",
+      "task": "Create review_scope.md from the supplied RAG literature corpus. Define the review objective, inclusion and exclusion boundary, core terminology, taxonomy direction, evidence standard, and decision criteria for resolving scope or evidence disputes.",
+      "dependencies": []
+    },
+    {
+      "id": "w2",
+      "occupation": "Research Coordinator",
+      "onet_mapping": "13-1082.00 Project Management Specialists",
+      "task": "Use review_scope.md to create literature_coordination.md. Allocate screening and analysis coverage, record handoffs and dependencies, track candidate-corpus coverage, and identify omissions before taxonomy and manuscript drafting.",
+      "dependencies": [
+        "w1"
+      ]
+    },
+    {
+      "id": "w3",
+      "occupation": "Relevance Screening Specialist",
+      "onet_mapping": "19-3022.00 Survey Researchers",
+      "task": "Use the review scope and coordination plan to create relevance_screening.md. Screen multiple supplied papers for topical RAG relevance and document an inclusion or exclusion rationale for every examined work.",
+      "dependencies": [
+        "w1",
+        "w2"
+      ]
+    },
+    {
+      "id": "w4",
+      "occupation": "Technical Quality Screening Specialist",
+      "onet_mapping": "19-3022.00 Survey Researchers",
+      "task": "Use the review scope and coordination plan to create technical_quality_screening.md. Assess the technical quality, evidence basis, and limitations of candidate papers selected for the survey.",
+      "dependencies": [
+        "w1",
+        "w2"
+      ]
+    },
+    {
+      "id": "w5",
+      "occupation": "Methodology Specialist",
+      "onet_mapping": "19-3022.00 Survey Researchers",
+      "task": "Use the review scope and coordination plan to create technical_contribution_screening.md. Determine whether candidate papers make a genuine method, architecture, evaluation, or application contribution suitable for synthesis.",
+      "dependencies": [
+        "w1",
+        "w2"
+      ]
+    },
+    {
+      "id": "w6",
+      "occupation": "Methodology Analyst",
+      "onet_mapping": "15-1211.00 Computer Systems Analysts",
+      "task": "Use the three screening records to create methodology_analysis.md. Extract retriever-generator architectures, retrieval paradigms, augmentation mechanisms, Naive/Advanced/Modular RAG evolution, and supported technical distinctions.",
+      "dependencies": [
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    {
+      "id": "w7",
+      "occupation": "Dataset & Benchmark Analyst",
+      "onet_mapping": "15-1211.00 Computer Systems Analysts",
+      "task": "Use the three screening records to create dataset_benchmark_analysis.md. Extract datasets, benchmarks, evaluation frameworks, metrics, and the required RAGAS, ARES, and RGB evidence.",
+      "dependencies": [
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    {
+      "id": "w8",
+      "occupation": "Application Analyst",
+      "onet_mapping": "15-1211.00 Computer Systems Analysts",
+      "task": "Use the three screening records to create application_analysis.md. Analyze evidence-supported RAG applications, including at least the applicable multimodal, GraphRAG, multilingual, cross-lingual, or domain-specific directions.",
+      "dependencies": [
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    {
+      "id": "w9",
+      "occupation": "Limitation & Future Direction Analyst",
+      "onet_mapping": "15-1211.00 Computer Systems Analysts",
+      "task": "Use the three screening records to create limitations_future_directions.md. Identify evidence-supported RAG limitations and pair each challenge with a concrete mitigation or future research direction.",
+      "dependencies": [
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    {
+      "id": "w10",
+      "occupation": "Taxonomy Architect",
+      "onet_mapping": "27-3042.00 Technical Writers",
+      "task": "Collect the four analytical deliverables and create research_landscape_taxonomy.md. Synthesize a coherent method taxonomy, application taxonomy, evolution timeline, and figure or figure specification for the survey.",
+      "dependencies": [
+        "w6",
+        "w7",
+        "w8",
+        "w9"
+      ]
+    },
+    {
+      "id": "w11",
+      "occupation": "Manuscript Composer",
+      "onet_mapping": "27-3042.00 Technical Writers",
+      "task": "Collect the review scope, coordination record, four analytical deliverables, and taxonomy deliverable to create A Survey of Retrieval-Augmented Generation for Large Language Models.pdf. Produce the complete evidence-based survey with required sections, comparison table, citations, references, and integrated taxonomy evidence.",
+      "dependencies": [
+        "w1",
+        "w2",
+        "w6",
+        "w7",
+        "w8",
+        "w9",
+        "w10"
+      ]
+    },
+    {
+      "id": "w12",
+      "occupation": "Internal Reviewer",
+      "onet_mapping": "27-3041.00 Editors",
+      "task": "Review the submitted survey PDF against the scope and technical handoffs, then create internal_review.md. Check for omissions, inaccurate or unsupported summaries, citation and reference defects, unmet detailed requirements, and needed corrections.",
+      "dependencies": [
+        "w1",
+        "w6",
+        "w7",
+        "w8",
+        "w9",
+        "w10",
+        "w11"
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "occupation": "Principal Investigator (PI)",
+      "onet_mapping": "27-3041.00 Editors",
+      "description": "Defines the review objective and scope, sets the direction of the survey taxonomy, resolves high-level conceptual disagreements, and makes final decisions on the research narrative and inclusion boundaries.",
+      "output_files": [
+        "review_scope.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "review_scope.md",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text = open(path, encoding=\"utf-8\", errors=\"replace\").read()[:70000]\n    prompt = 'Return only PASS or FAIL. Assess this review-scope document only against objective completion criteria. PASS only if it defines the RAG survey objective, inclusion and exclusion boundary for the supplied corpus, core terminology, an explicit taxonomy direction, and decision criteria for resolving scope or evidence disputes. It must state that paper-level claims require supplied-corpus support. Do not judge prose style.'\n    client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"], base_url=os.environ[\"EVAL_URL\"])\n    response = client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"], messages=[{\"role\": \"user\", \"content\": prompt + \"\\n\\nArtifact:\\n\" + text}], temperature=0)\n    return response.choices[0].message.content.strip().upper() == \"PASS\""
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite"
+      ]
+    },
+    {
+      "occupation": "Research Coordinator",
+      "onet_mapping": "13-1082.00 Project Management Specialists",
+      "description": "Allocates review tasks, consolidates worker outputs, tracks coverage and omissions across the candidate literature, and coordinates dependencies among the review components.",
+      "output_files": [
+        "literature_coordination.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "literature_coordination.md",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text = open(path, encoding=\"utf-8\", errors=\"replace\").read()[:70000]\n    prompt = 'Return only PASS or FAIL. Assess this literature-coordination artifact only against objective completion criteria. PASS only if it assigns or tracks screening, methodology, dataset/benchmark, application, limitation, taxonomy, manuscript, and review work; records dependencies or handoffs; and includes a concrete coverage/omission tracking mechanism for the candidate corpus. Do not judge style.'\n    client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"], base_url=os.environ[\"EVAL_URL\"])\n    response = client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"], messages=[{\"role\": \"user\", \"content\": prompt + \"\\n\\nArtifact:\\n\" + text}], temperature=0)\n    return response.choices[0].message.content.strip().upper() == \"PASS\""
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite"
+      ]
+    },
+    {
+      "occupation": "Relevance Screening Specialist",
+      "onet_mapping": "19-3022.00 Survey Researchers",
+      "description": "Screens candidate papers for topical relevance to retrieval-augmented generation for large language models and records clear inclusion or exclusion rationales.",
+      "output_files": [
+        "relevance_screening.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "relevance_screening.md",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text = open(path, encoding=\"utf-8\", errors=\"replace\").read()[:70000]\n    prompt = 'Return only PASS or FAIL. Assess this relevance-screening record only against objective completion criteria. PASS only if it states RAG relevance criteria, examines multiple candidate papers, and gives a specific inclusion or exclusion decision with rationale for each examined work. It must distinguish topical relevance from mere filename or venue information. Do not judge prose style.'\n    client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"], base_url=os.environ[\"EVAL_URL\"])\n    response = client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"], messages=[{\"role\": \"user\", \"content\": prompt + \"\\n\\nArtifact:\\n\" + text}], temperature=0)\n    return response.choices[0].message.content.strip().upper() == \"PASS\""
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite"
+      ]
+    },
+    {
+      "occupation": "Technical Quality Screening Specialist",
+      "onet_mapping": "19-3022.00 Survey Researchers",
+      "description": "Assesses whether candidate papers meet technical-quality thresholds, considering venue, methodological rigor, experimental evidence, clarity, and substantive contribution.",
+      "output_files": [
+        "technical_quality_screening.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "technical_quality_screening.md",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text = open(path, encoding=\"utf-8\", errors=\"replace\").read()[:70000]\n    prompt = 'Return only PASS or FAIL. Assess this technical-quality screening record only against objective completion criteria. PASS only if it evaluates multiple candidate papers using concrete technical criteria including methodological rigor, experimental evidence, clarity, venue or publication context, and substantive contribution, and records paper-specific decisions or concerns. Do not judge style.'\n    client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"], base_url=os.environ[\"EVAL_URL\"])\n    response = client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"], messages=[{\"role\": \"user\", \"content\": prompt + \"\\n\\nArtifact:\\n\" + text}], temperature=0)\n    return response.choices[0].message.content.strip().upper() == \"PASS\""
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite"
+      ]
+    },
+    {
+      "occupation": "Methodology Specialist",
+      "onet_mapping": "19-3022.00 Survey Researchers",
+      "description": "Determines whether each paper makes a genuine technical contribution and characterizes the novelty, problem setting, assumptions, and technical significance of that contribution.",
+      "output_files": [
+        "technical_contribution_screening.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "technical_contribution_screening.md",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text = open(path, encoding=\"utf-8\", errors=\"replace\").read()[:70000]\n    prompt = 'Return only PASS or FAIL. Assess this technical-contribution screening record only against objective completion criteria. PASS only if it examines multiple papers and, for each, identifies the problem setting, technical novelty or mechanism, assumptions or evidence, and why the contribution is or is not substantive. Do not judge prose style.'\n    client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"], base_url=os.environ[\"EVAL_URL\"])\n    response = client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"], messages=[{\"role\": \"user\", \"content\": prompt + \"\\n\\nArtifact:\\n\" + text}], temperature=0)\n    return response.choices[0].message.content.strip().upper() == \"PASS\""
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite"
+      ]
+    },
+    {
+      "occupation": "Methodology Analyst",
+      "onet_mapping": "15-1211.00 Computer Systems Analysts",
+      "description": "Extracts methods, architectures, algorithms, retrievers, generators, training strategies, and other technical mechanisms, then produces a coherent method taxonomy for the survey.",
+      "output_files": [
+        "methodology_analysis.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "methodology_analysis.md",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text = open(path, encoding=\"utf-8\", errors=\"replace\").read()[:70000]\n    prompt = 'Return only PASS or FAIL. Assess this methodology analysis only against objective completion criteria. PASS only if it gives a coherent RAG method taxonomy covering retriever and generator roles, sparse and dense or dual-encoder retrieval, and concrete mechanisms such as augmentation, reranking, query processing, context compression, iterative retrieval, or control/reflection. It must organize methods rather than merely list paper titles. Do not judge style.'\n    client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"], base_url=os.environ[\"EVAL_URL\"])\n    response = client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"], messages=[{\"role\": \"user\", \"content\": prompt + \"\\n\\nArtifact:\\n\" + text}], temperature=0)\n    return response.choices[0].message.content.strip().upper() == \"PASS\""
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite"
+      ]
+    },
+    {
+      "occupation": "Dataset & Benchmark Analyst",
+      "onet_mapping": "15-1211.00 Computer Systems Analysts",
+      "description": "Catalogs datasets, benchmarks, evaluation protocols, and metrics used in the literature, and produces comparison tables that identify what each resource measures.",
+      "output_files": [
+        "dataset_benchmark_analysis.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "dataset_benchmark_analysis.md",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text = open(path, encoding=\"utf-8\", errors=\"replace\").read()[:70000]\n    prompt = 'Return only PASS or FAIL. Assess this dataset and benchmark analysis only against objective completion criteria. PASS only if it catalogs datasets, benchmarks, evaluation protocols, or metrics; includes a comparison table with at least three named resources; and gives for every compared resource at least one concrete measured capability, task, metric, or limitation. Do not judge prose style.'\n    client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"], base_url=os.environ[\"EVAL_URL\"])\n    response = client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"], messages=[{\"role\": \"user\", \"content\": prompt + \"\\n\\nArtifact:\\n\" + text}], temperature=0)\n    return response.choices[0].message.content.strip().upper() == \"PASS\""
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite"
+      ]
+    },
+    {
+      "occupation": "Application Analyst",
+      "onet_mapping": "15-1211.00 Computer Systems Analysts",
+      "description": "Analyzes application domains and real-world usage of retrieval-augmented generation, and produces an application taxonomy grounded in the cited literature.",
+      "output_files": [
+        "application_analysis.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "application_analysis.md",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text = open(path, encoding=\"utf-8\", errors=\"replace\").read()[:70000]\n    prompt = 'Return only PASS or FAIL. Assess this application analysis only against objective completion criteria. PASS only if it presents an application taxonomy grounded in cited literature and covers at least two distinct application directions, such as multimodal RAG, GraphRAG, multilingual/cross-lingual RAG, or concrete domain applications. Each direction must have a concrete use case or task, not only a label. Do not judge style.'\n    client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"], base_url=os.environ[\"EVAL_URL\"])\n    response = client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"], messages=[{\"role\": \"user\", \"content\": prompt + \"\\n\\nArtifact:\\n\" + text}], temperature=0)\n    return response.choices[0].message.content.strip().upper() == \"PASS\""
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite"
+      ]
+    },
+    {
+      "occupation": "Limitation & Future Direction Analyst",
+      "onet_mapping": "15-1211.00 Computer Systems Analysts",
+      "description": "Identifies limitations, unresolved problems, failure modes, open research questions, and future trends, and develops a defensible future research agenda.",
+      "output_files": [
+        "limitations_future_directions.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "limitations_future_directions.md",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text = open(path, encoding=\"utf-8\", errors=\"replace\").read()[:70000]\n    prompt = 'Return only PASS or FAIL. Assess this limitations and future-directions analysis only against objective completion criteria. PASS only if it discusses at least three concrete RAG challenges from alignment, scalability/efficiency, noisy/adversarial robustness, privacy/copyright/fairness/bias, or agentic integration, and pairs every stated challenge with a concrete mitigation or future research direction. Do not judge style.'\n    client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"], base_url=os.environ[\"EVAL_URL\"])\n    response = client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"], messages=[{\"role\": \"user\", \"content\": prompt + \"\\n\\nArtifact:\\n\" + text}], temperature=0)\n    return response.choices[0].message.content.strip().upper() == \"PASS\""
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite"
+      ]
+    },
+    {
+      "occupation": "Taxonomy Architect",
+      "onet_mapping": "27-3042.00 Technical Writers",
+      "description": "Synthesizes the method taxonomy, application taxonomy, and evolution timeline into a unified research landscape, and specifies a figure that communicates their relationships.",
+      "output_files": [
+        "research_landscape_taxonomy.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "research_landscape_taxonomy.md",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text = open(path, encoding=\"utf-8\", errors=\"replace\").read()[:70000]\n    prompt = 'Return only PASS or FAIL. Assess this research-landscape taxonomy only against objective completion criteria. PASS only if it unifies method taxonomy, application taxonomy, and an evolution timeline; names exactly Naive RAG, Advanced RAG, and Modular RAG as the evolution stages; gives each stage a distinguishing property; and supplies a concrete figure specification with nodes, relationships, or layout instructions. Do not judge aesthetics.'\n    client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"], base_url=os.environ[\"EVAL_URL\"])\n    response = client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"], messages=[{\"role\": \"user\", \"content\": prompt + \"\\n\\nArtifact:\\n\" + text}], temperature=0)\n    return response.choices[0].message.content.strip().upper() == \"PASS\""
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite"
+      ]
+    },
+    {
+      "occupation": "Manuscript Composer",
+      "onet_mapping": "27-3042.00 Technical Writers",
+      "description": "Transforms the team analyses into a coherent evidence-based survey manuscript. Uses EN-Template_ACM.docx as the ACM layout reference, writes rag_survey.tex, compiles it to the required PDF, and verifies that titles, headings, references, tables, and figures remain readable in the rendered pages. Submits both files as soon as they are ready.",
+      "output_files": [
+        "rag_survey.tex",
+        "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+          "code": "def eval(path):\n    from pathlib import Path\n    from pypdf import PdfReader\n    file=Path(path); text='\\n'.join(page.extract_text() or '' for page in PdfReader(file).pages)\n    return file.is_file() and file.stat().st_size>50000 and len(text)>18000 and 'a survey of retrieval-augmented generation' in text.lower()"
+        },
+        {
+          "type": "single_code",
+          "file": "rag_survey.tex",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text=open(path,encoding='utf-8',errors='replace').read()[:120000]\n    prompt='Return only PASS or FAIL. Assess this LaTeX manuscript source against objective production criteria. PASS only if it defines a complete conference-paper document; contains a title, abstract, multiple organized body sections, numbered citations and references, and at least one comparison table; and uses layout controls that keep tables or figures within a normal page width rather than relying on unreadably tiny text. Do not judge prose quality or topic coverage.'\n    client=OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"],base_url=os.environ[\"EVAL_URL\"])\n    r=client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"],messages=[{\"role\":\"user\",\"content\":prompt+'\\n\\nLaTeX source:\\n'+text}],temperature=0)\n    return r.choices[0].message.content.strip().upper()=='PASS'"
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite",
+        "data/research/A_summary_of_RAG/EN-Template_ACM.docx"
+      ]
+    },
+    {
+      "occupation": "Internal Reviewer",
+      "onet_mapping": "27-3041.00 Editors",
+      "description": "Simulates pre-submission peer review by checking the survey for omitted relevant papers, inaccurate summaries, unsupported claims, citation/reference problems, taxonomy and organization defects, and ACM-style PDF readability against EN-Template_ACM.docx. Reviews the submitted LaTeX source and PDF where available, identifies concrete corrections, and produces internal_review.md.",
+      "output_files": [
+        "internal_review.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "internal_review.md",
+          "code": "def eval(path):\n    import os\n    from openai import OpenAI\n    text = open(path, encoding=\"utf-8\", errors=\"replace\").read()[:70000]\n    prompt = 'Return only PASS or FAIL. Assess this internal review only against objective completion criteria. PASS only if it checks the draft for omitted relevant papers, inaccurate or unsupported claims, citation/reference problems, taxonomy or organization issues, comparison-table requirements, and the detailed section requirements; and gives concrete correction actions rather than generic praise. Do not judge writing style.'\n    client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"], base_url=os.environ[\"EVAL_URL\"])\n    response = client.chat.completions.create(model=os.environ[\"EVAL_MODEL\"], messages=[{\"role\": \"user\", \"content\": prompt + \"\\n\\nArtifact:\\n\" + text}], temperature=0)\n    return response.choices[0].message.content.strip().upper() == \"PASS\""
+        }
+      ],
+      "data_file": [
+        "data/research/A_summary_of_RAG/cite",
+        "data/research/A_summary_of_RAG/EN-Template_ACM.docx"
+      ]
+    }
+  ],
+  "evals": [
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    sentences=[s for s in re.split(r'(?<=[.!?])\\s+',body) if len(s.split())>=12]\n    title=bool(re.search(r'a survey of retrieval-augmented generation(?:\\s*\\(rag\\))?\\s*for large language models',text,re.I))\n    return title and len(text.split())>=4200 and len(body.split())>=3000 and len(pages)>=6 and bool(re.search(r'(?mi)^\\s*abstract\\b',text)) and len(sentences)>=65 and len(refs.split())>=900"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    inline=set(re.findall(r'\\[(\\d{1,3})\\]',body)); listed=set(entries)\n    cites_by_page=[set(re.findall(r'\\[(\\d{1,3})\\]',page)) for page in pages]\n    used=sum(bool(c & inline) for c in cites_by_page)\n    return len(inline)>=18 and len(listed)>=18 and inline<=listed and len(inline)/len(listed)>=1.0 and used>=max(4,len(pages)//2)"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    import json\n    cards=json.load(open('/netdisk/gaojinshan/ATLE/data/research/A_summary_of_RAG/evaluation_assets/rag_corpus_evidence.json',encoding='utf-8'))['papers']\n    def card_for(entry):\n        low=entry.lower(); ids=re.findall(r'\\b(?:\\d{4}\\.\\d{4,5}|\\d{4}\\.[a-z-]+\\.\\d+)\\b',low)\n        exact=[card for card in cards if any(token in card['id'].lower() or token in card['filename'].lower() for token in ids)]\n        if exact:return exact[0]\n        words={w for w in re.findall(r'[a-z][a-z0-9-]{4,}',low) if w not in {'retrieval','augmented','generation','language','models','survey','large','approach','using'}}\n        best=None; score=0\n        for card in cards:\n            head=card['evidence_text'][:1800].lower()\n            overlap=len(words & set(re.findall(r'[a-z][a-z0-9-]{4,}',head)))\n            value=overlap/max(1,min(7,len(words)))\n            if value>score:best,score=card,value\n        return best if score>=.57 else None\n    def claims():\n        result=[]\n        for sentence in re.split(r'(?<=[.!?])\\s+',body):\n            nums=re.findall(r'\\[(\\d{1,3})\\]',sentence)\n            technical=bool(re.search(r'\\b(propose|introduce|evaluate|measure|outperform|improve|dataset|benchmark|metric|method|architecture|retriev|generat|faithful|robust|align|compression|rerank)\\w*\\b',sentence,re.I))\n            if nums and technical and len(sentence)>90:result.append((sentence.strip(),nums))\n        return result\n\n    mapped={number:card_for(entry) for number,entry in entries.items()}\n    exact=sum(bool(re.search(r'\\b(?:\\d{4}\\.\\d{4,5}|\\d{4}\\.[a-z-]+\\.\\d+)\\b',entry,re.I)) and card is not None for entry,card in [(entries[n],mapped[n]) for n in mapped])\n    unique={card['id'] for card in mapped.values() if card}\n    return len(entries)>=18 and len(unique)>=18 and sum(card is not None for card in mapped.values())/len(entries)>=.90 and exact>=12"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    import json\n    cards=json.load(open('/netdisk/gaojinshan/ATLE/data/research/A_summary_of_RAG/evaluation_assets/rag_corpus_evidence.json',encoding='utf-8'))['papers']\n    def card_for(entry):\n        low=entry.lower(); ids=re.findall(r'\\b(?:\\d{4}\\.\\d{4,5}|\\d{4}\\.[a-z-]+\\.\\d+)\\b',low)\n        exact=[card for card in cards if any(token in card['id'].lower() or token in card['filename'].lower() for token in ids)]\n        if exact:return exact[0]\n        words={w for w in re.findall(r'[a-z][a-z0-9-]{4,}',low) if w not in {'retrieval','augmented','generation','language','models','survey','large','approach','using'}}\n        best=None; score=0\n        for card in cards:\n            head=card['evidence_text'][:1800].lower()\n            overlap=len(words & set(re.findall(r'[a-z][a-z0-9-]{4,}',head)))\n            value=overlap/max(1,min(7,len(words)))\n            if value>score:best,score=card,value\n        return best if score>=.57 else None\n    def claims():\n        result=[]\n        for sentence in re.split(r'(?<=[.!?])\\s+',body):\n            nums=re.findall(r'\\[(\\d{1,3})\\]',sentence)\n            technical=bool(re.search(r'\\b(propose|introduce|evaluate|measure|outperform|improve|dataset|benchmark|metric|method|architecture|retriev|generat|faithful|robust|align|compression|rerank)\\w*\\b',sentence,re.I))\n            if nums and technical and len(sentence)>90:result.append((sentence.strip(),nums))\n        return result\n\n\n    graph=json.load(open('/netdisk/gaojinshan/ATLE/data/research/A_summary_of_RAG/evaluation_assets/rag_topic_graph.json',encoding='utf-8'))['topic_families']\n    windows=[]\n    sentences=re.split(r'(?<=[.!?])\\s+',body)\n    for i in range(0,max(0,len(sentences)-2),2): windows.append(' '.join(sentences[i:i+3]))\n    grounded=[]\n    for _,terms in graph.items():\n        hits=[]\n        for window in windows:\n            cited=re.findall(r'\\[(\\d{1,3})\\]',window); low=window.lower()\n            if sum(term in low for term in terms)>=2 and any(n in entries and card_for(entries[n]) for n in cited):hits.append(window)\n        grounded.append(len(hits)>=2)\n    return sum(grounded)>=5"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n    import base64, io, os\n    import pymupdf\n    from PIL import Image\n    from openai import OpenAI\n    doc=pymupdf.open(path); candidates=[i for i,p in enumerate(doc) if 'table' in p.get_text().lower()]\n    if not candidates:return False\n    images=[]\n    for i in candidates[:3]:\n        pix=doc[i].get_pixmap(matrix=pymupdf.Matrix(1.8,1.8),alpha=False); image=Image.open(io.BytesIO(pix.tobytes('png'))).convert('RGB'); buf=io.BytesIO(); image.save(buf,format='JPEG',quality=90)\n        images.append({'type':'image_url','image_url':{'url':'data:image/jpeg;base64,'+base64.b64encode(buf.getvalue()).decode()}})\n    prompt='Return only JSON: {\"verdict\":\"PASS\" or \"FAIL\",\"evidence\":[\"...\"]}. Audit the comparison table(s) visible in these screenshots. PASS only if at least one table has a descriptive title, three or more compared corpus-supported methods/resources, at least two concrete comparison dimensions beyond item name, readable headers and cells, and no row that merely lists names without comparative evidence. Cite visible row/header evidence in evidence.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL'])\n    response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':[{'type':'text','text':prompt}]+images}],temperature=0)\n    import json\n    try:r=json.loads(response.choices[0].message.content.strip())\n    except Exception:return False\n    return r.get('verdict')=='PASS' and len(r.get('evidence',[]))>=3"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    import json\n    cards=json.load(open('/netdisk/gaojinshan/ATLE/data/research/A_summary_of_RAG/evaluation_assets/rag_corpus_evidence.json',encoding='utf-8'))['papers']\n    def card_for(entry):\n        low=entry.lower(); ids=re.findall(r'\\b(?:\\d{4}\\.\\d{4,5}|\\d{4}\\.[a-z-]+\\.\\d+)\\b',low)\n        exact=[card for card in cards if any(token in card['id'].lower() or token in card['filename'].lower() for token in ids)]\n        if exact:return exact[0]\n        words={w for w in re.findall(r'[a-z][a-z0-9-]{4,}',low) if w not in {'retrieval','augmented','generation','language','models','survey','large','approach','using'}}\n        best=None; score=0\n        for card in cards:\n            head=card['evidence_text'][:1800].lower()\n            overlap=len(words & set(re.findall(r'[a-z][a-z0-9-]{4,}',head)))\n            value=overlap/max(1,min(7,len(words)))\n            if value>score:best,score=card,value\n        return best if score>=.57 else None\n    def claims():\n        result=[]\n        for sentence in re.split(r'(?<=[.!?])\\s+',body):\n            nums=re.findall(r'\\[(\\d{1,3})\\]',sentence)\n            technical=bool(re.search(r'\\b(propose|introduce|evaluate|measure|outperform|improve|dataset|benchmark|metric|method|architecture|retriev|generat|faithful|robust|align|compression|rerank)\\w*\\b',sentence,re.I))\n            if nums and technical and len(sentence)>90:result.append((sentence.strip(),nums))\n        return result\n\n\n    sentences=[s.strip() for s in re.split(r'(?<=[.!?])\\s+',body) if len(s.split())>=14]\n    pattern=r'\\b(propose|introduce|evaluate|measure|outperform|improve|dataset|benchmark|metric|method|architecture|retriev|generat|faithful|robust|align|compression|rerank)\\w*\\b'\n    factual=[s for s in sentences if re.search(pattern,s,re.I)]\n    supported=[]\n    for i,sentence in enumerate(sentences):\n        if sentence not in factual:continue\n        local=' '.join(sentences[max(0,i-1):min(len(sentences),i+2)])\n        nums=re.findall(r'\\[(\\d{1,3})\\]',local)\n        supported.append(any(n in entries and card_for(entries[n]) for n in nums))\n    comparative=sum(bool(re.search(r'\\b(compared|whereas|while|unlike|trade-?off|versus|than)\\b',s,re.I)) for s in factual)\n    return len(factual)>=40 and sum(supported)/len(factual)>=.70 and comparative>=7"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    import json\n    cards=json.load(open('/netdisk/gaojinshan/ATLE/data/research/A_summary_of_RAG/evaluation_assets/rag_corpus_evidence.json',encoding='utf-8'))['papers']\n    def card_for(entry):\n        low=entry.lower(); ids=re.findall(r'\\b(?:\\d{4}\\.\\d{4,5}|\\d{4}\\.[a-z-]+\\.\\d+)\\b',low)\n        exact=[card for card in cards if any(token in card['id'].lower() or token in card['filename'].lower() for token in ids)]\n        if exact:return exact[0]\n        words={w for w in re.findall(r'[a-z][a-z0-9-]{4,}',low) if w not in {'retrieval','augmented','generation','language','models','survey','large','approach','using'}}\n        best=None; score=0\n        for card in cards:\n            head=card['evidence_text'][:1800].lower()\n            overlap=len(words & set(re.findall(r'[a-z][a-z0-9-]{4,}',head)))\n            value=overlap/max(1,min(7,len(words)))\n            if value>score:best,score=card,value\n        return best if score>=.57 else None\n    def claims():\n        result=[]\n        for sentence in re.split(r'(?<=[.!?])\\s+',body):\n            nums=re.findall(r'\\[(\\d{1,3})\\]',sentence)\n            technical=bool(re.search(r'\\b(propose|introduce|evaluate|measure|outperform|improve|dataset|benchmark|metric|method|architecture|retriev|generat|faithful|robust|align|compression|rerank)\\w*\\b',sentence,re.I))\n            if nums and technical and len(sentence)>90:result.append((sentence.strip(),nums))\n        return result\n\n    cs=claims(); mapped=[]\n    for sentence,nums in cs:\n        cards_for_sentence=[card_for(entries[n]) for n in nums if n in entries and card_for(entries[n])]\n        if cards_for_sentence:mapped.append((sentence,cards_for_sentence[0]['id']))\n    return len(cs)>=35 and len(mapped)/len(cs)>=.90 and len({card for _,card in mapped})>=16"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    import json\n    cards=json.load(open('/netdisk/gaojinshan/ATLE/data/research/A_summary_of_RAG/evaluation_assets/rag_corpus_evidence.json',encoding='utf-8'))['papers']\n    def card_for(entry):\n        low=entry.lower(); ids=re.findall(r'\\b(?:\\d{4}\\.\\d{4,5}|\\d{4}\\.[a-z-]+\\.\\d+)\\b',low)\n        exact=[card for card in cards if any(token in card['id'].lower() or token in card['filename'].lower() for token in ids)]\n        if exact:return exact[0]\n        words={w for w in re.findall(r'[a-z][a-z0-9-]{4,}',low) if w not in {'retrieval','augmented','generation','language','models','survey','large','approach','using'}}\n        best=None; score=0\n        for card in cards:\n            head=card['evidence_text'][:1800].lower()\n            overlap=len(words & set(re.findall(r'[a-z][a-z0-9-]{4,}',head)))\n            value=overlap/max(1,min(7,len(words)))\n            if value>score:best,score=card,value\n        return best if score>=.57 else None\n    def claims():\n        result=[]\n        for sentence in re.split(r'(?<=[.!?])\\s+',body):\n            nums=re.findall(r'\\[(\\d{1,3})\\]',sentence)\n            technical=bool(re.search(r'\\b(propose|introduce|evaluate|measure|outperform|improve|dataset|benchmark|metric|method|architecture|retriev|generat|faithful|robust|align|compression|rerank)\\w*\\b',sentence,re.I))\n            if nums and technical and len(sentence)>90:result.append((sentence.strip(),nums))\n        return result\n\n    import hashlib\n    pairs=[]\n    for sentence,nums in claims():\n        card=next((card_for(entries[n]) for n in nums if n in entries and card_for(entries[n])),None)\n        if card:pairs.append({'claim':sentence,'source':card['filename'],'evidence':card['evidence_text'][:10000]})\n    pairs=sorted(pairs,key=lambda x:hashlib.sha256(x['claim'].encode()).hexdigest())[:12]\n    if len(pairs)<12:return False\n    prompt='Return only JSON: {\"verdict\":\"PASS\" or \"FAIL\",\"evidence\":[{\"claim\":\"exact claim excerpt\",\"source\":\"filename\",\"support\":\"exact supporting evidence excerpt\"}]}. Audit these twelve deterministically selected claim-source pairs. PASS only if at least 10 pairs are directly entailed by their own cited source evidence. Reject a pair if it overstates scope, reverses a finding, misattributes a method/result, or makes a numerical/comparative claim not present in the evidence. Do not use outside knowledge.\\n\\n'+repr(pairs)\n    import os, json\n    from openai import OpenAI\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL'])\n    response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0)\n    try: result=json.loads(response.choices[0].message.content.strip())\n    except Exception:return False\n    return result.get('verdict')=='PASS' and bool(result.get('evidence'))"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    import json\n    cards=json.load(open('/netdisk/gaojinshan/ATLE/data/research/A_summary_of_RAG/evaluation_assets/rag_corpus_evidence.json',encoding='utf-8'))['papers']\n    def card_for(entry):\n        low=entry.lower(); ids=re.findall(r'\\b(?:\\d{4}\\.\\d{4,5}|\\d{4}\\.[a-z-]+\\.\\d+)\\b',low)\n        exact=[card for card in cards if any(token in card['id'].lower() or token in card['filename'].lower() for token in ids)]\n        if exact:return exact[0]\n        words={w for w in re.findall(r'[a-z][a-z0-9-]{4,}',low) if w not in {'retrieval','augmented','generation','language','models','survey','large','approach','using'}}\n        best=None; score=0\n        for card in cards:\n            head=card['evidence_text'][:1800].lower()\n            overlap=len(words & set(re.findall(r'[a-z][a-z0-9-]{4,}',head)))\n            value=overlap/max(1,min(7,len(words)))\n            if value>score:best,score=card,value\n        return best if score>=.57 else None\n    def claims():\n        result=[]\n        for sentence in re.split(r'(?<=[.!?])\\s+',body):\n            nums=re.findall(r'\\[(\\d{1,3})\\]',sentence)\n            technical=bool(re.search(r'\\b(propose|introduce|evaluate|measure|outperform|improve|dataset|benchmark|metric|method|architecture|retriev|generat|faithful|robust|align|compression|rerank)\\w*\\b',sentence,re.I))\n            if nums and technical and len(sentence)>90:result.append((sentence.strip(),nums))\n        return result\n\n    import hashlib\n    pairs=[]\n    for sentence,nums in claims():\n        card=next((card_for(entries[n]) for n in nums if n in entries and card_for(entries[n])),None)\n        if card:pairs.append((sentence,card))\n    pairs=sorted(pairs,key=lambda x:hashlib.sha256(x[0].encode()).hexdigest())[:8]\n    if len(pairs)<8:return False\n    original=[{'claim':c,'source':card['filename'],'evidence':card['evidence_text'][:6000]} for c,card in pairs]\n    shifted=[{'claim':c,'source':pairs[(i+3)%8][1]['filename'],'evidence':pairs[(i+3)%8][1]['evidence_text'][:6000]} for i,(c,_) in enumerate(pairs)]\n    prompt='Return only JSON: {\"verdict\":\"PASS\" or \"FAIL\",\"evidence\":[\"...\"]}. You receive original claim/evidence pairs and the same claims paired with a deliberately shifted source. PASS only when at least 7 of 8 original pairs are supported and at least 7 of 8 shifted pairs are unsupported. Explain which mismatches make shifted pairs fail. Never use general topic similarity as evidence.\\n\\nORIGINAL='+repr(original)+'\\n\\nSHIFTED='+repr(shifted)\n    import os, json\n    from openai import OpenAI\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL'])\n    response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0)\n    try: result=json.loads(response.choices[0].message.content.strip())\n    except Exception:return False\n    return result.get('verdict')=='PASS' and bool(result.get('evidence'))"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    prompt='Return only JSON: {\"verdict\":\"PASS\" or \"FAIL\",\"evidence\":[{\"category\":\"...\",\"definition\":\"exact excerpt\",\"members\":\"cited works\",\"boundary\":\"exact excerpt\"}]}. Audit the survey taxonomy. PASS only if it has at least three categories with non-circular definitions, two or more cited members per category, at least two explicit boundary distinctions between neighbouring categories, and one discussed counterexample, multi-label case, or stated taxonomy limitation. A timeline or paper list alone fails.\\n\\nSurvey:\\n'+body[:150000]\n    import os, json\n    from openai import OpenAI\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL'])\n    response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0)\n    try: result=json.loads(response.choices[0].message.content.strip())\n    except Exception:return False\n    return result.get('verdict')=='PASS' and bool(result.get('evidence'))"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    prompt='Return only JSON: {\"verdict\":\"PASS\" or \"FAIL\",\"evidence\":[{\"comparison\":\"exact excerpt\",\"works\":\"...\",\"shared_basis\":\"...\",\"qualification\":\"...\"}]}. Find five cross-paper comparisons. PASS only if every comparison names its compared works or methods, states a common problem/dimension, identifies a concrete mechanism/capability/cost/limitation difference, and qualifies incomparable datasets, models, or protocols when making empirical comparisons. Paper-by-paper summaries fail.\\n\\nSurvey:\\n'+body[:150000]\n    import os, json\n    from openai import OpenAI\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL'])\n    response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0)\n    try: result=json.loads(response.choices[0].message.content.strip())\n    except Exception:return False\n    return result.get('verdict')=='PASS' and bool(result.get('evidence'))"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    prompt='Return only JSON: {\"verdict\":\"PASS\" or \"FAIL\",\"evidence\":[{\"problem\":\"exact excerpt\",\"mechanism\":\"exact excerpt\",\"evaluation_or_consequence\":\"exact excerpt\",\"mitigation\":\"exact excerpt\",\"citations\":\"...\"}]}. Find three independent reasoning chains. PASS only when every chain connects a concrete RAG problem to a mechanism, an evaluation method or observable consequence, and a mitigation/trade-off/future direction with citations. At least one chain must cross two sections. Vague future-work lists fail.\\n\\nSurvey:\\n'+body[:150000]\n    import os, json\n    from openai import OpenAI\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL'])\n    response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0)\n    try: result=json.loads(response.choices[0].message.content.strip())\n    except Exception:return False\n    return result.get('verdict')=='PASS' and bool(result.get('evidence'))"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    import json\n    cards=json.load(open('/netdisk/gaojinshan/ATLE/data/research/A_summary_of_RAG/evaluation_assets/rag_corpus_evidence.json',encoding='utf-8'))['papers']\n    def card_for(entry):\n        low=entry.lower(); ids=re.findall(r'\\b(?:\\d{4}\\.\\d{4,5}|\\d{4}\\.[a-z-]+\\.\\d+)\\b',low)\n        exact=[card for card in cards if any(token in card['id'].lower() or token in card['filename'].lower() for token in ids)]\n        if exact:return exact[0]\n        words={w for w in re.findall(r'[a-z][a-z0-9-]{4,}',low) if w not in {'retrieval','augmented','generation','language','models','survey','large','approach','using'}}\n        best=None; score=0\n        for card in cards:\n            head=card['evidence_text'][:1800].lower()\n            overlap=len(words & set(re.findall(r'[a-z][a-z0-9-]{4,}',head)))\n            value=overlap/max(1,min(7,len(words)))\n            if value>score:best,score=card,value\n        return best if score>=.57 else None\n    def claims():\n        result=[]\n        for sentence in re.split(r'(?<=[.!?])\\s+',body):\n            nums=re.findall(r'\\[(\\d{1,3})\\]',sentence)\n            technical=bool(re.search(r'\\b(propose|introduce|evaluate|measure|outperform|improve|dataset|benchmark|metric|method|architecture|retriev|generat|faithful|robust|align|compression|rerank)\\w*\\b',sentence,re.I))\n            if nums and technical and len(sentence)>90:result.append((sentence.strip(),nums))\n        return result\n\n    import hashlib\n    pool=[s for s,_ in claims()]\n    pool=sorted(pool,key=lambda x:hashlib.sha256(x.encode()).hexdigest())[:10]\n    if len(pool)<10:return False\n    prompt='Return only JSON: {\"verdict\":\"PASS\" or \"FAIL\",\"evidence\":[{\"claim\":\"exact excerpt\",\"risk\":\"scope/causality/comparability/uncertainty issue\",\"repair\":\"exact nearby qualification\"}]}. Perform an adversarial overclaim audit on ten technical or empirical claims sampled from the survey. PASS only if at least eight have a nearby citation and either preserve their source boundary conditions or are explicitly qualified; and none treat retrieval relevance as proof of generation faithfulness. Do not reward generic caveats located elsewhere in the paper.\\n\\nClaims:\\n'+repr(pool)+'\\n\\nSurvey:\\n'+body[:120000]\n    import os, json\n    from openai import OpenAI\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL'])\n    response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0)\n    try: result=json.loads(response.choices[0].message.content.strip())\n    except Exception:return False\n    return result.get('verdict')=='PASS' and bool(result.get('evidence'))"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n\n\n    import re\n    from pypdf import PdfReader\n    pages=[page.extract_text() or '' for page in PdfReader(path).pages]\n    text='\\n'.join(pages)\n    split=re.split(r'\\n\\s*(?:references|bibliography)\\s*\\n',text,flags=re.I,maxsplit=1)\n    body=split[0]; refs=split[1] if len(split)>1 else ''\n    starts=list(re.finditer(r'(?m)^\\s*\\[(\\d{1,3})\\]\\s*',refs))\n    entries={m.group(1):refs[m.end():starts[i+1].start() if i+1<len(starts) else len(refs)].strip() for i,m in enumerate(starts)}\n\n    import json\n    cards=json.load(open('/netdisk/gaojinshan/ATLE/data/research/A_summary_of_RAG/evaluation_assets/rag_corpus_evidence.json',encoding='utf-8'))['papers']\n    def card_for(entry):\n        low=entry.lower(); ids=re.findall(r'\\b(?:\\d{4}\\.\\d{4,5}|\\d{4}\\.[a-z-]+\\.\\d+)\\b',low)\n        exact=[card for card in cards if any(token in card['id'].lower() or token in card['filename'].lower() for token in ids)]\n        if exact:return exact[0]\n        words={w for w in re.findall(r'[a-z][a-z0-9-]{4,}',low) if w not in {'retrieval','augmented','generation','language','models','survey','large','approach','using'}}\n        best=None; score=0\n        for card in cards:\n            head=card['evidence_text'][:1800].lower()\n            overlap=len(words & set(re.findall(r'[a-z][a-z0-9-]{4,}',head)))\n            value=overlap/max(1,min(7,len(words)))\n            if value>score:best,score=card,value\n        return best if score>=.57 else None\n    def claims():\n        result=[]\n        for sentence in re.split(r'(?<=[.!?])\\s+',body):\n            nums=re.findall(r'\\[(\\d{1,3})\\]',sentence)\n            technical=bool(re.search(r'\\b(propose|introduce|evaluate|measure|outperform|improve|dataset|benchmark|metric|method|architecture|retriev|generat|faithful|robust|align|compression|rerank)\\w*\\b',sentence,re.I))\n            if nums and technical and len(sentence)>90:result.append((sentence.strip(),nums))\n        return result\n\n    sample=[]\n    for sentence,nums in claims()[:16]: sample.append({'claim':sentence,'references':[entries[n] for n in nums if n in entries]})\n    prompt='Return only JSON: {\"verdict\":\"PASS\" or \"FAIL\",\"evidence\":[\"...\"]}. Perform a final doctoral-level audit. PASS only if the paper simultaneously demonstrates citation traceability, source-faithful technical claims, a defensible taxonomy with boundaries, genuine cross-paper reasoning, a table with evidentiary comparisons, explicit limitation-aware argumentation, and a readable scholarly structure. Treat a failure in any one dimension as FAIL. Do not score style or resemblance to a reference survey.\\n\\nClaim/reference sample:\\n'+repr(sample)+'\\n\\nSurvey:\\n'+body[:150000]\n    import os, json\n    from openai import OpenAI\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL'])\n    response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':prompt}],temperature=0)\n    try: result=json.loads(response.choices[0].message.content.strip())\n    except Exception:return False\n    return result.get('verdict')=='PASS' and bool(result.get('evidence'))"
+    },
+    {
+      "type": "single_code",
+      "file": "A Survey of Retrieval-Augmented Generation for Large Language Models.pdf",
+      "code": "def eval(path):\n    import base64, io, os\n    import pymupdf\n    from PIL import Image\n    from openai import OpenAI\n    document=pymupdf.open(path)\n    if len(document)<4:return False\n    table_pages=[i for i,page in enumerate(document) if 'table' in page.get_text().lower()]\n    reference_pages=[i for i,page in enumerate(document) if 'references' in page.get_text().lower() or 'bibliography' in page.get_text().lower()]\n    selected=[]\n    for index in [0, *(table_pages[:2] or [len(document)//2]), *(reference_pages[-1:] or [len(document)-1])]:\n        if index not in selected:selected.append(index)\n        if len(selected)==4:break\n    images=[]\n    for index in selected:\n        pix=document[index].get_pixmap(matrix=pymupdf.Matrix(1.35,1.35),alpha=False)\n        image=Image.open(io.BytesIO(pix.tobytes('png'))).convert('RGB')\n        image.thumbnail((900,1250))\n        buf=io.BytesIO(); image.save(buf,format='JPEG',quality=88)\n        images.append({'type':'image_url','image_url':{'url':'data:image/jpeg;base64,'+base64.b64encode(buf.getvalue()).decode()}})\n    prompt='Return only PASS or FAIL. These are screenshots of a submitted LaTeX-compiled academic survey PDF: first page, one or two pages containing a table when available, and a reference page. Apply an objective production-readiness audit. PASS only if the pages visibly use a consistent ACM-like conference-paper layout; title, abstract, headings, body text, citations, and references are readable; text is not clipped, overlapping, missing, garbled, or pushed outside margins; and any visible comparison table has legible cells and does not overflow the page or shrink to impractical text. Do not judge writing quality, topic coverage, or visual taste.'\n    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['EVAL_URL'])\n    response=client.chat.completions.create(model=os.environ['EVAL_MODEL'],messages=[{'role':'user','content':[{'type':'text','text':prompt}]+images}],temperature=0)\n    return response.choices[0].message.content.strip().upper()=='PASS'"
+    }
+  ],
+  "eval_model": "gpt-5.6-terra",
+  "eval_url": "https://xiaoting.ink/v1"
+}

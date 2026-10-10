@@ -1,0 +1,12 @@
+{
+  "role": "Validation Engineers",
+  "display_name": "验证工程师",
+  "onet_code": "17-2112.02",
+  "onet_title": "Validation Engineers",
+  "summary": "设计和实施设备、系统或流程的验证活动，评估其是否满足质量、安全和性能要求。",
+  "tasks": ["制定验证目标与验收标准", "审查测试结果和工程证据", "分析故障模式与风险", "编写验证报告与合规记录"],
+  "work_activities": ["验证计划与执行", "工程证据审查", "风险与质量评估"],
+  "knowledge": ["工程技术", "数学", "设计", "公共安全与安保"],
+  "avatar": "validation-engineer.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/17-2112.02", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务基于当前硬件、电气与机械交接制作风扇失效 FMECA 和可靠性评估，并保留 CFD、检测和资格证据限制。"}
+}

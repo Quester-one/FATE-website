@@ -1,0 +1,12 @@
+{
+  "role": "Data and Research Platform Steward",
+  "display_name": "数据与研究平台管理员",
+  "onet_code": "15-1243.00",
+  "onet_title": "Database Architects",
+  "summary": "设计、建模和维护数据库与数据平台架构，确保数据可用、可靠、安全并满足分析与业务需求。",
+  "tasks": ["设计和维护数据平台架构", "定义数据模型、字段与访问规则", "维护数据来源和处理谱系", "评估数据质量与可用性"],
+  "work_activities": ["数据架构设计", "数据治理与质量控制", "技术规范编制"],
+  "knowledge": ["计算机与电子", "工程技术", "数学", "行政与管理"],
+  "avatar": "data-research-platform-steward.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/15-1243.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务冻结时点本地数据发布和研究平台契约，涵盖谱系、字段可用性、股票池、拆分处理、模拟语义、评分公式及可见基线。"}
+}

@@ -1,0 +1,6 @@
+{"requirement_id":"RM-01","requirement":"Capture a complete record with content, context, structure, and metadata such as author and creation date.","citation":"NARA Bulletin 2014-02, Questions 3 and 5"}
+{"requirement_id":"RM-02","requirement":"Define ownership and recordkeeping responsibility before or when a social-media initiative changes.","citation":"NARA Bulletin 2014-02, Question 5"}
+{"requirement_id":"RM-03","requirement":"Apply an approved schedule; absent a schedule, treat records as permanent until scheduled.","citation":"NARA Bulletin 2014-02, Questions 5–6"}
+{"requirement_id":"RM-04","requirement":"Capture frequently updated and collaborative content so authenticity, reliability, availability, and retrievability are preserved.","citation":"NARA Bulletin 2014-02, Questions 4 and 7"}
+{"requirement_id":"RM-05","requirement":"Select and document an appropriate capture method such as crawling, API, RSS, export, or manual capture.","citation":"NARA Bulletin 2014-02, Question 7"}
+{"requirement_id":"RM-06","requirement":"Address third-party control, export before deletion, legal holds, deletion authority, and PII risk.","citation":"NARA Bulletin 2014-02, Questions 4, 6, and 8"}

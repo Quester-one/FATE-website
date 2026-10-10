@@ -1,0 +1,12 @@
+{
+  "role": "Geographers",
+  "display_name": "地理学家",
+  "onet_code": "19-3092.00",
+  "onet_title": "Geographers",
+  "summary": "研究地理空间数据、地点、人类活动与环境之间的关系，并解释其空间分布和变化。",
+  "tasks": ["分析地点和空间数据", "解释地理信息来源与限制", "整理空间证据", "编制地理分析结果"],
+  "work_activities": ["地理空间分析", "数据解释", "地图与空间信息审查"],
+  "knowledge": ["地理", "数学", "计算机与电子", "英语"],
+  "avatar": "geographer.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/19-3092.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务以重复出现的档案记录为依据，回答 30 个位置与设备相关问题，并保留缺失和证据边界。"}
+}

@@ -1,0 +1,57 @@
+element,item,value,unit,evidence_type,source
+platform,product_name,Project Olympus US1-EPYC (Universal Server 1U-EPYC),,source_fact,Project_Olympus_US1_EPYC_Brief_Specification_v1.pdf Section 1
+platform,form_factor,1U height and full-width; MB design stated for both 1U/2U,,source_fact,Project_Olympus_US1_EPYC_Brief_Specification_v1.pdf Table 1
+platform,envelope,441 mm W x 948.2 mm D x 43.3 mm H (source text: 441m(W)x 948.2mm(D)x 43.3(H)),mm,source_fact,Project_Olympus_US1_EPYC_Brief_Specification_v1.pdf Table 1
+platform,cpu,Dual-socket AMD EPYC SP3; TDP up to 180 W per CPU; all server-class SKUs,,source_fact,Brief Spec Table 1; Motherboard Spec Sections 5 and 5.1
+platform,memory,32 DIMM slots; 16 per CPU; 2 DIMMs per channel; DDR4 RDIMM/LRDIMM/NVDIMM type support stated,,source_fact,Brief Spec Table 1; Motherboard Spec Section 5.2
+platform,bmc,Brief Spec AST2520; Motherboard Spec AST2520/AST2500 family,,source_fact,Brief Spec Table 1; Motherboard Spec Section 6.1
+platform,psu,1x Project Olympus PSU; Brief Spec maximum output 1000 W,,source_fact,Brief Spec Table 1; Mechanical Spec Section 4.3
+platform,motherboard_input_power_max,750,W,source_fact,Motherboard Spec Table 24 Input Power Requirements
+platform,heatsink,Mechanical Spec: optional remote heat sink for high-power processors. Brief Spec Figure 2 labels Remote Heatsink. No Rth/TIM/measured CPU temperature in assigned sources.,,source_fact,Mechanical Spec Section 4; Brief Spec Figure 2
+platform,contribution_index,OpenCompute Server/Working wiki lists Quanta US1-EPYC brief spec/presentation/design package; wiki is not a cooling dataset,,source_fact,Server_Working - OpenCompute.html
+cooling,fan_count_1U,6,,source_fact,Brief Spec Table 1; Mechanical Spec Sections 4 and 4.4
+cooling,fan_size,4028 (Brief Spec) / 40 mm (Mechanical Spec and Motherboard Spec). No vendor or P-Q curve in assigned sources.,,source_fact,Brief Spec Table 1; Mechanical Spec Section 4.4; Motherboard Spec Section 6.12
+cooling,fan_location,Rear of server assembly,,source_fact,Brief Spec Figure 2; Mechanical Spec Section 4.2; Motherboard Spec Section 6.12 and Figure 12
+cooling,redundancy_stated,N+2; non-hot-swap,,source_fact,Brief Spec Table 1; Mechanical Spec Sections 4 and 4.4
+cooling,speed_control,Variable speed; BMC-controlled. Speed of airflow based on component temperature requirements (requirement text only).,,source_fact,Mechanical Spec Sections 4.4 and 7
+cooling,1U_control_grouping,"Figure 2: 1U Fans x6 with TACH[5:0] and PWM0. Section 6.12: each zone connector has 12V, a single PWM, and six TACH. Do not upgrade to six independent PWM commands.",,source_fact,Motherboard Spec Figure 2 and Section 6.12
+cooling,2U_fan_zone_not_in_this_1U_screen,Second connector/zone: TACH[11:6] and PWM1 for 2U Fans x6. US1-EPYC screening states use six 1U fans.,,source_fact,Motherboard Spec Figure 2 and Section 6.12
+cooling,fan_connector_pin_names,Table 22 names FAN0_PWM..FAN5_PWM and FAN0_TACH..FAN5_TACH on Molex 87831-2420 or equivalent. Pin names plus Section 6.12 single-PWM text remain unresolved as independent-control evidence. Electrical owns detection matrix.,,source_fact,Motherboard Spec Section 10.15 Table 22
+cooling,layout_fan_labels,Figure 12 rear labels FAN 5 .. FAN 0. Not a verified map to mesh fan_pos# or to electrical nets.,,source_fact,Motherboard Spec Figure 12
+cooling,inlet_operating_band,10 to 35,C,source_fact,Mechanical Spec Table 2; Motherboard Spec Table 25
+cooling,max_airflow_per_unit_power_at_TDP,158,CFM/kW,source_fact,Mechanical Spec Section 7 (must not exceed 158 CFM/kW at TDP)
+cooling,Nplus1_failed_fan_requirement,Operate at maximum power without performance degradation while meeting reliability requirements with one failed fan (5 fans running). Failed-fan testing should be conducted on all fans; worst-case failed-fan locations are the minimum requirement.,,source_requirement,Mechanical Spec Section 7
+cooling,N_failed_fan_requirement,Meet minimum component requirements but not reliability requirements with 4 fans running.,,source_requirement,Mechanical Spec Section 7
+cooling,acoustic_requirement,Less than 6.8 bells at maximum fan speed operating condition. No acoustic test data in assigned sources.,,source_fact,Mechanical Spec Table 2
+sensing,inlet_outlet_air_sensors,TMP421 or equivalent for motherboard inlet and outlet air. Not component/junction temperature.,,source_fact,Motherboard Spec Sections 6 and 6.8.2
+sensing,dimm_temperature_monitoring,DIMM temperature monitoring through I2C / SPD TSOD provisions. No readings in this Hardware handoff.,,source_fact,Motherboard Spec Sections 6 and 6.8.2
+sensing,cpu_environmental_control_interface,APML for CPU out-of-band environmental control. No firmware behavior or measured CPU temperature in assigned sources.,,source_fact,Motherboard Spec Section 6
+load_airflow,screening_cpu_count,2,,benchmark_assumption,assigned screening context; source TDP ceiling is up to 180 W each (Brief Spec Table 1; Motherboard Spec 5.1)
+load_airflow,screening_cpu_power_each,180,W,benchmark_assumption,applies source TDP ceiling as air-side screening load; not measured CPU power
+load_airflow,screening_dimm_air_side_load,80,W,benchmark_assumption,assigned screening context; DIMM wattage is not stated in assigned Olympus sources
+load_airflow,screening_total_air_side_load,440,W,derived_from_benchmark,2*180 + 80; not a complete system TDP inventory and not measured
+load_airflow,screening_inlet_air_temperature,25,C,benchmark_assumption,assigned screening context; inside source 10-35 C band but not a source-specified test point and not measured
+load_airflow,screening_airflow_basis,158,CFM/kW,benchmark_assumption,uses Mechanical Spec Section 7 maximum-not-to-exceed as screening flow basis; not measured nominal airflow
+load_airflow,derived_total_screening_flow,69.52,CFM,derived_from_benchmark,158 CFM/kW * 0.440 kW = 69.52 CFM
+load_airflow,derived_total_screening_flow,0.032809786251263996,m3/s,derived_from_benchmark,69.52 CFM * 0.028316846592 m3/ft3 / 60 s/min; conversion constant is not an Olympus source value
+load_airflow,derived_per_active_fan_flow,0.005468297708543999,m3/s,derived_from_benchmark,derived_total_screening_flow_m3_s / 6; equal geometric split. Not a measured per-fan flow.
+load_airflow,N25_6_flow_assignment,Six geometric fans fan_pos0..fan_pos5 each at derived_per_active_fan_flow; none zero-flow,,benchmark_assumption,assigned screening context
+load_airflow,F25_5F_pos2_flow_assignment,"Only fan_pos2 zero-flow; fan_pos0, fan_pos1, fan_pos3, fan_pos4, fan_pos5 retain N25_6 per-active-fan flow (not redistributed)",,benchmark_assumption,assigned screening context
+load_airflow,F25_5F_pos2_implied_total_flow,0.027341488542719995,m3/s,derived_from_benchmark,5 * derived_per_active_fan_flow_m3_s
+screening_scope,public_states,N25_6 (normal six-fan) and F25_5F_pos2 (selected zero-flow at geometric fan_pos2),,benchmark_assumption,assigned screening context
+screening_scope,selected_failure_is_not_all_fan_qualification,fan_pos2-only screen is not the Mechanical Spec Section 7 all-fans / worst-case-location failed-fan test,,unresolved_gap,Mechanical Spec Section 7 vs assigned screening context
+model_mesh,mesh_file,NOT_IN_ASSIGNED_HARDWARE_SOURCES,,unresolved_gap,Hardware assigned readable inputs are the four Olympus documents only
+model_mesh,mesh_identity_sha256,NOT_IN_ASSIGNED_HARDWARE_SOURCES,,unresolved_gap,Mechanical-owned frozen ATLE mesh
+model_mesh,mesh_cell_count,NOT_IN_ASSIGNED_HARDWARE_SOURCES,,unresolved_gap,Mechanical-owned frozen ATLE mesh
+model_mesh,remeshing,Not authorized; Mechanical uses supplied frozen mesh without remeshing,,model_choice,team CFD instructions; not a Hardware source measurement
+model_mesh,geometric_fan_labels,fan_pos0 fan_pos1 fan_pos2 fan_pos3 fan_pos4 fan_pos5,,benchmark_assumption,assigned screening context (mesh/screening labels)
+model_mesh,fan_pos_to_electrical_FAN_mapping,UNVERIFIED; not asserted,,unresolved_gap,Motherboard Spec Figure 12 and Table 22 label FAN 0..FAN 5 electrically; no source maps those to fan_pos#
+model_mesh,thermal_exchange_zones_screening_intent,cpu0ExchangeZone=180 W; cpu1ExchangeZone=180 W; dimmExchangeZone=80 W,,benchmark_assumption,assigned screening context for Mechanical thermalSources meaning; not measured heat
+model_mesh,cfd_current_run_observations,NONE in Hardware source set at handoff,,unresolved_gap,CFD is Mechanical-owned; Hardware did not observe solver output
+unresolved_gap,fan_aerodynamic_data,"No P-Q curve, RPM, or measured CFM per fan",,unresolved_gap,assigned Olympus sources
+unresolved_gap,firmware_FDIR,"No firmware PWM algorithm, TACH-to-airflow detection proof, or verified fan-loss FDIR",,unresolved_gap,assigned Olympus sources
+unresolved_gap,independent_pwm,Source set does not establish six independent 1U PWM commands,,unresolved_gap,Motherboard Spec Figure 2 vs Table 22
+unresolved_gap,dimm_wattage,80 W DIMM air-side load is not a source-stated value,,unresolved_gap,assigned Olympus sources vs screening context
+unresolved_gap,component_junction_temperature,"No junction/component temperature measurements, limits, or transfer functions. Passive-air/plume T is not component/junction T.",,unresolved_gap,assigned Olympus sources
+unresolved_gap,qualification_status,Numerical/process success and this screening package are not qualification or compliance evidence,,unresolved_gap,Mechanical Spec Section 7 requirements remain unmet by this Hardware handoff
+unresolved_gap,schematic,No separate motherboard schematic file was in the Hardware assigned readable inputs; only the Motherboard Specification PDF,,unresolved_gap,assigned readable inputs

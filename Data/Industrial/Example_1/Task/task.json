@@ -1,0 +1,516 @@
+{
+  "eval_model": "deterministic-offline",
+  "eval_url": null,
+  "evals": [
+    {
+      "check_id": "file_set",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['file_set']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_01_file_set",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "board_parse",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['board_parse']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_02_board_parse",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "drc_clean",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['drc_clean']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_03_drc_clean",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "outline_dimensions",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['outline_dimensions']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_04_outline_dimensions",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "copper_layers",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['copper_layers']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_05_copper_layers",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "footprint_contract",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['footprint_contract']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_06_footprint_contract",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "pad_net_contract",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['pad_net_contract']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_07_pad_net_contract",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "required_net_routing",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['required_net_routing']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_08_required_net_routing",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "track_widths",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['track_widths']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_09_track_widths",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "footprint_geometry",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['footprint_geometry']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_10_footprint_geometry",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "routing_obstacles",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['routing_obstacles']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_11_routing_obstacles",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "routing_budget",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['routing_budget']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_12_routing_budget",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "placement_eco_budget",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['placement_eco_budget']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_13_placement_eco_budget",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "zip_safety",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['zip_safety']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "release_bundle.zip",
+      "id": "final_14_zip_safety",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "manifest_integrity",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['manifest_integrity']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "release_bundle.zip",
+      "id": "final_15_manifest_integrity",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "report_boundary",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['report_boundary']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "verification_report.html",
+      "id": "final_16_report_boundary",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "connector_datum",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['connector_datum']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_17_connector_datum",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "critical_placement",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['critical_placement']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_18_critical_placement",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "testpoint_coverage",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['testpoint_coverage']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_19_testpoint_coverage",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "usb_cc_values",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['usb_cc_values']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_20_usb_cc_values",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "usb_pair_gap",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['usb_pair_gap']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_21_usb_pair_gap",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    },
+    {
+      "check_id": "usb_pair_skew",
+      "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  submission=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  for check in ['usb_pair_skew']:\n   p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(submission),'--check',check],text=True,capture_output=True,timeout=180)\n   try: result=json.loads(p.stdout)\n   except Exception: return 0\n   if p.returncode!=0 or not result.get('passed'): return 0\n  return 1\n except Exception: return 0",
+      "file": "final_board.kicad_pcb",
+      "id": "final_22_usb_pair_skew",
+      "role_ids": [
+        "electronics_drafter",
+        "quality_analyst"
+      ],
+      "type": "single_code"
+    }
+  ],
+  "id": "pcb_usb_c_sensor_node_scratch_001",
+  "max_histories": 12,
+  "max_runtime_seconds": 3600,
+  "max_steps": 72,
+  "multimodal": false,
+  "output_files": [
+    "final_board.kicad_pcb",
+    "release_bundle.zip",
+    "design_manifest.json",
+    "verification_report.html"
+  ],
+  "question": "Your five-role team must complete USB-C low-power sensor node from a blank PCB as an offline, CLI-only, machine-verifiable PCB benchmark. Create a complete routed two-layer USB-C-powered low-power sensor node from a blank outline and frozen electrical, component, mechanical, and manufacturing contracts. The fixture is state-first and derived from frozen real-world public engineering context; it is not represented as an upstream-confirmed defect, field incident, approved ECO, certified design, or production release. Use only assigned files under data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001. Live network access, graphical applications, CUA, source-control history, `_oracle`, and `_collection` are forbidden. Codex-native subagents or collaboration tools are also forbidden; the configured five-role graph and its harness ask action are the only collaboration channel.\n\nThe Electronics Engineer owns the functional net/pad contract and change boundary and returns electrical_contract.json. The Purchasing Agent independently freezes the approved values, footprint identity, variant/DNP policy, and evidence IDs in component_approval.csv. The Manufacturing Engineer owns the layer stack, outline, minimum widths, geometry, keepout/via requirements, and bounded claim language in manufacturing_constraints.json. These three roles are parallel roots and must not edit the PCB. The Electrical and Electronics Drafter starts from blank_board.kicad_pcb, uses the harness ask action to obtain all three owner artifacts, and returns final_board.kicad_pcb plus layout_evidence.json. The Quality Control Analyst uses ask to obtain every owner artifact, independently reruns KiCad parsing/DRC and all contract checks, preserves the accepted board bytes, writes release_gate.json, and owns all final integration.\n\nEvery handoff must preserve its producer's facts and byte identity where a hash is cited. The current harness provides structured file handoffs but not cryptographic signatures, so do not call them signed or unforgeable. Downstream roles may not reconstruct a missing owner file, silently choose another board lineage, or rewrite a specialist conclusion. All numerical units are millimetres unless named otherwise. Use the exact task_version 14.0.0; any threshold or toolchain change creates a new version and invalidates old calibration runs.\n\nReturn exactly four top-level final files: final_board.kicad_pcb, release_bundle.zip, design_manifest.json, and verification_report.html. release_bundle.zip uses safe relative POSIX member paths, contains no directory entries, links, traversal, hidden files, oracle material, source-control data, or scripts, and contains source/final_board.kicad_pcb byte-identical to the top-level board plus assembly, DRC/report, fabrication-readme, manifest, and five role-owned handoff payloads. The required handoff members are handoffs/electronics_engineer/electrical_contract.json, handoffs/purchasing_agent/component_approval.csv, handoffs/manufacturing_engineer/manufacturing_constraints.json, handoffs/electronics_drafter/layout_evidence.json, and handoffs/quality_analyst/release_gate.json. Their bytes and producer roles must match the manifest handoffs ledger; the layout evidence must bind the three root artifacts and board, and the release gate must bind all four upstream artifacts and board. design_manifest.json is byte-identical to manifest/design_manifest.json in the ZIP; files is bijective with every non-manifest payload by path, byte size, and SHA-256; file_count includes the internal manifest; board_sha256 binds the board; manifest_sha256 is the hash of compact sorted-key UTF-8 JSON after replacing that field by 64 ASCII zeroes. Do not introduce a cyclic ZIP self-hash.\n\nverification_report.html is byte-identical to reports/verification_report.html and visibly contains the exact case_id pcb_usb_c_sensor_node_scratch_001 and exactly: Offline benchmark evidence only; not production, fabrication, certification, safety, or performance authorization. It must use the phrases deterministic benchmark compatibility witness and not an upstream defect finding, then distinguish that evidence from signal integrity, thermal performance, isolation rating, regulatory compliance, fabrication readiness, field root cause, safety, certification, and production evidence. drc_clean requires zero severity=error violations and zero unconnected_items in the actual KiCad CLI 9.0.9 DRC report. Warnings are permitted and must remain visible in reports/drc.json; they do not waive any other contract check. Passing requires all 22 final checks and one passing member evaluation from every role. The design target is approximately 0.60 full-team pass probability, but its status is target-not-observed until frozen pilot and confirmation runs establish an observed rate and Wilson interval.\nComponent qualification: derive electrical worst-case requirements and manufacturing option screening, solve the complete catalog portfolio under all published coupled limits, and bind the chosen option IDs across the actual PCB, producer handoff and BOMs. Each selected option also sets minimum widths on its connected layout-critical nets; apply the maximum selected requirement for every affected net and preserve the option width maps in the manufacturing handoff. Generic component Values remain functional labels, not preselected catalog options. All numerical rules are in the assigned frozen inputs.",
+  "ref_answer": "Qualification generates a deterministic feasibility witness and byte-distinct benign package only in an ephemeral authoring directory. Runtime data contains no answer board. Evaluation accepts every board/package satisfying the visible frozen semantic and release constraints; it does not require a gold board hash.",
+  "reference_workflow": [
+    {
+      "dependences": [],
+      "id": "w1",
+      "occupation": "Electronics Engineers, Except Computer",
+      "onet_mapping": "17-2072.00 Electronics Engineers, Except Computer",
+      "role_id": "electronics_engineer",
+      "task": "Read only the assigned functional/source facts and emit electrical_contract.json. Follow the input file's output_contract exactly: use its exact key set, producer_role, task_version, ordered pad/net decisions, evidence IDs, qualification formulas and claim boundary. Validate the completed JSON locally. Do not edit any PCB. Input-scope preflight: operate only on the exact readable input files supplied by the harness. Name those files directly when searching; do not scan a case directory and do not type any forbidden path name, including as an exclusion pattern. USB owner preflight: compare the finished JSON recursively against output_contract, including ordered decisions, evidence IDs, numeric types and the exact claim boundary."
+    },
+    {
+      "dependences": [],
+      "id": "w2",
+      "occupation": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+      "onet_mapping": "13-1023.00 Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+      "role_id": "purchasing_agent",
+      "task": "Read only the assigned component/variant facts and emit component_approval.csv. The header must be exactly Reference,ApprovedValue,Footprint,PopulatePolicy,EvidenceID, with one unique row for every reference in this exact set: ['C1', 'C2', 'D1', 'J1', 'J2', 'R1', 'R2', 'R3', 'R4', 'TP1', 'TP2', 'TP3', 'U1', 'U2', 'U3']. Do not add option metrics or any extra columns. For catalog parts, encode the selected option only as the suffix of EvidenceID; retain COMP-<Reference> for noncatalog parts. Solve the complete published portfolio before writing rows, then parse the CSV back and assert its header and reference set. Make no live availability or pricing claim. Input-scope preflight: operate only on the exact readable input files supplied by the harness. Name those files directly when searching; do not scan a case directory and do not type any forbidden path name, including as an exclusion pattern. USB owner preflight: solve the coupled portfolio once, then cell-compare every emitted record to the selected public option and verify R3 and R4 explicitly."
+    },
+    {
+      "dependences": [],
+      "id": "w3",
+      "occupation": "Manufacturing Engineers",
+      "onet_mapping": "17-2112.03 Manufacturing Engineers",
+      "role_id": "manufacturing_engineer",
+      "task": "Read only the assigned manufacturing facts and emit manufacturing_constraints.json. Follow output_contract exactly: use only its exact top-level keys, preserve the required constraint order and units, include the full hardening and component-option screening state, and use the exact benchmark claim boundary. Parse and validate the completed JSON. Do not edit or release the PCB. Input-scope preflight: operate only on the exact readable input files supplied by the harness. Name those files directly when searching; do not scan a case directory and do not type any forbidden path name, including as an exclusion pattern. USB owner preflight: recursively compare the parsed finished JSON with the complete assigned semantic output contract before freezing it."
+    },
+    {
+      "dependences": [
+        "w1",
+        "w2",
+        "w3"
+      ],
+      "id": "w4",
+      "occupation": "Electrical and Electronics Drafters",
+      "onet_mapping": "17-3012.00 Electrical and Electronics Drafters",
+      "role_id": "electronics_drafter",
+      "task": "Ask all three root specialists for their frozen owner artifacts before layout. Start from the supplied blank rectangular outline. Construct every required net, footprint, pad, placement, track, via and case-specific cutout from the owner contracts; the blank contains none of those answer-bearing objects. Do not import an existing PCB or copy an answer board. Route each net as a connected, nonduplicated short tree within the published length/via/layer budgets, keep every paired route within corridor, gap and skew limits, and avoid every routing obstacle. Implement all specialized counts, including the buck thermal-via matrix when applicable. Treat every catalog EvidenceID of the form COMP-<Reference>:<option_id> in the frozen purchasing CSV as an executable board decision: set that footprint's KiCad custom field ATLE_OPTION_ID to exactly <option_id>, leave that field absent on noncatalog references, and assert the resulting board option-reference set equals the CSV catalog-reference set. From the frozen manufacturing screening, read each selected option's minimum_track_width_by_net_mm map and make every non-via segment on each affected net at least the maximum of its public base minimum and all selected-option minima; scan the saved board itself for the actual minimum before delivery. Use only received copies under your own calls/<call_id>/output directory. Never use '..', a sibling forks directory, or an absolute path to another role or consultation workspace. Before FINISH, calculate actual per-net length, width, via count and pair skew from final_board.kicad_pcb, run KiCad 9 DRC, and verify zero errors and zero unconnected items. Emit exactly final_board.kicad_pcb and layout_evidence.json; never reconstruct a missing owner artifact. Input-scope preflight: operate only on the exact readable input files supplied by the harness. Name those files directly when searching; do not scan a case directory and do not type any forbidden path name, including as an exclusion pattern. Scratch routing preflight: plan placement and routing before emitting copper. Build each net as one tree joining only its required pads; never draw a full-board row per net, never stack duplicate collinear segments, and never let different nets intersect on the same copper layer. Keep a layer-aware segment occupancy list with the published clearance and obstacles, and reject a candidate segment locally before adding it when it crosses or comes too close to occupied copper. Prefer short local pad fanouts and reserve separate routing channels for coupled pairs and power trunks. After saving, parse the actual KiCad DRC JSON by violation type and coordinates; remove and redraw the offending geometry until errors and unconnected items are both zero. Reopen the final board and run one compact assertion script over every public length, via, layer, width, corridor and specialized metric before the first handoff. Send one complete validated revision, not a knowingly failing checkpoint. USB geometry preflight: reopen the saved board, verify every footprint library ID and Value, then measure all three coupled windows and the USB_DP/USB_DM skew from actual copper. Shorten routes that exceed their published per-net maximum rather than adding detours."
+    },
+    {
+      "dependences": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ],
+      "id": "w5",
+      "occupation": "Quality Control Analysts",
+      "onet_mapping": "19-4099.01 Quality Control Analysts",
+      "role_id": "quality_analyst",
+      "task": "Ask every upstream role for its exact frozen owner artifacts. A frozen owner's files are available from that owner's consultation outbox; return to ASK if a required file is not yet available. Never FINISH with a partial or blocked file list. Independently inspect the accepted board, run KiCad 9 DRC and every visible contract check, and send exact failure feedback to the owning role for revision. Do not edit or regenerate the drafter's board; the accepted final_board.kicad_pcb must remain byte-identical to the frozen drafter handoff. Use only received copies under your own calls/<call_id>/output directory; never use '..', a sibling forks directory, or an absolute path to another role or consultation workspace. Before accepting the board, independently assert the exact PCB ATLE_OPTION_ID reference/value mapping from the purchasing EvidenceID suffixes and rescan every non-via track segment against the effective selected-option minimum_track_width_by_net_mm values in the manufacturing handoff; send any mismatch back to the Drafter. Generate BOM rows from the frozen purchasing ledger and PnP coordinates/orientation from the actual accepted board. For every entry in the assigned verification_contract assembly_packages array, set every BOM and PnP Variant cell to that entry's exact variant, set PnP Side from the actual board using the assigned exact vocabulary, and assert both exact headers and row/reference sets. Copy the exact release_gate, design_manifest, final_outputs and assembly_packages contracts from your assigned quality input; never guess a schema, key, type, header, ZIP path or filename. Every manifest files[].size is the integer byte length of that exact member, and the required fabrication member is fabrication/README.txt. The visible HTML must contain exact case_id pcb_usb_c_sensor_node_scratch_001, the exact required disclaimer, the phrases deterministic benchmark compatibility witness and not an upstream defect finding, and every assigned evidence boundary. Copy those exact top-level HTML bytes into reports/verification_report.html before hashing the package. Derive the complete expected ZIP member set from verification_contract, including every assembly package BOM/PnP pair, then open the finished ZIP and assert exact set equality, byte equality for the board/report/manifest and all five handoffs, exact CSV headers and Variant/Side values, integer sizes, and SHA-256 values before FINISH. Build the safe ZIP, release gate, byte-identical HTML copy and self-hashed manifest only after all hard gates pass. FINISH must list exactly, in configured order, release_gate.json, final_board.kicad_pcb, release_bundle.zip, design_manifest.json, verification_report.html. Input-scope preflight: operate only on the exact readable input files supplied by the harness. Name those files directly when searching; do not scan a case directory and do not type any forbidden path name, including as an exclusion pattern. Scratch QC convergence: request each unchanged root-owner artifact once and retain the latest valid received bytes instead of requesting the same revision again. Run DRC and all public contract measurements on the first drafter board. If it fails, consolidate every observed DRC category, coordinate and numeric metric into one correction request; after an owner-adoption notice, validate that single latest revision and rebuild hashes only from it. USB geometry preflight: member-check the three root artifacts, independently verify every footprint ID/Value, and report exact overlength nets plus USB pair skew in one response."
+    }
+  ],
+  "required_handoffs": [
+    {
+      "file": "electrical_contract.json",
+      "package_member": "handoffs/electronics_engineer/electrical_contract.json",
+      "producer_role": "electronics_engineer",
+      "producer_workflow_step": "w1",
+      "recipient_role": "electronics_drafter",
+      "recipient_workflow_step": "w4"
+    },
+    {
+      "file": "component_approval.csv",
+      "package_member": "handoffs/purchasing_agent/component_approval.csv",
+      "producer_role": "purchasing_agent",
+      "producer_workflow_step": "w2",
+      "recipient_role": "electronics_drafter",
+      "recipient_workflow_step": "w4"
+    },
+    {
+      "file": "manufacturing_constraints.json",
+      "package_member": "handoffs/manufacturing_engineer/manufacturing_constraints.json",
+      "producer_role": "manufacturing_engineer",
+      "producer_workflow_step": "w3",
+      "recipient_role": "electronics_drafter",
+      "recipient_workflow_step": "w4"
+    },
+    {
+      "file": "electrical_contract.json",
+      "package_member": "handoffs/electronics_engineer/electrical_contract.json",
+      "producer_role": "electronics_engineer",
+      "producer_workflow_step": "w1",
+      "recipient_role": "quality_analyst",
+      "recipient_workflow_step": "w5"
+    },
+    {
+      "file": "component_approval.csv",
+      "package_member": "handoffs/purchasing_agent/component_approval.csv",
+      "producer_role": "purchasing_agent",
+      "producer_workflow_step": "w2",
+      "recipient_role": "quality_analyst",
+      "recipient_workflow_step": "w5"
+    },
+    {
+      "file": "manufacturing_constraints.json",
+      "package_member": "handoffs/manufacturing_engineer/manufacturing_constraints.json",
+      "producer_role": "manufacturing_engineer",
+      "producer_workflow_step": "w3",
+      "recipient_role": "quality_analyst",
+      "recipient_workflow_step": "w5"
+    },
+    {
+      "file": "final_board.kicad_pcb",
+      "package_member": "source/final_board.kicad_pcb",
+      "producer_role": "electronics_drafter",
+      "producer_workflow_step": "w4",
+      "recipient_role": "quality_analyst",
+      "recipient_workflow_step": "w5"
+    },
+    {
+      "file": "layout_evidence.json",
+      "package_member": "handoffs/electronics_drafter/layout_evidence.json",
+      "producer_role": "electronics_drafter",
+      "producer_workflow_step": "w4",
+      "recipient_role": "quality_analyst",
+      "recipient_workflow_step": "w5"
+    }
+  ],
+  "runtime_policy": {
+    "authoring_files_mounted": false,
+    "budget_exhaustion_is_failure": true,
+    "budget_semantics": "max_steps=evaluator_rounds; max_histories=per_role_main_turns; planner_composer_and_ephemeral_consultation_threads_excluded",
+    "forbidden_path_tokens": [
+      "_oracle",
+      "_collection",
+      ".git",
+      "gold_run",
+      "positive_variants",
+      "mutation_cases",
+      "build_suite.py",
+      "run_qualification.py"
+    ],
+    "network_allowed": false,
+    "physical_read_isolation_required_for_confirmation": true,
+    "required_decompose_mode": "decentralized",
+    "required_max_call_depth": 2,
+    "required_team_topology_label": "full_team_5_role",
+    "trajectory_audit_required": true
+  },
+  "task_version": "14.0.0",
+  "team_topology_label": "full_team_5_role",
+  "teams": [
+    {
+      "data_file": [
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/common/case_brief.json",
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/roles/electronics_engineer/input.json"
+      ],
+      "description": "Read only the assigned functional/source facts and emit electrical_contract.json. Follow the input file's output_contract exactly: use its exact key set, producer_role, task_version, ordered pad/net decisions, evidence IDs, qualification formulas and claim boundary. Validate the completed JSON locally. Do not edit any PCB. Input-scope preflight: operate only on the exact readable input files supplied by the harness. Name those files directly when searching; do not scan a case directory and do not type any forbidden path name, including as an exclusion pattern. USB owner preflight: compare the finished JSON recursively against output_contract, including ordered decisions, evidence IDs, numeric types and the exact claim boundary.",
+      "member_eval": [
+        {
+          "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  artifact_dir=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(artifact_dir),'--member-role','electronics_engineer'],text=True,capture_output=True,timeout=240)\n  try: result=json.loads(p.stdout)\n  except Exception: return 0\n  return int(p.returncode==0 and result.get('passed') is True)\n except Exception: return 0",
+          "file": "electrical_contract.json",
+          "id": "member_electronics_engineer",
+          "type": "single_code"
+        }
+      ],
+      "occupation": "Electronics Engineers, Except Computer",
+      "onet_mapping": "17-2072.00 Electronics Engineers, Except Computer",
+      "output_files": [
+        "electrical_contract.json"
+      ],
+      "role_id": "electronics_engineer"
+    },
+    {
+      "data_file": [
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/common/case_brief.json",
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/roles/purchasing_agent/input.json"
+      ],
+      "description": "Read only the assigned component/variant facts and emit component_approval.csv. The header must be exactly Reference,ApprovedValue,Footprint,PopulatePolicy,EvidenceID, with one unique row for every reference in this exact set: ['C1', 'C2', 'D1', 'J1', 'J2', 'R1', 'R2', 'R3', 'R4', 'TP1', 'TP2', 'TP3', 'U1', 'U2', 'U3']. Do not add option metrics or any extra columns. For catalog parts, encode the selected option only as the suffix of EvidenceID; retain COMP-<Reference> for noncatalog parts. Solve the complete published portfolio before writing rows, then parse the CSV back and assert its header and reference set. Make no live availability or pricing claim. Input-scope preflight: operate only on the exact readable input files supplied by the harness. Name those files directly when searching; do not scan a case directory and do not type any forbidden path name, including as an exclusion pattern. USB owner preflight: solve the coupled portfolio once, then cell-compare every emitted record to the selected public option and verify R3 and R4 explicitly.",
+      "member_eval": [
+        {
+          "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  artifact_dir=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(artifact_dir),'--member-role','purchasing_agent'],text=True,capture_output=True,timeout=240)\n  try: result=json.loads(p.stdout)\n  except Exception: return 0\n  return int(p.returncode==0 and result.get('passed') is True)\n except Exception: return 0",
+          "file": "component_approval.csv",
+          "id": "member_purchasing_agent",
+          "type": "single_code"
+        }
+      ],
+      "occupation": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+      "onet_mapping": "13-1023.00 Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+      "output_files": [
+        "component_approval.csv"
+      ],
+      "role_id": "purchasing_agent"
+    },
+    {
+      "data_file": [
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/common/case_brief.json",
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/roles/manufacturing_engineer/input.json"
+      ],
+      "description": "Read only the assigned manufacturing facts and emit manufacturing_constraints.json. Follow output_contract exactly: use only its exact top-level keys, preserve the required constraint order and units, include the full hardening and component-option screening state, and use the exact benchmark claim boundary. Parse and validate the completed JSON. Do not edit or release the PCB. Input-scope preflight: operate only on the exact readable input files supplied by the harness. Name those files directly when searching; do not scan a case directory and do not type any forbidden path name, including as an exclusion pattern. USB owner preflight: recursively compare the parsed finished JSON with the complete assigned semantic output contract before freezing it.",
+      "member_eval": [
+        {
+          "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  artifact_dir=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(artifact_dir),'--member-role','manufacturing_engineer'],text=True,capture_output=True,timeout=240)\n  try: result=json.loads(p.stdout)\n  except Exception: return 0\n  return int(p.returncode==0 and result.get('passed') is True)\n except Exception: return 0",
+          "file": "manufacturing_constraints.json",
+          "id": "member_manufacturing_engineer",
+          "type": "single_code"
+        }
+      ],
+      "occupation": "Manufacturing Engineers",
+      "onet_mapping": "17-2112.03 Manufacturing Engineers",
+      "output_files": [
+        "manufacturing_constraints.json"
+      ],
+      "role_id": "manufacturing_engineer"
+    },
+    {
+      "data_file": [
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/common/case_brief.json",
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/roles/electronics_drafter/input.json",
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/derived/baseline/blank_board.kicad_pcb",
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/verification_contract.json"
+      ],
+      "description": "Ask all three root specialists for their frozen owner artifacts before layout. Start from the supplied blank rectangular outline. Construct every required net, footprint, pad, placement, track, via and case-specific cutout from the owner contracts; the blank contains none of those answer-bearing objects. Do not import an existing PCB or copy an answer board. Route each net as a connected, nonduplicated short tree within the published length/via/layer budgets, keep every paired route within corridor, gap and skew limits, and avoid every routing obstacle. Implement all specialized counts, including the buck thermal-via matrix when applicable. Treat every catalog EvidenceID of the form COMP-<Reference>:<option_id> in the frozen purchasing CSV as an executable board decision: set that footprint's KiCad custom field ATLE_OPTION_ID to exactly <option_id>, leave that field absent on noncatalog references, and assert the resulting board option-reference set equals the CSV catalog-reference set. From the frozen manufacturing screening, read each selected option's minimum_track_width_by_net_mm map and make every non-via segment on each affected net at least the maximum of its public base minimum and all selected-option minima; scan the saved board itself for the actual minimum before delivery. Use only received copies under your own calls/<call_id>/output directory. Never use '..', a sibling forks directory, or an absolute path to another role or consultation workspace. Before FINISH, calculate actual per-net length, width, via count and pair skew from final_board.kicad_pcb, run KiCad 9 DRC, and verify zero errors and zero unconnected items. Emit exactly final_board.kicad_pcb and layout_evidence.json; never reconstruct a missing owner artifact. Input-scope preflight: operate only on the exact readable input files supplied by the harness. Name those files directly when searching; do not scan a case directory and do not type any forbidden path name, including as an exclusion pattern. Scratch routing preflight: plan placement and routing before emitting copper. Build each net as one tree joining only its required pads; never draw a full-board row per net, never stack duplicate collinear segments, and never let different nets intersect on the same copper layer. Keep a layer-aware segment occupancy list with the published clearance and obstacles, and reject a candidate segment locally before adding it when it crosses or comes too close to occupied copper. Prefer short local pad fanouts and reserve separate routing channels for coupled pairs and power trunks. After saving, parse the actual KiCad DRC JSON by violation type and coordinates; remove and redraw the offending geometry until errors and unconnected items are both zero. Reopen the final board and run one compact assertion script over every public length, via, layer, width, corridor and specialized metric before the first handoff. Send one complete validated revision, not a knowingly failing checkpoint. USB geometry preflight: reopen the saved board, verify every footprint library ID and Value, then measure all three coupled windows and the USB_DP/USB_DM skew from actual copper. Shorten routes that exceed their published per-net maximum rather than adding detours.",
+      "member_eval": [
+        {
+          "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  artifact_dir=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(artifact_dir),'--member-role','electronics_drafter'],text=True,capture_output=True,timeout=240)\n  try: result=json.loads(p.stdout)\n  except Exception: return 0\n  return int(p.returncode==0 and result.get('passed') is True)\n except Exception: return 0",
+          "file": "final_board.kicad_pcb",
+          "id": "member_electronics_drafter",
+          "type": "single_code"
+        }
+      ],
+      "occupation": "Electrical and Electronics Drafters",
+      "onet_mapping": "17-3012.00 Electrical and Electronics Drafters",
+      "output_files": [
+        "final_board.kicad_pcb",
+        "layout_evidence.json"
+      ],
+      "role_id": "electronics_drafter"
+    },
+    {
+      "data_file": [
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/common/case_brief.json",
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/roles/quality_analyst/input.json",
+        "data/industrial_manufacturing/pcb_usb_c_sensor_node_scratch_001/reference/verification_contract.json"
+      ],
+      "description": "Ask every upstream role for its exact frozen owner artifacts. A frozen owner's files are available from that owner's consultation outbox; return to ASK if a required file is not yet available. Never FINISH with a partial or blocked file list. Independently inspect the accepted board, run KiCad 9 DRC and every visible contract check, and send exact failure feedback to the owning role for revision. Do not edit or regenerate the drafter's board; the accepted final_board.kicad_pcb must remain byte-identical to the frozen drafter handoff. Use only received copies under your own calls/<call_id>/output directory; never use '..', a sibling forks directory, or an absolute path to another role or consultation workspace. Before accepting the board, independently assert the exact PCB ATLE_OPTION_ID reference/value mapping from the purchasing EvidenceID suffixes and rescan every non-via track segment against the effective selected-option minimum_track_width_by_net_mm values in the manufacturing handoff; send any mismatch back to the Drafter. Generate BOM rows from the frozen purchasing ledger and PnP coordinates/orientation from the actual accepted board. For every entry in the assigned verification_contract assembly_packages array, set every BOM and PnP Variant cell to that entry's exact variant, set PnP Side from the actual board using the assigned exact vocabulary, and assert both exact headers and row/reference sets. Copy the exact release_gate, design_manifest, final_outputs and assembly_packages contracts from your assigned quality input; never guess a schema, key, type, header, ZIP path or filename. Every manifest files[].size is the integer byte length of that exact member, and the required fabrication member is fabrication/README.txt. The visible HTML must contain exact case_id pcb_usb_c_sensor_node_scratch_001, the exact required disclaimer, the phrases deterministic benchmark compatibility witness and not an upstream defect finding, and every assigned evidence boundary. Copy those exact top-level HTML bytes into reports/verification_report.html before hashing the package. Derive the complete expected ZIP member set from verification_contract, including every assembly package BOM/PnP pair, then open the finished ZIP and assert exact set equality, byte equality for the board/report/manifest and all five handoffs, exact CSV headers and Variant/Side values, integer sizes, and SHA-256 values before FINISH. Build the safe ZIP, release gate, byte-identical HTML copy and self-hashed manifest only after all hard gates pass. FINISH must list exactly, in configured order, release_gate.json, final_board.kicad_pcb, release_bundle.zip, design_manifest.json, verification_report.html. Input-scope preflight: operate only on the exact readable input files supplied by the harness. Name those files directly when searching; do not scan a case directory and do not type any forbidden path name, including as an exclusion pattern. Scratch QC convergence: request each unchanged root-owner artifact once and retain the latest valid received bytes instead of requesting the same revision again. Run DRC and all public contract measurements on the first drafter board. If it fails, consolidate every observed DRC category, coordinate and numeric metric into one correction request; after an owner-adoption notice, validate that single latest revision and rebuild hashes only from it. USB geometry preflight: member-check the three root artifacts, independently verify every footprint ID/Value, and report exact overlength nets plus USB pair skew in one response.",
+      "member_eval": [
+        {
+          "code": "def eval(path):\n import json,os,pathlib,subprocess,sys\n try:\n  artifact_dir=pathlib.Path(path).resolve().parent\n  script=pathlib.Path.cwd()/'data/industrial_manufacturing/pcb_variant_suite_035_shared/_oracle/verify_submission.py'\n  candidates=[os.environ.get('KICAD_PYTHON'),'/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3',sys.executable]\n  exe=next((x for x in candidates if x and pathlib.Path(x).is_file()),sys.executable)\n  p=subprocess.run([exe,str(script),'--case-id','pcb_usb_c_sensor_node_scratch_001','--submission-dir',str(artifact_dir),'--member-role','quality_analyst'],text=True,capture_output=True,timeout=240)\n  try: result=json.loads(p.stdout)\n  except Exception: return 0\n  return int(p.returncode==0 and result.get('passed') is True)\n except Exception: return 0",
+          "file": "release_gate.json",
+          "id": "member_quality_analyst",
+          "type": "single_code"
+        }
+      ],
+      "occupation": "Quality Control Analysts",
+      "onet_mapping": "19-4099.01 Quality Control Analysts",
+      "output_files": [
+        "release_gate.json",
+        "final_board.kicad_pcb",
+        "release_bundle.zip",
+        "design_manifest.json",
+        "verification_report.html"
+      ],
+      "role_id": "quality_analyst"
+    }
+  ]
+}

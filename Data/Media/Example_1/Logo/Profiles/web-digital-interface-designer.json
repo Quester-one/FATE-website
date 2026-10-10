@@ -1,0 +1,19 @@
+{
+  "role": "Web and Digital Interface Designers",
+  "display_name": "网页与数字界面设计师",
+  "onet_code": "15-1255.00",
+  "onet_title": "Web and Digital Interface Designers",
+  "summary": "设计和测试网站及数字界面的布局、功能和视觉呈现，使信息清晰、易用并满足用户需求。",
+  "tasks": ["设计网页和数字信息界面", "组织内容层级与导航结构", "定义视觉语义和交互模型", "评估键盘操作及非色彩可访问性"],
+  "work_activities": ["数字界面设计", "信息架构与视觉沟通", "可用性测试与改进"],
+  "knowledge": ["设计", "计算机与电子", "客户与个人服务", "通信与媒体"],
+  "avatar": "web-digital-interface-designer.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/15-1255.00",
+    "accessed": "2026-10-10",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务定义交互模型和视觉语义，将每个视图关联至来源字段，清楚呈现区间不确定性与无色彩、键盘操作行为。"
+  }
+}

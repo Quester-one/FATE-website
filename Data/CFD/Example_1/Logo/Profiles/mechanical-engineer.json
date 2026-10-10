@@ -1,0 +1,12 @@
+{
+  "role": "Mechanical Engineers",
+  "display_name": "机械工程师",
+  "onet_code": "17-2141.00",
+  "onet_title": "Mechanical Engineers",
+  "summary": "设计、开发、制造和测试机械装置、系统及热流体组件，并分析其性能、可靠性和运行条件。",
+  "tasks": ["设计和分析机械与热流体系统", "建立和执行工程仿真", "测试系统性能和运行条件", "编制工程计算和技术报告"],
+  "work_activities": ["机械系统设计", "热流体与 CFD 分析", "工程测试与数据解释"],
+  "knowledge": ["机械", "工程技术", "设计", "物理"],
+  "avatar": "mechanical-engineer.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/17-2141.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务在冻结网格上执行气流和热仿真，交接可审计的案例输入、日志、资源证据、原始 QOI 和模型限制。"}
+}

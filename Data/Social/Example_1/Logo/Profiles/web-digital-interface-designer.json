@@ -1,0 +1,12 @@
+{
+  "role": "Web and Digital Interface Designers",
+  "display_name": "网页与数字界面设计师",
+  "onet_code": "15-1255.00",
+  "onet_title": "Web and Digital Interface Designers",
+  "summary": "设计和开发数字界面的布局、导航、交互和视觉呈现，使信息与服务易于理解和使用。",
+  "tasks": ["设计信息架构与界面布局", "整合数据和内容到数字界面", "优化导航与可用性", "测试页面展示和交互一致性"],
+  "work_activities": ["界面设计", "网页内容集成", "可用性与展示测试"],
+  "knowledge": ["设计", "计算机与电子", "通信与媒体", "客户与个人服务"],
+  "avatar": "web-digital-interface-designer.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/15-1255.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务把保管、记录控制、证据、答案和质量检查整合为完全离线的社交档案调查门户。"}
+}

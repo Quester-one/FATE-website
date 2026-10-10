@@ -486,18 +486,16 @@
         {
           "id": "Example_1",
           "label": "Example 1",
-          "title": "education-electricity-relationships-inquiry-lab-v1",
+          "title": "education-hcpss-hs13-candidate-selection-refinement-2022-v1",
           "taskPath": "Education/Example_1/Task/task.json",
-          "path": "Education/Example_1/Messages/education-electricity-relationships-inquiry-lab-v1-deepseek_codex-2026-09-09_07-23-36_106797.md",
+          "path": "Education/Example_1/Messages/education-hcpss-hs13-candidate-selection-refinement-2022-v1-gpt-5.6-terra_codex-2026-09-09_02-22-06_961341.md",
           "logoPath": "Education/Example_1/Logo/",
           "inputPath": "Education/Example_1/Inputs/",
           "outputPath": "Education/Example_1/Final_Deliverables/",
-          "inputLabel": "教育规划资料与模型文件",
-          "outputLabel": "电学探究实验交付物",
+          "inputLabel": "学区边界规划资料",
+          "outputLabel": "学区边界建议交付物",
           "evaluationPath": "Education/Example_1/Evaluations/evaluation.json",
           "inputs": [
-            ["00_common/__pycache__/plan_metrics.cpython-310.pyc", "规划指标缓存（Python 3.10）"],
-            ["00_common/__pycache__/plan_metrics.cpython-312.pyc", "规划指标缓存（Python 3.12）"],
             ["00_common/calculation_rules.md", "计算规则"],
             ["00_common/candidate_packet.json", "候选方案包"],
             ["00_common/data_dictionary.md", "数据字典"],
@@ -520,9 +518,9 @@
             ["05_statistics/polygon_demographics_performance.csv", "人口与绩效统计数据"]
           ],
           "outputs": [
-            ["simulation.html", "电学关系探究模拟器"],
-            ["teacher_guide.html", "教师指南"],
-            ["validation_report.html", "验证报告"]
+            ["decision.json", "边界调整决策"],
+            ["recommended_boundaries.geojson", "推荐学区边界"],
+            ["boundary_recommendation.html", "边界建议报告"]
           ],
           "occupations": [
             {"file": "Profiles/gis-technologist.json", "roles": ["Geographic Information Systems Technologists and Technicians"], "color": "#dff8f3"},
@@ -545,47 +543,280 @@
         {
           "id": "Example_1",
           "label": "Example 1",
-          "title": "media-nasa-bennu-newsroom",
+          "title": "interactive-explainer-task-1",
           "taskPath": "Media/Example_1/Task/task.json",
-          "path": "Media/Example_1/Messages/media_nasa_bennu_newsroom_1-claude-opus-5_claude-2026-09-12_21-45-14_226260.md",
+          "path": "Media/Example_1/Messages/interactive-explainer_task_1-deepseek-v4-flash_codex-2026-09-12_15-19-41_365502.md",
           "logoPath": "Media/Example_1/Logo/",
           "inputPath": "Media/Example_1/Inputs/",
           "outputPath": "Media/Example_1/Final_Deliverables/",
-          "inputLabel": "Bennu 新闻制作素材",
-          "outputLabel": "Bennu 新闻成片与素材包",
+          "inputLabel": "总统选举预测资料与出版规范",
+          "outputLabel": "互动选举预测解说包",
           "evaluationPath": "Media/Example_1/Evaluations/evaluation.json",
           "inputs": [
-            ["evidence/nasa_bennu_press_release_2019-03-19.txt", "NASA Bennu 新闻稿"],
-            ["evidence/source_captions.vtt", "源字幕"],
-            ["evidence/svs_13154_metadata.txt", "SVS 13154 元数据"],
-            ["media/teleconference.wav", "电话会议音频"],
-            ["media/teleconference_1080.mp4", "电话会议视频"],
-            ["producer_brief.md", "制片简报"],
-            ["source_manifest.csv", "素材来源清单"],
-            ["visuals/VIS001_bennu_rotation.jpg", "Bennu 自转图像"],
-            ["visuals/VIS002_bennu_spectra.png", "Bennu 光谱图"],
-            ["visuals/VIS003_particle_plume.jpg", "粒子羽流图像"],
-            ["visuals/VIS004_surface_boulders.png", "表面巨石图"],
-            ["visuals/VIS005_mission_context.jpg", "任务背景图像"],
-            ["visuals/VIS006_telecon_graphic.png", "电话会议图形"],
-            ["visuals/VIS101_site_candidates_dec2019.jpg", "2019 年候选着陆点"],
-            ["visuals/VIS102_nightingale_dec2019.jpg", "Nightingale 地点图像"]
+            ["common/README.md", "资料包说明"],
+            ["common/SHA256SUMS.source.txt", "源文件 SHA-256 清单"],
+            ["common/SOURCE_URLS.md", "来源 URL 记录"],
+            ["common/fivethirtyeight_data_readme.md", "预测数据说明"],
+            ["common/mtna_harvester.py", "本地数据采集脚本"],
+            ["source/presidential_state_toplines_2020.csv", "2020 州级总统预测快照"],
+            ["source/presidential_state_toplines_2020_README.md", "州级预测数据说明"],
+            ["specs/dashboard_manifest_schema.json", "仪表板清单 Schema"],
+            ["specs/experience_spec_schema.json", "交互体验 Schema"],
+            ["specs/forecast_snapshot_schema.json", "预测快照 Schema"],
+            ["specs/production_contract.md", "制作交付契约"],
+            ["specs/provenance_schema.json", "来源追溯 Schema"]
           ],
           "outputs": [
-            ["captions.vtt", "字幕"],
-            ["edit_selects.csv", "剪辑选择清单"],
-            ["final_captions.vtt", "最终字幕"],
-            ["final_explainer.mp4", "最终解说视频"],
-            ["final_timeline.csv", "最终时间线"],
-            ["title_card.svg", "片头图形"],
-            ["verified_story_facts.md", "已核实新闻事实"]
+            ["election_forecast_explainer.html", "互动选举预测解说"],
+            ["dashboard_manifest.json", "仪表板清单"],
+            ["forecast_snapshot.csv", "最终预测快照"],
+            ["uncertainty_brief.md", "不确定性简报"],
+            ["provenance.json", "来源追溯记录"],
+            ["run_build.sh", "本地构建脚本"],
+            ["source_ledger.csv", "新闻事实台账"],
+            ["story_brief.md", "新闻选题简报"],
+            ["editorial_copy.md", "编辑文稿"],
+            ["experience_spec.json", "交互体验规范"]
           ],
           "occupations": [
             {"file": "Profiles/news-journalist.json", "roles": ["News Analysts, Reporters, and Journalists"], "color": "#dff8f3"},
-            {"file": "Profiles/film-video-editor.json", "roles": ["Film and Video Editors"], "color": "#e7edff"},
-            {"file": "Profiles/graphic-designer.json", "roles": ["Graphic Designers"], "color": "#fff4cf"},
-            {"file": "Profiles/court-reporter-captioner.json", "roles": ["Court Reporters and Simultaneous Captioners"], "color": "#efe9ff"},
-            {"file": "Profiles/producer-director.json", "roles": ["Producers and Directors"], "color": "#ffe4f3"}
+            {"file": "Profiles/data-scientist.json", "roles": ["Data Scientists"], "color": "#e7edff"},
+            {"file": "Profiles/statistician.json", "roles": ["Statisticians"], "color": "#fff4cf"},
+            {"file": "Profiles/web-digital-interface-designer.json", "roles": ["Web and Digital Interface Designers"], "color": "#efe9ff"},
+            {"file": "Profiles/editor.json", "roles": ["Editors"], "color": "#ffe4f3"},
+            {"file": "Profiles/web-developer.json", "roles": ["Web Developers"], "color": "#e4f6e8"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CFD",
+      "label": "CFD",
+      "logoPath": "CFD/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "olympus-cooling-resilience",
+          "taskPath": "CFD/Example_1/Task/task.json",
+          "path": "CFD/Example_1/Messages/olympus-cooling-resilience-deepseek-v4-flash_codex-2026-09-11_01-09-19_217931.md",
+          "logoPath": "CFD/Example_1/Logo/",
+          "inputPath": "CFD/Example_1/Inputs/",
+          "outputPath": "CFD/Example_1/Final_Deliverables/",
+          "inputLabel": "服务器散热与可靠性资料",
+          "outputLabel": "冷却韧性评审包",
+          "evaluationPath": "CFD/Example_1/Evaluations/evaluation.json",
+          "inputs": [["GSFC-HDBK-8004_FMECA.pdf", "FMECA 手册"], ["Project_Olympus_1UServer_Mechanical.pdf", "服务器机械资料"], ["Project_Olympus_AMD_EPYC_Motherboard.pdf", "主板资料"], ["Project_Olympus_US1_EPYC_Brief_Specification_v1.pdf", "服务器规格"], ["Server_Working - OpenCompute.html", "Open Compute 资料"], ["US1-EPYC_MB_G_SCH.pdf", "主板原理图"]],
+          "outputs": [
+            ["Olympus_Cooling_Resilience_Review.html", "冷却韧性评审报告"],
+            ["Olympus_Cooling_Resilience_Summary.png", "冷却韧性摘要图"],
+            ["cooling_resilience_decision.json", "冷却韧性决策"],
+            ["evidence_manifest.json", "证据清单"]
+          ],
+          "occupations": [
+            {"file": "Profiles/computer-hardware-engineer.json", "roles": ["Computer Hardware Engineers"], "color": "#dff8f3"},
+            {"file": "Profiles/electrical-engineer.json", "roles": ["Electrical Engineers"], "color": "#e7edff"},
+            {"file": "Profiles/mechanical-engineer.json", "roles": ["Mechanical Engineers"], "color": "#fff4cf"},
+            {"file": "Profiles/validation-engineer.json", "roles": ["Validation Engineers"], "color": "#efe9ff"},
+            {"file": "Profiles/architectural-engineering-manager.json", "roles": ["Architectural and Engineering Managers"], "color": "#ffe4f3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Finance",
+      "label": "Finance",
+      "logoPath": "Finance/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "finance-us-equities-iqc-alpha",
+          "taskPath": "Finance/Example_1/Task/task.json",
+          "path": "Finance/Example_1/Messages/finance_us_equities_iqc_alpha-claude-opus-5_claude-2026-09-18_23-00-04_744820.md",
+          "logoPath": "Finance/Example_1/Logo/",
+          "inputPath": "Finance/Example_1/Inputs/",
+          "outputPath": "Finance/Example_1/Final_Deliverables/",
+          "inputLabel": "量化研究输入",
+          "outputLabel": "Alpha 研究交付包",
+          "evaluationPath": "Finance/Example_1/Evaluations/evaluation.json",
+          "inputs": [],
+          "occupations": [
+            {"file": "Profiles/data-research-platform-steward.json", "roles": ["Data and Research Platform Steward"], "color": "#dff8f3"},
+            {"file": "Profiles/technical-alpha-researcher.json", "roles": ["Technical Alpha Researcher"], "color": "#e7edff"},
+            {"file": "Profiles/fundamental-alpha-researcher.json", "roles": ["Fundamental Alpha Researcher"], "color": "#fff4cf"},
+            {"file": "Profiles/alpha-owner-portfolio-constructor.json", "roles": ["Alpha Owner and Portfolio Constructor"], "color": "#efe9ff"},
+            {"file": "Profiles/independent-validation-reviewer.json", "roles": ["Independent Validation and Research Engineering Reviewer"], "color": "#ffe4f3"},
+            {"file": "Profiles/head-systematic-equity-research.json", "roles": ["Head of Systematic Equity Research"], "color": "#e4f6e8"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Industrial",
+      "label": "Industrial",
+      "logoPath": "Industrial/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "pcb-usb-c-sensor-node-scratch",
+          "taskPath": "Industrial/Example_1/Task/task.json",
+          "path": "Industrial/Example_1/Messages/pcb_usb_c_sensor_node_scratch_001-gpt-5.6-terra_codex-2026-09-22_15-50-35_318533.md",
+          "logoPath": "Industrial/Example_1/Logo/",
+          "inputPath": "Industrial/Example_1/Inputs/",
+          "outputPath": "Industrial/Example_1/Final_Deliverables/",
+          "inputLabel": "USB-C 传感器节点资料",
+          "outputLabel": "PCB 设计与放行包",
+          "evaluationPath": "Industrial/Example_1/Evaluations/evaluation.json",
+          "inputs": [],
+          "occupations": [
+            {"file": "Profiles/electronics-engineer.json", "roles": ["Electronics Engineers, Except Computer"], "color": "#dff8f3"},
+            {"file": "Profiles/purchasing-agent.json", "roles": ["Purchasing Agents, Except Wholesale, Retail, and Farm Products"], "color": "#e7edff"},
+            {"file": "Profiles/manufacturing-engineer.json", "roles": ["Manufacturing Engineers"], "color": "#fff4cf"},
+            {"file": "Profiles/electrical-electronics-drafter.json", "roles": ["Electrical and Electronics Drafters"], "color": "#efe9ff"},
+            {"file": "Profiles/quality-control-analyst.json", "roles": ["Quality Control Analysts"], "color": "#ffe4f3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Research",
+      "label": "Research",
+      "logoPath": "Research/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "research-rag-survey-task-1",
+          "taskPath": "Research/Example_1/Task/task.json",
+          "path": "Research/Example_1/Messages/research-rag-survey-task-1-deepseek-v4-flash_codex-2026-09-07_16-48-41_086281.md",
+          "logoPath": "Research/Example_1/Logo/",
+          "inputPath": "Research/Example_1/Inputs/",
+          "outputPath": "Research/Example_1/Final_Deliverables/",
+          "inputLabel": "RAG 文献与模板",
+          "outputLabel": "RAG 综述论文",
+          "evaluationPath": "Research/Example_1/Evaluations/evaluation.json",
+          "inputs": [
+            ["EN-Template_ACM.docx", "ACM 英文模板"],
+            ["cite/2005.11401v4.pdf", "2005.11401v4"],
+            ["cite/2020.emnlp-main.550.pdf", "2020.emnlp-main.550"],
+            ["cite/2023.emnlp-main.322.pdf", "2023.emnlp-main.322"],
+            ["cite/2023.emnlp-main.585.pdf", "2023.emnlp-main.585"],
+            ["cite/2024.emnlp-main.486.pdf", "2024.emnlp-main.486"],
+            ["cite/2024.emnlp-main.981.pdf", "2024.emnlp-main.981"],
+            ["cite/2024.findings-emnlp.678.pdf", "2024.findings-emnlp.678"],
+            ["cite/2024.findings-emnlp.791.pdf", "2024.findings-emnlp.791"],
+            ["cite/2024.naacl-long.20.pdf", "2024.naacl-long.20"],
+            ["cite/2025.acl-long.527.pdf", "2025.acl-long.527"],
+            ["cite/2303.18223v19.pdf", "2303.18223v19"],
+            ["cite/2309.01431v2.pdf", "2309.01431v2"],
+            ["cite/2309.15217v2.pdf", "2309.15217v2"],
+            ["cite/2310.11511v1.pdf", "2310.11511v1"],
+            ["cite/2404.00610v1.pdf", "2404.00610v1"],
+            ["cite/2405.13008v1.pdf", "2405.13008v1"],
+            ["cite/2406.18064v3.pdf", "2406.18064v3"],
+            ["cite/2406.18676v2.pdf", "2406.18676v2"],
+            ["cite/2407.11005v2.pdf", "2407.11005v2"],
+            ["cite/2407.12873v1.pdf", "2407.12873v1"],
+            ["cite/2407.13193v4.pdf", "2407.13193v4"],
+            ["cite/2408.10343v1.pdf", "2408.10343v1"],
+            ["cite/2409.13385v2.pdf", "2409.13385v2"],
+            ["cite/2410.12837v1.pdf", "2410.12837v1"],
+            ["cite/2410.17952v2.pdf", "2410.17952v2"],
+            ["cite/2411.07021v2.pdf", "2411.07021v2"],
+            ["cite/2411.13154v1.pdf", "2411.13154v1"],
+            ["cite/2411.19443v1.pdf", "2411.19443v1"],
+            ["cite/2501.03468v1.pdf", "2501.03468v1"],
+            ["cite/2501.13726v2.pdf", "2501.13726v2"],
+            ["cite/2501.13958v3.pdf", "2501.13958v3"],
+            ["cite/2501.16952v1.pdf", "2501.16952v1"],
+            ["cite/2502.08826v3.pdf", "2502.08826v3"],
+            ["cite/2502.15025v1.pdf", "2502.15025v1"],
+            ["cite/2502.17057v1.pdf", "2502.17057v1"],
+            ["cite/2504.03616v2.pdf", "2504.03616v2"],
+            ["cite/2504.08748v1.pdf", "2504.08748v1"],
+            ["cite/2504.15800v2.pdf", "2504.15800v2"],
+            ["cite/2505.07233v2.pdf", "2505.07233v2"],
+            ["cite/2505.20245v1.pdf", "2505.20245v1"],
+            ["cite/9031_In_context_Autoencoder_fo.pdf", "In-context Autoencoder"],
+            ["cite/li25c.pdf", "li25c"]
+          ],
+          "outputs": [
+            ["A Survey of Retrieval-Augmented Generation for Large Language Models.pdf", "RAG 大语言模型综述论文"]
+          ],
+          "occupations": [
+            {"file": "Profiles/principal-investigator.json", "roles": ["Principal Investigator (PI)"], "color": "#dff8f3"},
+            {"file": "Profiles/research-coordinator.json", "roles": ["Research Coordinator"], "color": "#e7edff"},
+            {"file": "Profiles/relevance-screening-specialist.json", "roles": ["Relevance Screening Specialist"], "color": "#fff4cf"},
+            {"file": "Profiles/technical-quality-screening-specialist.json", "roles": ["Technical Quality Screening Specialist"], "color": "#efe9ff"},
+            {"file": "Profiles/methodology-specialist.json", "roles": ["Methodology Specialist"], "color": "#ffe4f3"},
+            {"file": "Profiles/methodology-analyst.json", "roles": ["Methodology Analyst"], "color": "#e4f6e8"},
+            {"file": "Profiles/dataset-benchmark-analyst.json", "roles": ["Dataset & Benchmark Analyst"], "color": "#e8f0ff"},
+            {"file": "Profiles/application-analyst.json", "roles": ["Application Analyst"], "color": "#fff0df"},
+            {"file": "Profiles/limitations-future-directions-analyst.json", "roles": ["Limitation & Future Direction Analyst"], "color": "#f2e8ff"},
+            {"file": "Profiles/taxonomy-architect.json", "roles": ["Taxonomy Architect"], "color": "#e8f5df"},
+            {"file": "Profiles/manuscript-composer.json", "roles": ["Manuscript Composer"], "color": "#ffe4f3"},
+            {"file": "Profiles/internal-reviewer.json", "roles": ["Internal Reviewer"], "color": "#e7edff"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Restaurant",
+      "label": "Restaurant",
+      "logoPath": "Restaurant/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "restaurant-seasonal-beverage-launch-1",
+          "taskPath": "Restaurant/Example_1/Task/task.json",
+          "path": "Restaurant/Example_1/Messages/restaurant-seasonal-beverage-launch-1.md",
+          "logoPath": "Restaurant/Example_1/Logo/",
+          "inputPath": "Restaurant/Example_1/Inputs/",
+          "outputPath": "Restaurant/Example_1/Final_Deliverables/",
+          "inputLabel": "季节饮品试点资料",
+          "outputLabel": "饮品发布活动包",
+          "evaluationPath": "Restaurant/Example_1/Evaluations/evaluation.json",
+          "inputs": []
+        }
+      ]
+    },
+    {
+      "id": "Social",
+      "label": "Social",
+      "logoPath": "Social/Example_1/Logo/",
+      "occupations": [],
+      "tasks": [
+        {
+          "id": "Example_1",
+          "label": "Example 1",
+          "title": "social-archive-investigation",
+          "taskPath": "Social/Example_1/Task/task.json",
+          "path": "Social/Example_1/Messages/social-archive-investigation-gpt-5.6-terra_codex-2026-09-08_12-22-28_019957.md",
+          "logoPath": "Social/Example_1/Logo/",
+          "inputPath": "Social/Example_1/Inputs/",
+          "outputPath": "Social/Example_1/Final_Deliverables/",
+          "inputLabel": "社交档案调查资料",
+          "outputLabel": "档案调查与记录管理包",
+          "evaluationPath": "Social/Example_1/Evaluations/evaluation.json",
+          "inputs": [["ARCHIVE_PROTOCOL.md", "档案协议"], ["DATA_DICTIONARY.md", "数据字典"], ["SOURCE_NOTES.md", "来源说明"], ["archive_posts.jsonl", "档案帖子"], ["archive_profiles.jsonl", "档案用户资料"], ["case_questions.csv", "调查问题"], ["official_reference/README.md", "官方参考资料说明"], ["official_reference/nara_bulletin_2014_02.html", "NARA 公告（2014-02）"], ["official_reference/nara_social_media_capture.pdf", "NARA 社交媒体采集指南"], ["official_reference/official_requirements.jsonl", "官方记录要求"]],
+          "occupations": [
+            {"file": "Profiles/archivist.json", "roles": ["Archivists"], "color": "#dff8f3"},
+            {"file": "Profiles/records-information-manager.json", "roles": ["Records and Information Managers"], "color": "#e7edff"},
+            {"file": "Profiles/librarian-media-collections-specialist.json", "roles": ["Librarians and Media Collections Specialists"], "color": "#fff4cf"},
+            {"file": "Profiles/statistician.json", "roles": ["Statisticians"], "color": "#efe9ff"},
+            {"file": "Profiles/information-record-clerk.json", "roles": ["Information and Record Clerks, All Other"], "color": "#ffe4f3"},
+            {"file": "Profiles/geographer.json", "roles": ["Geographers"], "color": "#e4f6e8"},
+            {"file": "Profiles/market-research-analyst.json", "roles": ["Market Research Analysts and Marketing Specialists"], "color": "#e8f0ff"},
+            {"file": "Profiles/editor.json", "roles": ["Editors"], "color": "#fff0df"},
+            {"file": "Profiles/web-digital-interface-designer.json", "roles": ["Web and Digital Interface Designers"], "color": "#f2e8ff"}
           ]
         }
       ]

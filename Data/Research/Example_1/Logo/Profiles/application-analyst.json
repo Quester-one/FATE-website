@@ -1,0 +1,12 @@
+{
+  "role": "Application Analyst",
+  "display_name": "应用分析师",
+  "onet_code": "15-1211.00",
+  "onet_title": "Computer Systems Analysts",
+  "summary": "研究和分析信息系统及其需求，评估技术方案并提出提升系统能力和效率的建议。",
+  "tasks": ["分析技术的应用场景", "比较真实世界使用方式", "识别领域需求和约束", "建立基于证据的应用分类"],
+  "work_activities": ["系统与方法分析", "技术需求解释", "技术方案文档化"],
+  "knowledge": ["计算机与电子", "工程技术", "数学", "英语"],
+  "avatar": "application-analyst.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/15-1211.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务分析检索增强生成的应用领域和真实使用方式，并基于引用文献建立应用分类。"}
+}

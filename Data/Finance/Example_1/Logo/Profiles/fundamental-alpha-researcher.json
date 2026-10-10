@@ -1,0 +1,12 @@
+{
+  "role": "Fundamental Alpha Researcher",
+  "display_name": "基本面 Alpha 研究员",
+  "onet_code": "15-2051.00",
+  "onet_title": "Data Scientists",
+  "summary": "运用统计、计算和领域知识收集、处理、分析及解释数据，为决策和产品提供可复现的量化依据。",
+  "tasks": ["清理、整合和分析财务数据", "建立并评估量化因子", "识别数据时点和缺失值限制", "记录研究证据和可复现流程"],
+  "work_activities": ["数据处理与分析", "量化模型研究", "数据质量和谱系管理"],
+  "knowledge": ["数学", "计算机与电子", "经济学与会计", "英语"],
+  "avatar": "fundamental-alpha-researcher.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/15-2051.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务在接收数据平台发布后研究基于 SEC 基本面的质量与价值 Alpha，遵守 available_date 和缺失值限制，提供多样候选及可见证据。"}
+}

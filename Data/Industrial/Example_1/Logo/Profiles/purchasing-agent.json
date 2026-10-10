@@ -1,0 +1,19 @@
+{
+  "role": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+  "display_name": "采购专员",
+  "onet_code": "13-1023.00",
+  "onet_title": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+  "summary": "采购专员采购材料、设备和服务，比较规格、供应条件与成本信息，并维护采购记录和供应商资料。",
+  "tasks": ["核对物料规格和采购需求", "比较候选部件与供应条件", "维护采购和批准记录", "协调采购文件与技术要求"],
+  "work_activities": ["供应与采购分析", "采购文件管理", "跨部门沟通协调"],
+  "knowledge": ["客户与个人服务", "行政与管理", "数学", "计算机与电子"],
+  "avatar": "purchasing-agent.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/13-1023.00",
+    "accessed": "2026-10-10",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务独立冻结元件批准清单，确定精确的 BOM 参考编号、批准值、封装、变体/DNP 策略及证据 ID；不作实时供货或价格声明。"
+  }
+}

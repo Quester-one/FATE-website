@@ -1,0 +1,19 @@
+{
+  "role": "Manufacturing Engineers",
+  "display_name": "制造工程师",
+  "onet_code": "17-2112.03",
+  "onet_title": "Manufacturing Engineers",
+  "summary": "设计、整合和改进制造系统、工艺与设备，以提升产品可制造性、质量和生产效率。",
+  "tasks": ["制定制造工艺与设计约束", "评估材料和部件制造适配性", "分析制造风险和质量要求", "编制制造规范与技术文件"],
+  "work_activities": ["制造工艺设计", "生产约束分析", "工程规范审查"],
+  "knowledge": ["工程技术", "生产与加工", "设计", "数学"],
+  "avatar": "manufacturing-engineer.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/17-2112.03",
+    "accessed": "2026-10-10",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务负责层叠、板框、最小线宽、几何、禁布区和过孔要求，完成制造硬化与元件选项筛选，并冻结受限的基准声明语言。"
+  }
+}

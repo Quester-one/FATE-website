@@ -1,0 +1,127 @@
+{
+  "source": "deepseek-v4-flash_codex/results_2026-09-07_16-48-41_086281.json",
+  "member": {
+    "label": "中间评估",
+    "average": 0.8461538461538461,
+    "items": [
+      {
+        "name": "Principal Investigator (PI)",
+        "score": 1
+      },
+      {
+        "name": "Research Coordinator",
+        "score": 1
+      },
+      {
+        "name": "Relevance Screening Specialist",
+        "score": 1
+      },
+      {
+        "name": "Technical Quality Screening Specialist",
+        "score": 1
+      },
+      {
+        "name": "Methodology Specialist",
+        "score": 0
+      },
+      {
+        "name": "Methodology Analyst",
+        "score": 1
+      },
+      {
+        "name": "Dataset & Benchmark Analyst",
+        "score": 1
+      },
+      {
+        "name": "Application Analyst",
+        "score": 1
+      },
+      {
+        "name": "Limitation & Future Direction Analyst",
+        "score": 1
+      },
+      {
+        "name": "Taxonomy Architect",
+        "score": 0
+      },
+      {
+        "name": "Manuscript Composer",
+        "score": 1
+      },
+      {
+        "name": "Manuscript Composer",
+        "score": 1
+      },
+      {
+        "name": "Internal Reviewer",
+        "score": 1
+      }
+    ]
+  },
+  "final": {
+    "label": "最终评估",
+    "average": 0.6,
+    "items": [
+      {
+        "name": "Final evaluator 1",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 2",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 3",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 4",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 5",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 6",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 7",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 8",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 9",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 10",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 11",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 12",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 13",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 14",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 15",
+        "score": 1
+      }
+    ]
+  }
+}

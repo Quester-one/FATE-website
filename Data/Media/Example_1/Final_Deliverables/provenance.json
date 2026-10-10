@@ -1,0 +1,387 @@
+{
+  "analysis_version": "1.0.0",
+  "editorial_cutoff": "2020-11-03",
+  "snapshot_rule": "Rows of the frozen source CSV with date_modeled == '2020-11-03' (the editorial cutoff), limited to the state-level geography present in the archive. The mirror already removed congressional-district records, so the snapshot retains exactly 51 state-level rows (50 states plus the District of Columbia, FIPS 01-56 with unassigned/territory codes absent). Every accepted row is tagged snapshot_status=final_date_state_row and is sorted ascending by us_state_fips. No external data, no network access, no post-election information and no model recomputation.",
+  "source_files": [
+    {
+      "path": "source/presidential_state_toplines_2020.csv",
+      "role": "primary numerical input (frozen mirror of FiveThirtyEight presidential state toplines)",
+      "sha256": "a5c5f64faf222738310490c11b680718924d5e87909ddb4ebd13b02a0ea6e8a0",
+      "size_bytes": 2052312,
+      "integrity": {
+        "sha256sums_file": "common/SHA256SUMS.source.txt",
+        "expected_sha256": "a5c5f64faf222738310490c11b680718924d5e87909ddb4ebd13b02a0ea6e8a0",
+        "actual_sha256": "a5c5f64faf222738310490c11b680718924d5e87909ddb4ebd13b02a0ea6e8a0",
+        "match": true
+      },
+      "transformations": [
+        "filter date_modeled == 2020-11-03",
+        "keep state-level rows only (congressional-district rows were already removed by the mirror)",
+        "retain us_state_fips and the probability, vote-share, 80% interval, margin, tipping, VPI, model, date and simulation fields",
+        "copy every retained numeric value verbatim as text (no re-rounding or recomputation)",
+        "add constant snapshot_status=final_date_state_row",
+        "sort rows ascending by us_state_fips"
+      ]
+    },
+    {
+      "path": "source/presidential_state_toplines_2020_README.md",
+      "role": "documentation of mirror field renames, FIPS conversion, ISO date formatting and district-row removal",
+      "sha256": "7fa0d3598b6a0ec73bae48e37a454917ccde316a7caa574fbefe77ba1b1cc68c",
+      "size_bytes": 10913
+    },
+    {
+      "path": "common/SHA256SUMS.source.txt",
+      "role": "supplied hash manifest used to verify source integrity",
+      "sha256": "ca5b4f272e9055a119c1d8fa985f8f863ee54c2355a4bb98c7ba7146d563e6e7",
+      "size_bytes": 421,
+      "listed_but_absent_locally": [
+        "common/fivethirtyeight_data_readme.md",
+        "common/mtna_harvester.py"
+      ]
+    }
+  ],
+  "field_mappings": {
+    "snapshot_columns": {
+      "us_state_fips": {
+        "source_field": "us_state_fips",
+        "description": "Two-digit state or District of Columbia FIPS 5-2 code, retained verbatim from the source.",
+        "copied_verbatim": true
+      },
+      "name_incumbent": {
+        "source_field": "name_incumbent",
+        "description": "Incumbent candidate name; Trump throughout the supplied snapshot.",
+        "copied_verbatim": true
+      },
+      "name_challenger": {
+        "source_field": "name_challenger",
+        "description": "Challenger candidate name; Biden throughout the supplied snapshot.",
+        "copied_verbatim": true
+      },
+      "win_state_incumbent": {
+        "source_field": "win_state_incumbent",
+        "description": "Modelled probability that the incumbent (Trump) wins the state. Plain probability in [0, 1].",
+        "copied_verbatim": true
+      },
+      "win_state_challenger": {
+        "source_field": "win_state_challenger",
+        "description": "Modelled probability that the challenger (Biden) wins the state. Plain probability in [0, 1].",
+        "copied_verbatim": true
+      },
+      "voteshare_incumbent": {
+        "source_field": "voteshare_incumbent",
+        "description": "Forecasted incumbent (Trump) vote share, percent units.",
+        "copied_verbatim": true
+      },
+      "voteshare_challenger": {
+        "source_field": "voteshare_challenger",
+        "description": "Forecasted challenger (Biden) vote share, percent units.",
+        "copied_verbatim": true
+      },
+      "voteshare_lo_incumbent": {
+        "source_field": "voteshare_lo_incumbent",
+        "description": "Lower bound of the supplied 80% interval for voteshare_incumbent. Not a 95% interval.",
+        "copied_verbatim": true
+      },
+      "voteshare_lo_challenger": {
+        "source_field": "voteshare_lo_challenger",
+        "description": "Lower bound of the supplied 80% interval for voteshare_challenger. Not a 95% interval.",
+        "copied_verbatim": true
+      },
+      "voteshare_hi_incumbent": {
+        "source_field": "voteshare_hi_incumbent",
+        "description": "Upper bound of the supplied 80% interval for voteshare_incumbent. Not a 95% interval.",
+        "copied_verbatim": true
+      },
+      "voteshare_hi_challenger": {
+        "source_field": "voteshare_hi_challenger",
+        "description": "Upper bound of the supplied 80% interval for voteshare_challenger. Not a 95% interval.",
+        "copied_verbatim": true
+      },
+      "margin": {
+        "source_field": "margin",
+        "description": "Forecasted incumbent margin, percent units: voteshare_incumbent minus voteshare_challenger. Positive favors Trump, negative favors Biden.",
+        "copied_verbatim": true
+      },
+      "margin_lo": {
+        "source_field": "margin_lo",
+        "description": "Lower bound of the supplied 80% interval for margin. Not a 95% interval.",
+        "copied_verbatim": true
+      },
+      "margin_hi": {
+        "source_field": "margin_hi",
+        "description": "Upper bound of the supplied 80% interval for margin. Not a 95% interval.",
+        "copied_verbatim": true
+      },
+      "tipping": {
+        "source_field": "tipping",
+        "description": "State-level tipping-point chance: probability this state delivers the decisive Electoral College vote. Sums to ~0.985 across the 51 retained rows.",
+        "copied_verbatim": true
+      },
+      "vpi": {
+        "source_field": "vpi",
+        "description": "Voter power index: relative likelihood that an individual voter in the state determines the Electoral College winner.",
+        "copied_verbatim": true
+      },
+      "model": {
+        "source_field": "model",
+        "description": "Model code retained from the mirror: 0 = polls-only, 1 = polls-plus. Polls-plus is the only model supplied for this race.",
+        "copied_verbatim": true
+      },
+      "date_modeled": {
+        "source_field": "date_modeled",
+        "description": "Forecast run date, ISO 8601. Frozen to 2020-11-03 for every accepted row.",
+        "copied_verbatim": true
+      },
+      "simulation_count": {
+        "source_field": "simulation_count",
+        "description": "Number of simulations in the source run.",
+        "copied_verbatim": true
+      },
+      "snapshot_status": {
+        "source_field": null,
+        "description": "Constant marker 'final_date_state_row' proving the row passed the frozen final-date state filter.",
+        "copied_verbatim": false
+      }
+    },
+    "derived_fields": {
+      "snapshot_status": "constant 'final_date_state_row' applied by run_build.sh to every accepted row"
+    },
+    "upstream_mirror_renames": {
+      "cycle": "election_cycle",
+      "branch": "race_type",
+      "modeldate": "date_modeled",
+      "candidate_inc": "name_incumbent",
+      "candidate_chal": "name_challenger",
+      "candidate_3rd": "name_third",
+      "winstate_inc": "win_state_incumbent",
+      "winstate_chal": "win_state_challenger",
+      "winstate_3rd": "win_state_third",
+      "voteshare_inc": "voteshare_incumbent",
+      "voteshare_inc_lo": "voteshare_lo_incumbent",
+      "voteshare_inc_hi": "voteshare_hi_incumbent",
+      "voteshare_chal": "voteshare_challenger",
+      "voteshare_chal_lo": "voteshare_lo_challenger",
+      "voteshare_chal_hi": "voteshare_hi_challenger",
+      "voteshare_3rd": "voteshare_third",
+      "voteshare_3rd_lo": "voteshare_lo_third",
+      "voteshare_3rd_hi": "voteshare_hi_third",
+      "voteshare_other": "voteshare_other",
+      "voteshare_other_lo": "voteshare_lo_other",
+      "voteshare_other_hi": "voteshare_hi_other",
+      "win_EC_if_win_state_inc": "win_ec_if_win_state_incumbent",
+      "win_EC_if_win_state_chal": "win_ec_if_win_state_challenger",
+      "win_state_if_win_EC_inc": "win_state_if_win_ec_incumbent",
+      "win_state_if_win_EC_chal": "win_state_if_win_ec_challenger",
+      "timestamp": "simulation_timestamp",
+      "simulations": "simulation_count"
+    },
+    "candidate_semantics": {
+      "name_incumbent": "Trump",
+      "name_challenger": "Biden",
+      "name_third": "third-party candidate; blank in the retained snapshot"
+    },
+    "interval_semantics": {
+      "interval_level": "80%",
+      "fields": [
+        "voteshare_lo_incumbent",
+        "voteshare_hi_incumbent",
+        "voteshare_lo_challenger",
+        "voteshare_hi_challenger",
+        "margin_lo",
+        "margin_hi"
+      ],
+      "note": "Supplied 80% interval bounds, preserved verbatim. They must not be relabelled as a 95% confidence interval."
+    },
+    "units": {
+      "win_state_incumbent": "probability in [0, 1]",
+      "win_state_challenger": "probability in [0, 1]",
+      "voteshare": "percent",
+      "margin": "percentage points, incumbent minus challenger",
+      "tipping": "probability in [0, 1]",
+      "vpi": "index"
+    },
+    "numeric_fields": [
+      "win_state_incumbent",
+      "win_state_challenger",
+      "voteshare_incumbent",
+      "voteshare_challenger",
+      "voteshare_lo_incumbent",
+      "voteshare_lo_challenger",
+      "voteshare_hi_incumbent",
+      "voteshare_hi_challenger",
+      "margin",
+      "margin_lo",
+      "margin_hi",
+      "tipping",
+      "vpi",
+      "simulation_count"
+    ],
+    "display_label_map": {
+      "reference": "editorial_copy.md section 13",
+      "role": "conventional FIPS-to-state display labels for reader-facing text only",
+      "note": "Display labels are presentation aids, not source fields: they are absent from forecast_snapshot.csv and from this numerical record, and every numeric claim stays keyed to us_state_fips."
+    }
+  },
+  "snapshot_summary": {
+    "snapshot_file": "forecast_snapshot.csv",
+    "row_count": 51,
+    "us_state_fips": [
+      "01",
+      "02",
+      "04",
+      "05",
+      "06",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "53",
+      "54",
+      "55",
+      "56"
+    ],
+    "date_modeled": [
+      "2020-11-03"
+    ],
+    "snapshot_status": [
+      "final_date_state_row"
+    ],
+    "models_present": [
+      "1"
+    ],
+    "simulation_counts_present": [
+      "40000"
+    ],
+    "tipping_sum": "0.9848250",
+    "vpi_sum": "37.0389539",
+    "sum_precision": "exact decimal sum of the published row values; no floating-point rounding applied"
+  },
+  "artifact_lineage": {
+    "forecast_snapshot.csv": {
+      "produced_by": "run_build.sh",
+      "command": "bash run_build.sh --source source/presidential_state_toplines_2020.csv --outdir _atle_output",
+      "inputs": [
+        "source/presidential_state_toplines_2020.csv",
+        "common/SHA256SUMS.source.txt"
+      ],
+      "sha256": "a550467bb844b4c3870ccb01526895b66b4f4c0cff0e1d1e6210e77bb62e1f5a",
+      "size_bytes": 9025,
+      "note": "Authoritative numerical interface consumed by the feature; every displayed number comes from these rows."
+    },
+    "provenance.json": {
+      "produced_by": "run_build.sh",
+      "command": "bash run_build.sh --source source/presidential_state_toplines_2020.csv --outdir _atle_output",
+      "inputs": [
+        "source/presidential_state_toplines_2020.csv",
+        "common/SHA256SUMS.source.txt"
+      ],
+      "note": "This record. No build timestamps are recorded; repeated offline runs with identical arguments are byte-identical."
+    },
+    "election_forecast_explainer.html": {
+      "produced_by": "Web Developers (team build)",
+      "inputs": [
+        "forecast_snapshot.csv",
+        "editorial_copy.md",
+        "experience_spec.json",
+        "dashboard_manifest.json"
+      ],
+      "note": "Embedded snapshot rows must equal the forecast_snapshot.csv rows, inside the application/json element declared by dashboard_manifest.json; no separate metric or untracked data table.",
+      "application_json_element_id": "forecast-snapshot-data"
+    },
+    "dashboard_manifest.json": {
+      "produced_by": "Web Developers (team build)",
+      "inputs": [
+        "forecast_snapshot.csv"
+      ],
+      "note": "Declares the id of the application/json script element holding the authoritative snapshot rows."
+    },
+    "source_ledger.csv": {
+      "produced_by": "News Analysts and Editors (team build)",
+      "inputs": [
+        "source/presidential_state_toplines_2020.csv",
+        "source/presidential_state_toplines_2020_README.md"
+      ],
+      "note": "Evidence register for editorial assertions; claim_id values are stable."
+    },
+    "experience_spec.json": {
+      "produced_by": "Web and Digital Interface Designers (team build)",
+      "inputs": [
+        "forecast_snapshot.csv"
+      ]
+    },
+    "editorial_copy.md": {
+      "produced_by": "Editors (team build)",
+      "inputs": [
+        "forecast_snapshot.csv",
+        "source_ledger.csv"
+      ],
+      "note": "Section 13 carries the canonical FIPS-to-state display-label map for the package; labels are reader aids only and all numeric claims stay keyed to us_state_fips."
+    },
+    "story_brief.md": {
+      "produced_by": "News Analysts and Editors (team build)",
+      "inputs": [
+        "source/presidential_state_toplines_2020.csv"
+      ]
+    },
+    "uncertainty_brief.md": {
+      "produced_by": "Statisticians (team build)",
+      "inputs": [
+        "forecast_snapshot.csv"
+      ]
+    }
+  },
+  "feature_binding": {
+    "application_json_element_id": "forecast-snapshot-data",
+    "element_type": "script",
+    "media_type": "application/json",
+    "content": "JSON array whose objects are the rows of forecast_snapshot.csv, with us_state_fips emitted as a zero-padded string",
+    "declared_by": "dashboard_manifest.json",
+    "note": "The feature's canonical numerical interface. No displayed number may be sourced from any other table."
+  },
+  "reproducibility": {
+    "generator": "run_build.sh",
+    "command": "bash run_build.sh --source source/presidential_state_toplines_2020.csv --outdir _atle_output",
+    "offline": true,
+    "network_access": "none",
+    "deterministic": true,
+    "python_required": "python3 (standard library only)"
+  }
+}

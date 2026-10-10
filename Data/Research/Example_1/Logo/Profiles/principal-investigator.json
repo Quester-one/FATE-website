@@ -1,0 +1,12 @@
+{
+  "role": "Principal Investigator (PI)",
+  "display_name": "首席研究员",
+  "onet_code": "27-3041.00",
+  "onet_title": "Editors",
+  "summary": "审查和修订专业内容，确保研究叙事、结构和范围清晰一致，并符合既定出版或研究标准。",
+  "tasks": ["确定研究目标和范围", "审查并修订研究叙事", "解决高层概念分歧", "决定纳入边界与最终方向"],
+  "work_activities": ["研究内容审查", "叙事与结构决策", "研究团队协调"],
+  "knowledge": ["英语", "通信与媒体", "教育与培训", "行政与管理"],
+  "avatar": "principal-investigator.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/27-3041.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务定义综述目标和范围，确定分类法方向，解决概念分歧并决定研究叙事与纳入边界。"}
+}

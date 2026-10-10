@@ -1,0 +1,12 @@
+{
+  "role": "Architectural and Engineering Managers",
+  "display_name": "建筑与工程经理",
+  "onet_code": "11-9041.00",
+  "onet_title": "Architectural and Engineering Managers",
+  "summary": "规划、指导和协调建筑、工程以及相关研发活动，统筹技术团队、项目资源、审查和交付决策。",
+  "tasks": ["协调项目技术工作", "审查和整合专业工程成果", "识别跨角色冲突与风险", "发布工程决策和交付文件"],
+  "work_activities": ["工程项目管理", "跨专业技术协调", "工程决策与质量审查"],
+  "knowledge": ["工程技术", "行政与管理", "设计", "数学"],
+  "avatar": "architectural-engineering-manager.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/11-9041.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务作为最终集成者，接收并协调硬件、电气、机械和验证交接，保留专业证据原件并发布综合审查、决策和证据包。"}
+}

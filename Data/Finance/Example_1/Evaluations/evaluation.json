@@ -1,0 +1,22 @@
+{
+  "source": "claude-opus-5_claude/results_2026-09-18_23-00-04_744820.json",
+  "member": {
+    "label": "中间评估",
+    "average": 0.46666666666666673,
+    "items": [
+      {"name": "Data and Research Platform Steward", "score": 0.6},
+      {"name": "Technical Alpha Researcher", "score": 0.8},
+      {"name": "Fundamental Alpha Researcher", "score": 0.6},
+      {"name": "Alpha Owner and Portfolio Constructor", "score": 0.2},
+      {"name": "Independent Validation and Research Engineering Reviewer", "score": 0.4},
+      {"name": "Head of Systematic Equity Research", "score": 0.2}
+    ]
+  },
+  "final": {
+    "label": "最终评估",
+    "average": 0.2244624377711727,
+    "items": [
+      {"name": "Final evaluator 1", "score": 0.2244624377711727}
+    ]
+  }
+}

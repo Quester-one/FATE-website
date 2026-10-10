@@ -1,0 +1,12 @@
+{
+  "role": "Electrical Engineers",
+  "display_name": "电气工程师",
+  "onet_code": "17-2071.00",
+  "onet_title": "Electrical Engineers",
+  "summary": "设计、开发、测试和监督电气设备、控制系统及其组件，以满足功能、安全和性能要求。",
+  "tasks": ["设计和分析电气控制系统", "检查传感器与控制连接", "测试电气设备和故障检测功能", "编制电气技术文档和审查记录"],
+  "work_activities": ["电气系统设计", "控制与传感分析", "技术测试与审查"],
+  "knowledge": ["计算机与电子", "工程技术", "设计", "数学"],
+  "avatar": "electrical-engineer.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/17-2071.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务审查六个风扇通道的 TACH 与控制连接、控制分组和证据状态，明确共享 PWM、实际气流检测和固件 FDIR 的不确定性。"}
+}

@@ -1,0 +1,12 @@
+{
+  "role": "Computer Hardware Engineers",
+  "display_name": "计算机硬件工程师",
+  "onet_code": "17-2061.00",
+  "onet_title": "Computer Hardware Engineers",
+  "summary": "研究、设计、开发和测试计算机系统及其组件，包括处理器、存储器、散热和相关硬件平台。",
+  "tasks": ["设计和评估计算机硬件系统", "分析组件性能与热管理需求", "编制硬件架构和技术规范", "测试并记录硬件系统特性"],
+  "work_activities": ["硬件系统设计", "性能与热管理分析", "技术规范编制"],
+  "knowledge": ["计算机与电子", "工程技术", "设计", "数学"],
+  "avatar": "computer-hardware-engineer.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/17-2061.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务交接系统筛选要求和热管理架构，并区分来源事实、基准假设、当前运行观察和未决缺口。"}
+}

@@ -4,34 +4,100 @@
     "label": "中间评估",
     "average": 0.2,
     "items": [
-      {"name": "Paralegals and Legal Assistants 1", "score": 0},
-      {"name": "Paralegals and Legal Assistants 2", "score": 0},
-      {"name": "Surveying and Mapping Technicians", "score": 1},
-      {"name": "Geographers 1", "score": 0},
-      {"name": "Geographers 2", "score": 0}
+      {
+        "name": "Paralegals and Legal Assistants",
+        "score": 0
+      },
+      {
+        "name": "Paralegals and Legal Assistants",
+        "score": 0
+      },
+      {
+        "name": "Surveying and Mapping Technicians",
+        "score": 1
+      },
+      {
+        "name": "Geographers",
+        "score": 0
+      },
+      {
+        "name": "Geographers",
+        "score": 0
+      }
     ]
   },
   "final": {
     "label": "最终评估",
     "average": 0.23529411764705882,
     "items": [
-      {"name": "Final evaluator 1", "score": 1},
-      {"name": "Final evaluator 2", "score": 1},
-      {"name": "Final evaluator 3", "score": 1},
-      {"name": "Final evaluator 4", "score": 0},
-      {"name": "Final evaluator 5", "score": 0},
-      {"name": "Final evaluator 6", "score": 0},
-      {"name": "Final evaluator 7", "score": 0},
-      {"name": "Final evaluator 8", "score": 0},
-      {"name": "Final evaluator 9", "score": 1},
-      {"name": "Final evaluator 10", "score": 0},
-      {"name": "Final evaluator 11", "score": 0},
-      {"name": "Final evaluator 12", "score": 0},
-      {"name": "Final evaluator 13", "score": 0},
-      {"name": "Final evaluator 14", "score": 0},
-      {"name": "Final evaluator 15", "score": 0},
-      {"name": "Final evaluator 16", "score": 0},
-      {"name": "Final evaluator 17", "score": 0}
+      {
+        "name": "Final evaluator 1",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 2",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 3",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 4",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 5",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 6",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 7",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 8",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 9",
+        "score": 1
+      },
+      {
+        "name": "Final evaluator 10",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 11",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 12",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 13",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 14",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 15",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 16",
+        "score": 0
+      },
+      {
+        "name": "Final evaluator 17",
+        "score": 0
+      }
     ]
   }
 }

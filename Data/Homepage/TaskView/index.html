@@ -208,7 +208,7 @@
 
       <iframe
         data-page="./inputs.html"
-        data-assets-page="./business-assets.html?v=files-2"
+        data-assets-page="./business-assets.html?v=files-6"
         data-mode="inputs"
         title="输入图片与相机参数">
       </iframe>
@@ -233,7 +233,7 @@
 
       <iframe
         data-page="./model.html"
-        data-assets-page="./business-assets.html?v=files-2"
+        data-assets-page="./business-assets.html?v=files-6"
         data-mode="outputs"
         title="建筑模型产物查看器"
         allow="fullscreen">
@@ -259,7 +259,7 @@
   <script type="module">
 (async () => {
   try {
-const { config, domain, task, viewerURL } = await import('./shared.mjs?v=taskview-4');
+const { config, domain, task, viewerURL } = await import('./shared.mjs?v=taskview-6');
 const domainSelect = document.getElementById('domain');
 const taskSelect = document.getElementById('task');
 domainSelect.replaceChildren(...config.domains.map(item => new Option(item.label, item.id)));

@@ -1,0 +1,19 @@
+{
+  "role": "Statisticians",
+  "display_name": "统计学家",
+  "onet_code": "15-2041.00",
+  "onet_title": "Statisticians",
+  "summary": "运用统计理论和方法收集、分析及解释数据，为研究、评估和决策提供量化证据。",
+  "tasks": ["计算和解释统计指标", "评估不确定性、区间和概率结果", "识别数据限制及误读风险", "编制统计解释和技术说明"],
+  "work_activities": ["数据分析与建模", "统计结果解释", "统计质量控制"],
+  "knowledge": ["数学", "计算机与电子", "英语", "教育与培训"],
+  "avatar": "statistician.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/15-2041.00",
+    "accessed": "2026-10-10",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务解释既有预测输出的概率、差距、区间、模拟次数、关键州机会和选民力量指数，不重建专有预测模型。"
+  }
+}

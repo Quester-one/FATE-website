@@ -1,0 +1,12 @@
+{
+  "role": "Dataset & Benchmark Analyst",
+  "display_name": "数据集与基准分析师",
+  "onet_code": "15-1211.00",
+  "onet_title": "Computer Systems Analysts",
+  "summary": "研究和分析信息系统及其需求，评估技术方案并提出提升系统能力和效率的建议。",
+  "tasks": ["编目数据集和评测基准", "分析评估协议与指标", "比较资源的测量对象", "整理可复用的对照表"],
+  "work_activities": ["系统与方法分析", "技术需求解释", "技术方案文档化"],
+  "knowledge": ["计算机与电子", "工程技术", "数学", "英语"],
+  "avatar": "dataset-benchmark-analyst.png",
+  "source": {"name": "O*NET OnLine", "url": "https://www.onetonline.org/link/summary/15-1211.00", "accessed": "2026-10-10", "language": "zh-CN", "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。", "mapping_note": "本任务编目文献使用的数据集、基准、评估协议与指标，并说明每项资源所测量的对象。"}
+}

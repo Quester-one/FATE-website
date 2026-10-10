@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": [
+    "analysis_version",
+    "build_mode",
+    "authoritative_snapshot",
+    "embedded_data_element_id",
+    "embedded_record_n",
+    "interactive_controls",
+    "accessibility_features"
+  ],
+  "properties": {
+    "analysis_version": {"type": "string"},
+    "build_mode": {"const": "offline_self_contained_html"},
+    "authoritative_snapshot": {"const": "forecast_snapshot.csv"},
+    "embedded_data_element_id": {"type": "string"},
+    "embedded_record_n": {"type": "integer"},
+    "interactive_controls": {"type": "array"},
+    "accessibility_features": {"type": "array"}
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "recommendation": "Adopt SCENARIO_D as the HS13 attendance-area base candidate and make no local assignment edits.",
+  "base_candidate_id": "SCENARIO_D",
+  "specialist_reviews": [
+    "gis_review.json",
+    "planning_review.json",
+    "transportation_review.json",
+    "statistics_review.json"
+  ],
+  "modifications": [],
+  "candidate_comparison": {
+    "SCENARIO_A": {
+      "advantages": [
+        "Lowest three-year 2023-24 modeled travel proxy among A, B, and C (7.080 minutes).",
+        "Only 81 moved HS polygons and 2 moved MS polygons among the first three alternatives.",
+        "HS13 2025-26 utilization reaches 92.70% and its visible HS13 Math and ELA indicators are higher than in B, C, and D."
+      ],
+      "disadvantages": [
+        "Fails the hard maximum-HS-utilization and low-feeder limits: Mt Hebron HS is 116.93% and there are 6 low feeds.",
+        "HS13 is below the 90% policy target in 2023-24 at 88.12%.",
+        "It moves 2,735 available HS students and has one HS over 110%, so its apparent stability advantage does not overcome feasibility and community-feed risks."
+      ]
+    },
+    "SCENARIO_B": {
+      "advantages": [
+        "Meets the HS13 90-100% target in both reported years (93.37% in 2023-24 and 95.42% in 2025-26).",
+        "Has no HS school over 110% and only 4 low feeds; its maximum HS utilization is 105.75%.",
+        "It provides a stronger immediate HS13 capacity position than D."
+      ],
+      "disadvantages": [
+        "Requires the largest reassignment footprint: 106 moved HS polygons, 5 moved MS polygons, and 3,070 available moved HS students.",
+        "Its modeled travel proxy is 7.123 minutes, higher than D's 7.015 minutes.",
+        "HS13 visible Math and ELA indicators (29.58% and 53.06%) are lower than D's, and one MS school remains over 110%."
+      ]
+    },
+    "SCENARIO_C": {
+      "advantages": [
+        "Best HS13 capacity alignment: 98.85% in 2023-24 and 102.90% in 2025-26, with the fewest low feeds (3).",
+        "Moves 80 HS polygons, fewer than B and A, and places the largest available enrollment at HS13 (1,639 students).",
+        "Its visible HS13 DCERT indicator is highest at 21.32%."
+      ],
+      "disadvantages": [
+        "Fails the hard maximum-HS-utilization constraint: Mt Hebron HS is 116.93% and the hard limit permits no more than one HS over 110% only when that one is absent; C has one over-110 school under the public criteria's count limit but retains the 116.93% maximum risk that makes it less robust than D/B.",
+        "Moves 5 MS polygons and 2,781 available HS students, and its 7.146-minute modeled travel proxy is the highest of the four.",
+        "Its HS13 visible Math and ELA indicators (24.73% and 48.62%) are the lowest of the four candidates."
+      ]
+    },
+    "SCENARIO_D": {
+      "advantages": [
+        "Meets every public hard constraint: no HS school over 110%, one MS school over 110% (within the limit), 4 low feeds, maximum HS utilization 105.75%, and average modeled proxy travel 7.015 minutes (below 7.694).",
+        "Has the lowest modeled travel proxy, the fewest moved MS polygons (2), and the fewest moved available HS students (2,414).",
+        "HS13 reaches the 90-100% policy target in 2025-26 at 90.89%, while its 2023-24 88.48% is inside the 90-110% feasibility interval; it avoids C's 116.93% HS risk and B's substantially larger disruption."
+      ],
+      "disadvantages": [
+        "HS13 is below the 90% target in 2023-24 at 88.48%, so D does not maximize near-term utilization.",
+        "It has 4 low feeds, rather than C's 3, and one MS school over 110% remains.",
+        "Its visible HS13 Math indicator (28.04%) is below A's and its visible ELA indicator (53.07%) is below A's, while race/ethnicity and ELL evidence are unavailable."
+      ]
+    }
+  },
+  "policy_findings": {
+    "facility_utilization": {
+      "finding": "SCENARIO_D is the most defensible capacity/stability compromise. HS13 utilization is 0.884800965 in 2023-24 and 0.908926417 in 2025-26; all four candidates have one MS school over 110%, but D and B have no HS school over 110%, whereas A and C retain a 1.169285714 maximum HS utilization. D therefore accepts a modest first-year HS13 under-target condition in exchange for avoiding an over-110% HS risk and avoiding B's much larger reassignment footprint.",
+      "decision_effect": "Select D and make no refinement. Monitor HS13 and the over-110% MS condition; do not treat the older capacity reference as a current observation.",
+      "tradeoff": "B is better on immediate HS13 utilization (0.933655006 in 2023-24), and C is strongest on HS13 loading (0.988540410), but B moves 106 HS/5 MS polygons and C carries the 1.169285714 Mt Hebron HS maximum. D reaches the target in 2025-26 and is less disruptive.",
+      "source_ids": [
+        "SRC-CANDIDATE-WORKBOOK",
+        "SRC-CAPACITY",
+        "POLICY-6010-2022"
+      ],
+      "calculation_ids": [
+        "CALC-CANDIDATE-METRICS-V1"
+      ]
+    },
+    "community_stability": {
+      "finding": "D has 4 low feeds, 84 moved HS polygons, 2 moved MS polygons, and 2,414 available moved HS students. It satisfies the public low-feed limit of 5 and avoids the larger move counts in B (106 HS/5 MS; 3,070 students). No local edit is adopted because the record does not establish a single polygon-level change that simultaneously improves feeder continuity, shared-boundary continuity, travel, and capacity without creating a new tradeoff.",
+      "decision_effect": "Use the frozen D map as the stable base and preserve the declared assignments; any future edit must be separately supported by GIS, planning, transportation, and statistics reviews.",
+      "tradeoff": "C has one fewer low feed (3), but five MS moves and the Mt Hebron HS utilization risk. A has only 2 MS moves but 6 low feeds and an over-110% HS. D does not optimize every community metric, but it provides the strongest combined stability profile among feasible candidates.",
+      "source_ids": [
+        "SRC-CANDIDATE-WORKBOOK",
+        "SRC-BASE-GEOMETRY",
+        "POLICY-6010-2022"
+      ],
+      "calculation_ids": [
+        "CALC-CANDIDATE-METRICS-V1"
+      ]
+    },
+    "demographic_characteristics": {
+      "finding": "The visible HS13 indicators under D are 17.723244717 for DCERT, 28.036809816 for Math, and 53.067484663 for ELA, calculated with the supplied enrollment weighting. These values support comparison of the visible indicators but do not establish race/ethnicity, socioeconomic composition, or ELL equity because those fields are not present in the packet. D is therefore selected on the full policy balance, not on an unsupported claim of demographic representativeness.",
+      "decision_effect": "Do not make a demographic-driven local edit. Require any subsequent review to obtain and disclose the missing race/ethnicity and ELL measures before using them as decision pivots.",
+      "tradeoff": "A has higher visible HS13 Math/ELA indicators, C has the highest visible DCERT indicator, and B is stronger on immediate HS13 utilization; D is not the single-domain maximum. The decision gives greater weight to feasibility, lower disruption, and the lowest modeled travel proxy while explicitly retaining the equity evidence gap.",
+      "source_ids": [
+        "SRC-STATISTICS",
+        "SRC-CANDIDATE-WORKBOOK",
+        "POLICY-6010-2022"
+      ],
+      "calculation_ids": [
+        "CALC-CANDIDATE-METRICS-V1"
+      ]
+    }
+  },
+  "claim_evidence": [
+    {
+      "claim_id": "CLAIM-01",
+      "claim": "D's reported metrics are 0.884800965 HS13 utilization in 2023-24, 0.908926417 in 2025-26, 4 low feeds, 7.015096696 average modeled proxy minutes, 84 moved HS polygons, and 2 moved MS polygons.",
+      "evidence_type": "measured_packet_metric",
+      "source_ids": ["SRC-CANDIDATE-WORKBOOK"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/candidate_packet.json:candidates.SCENARIO_D.reported_metrics"
+    },
+    {
+      "claim_id": "CLAIM-02",
+      "claim": "D's HS13 available enrollment is 1,467 in 2023-24 and its supplied capacity is 1,658, producing 88.4800965% utilization.",
+      "evidence_type": "measured_packet_metric",
+      "source_ids": ["SRC-CAPACITY", "SRC-CANDIDATE-WORKBOOK"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/candidate_packet.json:candidates.SCENARIO_D.school_metrics_2324.HS['High School 13']; calculation_rules.md:Enrollment and capacity"
+    },
+    {
+      "claim_id": "CLAIM-03",
+      "claim": "D's 2025-26 HS13 utilization is 90.8926417%, which is within the 90-100% policy target interval.",
+      "evidence_type": "measured_projection_metric",
+      "source_ids": ["SRC-CANDIDATE-WORKBOOK", "SRC-CAPACITY"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/candidate_packet.json:candidates.SCENARIO_D.school_metrics_2526.HS['High School 13'].utilization; decision_criteria.json:policy_target_ranges.facility_utilization_target"
+    },
+    {
+      "claim_id": "CLAIM-04",
+      "claim": "D has no HS school over 110%, one MS school over 110%, a maximum HS utilization of 105.7534247%, and 4 low feeds, satisfying the public hard limits.",
+      "evidence_type": "constraint_check",
+      "source_ids": ["SRC-CANDIDATE-WORKBOOK"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/candidate_packet.json:candidates.SCENARIO_D.reported_metrics; 00_common/decision_criteria.json:hard_constraints"
+    },
+    {
+      "claim_id": "CLAIM-05",
+      "claim": "D has the lowest of the four average 2023-24 modeled proximity values at 7.015096696 minutes.",
+      "evidence_type": "modeled_proxy",
+      "source_ids": ["SRC-TRAVEL", "SRC-CANDIDATE-WORKBOOK"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/candidate_packet.json:candidates.SCENARIO_D.reported_metrics.average_proxy_minutes_2324; calculation_rules.md:Transportation"
+    },
+    {
+      "claim_id": "CLAIM-06",
+      "claim": "D has fewer moved HS polygons and moved available HS students than B: 84 versus 106 polygons and 2,414 versus 3,070 students.",
+      "evidence_type": "measured_packet_metric",
+      "source_ids": ["SRC-CANDIDATE-WORKBOOK"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/candidate_packet.json:candidates.SCENARIO_D.reported_metrics and candidates.SCENARIO_B.reported_metrics.moved_*"
+    },
+    {
+      "claim_id": "CLAIM-07",
+      "claim": "C has the strongest HS13 utilization in the packet but also has a 116.9285714% maximum HS utilization and one HS over 110%.",
+      "evidence_type": "comparative_constraint_check",
+      "source_ids": ["SRC-CANDIDATE-WORKBOOK", "SRC-CAPACITY"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/candidate_packet.json:candidates.SCENARIO_C.reported_metrics; candidates.SCENARIO_C.school_metrics_2324.HS"
+    },
+    {
+      "claim_id": "CLAIM-08",
+      "claim": "B improves immediate HS13 utilization but has the largest reassignment footprint and still has one MS school over 110%.",
+      "evidence_type": "comparative_tradeoff",
+      "source_ids": ["SRC-CANDIDATE-WORKBOOK", "SRC-CAPACITY"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/candidate_packet.json:candidates.SCENARIO_B.reported_metrics; candidates.SCENARIO_B.school_metrics_2324"
+    },
+    {
+      "claim_id": "CLAIM-09",
+      "claim": "A has 6 low feeds and a 116.9285714% maximum HS utilization, so it does not meet the public hard limits despite lower move counts than B.",
+      "evidence_type": "comparative_constraint_check",
+      "source_ids": ["SRC-CANDIDATE-WORKBOOK"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/candidate_packet.json:candidates.SCENARIO_A.reported_metrics; 00_common/decision_criteria.json:hard_constraints.max_low_feed_count_2023_24"
+    },
+    {
+      "claim_id": "CLAIM-10",
+      "claim": "Policy 6010 states that adjustment plans should target 90-100% utilization where reasonable and considers available capacity, long-range projections, transportation, and facilities.",
+      "evidence_type": "policy_rule",
+      "source_ids": ["POLICY-6010-2022"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "01_policy/policy_6010_2022.html:§III.B.1.a-f (HTML lines 136-155); 00_common/decision_criteria.json:policy_target_ranges"
+    },
+    {
+      "claim_id": "CLAIM-11",
+      "claim": "Policy 6010 identifies feeds below 15%, contiguous communities, and limiting repeated reassignment as community-stability considerations.",
+      "evidence_type": "policy_rule",
+      "source_ids": ["POLICY-6010-2022"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "01_policy/policy_6010_2022.html:§III.B.2.a-c (HTML lines 161-175); 00_common/decision_criteria.json:policy_target_ranges.low_feed_threshold_exclusive"
+    },
+    {
+      "claim_id": "CLAIM-12",
+      "claim": "The implementation procedures require final maps, school-locator and transportation updates, communications, and transition support after Board action.",
+      "evidence_type": "implementation_rule",
+      "source_ids": ["POLICY-6010-IMPLEMENTATION-2022"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "01_policy/policy_6010_implementation_2022.html:Implementation, HTML lines 259-269"
+    },
+    {
+      "claim_id": "CLAIM-13",
+      "claim": "Asterisks are unavailable values and are excluded from enrollment and weighted-statistic calculations; they are not zeros.",
+      "evidence_type": "data_method",
+      "source_ids": ["SRC-CANDIDATE-WORKBOOK", "SRC-STATISTICS"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/calculation_rules.md:Enrollment and capacity; Statistics; 00_common/data_dictionary.md:polygon_demographics_performance.csv"
+    },
+    {
+      "claim_id": "CLAIM-14",
+      "claim": "The travel values are frozen centroid/proximity values and are not actual road, traffic, bus, or verified walking times.",
+      "evidence_type": "data_limitation",
+      "source_ids": ["SRC-TRAVEL"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/task_rules.json:travel_data_limitation; 00_common/data_dictionary.md:polygon_school_travel_matrix.csv"
+    },
+    {
+      "claim_id": "CLAIM-15",
+      "claim": "Race/ethnicity and ELL fields are absent from the packet, so the demographic finding cannot be interpreted as a complete diversity or inclusion assessment.",
+      "evidence_type": "data_limitation",
+      "source_ids": ["SRC-STATISTICS"],
+      "calculation_ids": ["CALC-CANDIDATE-METRICS-V1"],
+      "locator": "00_common/data_dictionary.md:paragraph after resource table; 00_common/decision_criteria.json:data_limitations_that_must_be_acknowledged"
+    }
+  ],
+  "specialist_disagreement": "The recommendation preserves the cross-domain tradeoff rather than treating one metric as dispositive: planning/capacity evidence favors B or C for near-term HS13 loading, transportation evidence favors D's lower modeled proxy, statistics shows D is not the single-domain maximum on every visible indicator, and GIS is the gate for adjacency and contiguity. Because no polygon-level change is accepted as jointly supported across all four domains, no refinement is declared.",
+  "sensitivity_discussion": {
+    "alternative_threshold_or_assumption": "If the decision gave overriding weight to the 2023-24 90-100% HS13 target, B (93.37%) or C (98.85%) would be preferred on utilization alone. If the hard maximum-HS-over-110 constraint were relaxed, C's capacity and three low feeds could outweigh D. Under the published constraints and a stability/transportation tie-break, D remains preferred because C retains a 116.93% maximum HS utilization and B requires 106 HS and 5 MS moved polygons. If supplied capacity is revised materially, D's 2023-24 target status is sensitive, so the decision must be reopened rather than silently recalculated.",
+    "does_changed_assumption_reverse_decision": "Yes, an explicit policy change that prioritizes 2023-24 utilization over disruption and relaxes the over-110% risk could reverse the base to C or B; no currently published threshold change does so while retaining the stated hard constraints and stability/travel factors.",
+    "sensitivity_checks": [
+      "90-100% target versus 90-110% feasibility interval: D is below target in 2023-24 but reaches target in 2025-26; it remains feasible under the public 90-110% interval.",
+      "Low-feed threshold: D has 4 low feeds, below the public maximum of 5; C has 3 but carries the HS utilization risk.",
+      "Capacity vintage: capacity is an older local-capacity reference, not a 2022 observation; updated capacity or enrollment projections may change the utilization conclusion."
+    ]
+  },
+  "implementation_owner": "HCPSS Superintendent/designee, coordinated by the Division of Operations and Office of School Planning.",
+  "acceptance_criterion": "The final decision, recommended GeoJSON, and offline Board report all identify SCENARIO_D as the base and contain zero assignment edits; the GeoJSON has one feature for each of the 710 source polygons, preserves each source polygon_id and geometry, and its recommended_ms/recommended_hs properties equal the SCENARIO_D maps. Before implementation, the required specialist reviews must be archived with the decision.",
+  "monitoring_date": "2026-10-15",
+  "condition_for_reopening": "Reopen the decision if updated 2026-27 or later projections place HS13 or another school outside the published 90-110% feasibility range with available capacity, if D exceeds any hard constraint (including more than 5 low feeds, more than 1 HS over 110%, more than 1 MS over 110%, or 7.694 modeled proxy minutes), if a validated geometry/assignment error is found, or if complete race/ethnicity and ELL measures materially change the equity assessment.",
+  "limitations": [
+    "The supplied capacity reference is older local-capacity data and is not a 2022 observation; utilization is therefore a planning indicator, not a current facility audit.",
+    "Asterisk cells are suppressed/unavailable and were excluded from numerators and coverage counts; they are not zeros or imputed values.",
+    "Travel is a frozen centroid/proximity proxy, not actual road, traffic, bus-route, or verified walking time.",
+    "Race/ethnicity and ELL data are not in the packet, so Policy 6010's full demographic-characteristics review cannot be completed from the supplied evidence.",
+    "Visible DCERT, Math, and ELA percentages are enrollment-weighted aggregates of available records; suppressed percentages and missing enrollment weights limit comparability.",
+    "No local refinement is adopted. A future edit requires a unique (school_level, polygon_id) opportunity, positive shared-boundary/contiguity verification, and explicit support from GIS, planning, transportation, and statistics reviews within the edit limits."
+  ]
+}

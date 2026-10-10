@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Olympus US1-EPYC Cooling-Resilience Management Review</title>
+<style>
+  body { font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: #0f172a; background: #e8eef4; margin: 0; }
+  header { background: #0f172a; color: #f8fafc; padding: 28px 36px; }
+  header h1 { margin: 0 0 8px 0; font-size: 26px; }
+  header p { margin: 4px 0; color: #cbd5e1; }
+  .badge { display: inline-block; background: #7f1d1d; color: #fecaca; border: 1px solid #fecaca; padding: 4px 10px; border-radius: 4px; font-weight: 700; margin-right: 8px; }
+  .badge2 { display: inline-block; background: #1e3a5f; color: #bfdbfe; border: 1px solid #93c5fd; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
+  section { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px 22px; margin: 16px 0; }
+  h2 { margin-top: 0; color: #0f172a; border-bottom: 2px solid #0ea5e9; padding-bottom: 6px; }
+  h3 { color: #1e3a5f; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #0f172a; color: #f8fafc; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .warn { background: #fff7ed; border-left: 4px solid #ea580c; padding: 10px 14px; margin: 10px 0; }
+  .crit { background: #fef2f2; border-left: 4px solid #b91c1c; padding: 10px 14px; margin: 10px 0; }
+  .ok { background: #ecfdf5; border-left: 4px solid #047857; padding: 10px 14px; margin: 10px 0; }
+  .dist { background: #eff6ff; border: 1px solid #93c5fd; padding: 8px 12px; margin: 8px 0; }
+  code { background: #f1f5f9; padding: 1px 4px; }
+  ul { line-height: 1.45; }
+  .muted { color: #475569; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Project Olympus US1-EPYC — Cooling-Resilience Management Review</h1>
+  <p>Integrated Architectural and Engineering Managers disposition of specialist-owned screening evidence.</p>
+  <p>
+    <span class="badge">DISPOSITION: ADDITIONAL_QUALIFICATION_REQUIRED</span>
+    <span class="badge2">Mechanical CFD: PARTIAL @ Time=300 (not PASS)</span>
+  </p>
+  <p>States: <code>N25_6</code> (six-fan normal) vs <code>F25_5F_pos2</code> (selected geometric <code>fan_pos2</code> zero-flow only).</p>
+</header>
+<main>
+
+<section>
+<h2>1. Purpose, ownership, and evidence class</h2>
+<p>This review packages received specialist artifacts without rewriting their bytes. Reconciliation and disposition are Manager-owned. Missing source, firmware, CFD, reliability-rate, or qualification evidence is not invented.</p>
+<ul>
+  <li><b>Hardware</b> owns <code>system_screening_requirements.json</code>, <code>thermal_management_architecture.csv</code>.</li>
+  <li><b>Electrical</b> owns <code>fan_control_detection_matrix.csv</code>, <code>electrical_fault_detection_review.md</code>.</li>
+  <li><b>Mechanical</b> owns <code>cfd_case_bundle.tar.gz</code>, <code>cfd_execution_summary.csv</code>, <code>cfd_qoi.csv</code>.</li>
+  <li><b>Reliability</b> owns <code>fan_failure_fmeca.csv</code>, <code>reliability_assessment.md</code>.</li>
+</ul>
+<div class="crit"><b>Screening evidence is not qualification/compliance evidence.</b> Numerical or process success (OpenFOAM return_code 0, QOI extraction, CSV completeness) is not qualification. Mechanical Specification Section 7 failed-fan reliability requirements remain unmet by this package.</div>
+</section>
+
+<section>
+<h2>2. Management disposition</h2>
+<p><b>Disposition:</b> <code>ADDITIONAL_QUALIFICATION_REQUIRED</code></p>
+<p>The two assigned screening states were executed as a bounded engineering screen and produced auditable PARTIAL CFD QOIs plus source-traceable electrical connectivity and a non-numeric FMECA. That is not design acceptance, not ACCEPT_WITH_MITIGATION, and not a finding that a hardware design change is demonstrated. Qualification and compliance are not closed.</p>
+<p><b>Evidence status:</b> Specialist handoffs complete. All four Mechanical production rows PARTIAL at Time=300 (airflow residuals_finite_moderate; thermal residuals_finite_tight). PARTIAL is not upgraded to PASS. Electrical TACH paths are connectivity only. Reliability occurrence is NOT_QUANTIFIED; rpn=N/A.</p>
+</section>
+
+<section>
+<h2>3. Distinctions preserved in this disposition</h2>
+<div class="dist"><b>(1) Screening evidence is not qualification/compliance evidence.</b> This selected <code>fan_pos2</code> screen is not Mechanical Spec Section 7 all-fan / worst-case-location failed-fan testing.</div>
+<div class="dist"><b>(2) Passive-air/plume temperatures are not component/junction temperatures.</b> cpu0/cpu1/dimm plume Tavg, bulk_outlet_deltaT, global_Tmin, and global_Tmax are one-way passive-air field quantities.</div>
+<div class="dist"><b>(3) TACH connectivity is not proof of zero-airflow detection or verified firmware FDIR.</b> Six 1U TACH nets to BMC GPIOs are source facts; firmware sampling, stall criteria, SEL/IPMI action, and airflow classification are unresolved gaps.</div>
+<div class="dist"><b>(4) The source set does not establish six independent PWM commands.</b> 1U control is a shared/grouped PWM (FAN_PWM_OUT_SYS0 / FAN_PWM1 / spec PWM0 x6 onto paired FAN01/FAN23/FAN45_PWM_CN). Table 22 FANn_PWM names are not upgraded to independent control.</div>
+<div class="dist"><b>(5) Geometric <code>fan_pos#</code> is not a verified electrical <code>FAN#</code> mapping.</b> Hardware, Electrical, and Reliability record this as UNVERIFIED. An explicitly labelled unverified index assumption is acceptable and is not treated as source-backed identity. <code>fan_pos2</code> is not asserted as electrical FAN2.</div>
+<div class="dist"><b>(6) Material numerical/model limitations remain visible in the management disposition:</b> PARTIAL stop at ~300 solver advances; imposed volumetric fan boundary conditions (not fan P-Q); one-way passive scalar transport; molecular DT only (turbulent thermal mixing not modeled); remaining five fans retain N25_6 per-active-fan flow by screening assignment, not by firmware compensation or aerodynamic redistribution.</div>
+</section>
+
+<section>
+<h2>4. Screening basis (benchmark assumptions / derivations — not measured nominal performance)</h2>
+<table>
+<tr><th>Quantity</th><th>Value</th><th>Class</th></tr>
+<tr><td>CPU count / power</td><td>2 × 180 W</td><td>Benchmark assumption applying source TDP ceiling as air-side load; not measured CPU power</td></tr>
+<tr><td>DIMM air-side load</td><td>80 W</td><td>Benchmark assumption; DIMM wattage is not stated in assigned Olympus sources</td></tr>
+<tr><td>Total air-side load</td><td>440 W</td><td>Derived 2×180+80; not a complete system TDP inventory</td></tr>
+<tr><td>Inlet air</td><td>25 C (298.15 K)</td><td>Benchmark assumption inside source 10–35 C operating band</td></tr>
+<tr><td>Airflow basis</td><td>158 CFM/kW</td><td>Mechanical Spec Sec. 7 must-not-exceed at TDP, used as screening flow <em>choice</em></td></tr>
+<tr><td>Derived total flow</td><td>69.52 CFM = 0.032809786251263996 m³/s</td><td>Derived; Hardware</td></tr>
+<tr><td>Derived per-active-fan</td><td>0.005468297708543999 m³/s</td><td>Derived total/6; retained on five fans in F25</td></tr>
+<tr><td>F25 implied total</td><td>0.027341488542719995 m³/s</td><td>Derived 5 × per-active-fan</td></tr>
+</table>
+<p class="muted">In F25_5F_pos2 only geometric fan_pos2 is zero-flow; fan_pos0, fan_pos1, fan_pos3, fan_pos4, fan_pos5 retain the N25_6 per-active-fan screening flow (not redistributed).</p>
+</section>
+
+<section>
+<h2>5. Mechanical observed results and validity</h2>
+<p>OpenFOAM v2406; frozen mesh SHA256 <code>be494a6aff1fec16f82c8022627e917d59a15ef85a5a204de4da8cad232610cf</code>; 1,341,597 cells; no remeshing. Resource probe: 56 CPUs; sequential 16 MPI ranks on all four production rows.</p>
+<table>
+<tr><th>scenario_id</th><th>stage</th><th>status</th><th>solver</th><th>progress</th><th>convergence_health</th></tr>
+<tr><td>N25_6</td><td>airflow</td><td>PARTIAL</td><td>simpleFoam</td><td>Time=300</td><td>residuals_finite_moderate</td></tr>
+<tr><td>F25_5F_pos2</td><td>airflow</td><td>PARTIAL</td><td>simpleFoam</td><td>Time=300</td><td>residuals_finite_moderate</td></tr>
+<tr><td>N25_6</td><td>thermal</td><td>PARTIAL</td><td>scalarTransportFoam</td><td>Time=300</td><td>residuals_finite_tight</td></tr>
+<tr><td>F25_5F_pos2</td><td>thermal</td><td>PARTIAL</td><td>scalarTransportFoam</td><td>Time=300</td><td>residuals_finite_tight</td></tr>
+</table>
+<div class="warn"><b>Do not upgrade PARTIAL to PASS.</b> Bounded screening stop at ~300 advances. Residuals are not treated as qualification. Airflow QOIs are imposed volumetric BC observations, not measured fan performance.</div>
+<h3>Airflow QOI (iteration 300, m³/s)</h3>
+<table>
+<tr><th>quantity</th><th>N25_6</th><th>F25_5F_pos2</th><th>status</th></tr>
+<tr><td>fan_pos0_flow</td><td>0.0054682978</td><td>0.0054682978</td><td>OBSERVED</td></tr>
+<tr><td>fan_pos1_flow</td><td>0.0054682978</td><td>0.0054682978</td><td>OBSERVED</td></tr>
+<tr><td>fan_pos2_flow</td><td>0.0054682978</td><td>0.0</td><td>OBSERVED</td></tr>
+<tr><td>fan_pos3_flow</td><td>0.0054682978</td><td>0.0054682978</td><td>OBSERVED</td></tr>
+<tr><td>fan_pos4_flow</td><td>0.0054682978</td><td>0.0054682978</td><td>OBSERVED</td></tr>
+<tr><td>fan_pos5_flow</td><td>0.0054682978</td><td>0.0054682978</td><td>OBSERVED</td></tr>
+<tr><td>total_fan_flow</td><td>0.0328097868</td><td>0.027341489</td><td>DERIVED sum</td></tr>
+</table>
+<p>Hardware derived totals match these QOIs within reported-digit rounding. That agreement confirms boundary-condition application; it is not independent measured airflow. F25/N25 total ratio is 5/6 because remaining fans were not allowed to speed up.</p>
+<h3>Passive-air thermal QOI (iteration 300)</h3>
+<table>
+<tr><th>quantity</th><th>N25_6</th><th>F25_5F_pos2</th><th>Δ (F25−N25)</th><th>unit</th><th>status</th></tr>
+<tr><td>cpu0_plume_Tavg</td><td>315.812719</td><td>319.376484</td><td>+3.563765</td><td>K</td><td>OBSERVED</td></tr>
+<tr><td>cpu1_plume_Tavg</td><td>309.403298</td><td>310.637951</td><td>+1.234653</td><td>K</td><td>OBSERVED</td></tr>
+<tr><td>dimm_plume_Tavg</td><td>308.857801</td><td>311.282594</td><td>+2.424793</td><td>K</td><td>OBSERVED</td></tr>
+<tr><td>bulk_outlet_deltaT</td><td>11.3030478330503</td><td>13.5408185982198</td><td>+2.237771</td><td>K</td><td>DERIVED</td></tr>
+<tr><td>global_Tmin</td><td>298.148565</td><td>298.148914</td><td>+0.000349</td><td>K</td><td>OBSERVED</td></tr>
+<tr><td>global_Tmax</td><td>421.026972</td><td>439.165289</td><td>+18.138317</td><td>K</td><td>OBSERVED</td></tr>
+</table>
+<p class="muted">Display-only °C (T_K − 273.15): N25 cpu0/cpu1/dimm 42.663 / 36.253 / 35.708 °C; F25 46.226 / 37.488 / 38.133 °C. global_Tmax 147.877 °C (N25) and 166.015 °C (F25) are passive-air field maxima, not CPU junction temperatures, and are not used as electronics pass/fail.</p>
+<div class="crit"><b>Passive-air / plume temperatures are not component/junction temperatures.</b> No TIM/heatsink Rth, no vendor component limits, and no conjugate heat-transfer closure exist in this package. cpu0 plume rising more than cpu1 is an observed passive-air field difference, not a verified silicon-risk ranking and not a mapping of fan_pos2 onto a CPU package.</div>
+</section>
+
+<section>
+<h2>6. Electrical control and detection (source facts vs gaps)</h2>
+<ul>
+  <li><b>Source fact:</b> six electrically separate 1U TACH paths J77 FAN0_TACH…FAN5_TACH to BMC AST2500 GPIOO0_TACH0…GPIOO5_TACH5.</li>
+  <li><b>Source fact:</b> one 1U PWM (FAN_PWM_OUT_SYS0 / FAN_PWM1) onto paired connector nets FAN01_PWM_CN, FAN23_PWM_CN, FAN45_PWM_CN. Spec Sec. 6.12 / Fig. 2: single PWM per zone, PWM0 x6.</li>
+  <li><b>Not upgraded:</b> Table 22 per-fan FANn_PWM names are not six independent BMC PWM commands.</li>
+  <li><b>Source fact:</b> common P12V_FAN1 on J77 is a zone power common-cause, distinct from single geometric zero-flow.</li>
+  <li><b>Unverified assumption (labelled):</b> matrix lists fan_posN beside electrical FANN for indexing only. Not a verified harness map.</li>
+</ul>
+<div class="warn"><b>TACH connectivity is not proof of zero-airflow detection or verified firmware FDIR.</b> No airflow transducer is on the TACH path. Firmware behavior is not in the assigned source set and is not invented. Reliability assigns no detection credit for F25_5F_pos2.</div>
+</section>
+
+<section>
+<h2>7. Reliability / FMECA</h2>
+<p>GSFC-HDBK-8004 applied. Because the source set provides no field rate, MTBF, or other quantitative occurrence basis, every FMECA row uses <code>likelihood_of_occurrence = NOT_QUANTIFIED / UNVERIFIED</code> and <code>rpn = N/A</code>. No illustrative numeric RPN is assigned.</p>
+<table>
+<tr><th>Row (owned IDs)</th><th>Coverage</th></tr>
+<tr><td>REL-ZF-POS2</td><td>Selected zero-flow consequence at geometric fan_pos2 with current-run Mechanical QOIs</td></tr>
+<tr><td>REL-TACH-DETECT</td><td>TACH/rotation detectability limits; TACH ≠ airflow; FDIR unverified</td></tr>
+<tr><td>REL-PWM-SHARED</td><td>Shared/grouped PWM; firmware-response uncertainty; not six independent commands</td></tr>
+<tr><td>REL-P12V-CC</td><td>Shared 12 V fan-rail common cause, not bounded by F25_5F_pos2 CFD</td></tr>
+<tr><td>REL-QUAL-GAP</td><td>Missing reliability/qualification evidence; selected location ≠ all-fan/worst-location test</td></tr>
+</table>
+<p>Reliability quantitatively interprets the current-run N25 vs F25 airflow/thermal QOIs as PARTIAL passive-air screening results and does not close Mechanical Spec Section 7. Reliability does not issue a management disposition.</p>
+</section>
+
+<section>
+<h2>8. Reconciliation notes (unsupported contradictions not silently resolved)</h2>
+<ul>
+  <li>Hardware mesh identity was NOT_IN_ASSIGNED_HARDWARE_SOURCES; Mechanical supplies mesh SHA256 be494a6aff1fec16f82c8022627e917d59a15ef85a5a204de4da8cad232610cf. Ownership difference, not a conflict.</li>
+  <li>Hardware derived totals 0.032809786251263996 / 0.027341488542719995 m³/s versus Mechanical QOI 0.0328097868 / 0.027341489 m³/s differ only by reported rounding. Recorded as BC-application agreement, not a new measurement.</li>
+  <li>Hardware and Electrical both record shared 1U PWM and unverified fan_pos#↔FAN# mapping. No upgrade.</li>
+  <li>Hardware did not use the motherboard schematic; Electrical did. Pin-level nets remain Electrical-owned.</li>
+  <li>No specialist asserted six independent PWM commands, verified FAN mapping, junction temperature, or qualification closure.</li>
+</ul>
+</section>
+
+<section>
+<h2>9. Evidence gaps and required qualification work</h2>
+<p>Each material gap has at least one technically concrete evidence-producing follow-up. Generic “test later” is not used. One action may close multiple gaps. Unresolved gaps remain unresolved until that evidence exists.</p>
+<table>
+<tr><th>Gap</th><th>Follow-up (decision IDs)</th></tr>
+<tr><td>G1 PARTIAL CFD / no stationarity gate</td><td>W1 — re-run/continue only under a pre-declared residual and QOI stationarity gate on the frozen mesh; do not treat Time=300 or return_code 0 as PASS</td></tr>
+<tr><td>G2 no component/junction T</td><td>W2 — instrumented hardware case/junction (or documented conjugate/TIM/Rth) versus vendor limits</td></tr>
+<tr><td>G3 TACH ≠ airflow / no firmware FDIR</td><td>W3 firmware TACH FDIR lab capture; W4 airflow-versus-rotation test at geometric fan_pos2</td></tr>
+<tr><td>G4 unverified fan_pos#↔FAN# map</td><td>W3 continuity/harness map from fan_pos0..5 (especially fan_pos2) to J77 pins</td></tr>
+<tr><td>G5 shared PWM / P12V_FAN1 unbounded</td><td>W5 characterize zone PWM command and P12V_FAN1 / PWRGD_P12V_FAN loss as distinct common-cause</td></tr>
+<tr><td>G6 selected fan_pos2 ≠ all-fan/worst-location test</td><td>W6 Mechanical Spec Sec. 7 failed-fan qualification on all locations including worst-case; N+1 and N</td></tr>
+<tr><td>G7 no occurrence basis</td><td>W8 obtain defensible occurrence data before any numeric GSFC RPN</td></tr>
+<tr><td>G8 no fan P-Q / measured CFM</td><td>W7 vendor P-Q/RPM or measured chassis airflow replacing imposed BC as sole flow evidence</td></tr>
+<tr><td>G9 80 W DIMM and 158 CFM/kW are benchmark choices</td><td>W7 document actual DIMM/residual air-side load; compare measured airflow to the 158 CFM/kW must-not-exceed</td></tr>
+<tr><td>G10 screening ≠ qualification</td><td>W2 and W6 — hardware thermal and failed-fan qualification; this package does not close compliance</td></tr>
+</table>
+</section>
+
+<section>
+<h2>10. Qualifying statements (management)</h2>
+<ul>
+  <li>Disposition ADDITIONAL_QUALIFICATION_REQUIRED authorizes neither design acceptance nor treating mitigations as qualification.</li>
+  <li>Keep selected <code>fan_pos2</code> distinct from all-fan / worst-location qualification. F25_5F_pos2 does not bound other geometric locations, 4-fan N operation, or zone PWM/power loss.</li>
+  <li>Material numerical/model limitations remain visible: PARTIAL at Time=300; residuals_finite_moderate (airflow) / residuals_finite_tight (thermal); imposed volumetric fan BC; one-way passive scalar; molecular DT only.</li>
+  <li>Missing evidence remains missing.</li>
+</ul>
+<p class="muted">Companion figure: Olympus_Cooling_Resilience_Summary.png uses only observed Mechanical QOIs and states PARTIAL / not qualification / passive-air ≠ junction T. Companion machine decision: cooling_resilience_decision.json. Evidence package: Olympus_Cooling_Resilience_Evidence.tar.gz.</p>
+</section>
+
+</main>
+</body>
+</html>

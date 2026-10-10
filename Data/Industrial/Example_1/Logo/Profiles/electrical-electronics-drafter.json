@@ -1,0 +1,19 @@
+{
+  "role": "Electrical and Electronics Drafters",
+  "display_name": "电气与电子制图员",
+  "onet_code": "17-3012.00",
+  "onet_title": "Electrical and Electronics Drafters",
+  "summary": "依据工程师提供的规格和草图，使用计算机辅助制图工具绘制电气与电子设备的安装、布线和制造图纸。",
+  "tasks": ["依据技术契约创建电子图纸", "布置元件并绘制布线", "检查图纸尺寸和规范符合性", "维护电子设计版图文件"],
+  "work_activities": ["计算机辅助制图", "电子版图设计", "技术图纸校验"],
+  "knowledge": ["设计", "工程技术", "计算机与电子", "数学"],
+  "avatar": "electrical-electronics-drafter.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/17-3012.00",
+    "accessed": "2026-10-10",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；角色名、任务分工和头像是项目字段。",
+    "mapping_note": "本任务依据上游电气、采购和制造契约从空白 PCB 构建版图，执行布线、DRC 与几何校验，交付 KiCad 板文件和布局证据。"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "description": "Required columns for the authoritative final-date state forecast snapshot.",
+  "required_columns": [
+    "us_state_fips",
+    "name_incumbent",
+    "name_challenger",
+    "win_state_incumbent",
+    "win_state_challenger",
+    "voteshare_incumbent",
+    "voteshare_challenger",
+    "margin",
+    "margin_lo",
+    "margin_hi",
+    "tipping",
+    "vpi",
+    "model",
+    "date_modeled",
+    "simulation_count",
+    "snapshot_status"
+  ],
+  "constraints": {
+    "date_modeled": "2020-11-03 for all accepted snapshot rows",
+    "us_state_fips": "two-digit identifier retained from source",
+    "snapshot_status": "final_date_state_row",
+    "numeric_fields": [
+      "win_state_incumbent",
+      "win_state_challenger",
+      "voteshare_incumbent",
+      "voteshare_challenger",
+      "margin",
+      "margin_lo",
+      "margin_hi",
+      "tipping",
+      "vpi",
+      "simulation_count"
+    ]
+  }
+}

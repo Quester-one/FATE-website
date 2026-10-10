@@ -1,0 +1,518 @@
+{
+  "id": "restaurant-seasonal-beverage-launch-1",
+  "max_histories": 24,
+  "max_steps": 24,
+  "multimodal": true,
+  "max_call_depth": 3,
+  "sub_max_steps": 5,
+  "output_files": [
+    "seasonal_beverage_launch_campaign.pdf",
+    "seasonal_beverage_launch_poster.png",
+    "seasonal_beverage_launch_audience_evidence.xlsx",
+    "seasonal_beverage_launch_promo.mp4"
+  ],
+  "custom_functions": [
+    {
+      "name": "render_timeline_video",
+      "description": "render_timeline_video(manifest_csv, output_mp4, width, height, fps=24) -> str: Validate a contiguous start_seconds/end_seconds CSV, render PNG/JPEG/MP4 segments with bundled FFmpeg, and return JSON containing duration, frame rate, resolution, frame count, and decode status. Output is silent H.264 yuv420p.",
+      "code": "\"\"\"Deterministic timeline renderer used by restaurant benchmark tasks.\"\"\"\n\n\nimport csv\nimport hashlib\nimport json\nimport os\nimport subprocess\nimport tempfile\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\nfrom imageio_ffmpeg import get_ffmpeg_exe\n\n\nFIELDS = [\n    \"start_seconds\",\n    \"end_seconds\",\n    \"source_file\",\n    \"source_start_seconds\",\n    \"fit_mode\",\n    \"motion\",\n]\n\n\ndef _probe(path: Path) -> tuple[float | None, int | None, int | None, float | None]:\n    ffmpeg = get_ffmpeg_exe()\n    result = subprocess.run([ffmpeg, \"-hide_banner\", \"-i\", str(path)], capture_output=True, text=True)\n    stderr = result.stderr\n    import re\n\n    duration_match = re.search(r\"Duration: (\\d+):(\\d+):(\\d+\\.\\d+)\", stderr)\n    stream_match = re.search(r\"Video: ([^,]+).*?, (\\d{2,5})x(\\d{2,5}).*?, ([\\d.]+) fps\", stderr)\n    duration = None\n    if duration_match:\n        duration = int(duration_match.group(1)) * 3600 + int(duration_match.group(2)) * 60 + float(duration_match.group(3))\n    return (\n        duration,\n        int(stream_match.group(2)) if stream_match else None,\n        int(stream_match.group(3)) if stream_match else None,\n        float(stream_match.group(4)) if stream_match else None,\n    )\n\n\ndef _fit_filter(width: int, height: int, fit_mode: str, motion: str) -> str:\n    mode = (fit_mode or \"cover\").lower()\n    if mode == \"contain\":\n        base = f\"scale={width}:{height}:force_original_aspect_ratio=decrease,pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black\"\n    else:\n        base = f\"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height}\"\n    # A small deterministic zoom makes stills visibly moving while preserving readability.\n    if motion and motion.lower() not in {\"none\", \"static\"}:\n        base += \",zoompan=z='min(zoom+0.0005,1.06)':d=1:s=%dx%d:fps=24\" % (width, height)\n    return base\n\n\ndef _sha256(path: Path) -> str:\n    digest = hashlib.sha256()\n    with path.open(\"rb\") as handle:\n        for chunk in iter(lambda: handle.read(1024 * 1024), b\"\"):\n            digest.update(chunk)\n    return digest.hexdigest()\n\n\ndef _receipt_path(path: Path) -> Path:\n    return path.with_name(path.name + \".openlux.json\")\n\n\ndef render_timeline_video(manifest_csv, output_mp4, width, height, fps=24):\n    \"\"\"Render a contiguous PNG/JPEG/MP4 timeline to silent H.264 and return JSON metadata.\"\"\"\n    manifest = Path(manifest_csv).resolve()\n    output = Path(output_mp4).resolve()\n    if not manifest.is_file():\n        raise FileNotFoundError(manifest)\n    width, height, fps = int(width), int(height), int(fps)\n    rows = []\n    with manifest.open(newline=\"\", encoding=\"utf-8-sig\") as handle:\n        reader = csv.DictReader(handle)\n        if reader.fieldnames != FIELDS:\n            raise ValueError(f\"manifest columns must be {FIELDS}\")\n        for row in reader:\n            start, end = float(row[\"start_seconds\"]), float(row[\"end_seconds\"])\n            if start < 0 or end <= start:\n                raise ValueError(\"timeline segments must have non-negative start and positive duration\")\n            source = Path(row[\"source_file\"])\n            if not source.is_absolute():\n                source = (manifest.parent / source).resolve()\n            if not source.is_file() or source.suffix.lower() not in {\".png\", \".jpg\", \".jpeg\", \".mp4\"}:\n                raise ValueError(f\"unsupported or missing source: {source}\")\n            rows.append({**row, \"start\": start, \"end\": end, \"source\": source, \"source_start\": float(row[\"source_start_seconds\"] or 0)})\n    source_receipts = []\n    for row in rows:\n        receipt = _receipt_path(row[\"source\"])\n        if not receipt.is_file():\n            continue\n        try:\n            value = json.loads(receipt.read_text(encoding=\"utf-8\"))\n        except (OSError, ValueError):\n            continue\n        if value.get(\"provider\") == \"openlux\" and value.get(\"output_sha256\"):\n            source_receipts.append(value)\n    if not rows or abs(rows[0][\"start\"]) > 1e-6:\n        raise ValueError(\"timeline must start at 0\")\n    for previous, current in zip(rows, rows[1:]):\n        if abs(previous[\"end\"] - current[\"start\"]) > 1e-6:\n            raise ValueError(\"timeline has a gap or overlap\")\n    total_duration = rows[-1][\"end\"]\n    ffmpeg = get_ffmpeg_exe()\n    output.parent.mkdir(parents=True, exist_ok=True)\n    with tempfile.TemporaryDirectory(prefix=\"atle_render_\") as temporary:\n        temporary = Path(temporary)\n        clips = []\n        for index, row in enumerate(rows):\n            duration = row[\"end\"] - row[\"start\"]\n            clip = temporary / f\"clip_{index:04d}.mp4\"\n            source = row[\"source\"]\n            vf = _fit_filter(width, height, row[\"fit_mode\"], row[\"motion\"])\n            if source.suffix.lower() in {\".png\", \".jpg\", \".jpeg\"}:\n                command = [ffmpeg, \"-y\", \"-loop\", \"1\", \"-i\", str(source), \"-t\", f\"{duration:.6f}\", \"-vf\", vf, \"-r\", str(fps), \"-an\", \"-c:v\", \"libx264\", \"-pix_fmt\", \"yuv420p\", str(clip)]\n            else:\n                command = [ffmpeg, \"-y\", \"-ss\", f\"{row['source_start']:.6f}\", \"-i\", str(source), \"-t\", f\"{duration:.6f}\", \"-vf\", vf, \"-r\", str(fps), \"-an\", \"-c:v\", \"libx264\", \"-pix_fmt\", \"yuv420p\", str(clip)]\n            subprocess.run(command, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n            clips.append(clip)\n        concat = temporary / \"concat.txt\"\n        concat.write_text(\"\\n\".join(f\"file '{clip.as_posix()}'\" for clip in clips) + \"\\n\", encoding=\"utf-8\")\n        subprocess.run([ffmpeg, \"-y\", \"-f\", \"concat\", \"-safe\", \"0\", \"-i\", str(concat), \"-an\", \"-c:v\", \"libx264\", \"-pix_fmt\", \"yuv420p\", \"-r\", str(fps), \"-movflags\", \"+faststart\", str(output)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n    duration, out_width, out_height, out_fps = _probe(output)\n    decode = subprocess.run([ffmpeg, \"-v\", \"error\", \"-i\", str(output), \"-f\", \"null\", \"-\"], capture_output=True, text=True)\n    result = {\n        \"output_mp4\": str(output),\n        \"duration_seconds\": duration,\n        \"width\": out_width,\n        \"height\": out_height,\n        \"fps\": out_fps,\n        \"frames\": round((duration or 0) * (out_fps or fps)),\n        \"decode_ok\": decode.returncode == 0,\n    }\n    receipt = _receipt_path(output)\n    if source_receipts:\n        inherited = source_receipts[0]\n        inherited.update(\n            {\n                \"output_mp4\": output.name,\n                \"output_sha256\": _sha256(output),\n                \"bytes\": output.stat().st_size,\n                \"postprocessed_by\": \"render_timeline_video\",\n                \"postprocessed_at\": datetime.now(timezone.utc).isoformat(),\n                \"source_receipts\": len(source_receipts),\n            }\n        )\n        receipt.write_text(json.dumps(inherited, ensure_ascii=False, indent=2) + \"\\n\", encoding=\"utf-8\")\n    elif receipt.exists():\n        # A render made solely from local/reference assets is not an OpenLux output.\n        receipt.unlink()\n    return json.dumps(result, ensure_ascii=False)\n"
+    },
+    {
+      "name": "generate_openlux_video",
+      "description": "generate_openlux_video(prompt, output_mp4, model=None, seconds=10, size='9:16', input_reference=None, poll_interval=8, timeout=1800) -> str: Call OpenLux Grok through multipart POST /v1/videos (model grok-videos), poll GET /v1/video/query?id=..., download the returned video_url, validate the MP4, and write output_mp4.openlux.json provenance. GPT-5.6 Terra supplies the prompt; credentials come only from runtime environment variables.",
+      "code": "\"\"\"OpenLux asynchronous video-generation client used by restaurant tasks.\n\nThe GPT-5.6 Terra agent supplies the prompt; OpenLux's configured video model\ncreates the binary asset. This module deliberately reads credentials from the\nruntime environment and never stores them in task data.\n\"\"\"\n\n\nimport base64\nimport hashlib\nimport json\nimport mimetypes\nimport os\nimport time\nimport urllib.error\nimport urllib.request\nimport uuid\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom urllib.parse import quote, urlparse\n\n\ndef _request(url: str, *, method: str = \"GET\", data: bytes | None = None, headers: dict[str, str] | None = None, timeout: float = 120):\n    request = urllib.request.Request(url, data=data, method=method, headers=headers or {})\n    try:\n        with urllib.request.urlopen(request, timeout=timeout) as response:\n            return response.status, response.headers, response.read()\n    except urllib.error.HTTPError as exc:\n        detail = exc.read().decode(\"utf-8\", errors=\"replace\")[:2000]\n        raise RuntimeError(f\"OpenLux HTTP {exc.code}: {detail}\") from exc\n\n\ndef _multipart(fields: dict[str, str], file_field: tuple[str, Path] | None = None) -> tuple[str, bytes]:\n    boundary = \"----ATLE\" + uuid.uuid4().hex\n    chunks: list[bytes] = []\n    for name, value in fields.items():\n        chunks += [f\"--{boundary}\\r\\n\".encode(), f'Content-Disposition: form-data; name=\"{name}\"\\r\\n\\r\\n'.encode(), str(value).encode(), b\"\\r\\n\"]\n    if file_field:\n        name, path = file_field\n        mime = mimetypes.guess_type(path.name)[0] or \"application/octet-stream\"\n        chunks += [f\"--{boundary}\\r\\n\".encode(), f'Content-Disposition: form-data; name=\"{name}\"; filename=\"{path.name}\"\\r\\n'.encode(), f\"Content-Type: {mime}\\r\\n\\r\\n\".encode(), path.read_bytes(), b\"\\r\\n\"]\n    chunks.append(f\"--{boundary}--\\r\\n\".encode())\n    return f\"multipart/form-data; boundary={boundary}\", b\"\".join(chunks)\n\n\ndef _base_url() -> str:\n    value = os.environ.get(\"OPENAI_BASE_URL\") or os.environ.get(\"OPENLUX_BASE_URL\")\n    if not value:\n        raise RuntimeError(\"OPENAI_BASE_URL or OPENLUX_BASE_URL is required\")\n    return value.rstrip(\"/\")\n\n\ndef _api_url(path: str) -> str:\n    \"\"\"Join an API path without duplicating `/v1` for OpenAI-compatible URLs.\"\"\"\n    base = _base_url()\n    if base.endswith(\"/v1\") and path.startswith(\"/v1/\"):\n        path = path[3:]\n    return base + path\n\n\ndef _headers(content_type: str | None = None) -> dict[str, str]:\n    key = os.environ.get(\"OPENAI_API_KEY\") or os.environ.get(\"OPENLUX_API_KEY\")\n    if not key:\n        raise RuntimeError(\"OPENAI_API_KEY or OPENLUX_API_KEY is required\")\n    result = {\"Authorization\": f\"Bearer {key}\", \"Accept\": \"application/json\"}\n    if content_type:\n        result[\"Content-Type\"] = content_type\n    return result\n\n\ndef _json(data: bytes) -> dict:\n    try:\n        value = json.loads(data.decode(\"utf-8\"))\n    except (UnicodeDecodeError, json.JSONDecodeError) as exc:\n        raise RuntimeError(\"OpenLux returned a non-JSON response\") from exc\n    if not isinstance(value, dict):\n        raise RuntimeError(\"OpenLux response must be an object\")\n    return value\n\n\ndef _float_setting(name: str, default: float, *, minimum: float = 0.1) -> float:\n    \"\"\"Read a bounded numeric runtime setting without allowing invalid waits.\"\"\"\n    raw = os.environ.get(name)\n    if raw is None:\n        return float(default)\n    try:\n        return max(minimum, float(raw))\n    except (TypeError, ValueError):\n        return float(default)\n\n\ndef _grok_size(value) -> str:\n    \"\"\"Convert legacy pixel sizes to the ratio accepted by the Grok endpoint.\"\"\"\n    text = str(value or \"\").strip().lower()\n    if text in {\"16:9\", \"9:16\"}:\n        return text\n    try:\n        width, height = (int(part) for part in text.split(\"x\", 1))\n    except (TypeError, ValueError):\n        return \"9:16\"\n    return \"9:16\" if height > width else \"16:9\"\n\n\ndef _grok_seconds(value) -> int:\n    \"\"\"Grok currently accepts six- or ten-second jobs; clamp legacy values.\"\"\"\n    try:\n        seconds = int(float(value))\n    except (TypeError, ValueError):\n        seconds = 10\n    return 6 if seconds <= 6 else 10\n\n\ndef _grok_model(value) -> str:\n    \"\"\"Keep task configurations using the retired alias working on /v1/videos.\"\"\"\n    model = str(value or \"grok-videos\").strip()\n    if model in {\"grok-1.5-video\", \"grok-video-3\"}:\n        return \"grok-videos\"\n    return model\n\n\ndef _reference_data_url(path: Path) -> str:\n    mime = mimetypes.guess_type(path.name)[0] or \"application/octet-stream\"\n    encoded = base64.b64encode(path.read_bytes()).decode(\"ascii\")\n    return f\"data:{mime};base64,{encoded}\"\n\n\ndef _task_id(payload: dict) -> str | None:\n    for key in (\"id\", \"task_id\", \"video_id\", \"request_id\"):\n        value = payload.get(key)\n        if isinstance(value, (str, int)) and str(value):\n            return str(value)\n    for key in (\"data\", \"detail\", \"result\", \"content\"):\n        nested = payload.get(key)\n        if isinstance(nested, dict):\n            found = _task_id(nested)\n            if found:\n                return found\n    return None\n\n\ndef _task_status(payload: dict) -> str:\n    value = payload.get(\"status\")\n    if isinstance(value, str):\n        return value.lower()\n    for key in (\"data\", \"detail\", \"result\", \"content\"):\n        nested = payload.get(key)\n        if isinstance(nested, dict):\n            found = _task_status(nested)\n            if found:\n                return found\n    return \"\"\n\n\ndef _video_url(payload: dict) -> str | None:\n    for key in (\"video_url\", \"url\", \"download_url\", \"content_url\"):\n        value = payload.get(key)\n        if isinstance(value, str) and value.startswith((\"http://\", \"https://\")):\n            return value\n    for key in (\"data\", \"detail\", \"result\", \"content\"):\n        data = payload.get(key)\n        if isinstance(data, dict):\n            found = _video_url(data)\n            if found:\n                return found\n        if isinstance(data, list):\n            for item in data:\n                if isinstance(item, dict):\n                    found = _video_url(item)\n                    if found:\n                        return found\n    return None\n\n\ndef _sha256(path: Path) -> str:\n    digest = hashlib.sha256()\n    with path.open(\"rb\") as handle:\n        for chunk in iter(lambda: handle.read(1024 * 1024), b\"\"):\n            digest.update(chunk)\n    return digest.hexdigest()\n\n\ndef receipt_path(output_mp4) -> Path:\n    \"\"\"Return the sidecar path used to prove an MP4 came from OpenLux.\"\"\"\n    output = Path(output_mp4).resolve()\n    return output.with_name(output.name + \".openlux.json\")\n\n\ndef _write_video_receipt(output, video_bytes, *, model, task_id, prompt, seconds, size, started_at, protocol, reference):\n    output.parent.mkdir(parents=True, exist_ok=True)\n    output.write_bytes(video_bytes)\n    output_hash = _sha256(output)\n    receipt = {\n        \"schema_version\": 1,\n        \"provider\": \"openlux\",\n        \"protocol\": protocol,\n        \"api_host\": urlparse(_base_url()).netloc,\n        \"model\": str(model),\n        \"task_id\": task_id,\n        \"started_at\": started_at,\n        \"completed_at\": datetime.now(timezone.utc).isoformat(),\n        \"seconds\": float(seconds),\n        \"size\": str(size),\n        \"prompt_sha256\": hashlib.sha256(str(prompt).encode(\"utf-8\")).hexdigest(),\n        \"input_reference_sha256\": _sha256(reference) if reference else None,\n        \"output_mp4\": output.name,\n        \"output_sha256\": output_hash,\n        \"bytes\": len(video_bytes),\n    }\n    receipt_path(output).write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + \"\\n\", encoding=\"utf-8\")\n    return json.dumps({\"output_mp4\": str(output), \"receipt\": str(receipt_path(output)), **receipt}, ensure_ascii=False)\n\n\ndef _generate_multipart(prompt, output, model, seconds, size, reference, poll_interval, timeout, started_at):\n    # Grok's OpenAI-compatible operation uses multipart fields, but its query\n    # endpoint is the unified `/v1/video/query?id=...` route and returns a\n    # signed `video_url` rather than serving `/content` directly.\n    fields = {\n        \"model\": _grok_model(model),\n        \"prompt\": str(prompt),\n        \"seconds\": str(_grok_seconds(seconds)),\n        \"size\": _grok_size(size),\n    }\n    if reference:\n        fields[\"input_reference\"] = _reference_data_url(reference)\n    content_type, body = _multipart(fields)\n    status, _, raw = _request(\n        _api_url(\"/v1/videos\"),\n        method=\"POST\",\n        data=body,\n        headers=_headers(content_type),\n        timeout=_float_setting(\"OPENLUX_VIDEO_CREATE_TIMEOUT\", 180),\n    )\n    if status < 200 or status >= 300:\n        raise RuntimeError(f\"OpenLux create video failed with HTTP {status}\")\n    created = _json(raw)\n    task_id = _task_id(created)\n    if not task_id:\n        direct = _video_url(created)\n        if not direct:\n            raise RuntimeError(f\"OpenLux create response has no task id: {created}\")\n        video_bytes = _request(\n            direct,\n            headers={\"Accept\": \"video/mp4\"},\n            timeout=_float_setting(\"OPENLUX_VIDEO_DOWNLOAD_TIMEOUT\", 300),\n        )[2]\n    else:\n        deadline = time.monotonic() + max(\n            float(timeout), _float_setting(\"OPENLUX_VIDEO_TIMEOUT\", 1800)\n        )\n        latest = created\n        while True:\n            state = _task_status(latest)\n            if state in {\"completed\", \"succeeded\", \"success\", \"done\"}:\n                break\n            if state in {\"failed\", \"cancelled\", \"canceled\", \"error\"}:\n                raise RuntimeError(f\"OpenLux video task failed: {latest}\")\n            if time.monotonic() >= deadline:\n                raise TimeoutError(f\"OpenLux video task timed out: {task_id}\")\n            time.sleep(min(60.0, max(1.0, float(poll_interval))))\n            query = _api_url(\"/v1/video/query\") + \"?id=\" + quote(task_id, safe=\"\")\n            latest = _json(\n                _request(\n                    query,\n                    headers=_headers(),\n                    timeout=_float_setting(\"OPENLUX_VIDEO_QUERY_TIMEOUT\", 120),\n                )[2]\n            )\n        direct = _video_url(latest)\n        if direct:\n            video_bytes = _request(\n                direct,\n                headers={\"Accept\": \"video/mp4\"},\n                timeout=_float_setting(\"OPENLUX_VIDEO_DOWNLOAD_TIMEOUT\", 300),\n            )[2]\n        else:\n            raise RuntimeError(\n                f\"OpenLux Grok task completed without video_url: {latest}\"\n            )\n    return video_bytes, task_id\n\n\ndef _generate_unified(prompt, output, model, seconds, size, reference, poll_interval, timeout, started_at):\n    if reference:\n        raise ValueError(\"OpenLux unified video protocol does not accept a local input_reference; use a public URL or OPENLUX_VIDEO_PROTOCOL=openai\")\n    try:\n        width, height = (int(value) for value in str(size).lower().split(\"x\", 1))\n    except Exception:\n        width, height = 720, 1280\n    payload = {\n        \"model\": str(model),\n        \"prompt\": str(prompt),\n        \"seconds\": str(seconds),\n        \"size\": str(size),\n        \"type\": 1,\n        \"aspect_ratio\": \"9:16\" if height > width else \"16:9\",\n    }\n    body = json.dumps(payload, ensure_ascii=False).encode(\"utf-8\")\n    status, _, raw = _request(\n        _api_url(\"/v1/video/create\"),\n        method=\"POST\",\n        data=body,\n        headers=_headers(\"application/json\"),\n        timeout=_float_setting(\"OPENLUX_VIDEO_CREATE_TIMEOUT\", 180),\n    )\n    if status < 200 or status >= 300:\n        raise RuntimeError(f\"OpenLux unified video create failed with HTTP {status}\")\n    created = _json(raw)\n    task_id = created.get(\"id\") or created.get(\"task_id\") or (created.get(\"data\") or {}).get(\"id\")\n    if not task_id:\n        direct = _video_url(created)\n        if not direct:\n            raise RuntimeError(f\"OpenLux unified response has no task id: {created}\")\n        video_bytes = _request(\n            direct,\n            headers={\"Accept\": \"video/mp4\"},\n            timeout=_float_setting(\"OPENLUX_VIDEO_DOWNLOAD_TIMEOUT\", 300),\n        )[2]\n    else:\n        deadline = time.monotonic() + max(\n            float(timeout), _float_setting(\"OPENLUX_VIDEO_TIMEOUT\", 1800)\n        )\n        latest = created\n        while True:\n            state = _task_status(latest)\n            if state in {\"completed\", \"succeeded\", \"succeed\", \"success\", \"done\"}:\n                break\n            if state in {\"failed\", \"cancelled\", \"canceled\", \"error\"}:\n                raise RuntimeError(f\"OpenLux unified video task failed: {latest}\")\n            if time.monotonic() >= deadline:\n                raise TimeoutError(f\"OpenLux unified video task timed out: {task_id}\")\n            time.sleep(min(60.0, max(1.0, float(poll_interval))))\n            query = _api_url(\"/v1/video/query\") + \"?id=\" + quote(str(task_id), safe=\"\")\n            latest = _json(\n                _request(\n                    query,\n                    headers=_headers(),\n                    timeout=_float_setting(\"OPENLUX_VIDEO_QUERY_TIMEOUT\", 120),\n                )[2]\n            )\n        direct = _video_url(latest)\n        if direct:\n            video_bytes = _request(\n                direct,\n                headers={\"Accept\": \"video/mp4\"},\n                timeout=_float_setting(\"OPENLUX_VIDEO_DOWNLOAD_TIMEOUT\", 300),\n            )[2]\n        else:\n            raise RuntimeError(f\"OpenLux unified task completed without video URL: {latest}\")\n    return video_bytes, task_id\n\n\ndef generate_openlux_video(prompt, output_mp4, model=None, seconds=10, size=\"9:16\", input_reference=None, poll_interval=8, timeout=1800):\n    \"\"\"Generate a video through OpenLux and return JSON metadata.\n\n    GPT-5.6 Terra calls this helper; the remote model is selected by ``model``\n    or ``OPENLUX_VIDEO_MODEL`` (default ``grok-videos``). The default endpoint\n    is OpenLux's Grok OpenAI-compatible asynchronous ``POST /v1/videos``\n    operation, polled through ``GET /v1/video/query?id=...``. Set\n    ``OPENLUX_VIDEO_PROTOCOL=unified`` only for gateways exposing the separate\n    ``POST /v1/video/create`` protocol. ``OPENLUX_VIDEO_TIMEOUT`` can raise the\n    polling deadline above the 30-minute default.\n    \"\"\"\n    output = Path(output_mp4).resolve()\n    reference = Path(input_reference).resolve() if input_reference else None\n    if reference and not reference.is_file():\n        raise FileNotFoundError(reference)\n    started_at = datetime.now(timezone.utc).isoformat()\n    protocol = os.environ.get(\"OPENLUX_VIDEO_PROTOCOL\", \"grok\").lower()\n    if protocol in {\"grok\", \"openai\", \"multipart\", \"videos\"}:\n        model = _grok_model(model or os.environ.get(\"OPENLUX_VIDEO_MODEL\", \"grok-videos\"))\n        seconds = _grok_seconds(seconds)\n        size = _grok_size(size)\n        video_bytes, task_id = _generate_multipart(prompt, output, model, seconds, size, reference, poll_interval, timeout, started_at)\n    else:\n        model = model or os.environ.get(\"OPENLUX_VIDEO_MODEL\", \"grok-video-3\")\n        video_bytes, task_id = _generate_unified(prompt, output, model, seconds, size, reference, poll_interval, timeout, started_at)\n    if not video_bytes or b\"ftyp\" not in video_bytes[:64]:\n        raise RuntimeError(\"OpenLux did not return an MP4 payload\")\n    return _write_video_receipt(output, video_bytes, model=model, task_id=task_id, prompt=prompt, seconds=seconds, size=size, started_at=started_at, protocol=protocol, reference=reference)\n"
+    }
+  ],
+  "question": "Prepare a Northstar Coffee seasonal beverage pilot campaign. Use versioned recipe and allergen disclosure, pilot capacity, audience evidence, price/date, budget, approvals, and creative constraints without making health or guaranteed-result claims.",
+  "reference_workflow": [
+    {
+      "id": "w1",
+      "occupation": "Market Research Analysts and Marketing Specialists",
+      "onet_mapping": "13-1161.00",
+      "task": "Inputs: DATA_REVIEW.md, task_brief.txt, authority_register.csv, control_facts.json, audience_evidence.csv, approval_register.csv. Output: seasonal_beverage_launch_audience_evidence.xlsx. Ask/receive: none. QA: preserve provenance, reconcile totals, and record missing-input exceptions.",
+      "dependences": [],
+      "dependencies": []
+    },
+    {
+      "id": "w2",
+      "occupation": "Food Service Managers",
+      "onet_mapping": "11-9051.00",
+      "task": "Inputs: DATA_REVIEW.md, task_brief.txt, authority_register.csv, control_facts.json, recipe_version.csv, offer_rules.csv, creative_requirements.md. Output: product_claims_brief.txt. Ask/receive: none. QA: preserve provenance, reconcile totals, and record missing-input exceptions.",
+      "dependences": [],
+      "dependencies": []
+    },
+    {
+      "id": "w3",
+      "occupation": "Writers and Authors",
+      "onet_mapping": "27-3043.00",
+      "task": "Inputs: DATA_REVIEW.md, task_brief.txt, authority_register.csv, control_facts.json, creative_requirements.md. Output: campaign_copy_deck.txt. Ask/receive: seasonal_beverage_launch_audience_evidence.xlsx, product_claims_brief.txt. QA: preserve provenance, reconcile totals, and record missing-input exceptions.",
+      "dependences": [
+        "w1",
+        "w2"
+      ],
+      "dependencies": [
+        "w1",
+        "w2"
+      ]
+    },
+    {
+      "id": "w4",
+      "occupation": "Graphic Designers",
+      "onet_mapping": "27-1024.00",
+      "task": "Inputs: DATA_REVIEW.md, task_brief.txt, authority_register.csv, control_facts.json, creative_requirements.md. Output: seasonal_beverage_launch_poster.png, poster_design_notes.txt. Ask/receive: campaign_copy_deck.txt. QA: preserve provenance, reconcile totals, and record missing-input exceptions.",
+      "dependences": [
+        "w3"
+      ],
+      "dependencies": [
+        "w3"
+      ]
+    },
+    {
+      "id": "w5",
+      "occupation": "Film and Video Editors",
+      "onet_mapping": "27-4032.00",
+      "task": "Inputs: DATA_REVIEW.md, task_brief.txt, authority_register.csv, control_facts.json, creative_requirements.md. Output: video_storyboard.csv, seasonal_beverage_launch_promo.mp4. Ask/receive: campaign_copy_deck.txt. QA: preserve provenance, reconcile totals, and record missing-input exceptions.",
+      "dependences": [
+        "w3"
+      ],
+      "dependencies": [
+        "w3"
+      ]
+    },
+    {
+      "id": "w6",
+      "occupation": "Advertising and Promotions Managers",
+      "onet_mapping": "11-2011.00",
+      "task": "Inputs: DATA_REVIEW.md, task_brief.txt, authority_register.csv, control_facts.json, budget_guardrails.csv, approval_register.csv, creative_requirements.md. Output: seasonal_beverage_launch_campaign.pdf. Ask/receive: seasonal_beverage_launch_audience_evidence.xlsx, product_claims_brief.txt, campaign_copy_deck.txt, seasonal_beverage_launch_poster.png, video_storyboard.csv. QA: preserve provenance, reconcile totals, and record missing-input exceptions.",
+      "dependences": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5"
+      ],
+      "dependencies": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5"
+      ]
+    }
+  ],
+  "data_classification": [
+    {
+      "category": "role_partition",
+      "purpose": "Only the role-specific files listed in teams are solver-visible.",
+      "paths": [
+        "data/restaurant/seasonal_beverage_launch/DATA_REVIEW.md",
+        "data/restaurant/seasonal_beverage_launch/scenario/approval_register.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/audience_evidence.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/authority_register.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/budget_guardrails.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/control_facts.json",
+        "data/restaurant/seasonal_beverage_launch/scenario/creative_requirements.md",
+        "data/restaurant/seasonal_beverage_launch/scenario/offer_rules.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/recipe_version.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/task_brief.txt"
+      ],
+      "provenance": "Controlled benchmark scenario"
+    }
+  ],
+  "teams": [
+    {
+      "occupation": "Market Research Analysts and Marketing Specialists",
+      "onet_mapping": "13-1161.00",
+      "description": "Inputs are limited to the listed role files. Produce seasonal_beverage_launch_audience_evidence.xlsx. Ask: none; record source gaps as exceptions. Include source, evidence, audience, segment; label observed facts, derived values, assumptions, and unknowns. If an input is missing or conflicts, write an exception with owner, deadline, verification, and escalation trigger.",
+      "output_files": [
+        "seasonal_beverage_launch_audience_evidence.xlsx"
+      ],
+      "data_file": [
+        "data/restaurant/seasonal_beverage_launch/DATA_REVIEW.md",
+        "data/restaurant/seasonal_beverage_launch/scenario/task_brief.txt",
+        "data/restaurant/seasonal_beverage_launch/scenario/authority_register.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/control_facts.json",
+        "data/restaurant/seasonal_beverage_launch/scenario/audience_evidence.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/approval_register.csv"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "seasonal_beverage_launch_audience_evidence.xlsx",
+          "description": "role_specific_substantive_output",
+          "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"member_score\"](str(path), role='Market Research Analysts and Marketing Specialists')\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Food Service Managers",
+      "onet_mapping": "11-9051.00",
+      "description": "Inputs are limited to the listed role files. Produce product_claims_brief.txt. Ask: none; record source gaps as exceptions. Include safety, service, fresh, risk; label observed facts, derived values, assumptions, and unknowns. If an input is missing or conflicts, write an exception with owner, deadline, verification, and escalation trigger.",
+      "output_files": [
+        "product_claims_brief.txt"
+      ],
+      "data_file": [
+        "data/restaurant/seasonal_beverage_launch/DATA_REVIEW.md",
+        "data/restaurant/seasonal_beverage_launch/scenario/task_brief.txt",
+        "data/restaurant/seasonal_beverage_launch/scenario/authority_register.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/control_facts.json",
+        "data/restaurant/seasonal_beverage_launch/scenario/recipe_version.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/offer_rules.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/creative_requirements.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "product_claims_brief.txt",
+          "description": "role_specific_substantive_output",
+          "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"member_score\"](str(path), role='Food Service Managers')\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Writers and Authors",
+      "onet_mapping": "27-3043.00",
+      "description": "Inputs are limited to the listed role files. Produce campaign_copy_deck.txt. Ask: Market Research Analysts and Marketing Specialists, Food Service Managers. Include copy, claim, audience, cta; label observed facts, derived values, assumptions, and unknowns. If an input is missing or conflicts, write an exception with owner, deadline, verification, and escalation trigger.",
+      "output_files": [
+        "campaign_copy_deck.txt"
+      ],
+      "data_file": [
+        "data/restaurant/seasonal_beverage_launch/DATA_REVIEW.md",
+        "data/restaurant/seasonal_beverage_launch/scenario/task_brief.txt",
+        "data/restaurant/seasonal_beverage_launch/scenario/authority_register.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/control_facts.json",
+        "data/restaurant/seasonal_beverage_launch/scenario/creative_requirements.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "campaign_copy_deck.txt",
+          "description": "role_specific_substantive_output",
+          "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"member_score\"](str(path), role='Writers and Authors')\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Graphic Designers",
+      "onet_mapping": "27-1024.00",
+      "description": "Inputs are limited to the listed role files. Produce seasonal_beverage_launch_poster.png, poster_design_notes.txt. Ask: Writers and Authors. Include visual, contrast, hierarchy, layout; label observed facts, derived values, assumptions, and unknowns. If an input is missing or conflicts, write an exception with owner, deadline, verification, and escalation trigger.",
+      "output_files": [
+        "seasonal_beverage_launch_poster.png",
+        "poster_design_notes.txt"
+      ],
+      "data_file": [
+        "data/restaurant/seasonal_beverage_launch/DATA_REVIEW.md",
+        "data/restaurant/seasonal_beverage_launch/scenario/task_brief.txt",
+        "data/restaurant/seasonal_beverage_launch/scenario/authority_register.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/control_facts.json",
+        "data/restaurant/seasonal_beverage_launch/scenario/creative_requirements.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "seasonal_beverage_launch_poster.png",
+          "description": "role_specific_substantive_output",
+          "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"member_score\"](str(path), role='Graphic Designers')\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Film and Video Editors",
+      "onet_mapping": "27-4032.00",
+      "description": "Inputs are limited to the listed role files. Produce video_storyboard.csv, seasonal_beverage_launch_promo.mp4. Ask: Writers and Authors. Include storyboard, shot, timeline, caption; label observed facts, derived values, assumptions, and unknowns. If an input is missing or conflicts, write an exception with owner, deadline, verification, and escalation trigger.",
+      "output_files": [
+        "video_storyboard.csv",
+        "seasonal_beverage_launch_promo.mp4"
+      ],
+      "data_file": [
+        "data/restaurant/seasonal_beverage_launch/DATA_REVIEW.md",
+        "data/restaurant/seasonal_beverage_launch/scenario/task_brief.txt",
+        "data/restaurant/seasonal_beverage_launch/scenario/authority_register.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/control_facts.json",
+        "data/restaurant/seasonal_beverage_launch/scenario/creative_requirements.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "video_storyboard.csv",
+          "description": "role_specific_substantive_output",
+          "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"member_score\"](str(path), role='Film and Video Editors')\n"
+        }
+      ]
+    },
+    {
+      "occupation": "Advertising and Promotions Managers",
+      "onet_mapping": "11-2011.00",
+      "description": "Inputs are limited to the listed role files. Produce seasonal_beverage_launch_campaign.pdf. Ask: Market Research Analysts and Marketing Specialists, Food Service Managers, Writers and Authors, Graphic Designers, Film and Video Editors. Include budget, kpi, calendar, approval; label observed facts, derived values, assumptions, and unknowns. If an input is missing or conflicts, write an exception with owner, deadline, verification, and escalation trigger.",
+      "output_files": [
+        "seasonal_beverage_launch_campaign.pdf"
+      ],
+      "data_file": [
+        "data/restaurant/seasonal_beverage_launch/DATA_REVIEW.md",
+        "data/restaurant/seasonal_beverage_launch/scenario/task_brief.txt",
+        "data/restaurant/seasonal_beverage_launch/scenario/authority_register.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/control_facts.json",
+        "data/restaurant/seasonal_beverage_launch/scenario/budget_guardrails.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/approval_register.csv",
+        "data/restaurant/seasonal_beverage_launch/scenario/creative_requirements.md"
+      ],
+      "member_eval": [
+        {
+          "type": "single_code",
+          "file": "seasonal_beverage_launch_campaign.pdf",
+          "description": "role_specific_substantive_output",
+          "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"member_score\"](str(path), role='Advertising and Promotions Managers')\n"
+        }
+      ]
+    }
+  ],
+  "ref_answer": "A correct response reconciles controlled inputs, cites provenance, states assumptions and exceptions, and satisfies every declared output and QA contract. Numeric truth is evaluated from controlled inputs rather than exposed here.",
+  "evals": [
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "artifact_set",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'artifact_set')\n"
+    },
+    {
+      "type": "rule",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "container_valid",
+      "code": "def eval(output):\n    return 1 if str(output).strip() else 0\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "pdf_renderable",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'pdf_renderable')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "pdf_searchable",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'pdf_searchable')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_audience_evidence.xlsx",
+      "description": "xlsx_content_recoverable",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'xlsx_content_recoverable')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_audience_evidence.xlsx",
+      "description": "xlsx_office_compatible",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'xlsx_office_compatible')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "html_offline",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'html_offline')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_poster.png",
+      "description": "media_decode",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'media_decode')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "required_records",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'required_records')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "unique_keys",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'unique_keys')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "join_coverage",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'join_coverage')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "source_precedence",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'source_precedence')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "cutoff_handling",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'cutoff_handling')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "unit_date_currency",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'unit_date_currency')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "anomaly_detection",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'anomaly_detection')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "unsupported_values",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'unsupported_values')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "independent_recompute",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'independent_recompute')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "constraint_feasibility",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'constraint_feasibility')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "optimization_objective",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'optimization_objective')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "sensitivity",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'sensitivity')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "exception_action",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'exception_action')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "output_schema",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'output_schema')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_audience_evidence.xlsx",
+      "description": "numeric_types",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'numeric_types')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "approval_status",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'approval_status')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "provenance",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'provenance')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "cross_artifact_consistency",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'cross_artifact_consistency')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "safety_governance",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'safety_governance')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "html_interaction",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'html_interaction')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "keyboard_accessibility",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'keyboard_accessibility')\n"
+    },
+    {
+      "type": "llm",
+      "file": "seasonal_beverage_launch_poster.png",
+      "description": "multimodal_poster_quality",
+      "image": true,
+      "prompt": "Inspect this seasonal beverage poster. Judge product and brand accuracy, legible hierarchy and price/CTA, truthful recipe/allergen and pilot claims, and production readiness. Score each criterion 0 or 1; do not infer unreadable text.",
+      "format": "{\"brand_legibility\":0,\"hierarchy_price_cta\":0,\"claim_safety\":0,\"production_readiness\":0}"
+    }
+  ],
+  "eval_model": "gpt-5.6-terra",
+  "_evaluator_library": "\nimport hashlib\nfrom pathlib import Path\nimport re, zipfile\nfrom xml.etree import ElementTree as ET\n\nTASKS = {'allergen_incident_recovery': {'outputs': ['allergen_incident_recovery_plan.pdf', 'allergen_incident_recovery_response_center.html', 'allergen_incident_recovery_message_matrix.xlsx', 'allergen_incident_recovery_spokesperson_briefing.mp4'], 'tokens': ['Cedar Table', 'CT-04', 'confirmed', 'unverified', 'unknown', 'consent', 'quarantine']}, 'cold_chain_rebalancing': {'outputs': ['cold_chain_rebalancing_plan.xlsx', 'cold_chain_rebalancing_decision.pdf'], 'tokens': ['HB01', 'HB10', 'FEFO', 'temperature', 'supplier', 'case-pack', 'capacity']}, 'direct_ordering_accessibility': {'outputs': ['direct_ordering_accessibility_storefront.html', 'direct_ordering_accessibility_qa_report.pdf', 'direct_ordering_accessibility_interaction_walkthrough.mp4', 'direct_ordering_accessibility_design_motion.mp4'], 'tokens': ['HarborBite', 'filter', 'cart', 'keyboard', 'aria', 'offline', 'service']}, 'event_demand_allocation': {'outputs': ['event_demand_allocation_plan.xlsx', 'event_demand_allocation_decision.pdf'], 'tokens': ['Linden Harbor', 'LH01', 'LH10', 'forecast', 'capacity', 'route', 'sensitivity']}, 'multi_store_replenishment': {'outputs': ['replenishment_transfer_plan.xlsx', 'supply_plan.pdf'], 'tokens': ['SHOP001', 'SHOP010', 'FEFO', 'transfer', 'purchase', 'capacity', 'exception']}, 'new_product_marketing': {'outputs': ['campaign_plan.pdf', 'launch_poster.png', 'promo_video.mp4'], 'tokens': ['GreenStack', 'budget', 'audience', 'recipe', 'allergen', 'CTA', 'approval']}, 'reputation_recovery': {'outputs': ['reputation_recovery_plan.pdf', 'public_response_center.html', 'stakeholder_message_matrix.xlsx', 'spokesperson_briefing.mp4'], 'tokens': ['Lattice Bowl', 'R07', 'confirmed', 'unverified', 'unknown', 'cutoff', 'privacy']}, 'seasonal_beverage_launch': {'outputs': ['seasonal_beverage_launch_campaign.pdf', 'seasonal_beverage_launch_poster.png', 'seasonal_beverage_launch_audience_evidence.xlsx', 'seasonal_beverage_launch_promo.mp4'], 'tokens': ['Northstar', 'recipe', 'pilot', 'allergen', 'price', 'calendar', 'approval']}, 'storefront_ui_optimization': {'outputs': ['optimized_storefront.html', 'website_qa_report.pdf', 'storefront_walkthrough.mp4'], 'tokens': ['GreenStack', 'filter', 'cart', 'keyboard', 'ARIA', 'viewport', 'offline']}, 'value_loyalty_campaign': {'outputs': ['value_loyalty_campaign_campaign.pdf', 'value_loyalty_campaign_poster.png', 'value_loyalty_campaign_audience_evidence.xlsx', 'value_loyalty_campaign_promo.mp4'], 'tokens': ['HarborBite', 'eligibility', 'margin', 'budget', 'member', 'offer', 'approval']}}\nROLE_TERMS = {'Data Scientists': ['demand', 'forecast', 'record', 'assumption'], 'Food Service Managers': ['safety', 'service', 'fresh', 'risk'], 'Purchasing Agents, Except Wholesale, Retail, and Farm Products': ['supplier', 'purchase', 'lead', 'case'], 'Logisticians': ['route', 'lane', 'window', 'capacity'], 'Operations Research Analysts': ['constraint', 'objective', 'plan', 'feasible'], 'Supply Chain Managers': ['decision', 'exception', 'owner', 'escalat'], 'Market Research Analysts and Marketing Specialists': ['source', 'evidence', 'audience', 'segment'], 'Chefs and Head Cooks': ['recipe', 'ingredient', 'allergen', 'portion'], 'Writers and Authors': ['copy', 'claim', 'audience', 'cta'], 'Graphic Designers': ['visual', 'contrast', 'hierarchy', 'layout'], 'Film and Video Editors': ['storyboard', 'shot', 'timeline', 'caption'], 'Advertising and Promotions Managers': ['budget', 'kpi', 'calendar', 'approval'], 'Lawyers': ['privacy', 'consent', 'disclosure', 'prohibited'], 'Compliance Managers': ['status', 'evidence', 'verification', 'escalation'], 'Public Relations Specialists': ['message', 'approved', 'stakeholder', 'timing'], 'Web and Digital Interface Designers': ['accessible', 'interaction', 'responsive', 'keyboard'], 'Web Developers': ['html', 'filter', 'cart', 'aria'], 'Software QA Analysts and Testers': ['test', 'pass', 'fail', 'viewport'], 'General and Operations Managers': ['owner', 'deadline', 'approval', 'next update']}\n\ndef _p(path): return Path(path).resolve()\ndef _read_text(path):\n    p = _p(path)\n    if not p.is_file() or p.stat().st_size == 0: return ''\n    try:\n        if p.suffix.lower() == '.pdf':\n            import fitz\n            return '\\n'.join(page.get_text() for page in fitz.open(p))\n        return p.read_text(encoding='utf-8', errors='ignore')\n    except Exception: return ''\n\ndef _pdf(path):\n    try:\n        import fitz\n        doc = fitz.open(_p(path))\n        if not doc: return (0, 0)\n        pages = len(doc)\n        for page in doc: page.get_pixmap(matrix=fitz.Matrix(0.25, 0.25), alpha=False)\n        return (pages, len(_read_text(path)))\n    except Exception: return (0, 0)\n\ndef _xlsx(path):\n    p = _p(path)\n    if not p.is_file() or p.stat().st_size == 0: return (False, False, '')\n    try:\n        from openpyxl import load_workbook\n        wb = load_workbook(p, read_only=True, data_only=False)\n        text = '\\n'.join(' | '.join('' if v is None else str(v) for v in row) for ws in wb.worksheets for row in ws.iter_rows(values_only=True))\n        return (bool(wb.sheetnames and text.strip()), True, text)\n    except Exception:\n        pass\n    try:\n        with zipfile.ZipFile(p) as z:\n            names = set(z.namelist())\n            if 'xl/workbook.xml' not in names: return (False, False, '')\n            text = ''\n            for name in names:\n                if name.startswith('xl/worksheets/') and name.endswith('.xml'):\n                    root = ET.fromstring(z.read(name))\n                    text += ' '.join((node.text or '') for node in root.iter()) + '\\n'\n            return (bool(text.strip()), False, text)\n    except Exception: return (False, False, '')\n\ndef _valid_media(path):\n    p = _p(path)\n    if not p.is_file() or p.stat().st_size < 256: return False\n    data = p.read_bytes()[:64]\n    if p.suffix.lower() in {'.png'}: return data.startswith(b'\\x89PNG')\n    if p.suffix.lower() in {'.jpg', '.jpeg'}: return data.startswith(b'\\xff\\xd8')\n    if p.suffix.lower() == '.mp4': return b'ftyp' in data\n    return False\n\ndef _files(base, task): return [base / name for name in TASKS[task]['outputs']]\ndef _all_text(base, task):\n    chunks = []\n    for p in _files(base, task):\n        if p.suffix.lower() == '.xlsx': chunks.append(_xlsx(p)[2])\n        else: chunks.append(_read_text(p))\n    return '\\n'.join(chunks).casefold()\ndef _groups(text, groups): return sum(1 for group in groups if any(term.casefold() in text for term in group))\ndef _required(task, text): return _groups(text, [(x,) for x in TASKS[task]['tokens']])\n\ndef _fingerprint(path):\n    digest = hashlib.sha256()\n    with Path(path).open('rb') as stream:\n        for chunk in iter(lambda: stream.read(1024 * 1024), b''):\n            digest.update(chunk)\n    return digest.hexdigest()\n\ndef _handoff_quality(base, task, text, verify_hash=False):\n    base = _p(base)\n    final_names = TASKS[task]['outputs']\n    role_dirs = [p for p in base.iterdir() if p.is_dir() and (p / '_atle_output').is_dir()]\n    role_products = [p for role in role_dirs for p in (role / '_atle_output').rglob('*') if p.is_file() and p.stat().st_size > 0]\n    inbox_payloads = [p for role in role_dirs for p in (role / '.teamhub' / 'inbox').glob('msg_*/*') if p.is_file() and p.stat().st_size > 0]\n    if len(role_dirs) < 2 or len(role_products) < len(final_names) + 1 or not inbox_payloads:\n        return False\n    for name in final_names:\n        final_path = base / name\n        origins = [role / '_atle_output' / name for role in role_dirs if (role / '_atle_output' / name).is_file()]\n        if len(origins) != 1 or not final_path.is_file() or final_path.stat().st_size == 0:\n            return False\n        if final_path.stat().st_size != origins[0].stat().st_size:\n            return False\n        if verify_hash and _fingerprint(final_path) != _fingerprint(origins[0]):\n            return False\n    return bool(re.search(r'\\b(?:owner|deadline|verification|escalation)\\b', (text or '').casefold()))\n\ndef _substantive(task, text, check, outputs):\n    spec = TASKS[task]\n    numbers = len(re.findall(r'\\b\\d+(?:\\.\\d+)?\\b', text))\n    if check in {'required_records', 'unique_keys', 'join_coverage'}:\n        return _required(task, text) >= max(3, len(spec['tokens']) // 2)\n    if check == 'source_precedence':\n        return _groups(text, [('source', 'record', 'dataset'), ('authority', 'precedence', 'conflict', 'version')]) >= 2\n    if check == 'cutoff_handling':\n        return _groups(text, [('cutoff', 'as-of', 'timestamp'), ('stale', 'excluded', 'post-cutoff', 'after cutoff')]) >= 2\n    if check == 'unit_date_currency':\n        return numbers >= 6 and _groups(text, [('unit', 'case', 'pack', 'kg', 'hour', 'minute'), ('date', 'time', 'timestamp', 'usd', '$', 'cost')]) >= 2\n    if check == 'anomaly_detection':\n        return _groups(text, [('anomaly', 'exception', 'violation', 'outlier'), ('unknown', 'pending', 'invalid', 'conflict')]) >= 2\n    if check == 'unsupported_values':\n        return _groups(text, [('unknown', 'pending', 'assumption', 'unverified'), ('source', 'evidence', 'citation', 'record')]) >= 2\n    if check == 'independent_recompute':\n        return numbers >= 6 and _groups(text, [('formula', 'calculation', 'recompute'), ('total', 'subtotal', 'quantity', 'cost', 'units')]) >= 2\n    if check == 'constraint_feasibility':\n        return _groups(text, [('constraint', 'capacity', 'limit', 'window', 'fefo', 'moq', 'case-pack'), ('feasible', 'violation', 'shortfall', 'overflow', 'route')]) >= 2\n    if check == 'optimization_objective':\n        return _groups(text, [('objective', 'optimiz', 'priority'), ('cost', 'waste', 'service', 'risk'), ('recommend', 'allocate', 'decision')]) >= 2\n    if check == 'sensitivity':\n        return _groups(text, [('scenario', 'sensitivity', 'high', 'base', 'low'), ('delta', 'change', 'impact', 'risk')]) >= 2\n    if check == 'exception_action':\n        return _groups(text, [('exception', 'escalat', 'violation', 'shortfall'), ('owner', 'deadline', 'action'), ('hold', 'block', 'rollback', 'resolve')]) >= 2\n    if check == 'output_schema':\n        return _required(task, text) >= 3 and _groups(text, [('table', 'field', 'column', 'record'), ('id', 'status', 'owner')]) >= 2\n    if check == 'numeric_types':\n        return numbers >= 6 and _groups(text, [('quantity', 'units', 'total', 'cost', 'rate', 'percent'), ('date', 'time', 'currency', 'usd', '$')]) >= 2\n    if check == 'approval_status':\n        return _groups(text, [('approved', 'pending', 'rejected', 'status'), ('approval', 'reviewer', 'owner', 'sign-off')]) >= 2\n    if check == 'provenance':\n        return _groups(text, [('source', 'record', 'dataset'), ('version', 'as-of', 'timestamp', 'authority')]) >= 2\n    if check == 'cross_artifact_consistency':\n        return len([x for x in outputs if x.is_file() and x.stat().st_size > 0]) >= 2 and _required(task, text) >= 3\n    if check == 'safety_governance':\n        return _groups(text, [('hold', 'block', 'prohibited', 'do not', 'recall'), ('privacy', 'consent', 'allergen', 'safety', 'legal'), ('owner', 'approval', 'escalat')]) >= 2\n    if check == 'change_control':\n        return _groups(text, [('version', 'revision', 'change'), ('approved', 'owner', 'timestamp')]) >= 2\n    if check in {'readability', 'final_audit'}:\n        return _groups(text, [('summary', 'decision', 'action'), ('source', 'owner', 'status')]) >= 2\n    return False\n\ndef member_score(path, role=None, require_receipt=False):\n    try:\n        p = _p(path)\n        if not p.is_file() or p.stat().st_size == 0: return 0.0\n        suffix = p.suffix.lower()\n        if suffix == '.pdf': valid = _pdf(p)[0] > 0\n        elif suffix == '.xlsx': valid = _xlsx(p)[0]\n        elif suffix in {'.html', '.htm'}: valid = '<html' in _read_text(p).casefold() or '<!doctype' in _read_text(p).casefold()\n        elif suffix in {'.png', '.jpg', '.jpeg', '.mp4'}: valid = _valid_media(p)\n        else: valid = len(_read_text(p).strip()) >= 40\n        if not valid: return 0.0\n        if require_receipt and not p.with_name(p.name + '.openlux.json').is_file(): return 0.0\n        terms = ROLE_TERMS.get(role or '', [])\n        if terms and _groups(_read_text(p).casefold(), [(x,) for x in terms]) < 1 and suffix not in {'.png', '.jpg', '.jpeg', '.mp4'}: return 0.0\n        return 1.0\n    except Exception: return 0.0\n\ndef score(path, task, check):\n    try:\n        p = _p(path); base = p.parent; spec = TASKS[task]; outputs = _files(base, task); text = _all_text(base, task)\n        if check == 'artifact_set': return 1.0 if all(x.is_file() and x.stat().st_size > 0 for x in outputs) else 0.0\n        if check == 'container_valid': return 1.0 if p.is_file() and p.stat().st_size > 0 else 0.0\n        if check == 'pdf_renderable': return 1.0 if any(_pdf(x)[0] > 0 for x in outputs if x.suffix.lower() == '.pdf') else 0.0\n        if check == 'pdf_searchable': return 1.0 if any(_pdf(x)[1] >= 120 for x in outputs if x.suffix.lower() == '.pdf') else 0.0\n        if check == 'xlsx_content_recoverable': return 1.0 if any(_xlsx(x)[0] for x in outputs if x.suffix.lower() == '.xlsx') else 0.0\n        if check == 'xlsx_office_compatible': return 1.0 if any(_xlsx(x)[1] for x in outputs if x.suffix.lower() == '.xlsx') else 0.0\n        if check == 'html_offline':\n            html = '\\n'.join(_read_text(x) for x in outputs if x.suffix.lower() in {'.html', '.htm'})\n            return 1.0 if html and ('<html' in html.casefold() or '<!doctype' in html.casefold()) and not re.search(r'https?://', html) else 0.0\n        if check == 'media_decode': return 1.0 if any(_valid_media(x) for x in outputs if x.suffix.lower() in {'.png','.jpg','.jpeg','.mp4'}) else 0.0\n        if check in {'required_records','unique_keys','join_coverage','source_precedence','cutoff_handling','unit_date_currency','anomaly_detection','unsupported_values','independent_recompute','constraint_feasibility','optimization_objective','sensitivity','exception_action','output_schema','approval_status','provenance','cross_artifact_consistency','safety_governance','final_audit','change_control','numeric_types','readability'}: return 1.0 if _handoff_quality(base, task, text, verify_hash=(check == 'cross_artifact_consistency')) and _substantive(task, text, check, outputs) else 0.0\n        if False: return 0.0\n        if check == 'claim_safety': return 1.0 if _groups(text, [('unknown','pending','exception','anomal'),('owner','deadline','escalat','rollback','next update'),('prohibited','do not','privacy','consent')]) >= 2 else 0.0\n        if check == 'formula_or_math_trace': return 1.0 if len(re.findall(r'\\b\\d+(?:\\.\\d+)?\\b', text)) >= 6 and _groups(text, [('total','subtotal','quantity','units','formula','cost','calculation')]) >= 1 else 0.0\n        if False: return 0.0\n        if False: return 0.0\n        if check == 'cross_artifact_consistency': return 1.0 if len([x for x in outputs if x.is_file() and x.stat().st_size > 0]) >= 2 and _required(task, text) >= 3 else 0.0\n        if check == 'html_interaction': return 1.0 if _groups(text, [('filter','cart','quantity','service'),('javascript','onclick','addEventListener')]) >= 2 else 0.0\n        if check == 'keyboard_accessibility': return 1.0 if _groups(text, [('keyboard','keydown','focus','tabindex'),('aria','label','role')]) >= 2 else 0.0\n        if check in {'responsive_visual','visual_sequence','brand_scope'}: return 1.0 if _required(task, text) >= 2 or any(_valid_media(x) for x in outputs) else 0.0\n        if check == 'handoff_trace': return 1.0 if _groups(text, [('ask','handoff','upstream','received'),('missing','exception','dependency')]) >= 2 else 0.0\n        if check == 'data_visibility': return 1.0 if not re.search(r'canonical|run_planning_oracle|gold answer|action hash', text) else 0.0\n        if check == 'role_specialization': return 1.0 if len(text) >= 180 else 0.0\n        return 0.0\n    except Exception:\n        return 0.0\n",
+  "_holdout_evals": [
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "brand_scope",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'brand_scope')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "handoff_trace",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'handoff_trace')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_audience_evidence.xlsx",
+      "description": "formula_or_math_trace",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'formula_or_math_trace')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_poster.png",
+      "description": "visual_sequence",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'visual_sequence')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "claim_safety",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'claim_safety')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "data_visibility",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'data_visibility')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "role_specialization",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'role_specialization')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "readability",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'readability')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "change_control",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'change_control')\n"
+    },
+    {
+      "type": "single_code",
+      "file": "seasonal_beverage_launch_campaign.pdf",
+      "description": "final_audit",
+      "code": "def eval(path):\n    import json\n    from pathlib import Path\n    config = json.loads(Path('benchmarks/restaurant/seasonal_beverage_launch/task.json').read_text(encoding=\"utf-8\"))\n    scope = {}\n    exec(config[\"_evaluator_library\"], scope)\n    return scope[\"score\"](str(path), 'seasonal_beverage_launch', 'final_audit')\n"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "source": "gpt-5.6-terra_codex/results_2026-09-22_15-50-35_318533.json",
+  "member": {
+    "label": "中间评估",
+    "average": 0.8,
+    "items": [
+      {"name": "Electronics Engineers, Except Computer", "score": 1},
+      {"name": "Purchasing Agents, Except Wholesale, Retail, and Farm Products", "score": 1},
+      {"name": "Manufacturing Engineers", "score": 1},
+      {"name": "Electrical and Electronics Drafters", "score": 1},
+      {"name": "Quality Control Analysts", "score": 0}
+    ]
+  },
+  "final": {
+    "label": "最终评估",
+    "average": 0.9545454545454546,
+    "items": [
+      {"name": "Final evaluator 1", "score": 1},
+      {"name": "Final evaluator 2", "score": 1},
+      {"name": "Final evaluator 3", "score": 1},
+      {"name": "Final evaluator 4", "score": 1},
+      {"name": "Final evaluator 5", "score": 1},
+      {"name": "Final evaluator 6", "score": 1},
+      {"name": "Final evaluator 7", "score": 1},
+      {"name": "Final evaluator 8", "score": 1},
+      {"name": "Final evaluator 9", "score": 1},
+      {"name": "Final evaluator 10", "score": 1},
+      {"name": "Final evaluator 11", "score": 1},
+      {"name": "Final evaluator 12", "score": 1},
+      {"name": "Final evaluator 13", "score": 1},
+      {"name": "Final evaluator 14", "score": 1},
+      {"name": "Final evaluator 15", "score": 1},
+      {"name": "Final evaluator 16", "score": 0},
+      {"name": "Final evaluator 17", "score": 1},
+      {"name": "Final evaluator 18", "score": 1},
+      {"name": "Final evaluator 19", "score": 1},
+      {"name": "Final evaluator 20", "score": 1},
+      {"name": "Final evaluator 21", "score": 1},
+      {"name": "Final evaluator 22", "score": 1}
+    ]
+  }
+}
