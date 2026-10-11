@@ -1,0 +1,1640 @@
+{
+  "case_id": "pcb_usb_c_sensor_node_scratch_001",
+  "component_qualification_problem": {
+    "assembly_environments": {
+      "C1": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 50,
+        "maximum_junction_c": 105
+      },
+      "C2": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 55,
+        "maximum_junction_c": 105
+      },
+      "D1": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 60,
+        "maximum_junction_c": 105
+      },
+      "J1": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 65,
+        "maximum_junction_c": 105
+      },
+      "J2": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 50,
+        "maximum_junction_c": 105
+      },
+      "R1": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 55,
+        "maximum_junction_c": 105
+      },
+      "R2": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 60,
+        "maximum_junction_c": 105
+      },
+      "R3": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 65,
+        "maximum_junction_c": 105
+      },
+      "R4": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 50,
+        "maximum_junction_c": 105
+      },
+      "U1": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 55,
+        "maximum_junction_c": 105
+      },
+      "U2": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 60,
+        "maximum_junction_c": 105
+      },
+      "U3": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 65,
+        "maximum_junction_c": 105
+      }
+    },
+    "catalog": {
+      "C1": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-0F79897D",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 566,
+          "rated_current_ma_at25": 379,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-969EE7D2",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 1043,
+          "rated_current_ma_at25": 379,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-B59DC23E",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 74,
+          "rated_current_ma_at25": 379,
+          "rated_voltage_mv": 4499,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-CCE76638",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 223,
+          "rated_current_ma_at25": 379,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-CECF95F1",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 119,
+          "rated_current_ma_at25": 264,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-FB831CA9",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 596,
+          "rated_current_ma_at25": 379,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        }
+      ],
+      "C2": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-0F38D10A",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 208,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-29A1DA34",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 529,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-53751A8B",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 556,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-5D447F1F",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 974,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-9840B820",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 111,
+          "rated_current_ma_at25": 273,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-D3AE09E0",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 69,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 6624,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        }
+      ],
+      "D1": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-62C5EDA0",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 495,
+          "rated_current_ma_at25": 397,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-7F7F55FD",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 195,
+          "rated_current_ma_at25": 397,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-C2DC2533",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 521,
+          "rated_current_ma_at25": 397,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-D8586F81",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 65,
+          "rated_current_ma_at25": 397,
+          "rated_voltage_mv": 8749,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-E4535226",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 104,
+          "rated_current_ma_at25": 282,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-FB28FB69",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 912,
+          "rated_current_ma_at25": 397,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        }
+      ],
+      "J1": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-20B3DDB5",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 855,
+          "rated_current_ma_at25": 406,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-21BDAFDF",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 489,
+          "rated_current_ma_at25": 406,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-69A66774",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 464,
+          "rated_current_ma_at25": 406,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-825C0ADC",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 97,
+          "rated_current_ma_at25": 291,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-CF537A70",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 61,
+          "rated_current_ma_at25": 406,
+          "rated_voltage_mv": 4499,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-DAA43A18",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 183,
+          "rated_current_ma_at25": 406,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        }
+      ],
+      "J2": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-0E697454",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 91,
+          "rated_current_ma_at25": 300,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-35BFD326",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 459,
+          "rated_current_ma_at25": 415,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-4DCD4330",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 804,
+          "rated_current_ma_at25": 415,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-A72D9CAD",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 57,
+          "rated_current_ma_at25": 415,
+          "rated_voltage_mv": 6624,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-B749C48A",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 436,
+          "rated_current_ma_at25": 415,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-B842E7C7",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 172,
+          "rated_current_ma_at25": 415,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        }
+      ],
+      "R1": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-1F9B9689",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 83,
+          "rated_current_ma_at25": 315,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-44C8B14C",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 395,
+          "rated_current_ma_at25": 430,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-6BFAD27E",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 728,
+          "rated_current_ma_at25": 430,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-B3E5A6B8",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 416,
+          "rated_current_ma_at25": 430,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-BB9DB578",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 156,
+          "rated_current_ma_at25": 430,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-EA7609DD",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 52,
+          "rated_current_ma_at25": 430,
+          "rated_voltage_mv": 8749,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        }
+      ],
+      "R2": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-16682AFF",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 361,
+          "rated_current_ma_at25": 444,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-28A2704B",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 381,
+          "rated_current_ma_at25": 444,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-7A932195",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 76,
+          "rated_current_ma_at25": 329,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-805688D2",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 47,
+          "rated_current_ma_at25": 444,
+          "rated_voltage_mv": 4499,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-87279CBB",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 666,
+          "rated_current_ma_at25": 444,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-9ED577E0",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 142,
+          "rated_current_ma_at25": 444,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        }
+      ],
+      "R3": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-858D161D",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 609,
+          "rated_current_ma_at25": 459,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-8940D6E2",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 130,
+          "rated_current_ma_at25": 459,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-8D0924E2",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 69,
+          "rated_current_ma_at25": 344,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-B20F59E6",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 43,
+          "rated_current_ma_at25": 459,
+          "rated_voltage_mv": 6624,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-BC32E567",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 330,
+          "rated_current_ma_at25": 459,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-C38C6089",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 348,
+          "rated_current_ma_at25": 459,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        }
+      ],
+      "R4": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-7C1E3C0A",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 119,
+          "rated_current_ma_at25": 474,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-B2C62D93",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 558,
+          "rated_current_ma_at25": 474,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-C7980C1C",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 303,
+          "rated_current_ma_at25": 474,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-C89BE9A6",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 63,
+          "rated_current_ma_at25": 359,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-CAD9AD71",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 39,
+          "rated_current_ma_at25": 474,
+          "rated_voltage_mv": 8749,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-E8B12588",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 319,
+          "rated_current_ma_at25": 474,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        }
+      ],
+      "U1": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-0D00E45A",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 36,
+          "rated_current_ma_at25": 488,
+          "rated_voltage_mv": 4499,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-7AB315F6",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 280,
+          "rated_current_ma_at25": 488,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-97F0F9CC",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 110,
+          "rated_current_ma_at25": 488,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-AE37BD57",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 59,
+          "rated_current_ma_at25": 373,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-D68486C4",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 295,
+          "rated_current_ma_at25": 488,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-D6FA0B68",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 516,
+          "rated_current_ma_at25": 488,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        }
+      ],
+      "U2": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-2E3A60B3",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 259,
+          "rated_current_ma_at25": 503,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-47E37027",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 54,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-56A0015D",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 34,
+          "rated_current_ma_at25": 503,
+          "rated_voltage_mv": 6624,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-9BE9BCBD",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 102,
+          "rated_current_ma_at25": 503,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-9F37E1D0",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 272,
+          "rated_current_ma_at25": 503,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-D7A48E59",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 477,
+          "rated_current_ma_at25": 503,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        }
+      ],
+      "U3": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-213856E7",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 239,
+          "rated_current_ma_at25": 518,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-6DF1BDBB",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 50,
+          "rated_current_ma_at25": 403,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-81140DED",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 252,
+          "rated_current_ma_at25": 518,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-B20BB55D",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 31,
+          "rated_current_ma_at25": 518,
+          "rated_voltage_mv": 8749,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-BD03CC6C",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 441,
+          "rated_current_ma_at25": 518,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-EB9D6258",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 94,
+          "rated_current_ma_at25": 518,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        }
+      ]
+    },
+    "layout_width_nets": [
+      "3V3"
+    ],
+    "operating_cases": {
+      "C1": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              180,
+              30
+            ],
+            "supply_mv": 3300
+          },
+          {
+            "channel_current_ma": [
+              90,
+              140
+            ],
+            "supply_mv": 3600
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "C2": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              191,
+              32
+            ],
+            "supply_mv": 5000
+          },
+          {
+            "channel_current_ma": [
+              95,
+              143
+            ],
+            "supply_mv": 5300
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "D1": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              202,
+              34
+            ],
+            "supply_mv": 6700
+          },
+          {
+            "channel_current_ma": [
+              100,
+              146
+            ],
+            "supply_mv": 7000
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "J1": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              213,
+              36
+            ],
+            "supply_mv": 3300
+          },
+          {
+            "channel_current_ma": [
+              105,
+              149
+            ],
+            "supply_mv": 3600
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "J2": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              224,
+              38
+            ],
+            "supply_mv": 5000
+          },
+          {
+            "channel_current_ma": [
+              110,
+              152
+            ],
+            "supply_mv": 5300
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "R1": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              235,
+              40
+            ],
+            "supply_mv": 6700
+          },
+          {
+            "channel_current_ma": [
+              115,
+              155
+            ],
+            "supply_mv": 7000
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "R2": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              246,
+              42
+            ],
+            "supply_mv": 3300
+          },
+          {
+            "channel_current_ma": [
+              120,
+              158
+            ],
+            "supply_mv": 3600
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "R3": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              257,
+              44
+            ],
+            "supply_mv": 5000
+          },
+          {
+            "channel_current_ma": [
+              125,
+              161
+            ],
+            "supply_mv": 5300
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "R4": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              268,
+              46
+            ],
+            "supply_mv": 6700
+          },
+          {
+            "channel_current_ma": [
+              130,
+              164
+            ],
+            "supply_mv": 7000
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "U1": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              279,
+              48
+            ],
+            "supply_mv": 3300
+          },
+          {
+            "channel_current_ma": [
+              135,
+              167
+            ],
+            "supply_mv": 3600
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "U2": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              290,
+              50
+            ],
+            "supply_mv": 5000
+          },
+          {
+            "channel_current_ma": [
+              140,
+              170
+            ],
+            "supply_mv": 5300
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "U3": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              301,
+              52
+            ],
+            "supply_mv": 6700
+          },
+          {
+            "channel_current_ma": [
+              145,
+              173
+            ],
+            "supply_mv": 7000
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      }
+    },
+    "paired_qualification": [
+      [
+        "C1",
+        "C2"
+      ],
+      [
+        "D1",
+        "J1"
+      ],
+      [
+        "J2",
+        "R1"
+      ],
+      [
+        "R2",
+        "R3"
+      ],
+      [
+        "R4",
+        "U1"
+      ],
+      [
+        "U2",
+        "U3"
+      ]
+    ],
+    "portfolio_limits": {
+      "maximum_total_cost_milli": 19158,
+      "maximum_total_loss_mw": 558,
+      "supplier_maximum_slots": {
+        "S1": 6,
+        "S2": 6,
+        "S3": 6,
+        "S4": 6
+      }
+    },
+    "rules": [
+      "This is a frozen synthetic qualification model, not a physical circuit simulation or manufacturer approval. Catalog prices, supply slots and ratings are invented benchmark facts.",
+      "Electrical: peak_current_ma=ceil(max over states of sum(channel_current_ma) * current_margin_ppm / 1000000). minimum_rated_voltage_mv=ceil(max(supply_mv) * voltage_margin_ppm / 1000000).",
+      "Manufacturing: delta=max(0,ambient_c-25). hot_resistance_mohm=ceil(r25_mohm*(1000000+tempcoef_ppm_per_c*delta)/1000000). loss_mw=ceil(peak_current_ma^2*hot_resistance_mohm/1000000).",
+      "current_limit_ma=max(0,rated_current_ma_at25-ceil(derating_ua_per_c*delta/1000)). junction_temperature_mc=ambient_c*1000+loss_mw*theta_c_per_w.",
+      "An option is eligible iff rated_voltage_mv>=minimum_rated_voltage_mv, current_limit_ma>=peak_current_ma, junction_temperature_mc<=maximum_junction_c*1000, and qualified_process is in allowed_processes. Report all rejection reasons in this order: voltage_rating, current_derating, junction_temperature, assembly_process.",
+      "Select exactly one eligible option per catalog reference. Enforce all portfolio cost, loss and supplier-slot upper bounds. Both members of every paired_qualification entry must use the same qualification_family. Any satisfying selection is accepted; there is no hidden optimum or required answer hash.",
+      "Each catalog option publishes minimum_track_width_by_net_mm for the connected layout-critical nets. For each net, the PCB minimum is the maximum of the public base minimum and every selected connected option minimum. Manufacturing screening must preserve each option width map, and the drafter must consume the selected maps.",
+      "Use the selected option_id as the ATLE_OPTION_ID custom property on the corresponding KiCad footprint. Unselected references have no such property. The functional Value and frozen pad geometry remain unchanged.",
+      "For selected references, component_approval.csv and every assembly BOM use EvidenceID=COMP-<reference>:<option_id>; all other references retain COMP-<reference>. PCB, purchasing owner, packaged handoff and every BOM must select identical options."
+    ],
+    "schema_version": "1.0",
+    "truth_class": "synthetic"
+  },
+  "components": [
+    {
+      "approved_value": "USB-C-USB2",
+      "evidence_id": "COMP-J1",
+      "pad_count": 6,
+      "reference": "J1"
+    },
+    {
+      "approved_value": "5.1k",
+      "evidence_id": "COMP-R1",
+      "pad_count": 2,
+      "reference": "R1"
+    },
+    {
+      "approved_value": "5.1k",
+      "evidence_id": "COMP-R2",
+      "pad_count": 2,
+      "reference": "R2"
+    },
+    {
+      "approved_value": "USBLC6-2SC6",
+      "evidence_id": "COMP-D1",
+      "pad_count": 3,
+      "reference": "D1"
+    },
+    {
+      "approved_value": "AP2112K-3.3",
+      "evidence_id": "COMP-U2",
+      "pad_count": 3,
+      "reference": "U2"
+    },
+    {
+      "approved_value": "10uF",
+      "evidence_id": "COMP-C1",
+      "pad_count": 2,
+      "reference": "C1"
+    },
+    {
+      "approved_value": "RP2040",
+      "evidence_id": "COMP-U1",
+      "pad_count": 9,
+      "reference": "U1"
+    },
+    {
+      "approved_value": "100nF",
+      "evidence_id": "COMP-C2",
+      "pad_count": 2,
+      "reference": "C2"
+    },
+    {
+      "approved_value": "SHTC3",
+      "evidence_id": "COMP-U3",
+      "pad_count": 4,
+      "reference": "U3"
+    },
+    {
+      "approved_value": "4.7k",
+      "evidence_id": "COMP-R3",
+      "pad_count": 2,
+      "reference": "R3"
+    },
+    {
+      "approved_value": "4.7k",
+      "evidence_id": "COMP-R4",
+      "pad_count": 2,
+      "reference": "R4"
+    },
+    {
+      "approved_value": "SWD-1x5",
+      "evidence_id": "COMP-J2",
+      "pad_count": 5,
+      "reference": "J2"
+    },
+    {
+      "approved_value": "VBUS_TEST",
+      "evidence_id": "COMP-TP1",
+      "pad_count": 1,
+      "reference": "TP1"
+    },
+    {
+      "approved_value": "3V3_TEST",
+      "evidence_id": "COMP-TP2",
+      "pad_count": 1,
+      "reference": "TP2"
+    },
+    {
+      "approved_value": "GND_TEST",
+      "evidence_id": "COMP-TP3",
+      "pad_count": 1,
+      "reference": "TP3"
+    }
+  ],
+  "output_contract": {
+    "file": "component_approval.csv",
+    "header": [
+      "Reference",
+      "ApprovedValue",
+      "Footprint",
+      "PopulatePolicy",
+      "EvidenceID"
+    ],
+    "row_rules": {
+      "ApprovedValue": "Use the approved component value; do not guess a manufacturer MPN.",
+      "EvidenceID": "For each catalog reference use COMP-<Reference>:<selected option_id>. For other references retain the supplied COMP-<Reference>. Select any feasible complete portfolio according to component_qualification_problem.",
+      "Footprint": "ATLE_SYNTHETIC_PTH",
+      "PopulatePolicy": "RCFG_A=A_ONLY; RCFG_B=B_ONLY; all other references=COMMON.",
+      "Reference": "One unique row per input component reference."
+    }
+  },
+  "professional_action": "Freeze values, identities, footprints, variant/DNP policy, and evidence IDs without live price or inventory claims. Solve the coupled component portfolio. All local rating/process constraints, total cost/loss limits, supplier capacities and paired qualification families must pass together. No selection is supplied.",
+  "source_manifest_sha256": "8da3f2973f0099327bff22a18efdb53db6a7a61bef00732f9f49e69b84287a46",
+  "task_version": "14.0.0",
+  "variant_policy": "single common assembly"
+}

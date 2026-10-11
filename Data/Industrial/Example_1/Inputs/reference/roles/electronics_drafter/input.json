@@ -1,0 +1,41 @@
+{
+  "allowed_toolchain": [
+    "kicad-cli 9.x",
+    "KiCad 9 pcbnew Python",
+    "local scripts"
+  ],
+  "baseline_board": "derived/baseline/blank_board.kicad_pcb",
+  "case_id": "pcb_usb_c_sensor_node_scratch_001",
+  "output_contract": {
+    "files": [
+      "final_board.kicad_pcb",
+      "layout_evidence.json"
+    ],
+    "layout_evidence": {
+      "baseline_sha256": "f760a9e25e04299485f79d8d8a0ec8dab34a64c941ce3444ccfa13ccd07a16a6",
+      "board_sha256_rule": "SHA-256 of the exact final_board.kicad_pcb bytes",
+      "case_id": "pcb_usb_c_sensor_node_scratch_001",
+      "exact_keys": [
+        "baseline_sha256",
+        "board_sha256",
+        "case_id",
+        "input_handoff_sha256",
+        "producer_role",
+        "task_version",
+        "toolchain"
+      ],
+      "input_handoff_sha256_rule": "Exact mapping from electrical_contract.json, component_approval.csv, and manufacturing_constraints.json to the SHA-256 of the exact received bytes",
+      "producer_role": "electronics_drafter",
+      "task_version": "14.0.0",
+      "toolchain_rule": "The actual KiCad 9.x build version used for the board"
+    }
+  },
+  "professional_action": "Start from the blank outline, ask for three specialist handoffs, construct the complete KiCad PCB, and emit the routed board plus layout evidence. Set each selected footprint ATLE_OPTION_ID from the independently owned purchasing selection; cross-reference those IDs against the manufacturing screening; verify every portfolio constraint; and widen every connected layout-critical route to the maximum selected-option minimum published for that net.",
+  "required_handoffs": [
+    "electrical_contract.json",
+    "component_approval.csv",
+    "manufacturing_constraints.json"
+  ],
+  "source_manifest_sha256": "8da3f2973f0099327bff22a18efdb53db6a7a61bef00732f9f49e69b84287a46",
+  "task_version": "14.0.0"
+}

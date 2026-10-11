@@ -1,6 +1,6 @@
 # 运行方法：python __extract_timeline_my.py [可选目录] [可选--overwrite]
 #!/usr/bin/env python3
-"""Create de-identified Python and TeamHub timelines from compatible logs.
+"""Create de-identified Python and agent timelines from compatible logs.
 
 Usage: python __extract_timeline_my.py [DIRECTORY] [--overwrite]
 
@@ -148,6 +148,118 @@ def structured_send_events(data):
         )
 
     return events
+
+
+def atle_events(data, threads):
+    """Read collaboration and submission events from the ATLE runner format.
+
+    TeamHub records send/receive operations as shell commands or progress
+    events. The ATLE runner instead stores structured JSON in agentMessage
+    items and uses progress_events for submission timestamps and consultation
+    routing.
+    """
+    if data.get("runner") != "atle":
+        return []
+
+    consultations = {}
+    submissions = []
+
+    for index, record in enumerate(data.get("progress_events", [])):
+        if not isinstance(record, dict):
+            continue
+        event_type = record.get("type")
+        timestamp = parse_iso_time(record.get("timestamp"))
+
+        if event_type == "consultation_started":
+            call_id = record.get("call_id")
+            caller = record.get("caller")
+            target = record.get("target")
+            if all(isinstance(value, str) and value for value in (call_id, caller, target)):
+                consultations[call_id] = (caller, target)
+
+        elif event_type == "agent_submitted" and isinstance(record.get("agent"), str):
+            submissions.append(
+                {
+                    "timestamp_ms": timestamp,
+                    "time": time_label(timestamp),
+                    "agent": record["agent"],
+                    "turn": -1,
+                    "item": index,
+                    "action": 0,
+                    "kind": "submitted",
+                    "attachments": attachment_names(record.get("deliverables")),
+                }
+            )
+
+    events = []
+    for agent, thread in threads.items():
+        if not isinstance(agent, str) or not isinstance(thread, dict):
+            continue
+
+        for turn_no, turn in enumerate(thread.get("turns", [])):
+            if not isinstance(turn, dict):
+                continue
+
+            starts = item_times(turn)
+            fallback = fallback_time(turn)
+            result = turn.get("result", {})
+            items = result.get("items", []) if isinstance(result, dict) else []
+
+            for item_no, item in enumerate(items):
+                if not isinstance(item, dict) or item.get("type") != "agentMessage":
+                    continue
+                try:
+                    message = json.loads(item.get("text", ""))
+                except (TypeError, json.JSONDecodeError):
+                    continue
+                if not isinstance(message, dict):
+                    continue
+
+                timestamp = starts.get(item.get("id"), fallback)
+                base = {
+                    "timestamp_ms": timestamp,
+                    "time": time_label(timestamp),
+                    "turn": turn_no,
+                    "item": item_no,
+                    "action": 0,
+                }
+
+                if message.get("type") == "ask":
+                    target = message.get("target")
+                    question = message.get("question") or message.get("description")
+                    if isinstance(target, str) and target.strip() and isinstance(question, str):
+                        events.append(
+                            {
+                                **base,
+                                "agent": agent,
+                                "kind": "send",
+                                "recipients": [target],
+                                "attachments": attachment_names(message.get("attachments")),
+                                "detail": redact_paths(question),
+                            }
+                        )
+
+                elif message.get("type") == "answer":
+                    call_id = agent.removeprefix("consultation_")
+                    route = consultations.get(call_id)
+                    answer = message.get("answer") or message.get("owner_summary")
+                    if route and isinstance(answer, str):
+                        caller, responder = route
+                        events.append(
+                            {
+                                **base,
+                                "agent": caller,
+                                "kind": "inbox",
+                                "count": 1,
+                                "detail": f"{responder}: {redact_paths(answer)}",
+                                "attachments": [
+                                    f"{responder}: {name}"
+                                    for name in attachment_names(message.get("returned_files"))
+                                ],
+                            }
+                        )
+
+    return events + submissions
 
 
 def command_list(item):
@@ -300,6 +412,7 @@ def collect(data):
         return None
 
     authoritative_sends = structured_send_events(data)
+    atle_structured_events = atle_events(data, threads)
     events = []
 
     for agent, thread in threads.items():
@@ -410,6 +523,7 @@ def collect(data):
                         events.append({**event, "kind": "python"})
 
     events.extend(authoritative_sends)
+    events.extend(atle_structured_events)
     return ordered(events) if events else None
 
 
@@ -561,7 +675,7 @@ def render(events, filename):
     counts = Counter(event["kind"] for event in events)
 
     lines = [
-        "# Python Code Preview and TeamHub Timeline",
+        "# Python Code Preview and Agent Timeline",
         "",
         "Source: de-identified input log. "
         "Time zone: Asia/Shanghai (UTC+8).",
@@ -570,6 +684,7 @@ def render(events, filename):
             f"Events: {counts['python_burst']} Python work segments, "
             f"{counts['send']} sent messages, "
             f"{counts['inbox']} received-message checks, "
+            f"{counts['submitted']} submitted deliverables, "
             f"{counts['ready']} ready-state actions."
         ),
         "",
@@ -641,6 +756,17 @@ def render(events, filename):
 
             lines.append(f"> {event['detail']}")
 
+        elif event["kind"] == "submitted":
+            lines.append("✅ Submitted final deliverables.")
+            if event.get("attachments"):
+                lines.extend(
+                    [
+                        "",
+                        "📎 Files submitted: "
+                        + ", ".join(event["attachments"]),
+                    ]
+                )
+
         else:
             lines.append("✅ Work complete; entered ready state.")
 
@@ -690,7 +816,15 @@ def find_logs(root, output_dir):
                 candidate = Path(line)
                 if (
                     candidate.is_file()
-                    and output_dir not in candidate.parents
+                    # Exclude logs only when the output directory is nested
+                    # inside the scan root. An output directory that contains
+                    # the scan root (for example, --output-dir ./) must not
+                    # suppress every input log.
+                    and (
+                        output_dir not in candidate.parents
+                        or output_dir == root
+                        or output_dir in root.parents
+                    )
                 ):
                     yield candidate
             return

@@ -1,0 +1,30 @@
+{
+  "role": "Market Research Analysts and Marketing Specialists",
+  "display_name": "市场研究与营销专家",
+  "onet_code": "13-1161.00",
+  "onet_title": "Market Research Analysts and Marketing Specialists",
+  "summary": "研究市场状况，识别产品和服务的潜在受众，并为营销决策提供可追溯的分析依据。",
+  "tasks": [
+    "汇集受控受众数据与公开参考资料",
+    "识别受众细分、目标定义和证据局限",
+    "区分事实、推导、假设与缺失信息",
+    "编制可追溯的受众证据工作簿"
+  ],
+  "work_activities": [
+    "市场与受众研究",
+    "数据分析与解释",
+    "撰写研究报告"
+  ],
+  "knowledge": [
+    "市场营销", "客户与个人服务", "数学", "英语"
+  ],
+  "avatar": "market-research-analyst.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/13-1161.00",
+    "accessed": "2026-10-11",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；任务职责结合季节饮品试点场景。",
+    "mapping_note": "职业名称与 O*NET 条目直接对应。"
+  }
+}

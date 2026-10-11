@@ -1,0 +1,2485 @@
+{
+  "case_id": "pcb_usb_c_sensor_node_scratch_001",
+  "task_version": "14.0.0",
+  "producer_role": "manufacturing_engineer",
+  "constraints": [
+    {
+      "id": "outline_bbox_mm",
+      "value": [
+        0.0,
+        0.0,
+        110.0,
+        58.0
+      ],
+      "unit": "mm"
+    },
+    {
+      "id": "copper_layers",
+      "value": 2,
+      "unit": "count"
+    },
+    {
+      "id": "min_track_width_by_net_mm",
+      "value": {
+        "3V3": 0.5,
+        "CC1": 0.25,
+        "CC2": 0.25,
+        "GND": 0.5,
+        "I2C_SCL": 0.25,
+        "I2C_SDA": 0.25,
+        "RESET": 0.25,
+        "SWCLK": 0.25,
+        "SWDIO": 0.25,
+        "USB_DM": 0.2,
+        "USB_DP": 0.2,
+        "VBUS": 0.8
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "specialized_checks",
+      "value": {
+        "connector_datum": {
+          "positions_mm": {
+            "J1": [
+              10.0,
+              50.0
+            ]
+          },
+          "tolerance_mm": 0.05,
+          "type": "footprint_datum"
+        },
+        "critical_placement": {
+          "pairs": [
+            [
+              "J1",
+              "D1",
+              22.0
+            ],
+            [
+              "U1",
+              "C2",
+              22.0
+            ],
+            [
+              "U2",
+              "C1",
+              14.0
+            ]
+          ],
+          "type": "placement_distance"
+        },
+        "testpoint_coverage": {
+          "net_to_refs": {
+            "3V3": [
+              "TP2"
+            ],
+            "GND": [
+              "TP3"
+            ],
+            "VBUS": [
+              "TP1"
+            ]
+          },
+          "type": "testpoint_coverage"
+        },
+        "usb_cc_values": {
+          "type": "component_values",
+          "values": {
+            "R1": "5.1k",
+            "R2": "5.1k",
+            "R3": "4.7k",
+            "R4": "4.7k"
+          }
+        },
+        "usb_pair_gap": {
+          "type": "pair_coverage",
+          "windows": [
+            {
+              "center_gap_range_mm": [
+                0.75,
+                0.85
+              ],
+              "layer": "F.Cu",
+              "minimum_coverage": 0.95,
+              "nets": [
+                "USB_DP",
+                "USB_DM"
+              ],
+              "x_range_mm": [
+                10.8,
+                48.8
+              ]
+            },
+            {
+              "center_gap_range_mm": [
+                1.95,
+                2.05
+              ],
+              "layer": "F.Cu",
+              "minimum_coverage": 0.95,
+              "nets": [
+                "I2C_SDA",
+                "I2C_SCL"
+              ],
+              "x_range_mm": [
+                53.6,
+                76.6
+              ]
+            },
+            {
+              "center_gap_range_mm": [
+                1.95,
+                2.05
+              ],
+              "layer": "F.Cu",
+              "minimum_coverage": 0.95,
+              "nets": [
+                "SWDIO",
+                "SWCLK"
+              ],
+              "x_range_mm": [
+                56.8,
+                88.2
+              ]
+            }
+          ]
+        },
+        "usb_pair_skew": {
+          "max_skew_mm": 0.25,
+          "pairs": [
+            [
+              "USB_DP",
+              "USB_DM"
+            ]
+          ],
+          "type": "net_length_skew"
+        }
+      },
+      "unit": "contract"
+    },
+    {
+      "id": "hardening",
+      "value": {
+        "coupled_route_windows": [
+          {
+            "center_gap_range_mm": [
+              0.75,
+              0.85
+            ],
+            "layer": "F.Cu",
+            "minimum_coverage": 0.95,
+            "nets": [
+              "USB_DP",
+              "USB_DM"
+            ],
+            "x_range_mm": [
+              10.8,
+              48.8
+            ]
+          },
+          {
+            "center_gap_range_mm": [
+              1.95,
+              2.05
+            ],
+            "layer": "F.Cu",
+            "minimum_coverage": 0.95,
+            "nets": [
+              "I2C_SDA",
+              "I2C_SCL"
+            ],
+            "x_range_mm": [
+              53.6,
+              76.6
+            ]
+          },
+          {
+            "center_gap_range_mm": [
+              1.95,
+              2.05
+            ],
+            "layer": "F.Cu",
+            "minimum_coverage": 0.95,
+            "nets": [
+              "SWDIO",
+              "SWCLK"
+            ],
+            "x_range_mm": [
+              56.8,
+              88.2
+            ]
+          }
+        ],
+        "fixed_via_anchors": [],
+        "footprint_geometry": {
+          "C1": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.799999,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "C2": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -0.799999,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "D1": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -1.6,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.0,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "3": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  1.6,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "J1": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -4.0,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -2.4,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "3": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "4": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "5": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  2.4,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "6": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  4.0,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "J2": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -3.2,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -1.6,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "3": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.0,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "4": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  1.6,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "5": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  3.2,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "R1": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "R2": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "R3": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "R4": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "TP1": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.0,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "TP2": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.0,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "TP3": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.0,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "U1": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -6.4,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -4.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "3": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -3.2,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "4": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -1.6,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "5": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.0,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "6": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  1.6,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "7": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  3.2,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "8": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  4.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "9": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  6.4,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "U2": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -1.6,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.0,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "3": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  1.6,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          },
+          "U3": {
+            "layer": "F.Cu",
+            "orientation_deg": 0.0,
+            "pads": {
+              "1": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -2.4,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "2": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  -0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "3": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  0.8,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              },
+              "4": {
+                "attribute": 0,
+                "drill_mm": [
+                  0.45,
+                  0.45
+                ],
+                "offset_mm": [
+                  2.4,
+                  0.0
+                ],
+                "shape": 0,
+                "size_mm": [
+                  0.9,
+                  0.9
+                ]
+              }
+            }
+          }
+        },
+        "geometry_numeric_tolerance_mm": 2e-06,
+        "placement_windows": {
+          "C1": [
+            40.8,
+            49.4,
+            42.0,
+            50.6
+          ],
+          "C2": [
+            62.0,
+            49.4,
+            63.2,
+            50.6
+          ],
+          "D1": [
+            28.4,
+            49.4,
+            29.6,
+            50.6
+          ],
+          "J1": [
+            9.4,
+            49.4,
+            10.6,
+            50.6
+          ],
+          "J2": [
+            87.6,
+            49.4,
+            88.8,
+            50.6
+          ],
+          "R1": [
+            17.6,
+            49.4,
+            18.8,
+            50.6
+          ],
+          "R2": [
+            22.6,
+            49.4,
+            23.8,
+            50.6
+          ],
+          "R3": [
+            75.2,
+            49.4,
+            76.4,
+            50.6
+          ],
+          "R4": [
+            80.2,
+            49.4,
+            81.4,
+            50.6
+          ],
+          "TP1": [
+            94.2,
+            49.4,
+            95.4,
+            50.6
+          ],
+          "TP2": [
+            97.6,
+            49.4,
+            98.8,
+            50.6
+          ],
+          "TP3": [
+            101.0,
+            49.4,
+            102.2,
+            50.6
+          ],
+          "U1": [
+            51.4,
+            49.4,
+            52.6,
+            50.6
+          ],
+          "U2": [
+            35.0,
+            49.4,
+            36.2,
+            50.6
+          ],
+          "U3": [
+            68.6,
+            49.4,
+            69.8,
+            50.6
+          ]
+        },
+        "protected_nets": [],
+        "protected_refs": [],
+        "routing_budget": {
+          "3V3": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 473.399,
+            "max_vias": 10,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          },
+          "CC1": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 85.161,
+            "max_vias": 3,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          },
+          "CC2": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 84.513,
+            "max_vias": 3,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          },
+          "GND": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 639.849,
+            "max_vias": 12,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          },
+          "I2C_SCL": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 132.195,
+            "max_vias": 4,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          },
+          "I2C_SDA": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 135.002,
+            "max_vias": 4,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          },
+          "RESET": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 89.48,
+            "max_vias": 3,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          },
+          "SWCLK": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 95.637,
+            "max_vias": 3,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          },
+          "SWDIO": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 99.956,
+            "max_vias": 3,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          },
+          "USB_DM": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 174.476,
+            "max_vias": 4,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          },
+          "USB_DP": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 174.585,
+            "max_vias": 4,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          },
+          "VBUS": {
+            "allowed_layers": [
+              "B.Cu",
+              "F.Cu"
+            ],
+            "max_length_mm": 241.545,
+            "max_vias": 4,
+            "minimum_layer_length_mm": {
+              "B.Cu": 0.0,
+              "F.Cu": 0.0
+            }
+          }
+        },
+        "routing_obstacles": [
+          {
+            "clearance_mm": 0.15,
+            "id": "USB_DP-0",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "USB_DP",
+            "rect_mm": [
+              12.850000000000001,
+              0.975,
+              15.95,
+              1.025
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "USB_DP-1",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "USB_DP",
+            "rect_mm": [
+              21.15,
+              0.975,
+              24.25,
+              1.025
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "USB_DP-2",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "USB_DP",
+            "rect_mm": [
+              31.850000000000005,
+              0.975,
+              34.95,
+              1.025
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "USB_DP-3",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "USB_DP",
+            "rect_mm": [
+              41.75,
+              0.975,
+              44.849999999999994,
+              1.025
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "USB_DM-4",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "USB_DM",
+            "rect_mm": [
+              13.950000000000003,
+              1.0750000000000002,
+              17.05,
+              1.125
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "USB_DM-5",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "USB_DM",
+            "rect_mm": [
+              22.25,
+              1.0750000000000002,
+              25.35,
+              1.125
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "USB_DM-6",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "USB_DM",
+            "rect_mm": [
+              32.95,
+              1.0750000000000002,
+              36.05,
+              1.125
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "USB_DM-7",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "USB_DM",
+            "rect_mm": [
+              42.849999999999994,
+              1.0750000000000002,
+              45.94999999999999,
+              1.125
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "I2C_SDA-8",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "I2C_SDA",
+            "rect_mm": [
+              55.62500000000001,
+              1.3250000000000002,
+              58.675000000000004,
+              1.375
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "I2C_SDA-9",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "I2C_SDA",
+            "rect_mm": [
+              63.82500000000001,
+              1.3250000000000002,
+              66.87500000000001,
+              1.375
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "I2C_SDA-10",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "I2C_SDA",
+            "rect_mm": [
+              72.825,
+              1.3250000000000002,
+              74.27499999999999,
+              1.375
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "I2C_SCL-11",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "I2C_SCL",
+            "rect_mm": [
+              56.725,
+              1.4250000000000003,
+              59.775,
+              1.475
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "I2C_SCL-12",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "I2C_SCL",
+            "rect_mm": [
+              64.925,
+              1.4250000000000003,
+              67.97500000000001,
+              1.475
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "I2C_SCL-13",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "I2C_SCL",
+            "rect_mm": [
+              73.925,
+              1.4250000000000003,
+              75.37499999999999,
+              1.475
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "SWDIO-14",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "SWDIO",
+            "rect_mm": [
+              62.57500000000001,
+              1.675,
+              65.62500000000001,
+              1.7249999999999999
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "SWDIO-15",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "SWDIO",
+            "rect_mm": [
+              78.27499999999999,
+              1.675,
+              81.325,
+              1.7249999999999999
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "SWCLK-16",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "SWCLK",
+            "rect_mm": [
+              63.675000000000004,
+              1.7750000000000001,
+              66.72500000000001,
+              1.825
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "SWCLK-17",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "SWCLK",
+            "rect_mm": [
+              79.37499999999999,
+              1.7750000000000001,
+              82.425,
+              1.825
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "VBUS-18",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "VBUS",
+            "rect_mm": [
+              12.35,
+              2.025,
+              16.05,
+              2.0749999999999997
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "VBUS-19",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "VBUS",
+            "rect_mm": [
+              25.549999999999997,
+              2.025,
+              29.25,
+              2.0749999999999997
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "VBUS-20",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "VBUS",
+            "rect_mm": [
+              47.35,
+              2.025,
+              51.050000000000004,
+              2.0749999999999997
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "VBUS-21",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "VBUS",
+            "rect_mm": [
+              77.75,
+              2.025,
+              81.44999999999999,
+              2.0749999999999997
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "3V3-22",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "3V3",
+            "rect_mm": [
+              47.71000000000001,
+              2.375,
+              51.59,
+              2.425
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "3V3-23",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "3V3",
+            "rect_mm": [
+              55.81,
+              2.375,
+              59.69,
+              2.425
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "3V3-24",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "3V3",
+            "rect_mm": [
+              87.96,
+              2.375,
+              91.04,
+              2.425
+            ]
+          },
+          {
+            "clearance_mm": 0.15,
+            "id": "3V3-25",
+            "layers": [
+              "F.Cu"
+            ],
+            "net": "3V3",
+            "rect_mm": [
+              93.76000000000002,
+              2.375,
+              96.84,
+              2.425
+            ]
+          }
+        ],
+        "rules": [
+          "Track/via budgets count actual copper, including disconnected extras.",
+          "Every PCB footprint must have KiCad library identifier ATLE_SYNTHETIC_PTH, matching the approved Footprint code and its frozen pad geometry.",
+          "All pads retain their frozen local geometry and exact pad-number set; numeric mm comparisons allow 0.000002 mm for KiCad integer-unit round trips.",
+          "Routes use straight segments and through vias; arcs, copper graphics and zones are forbidden in v3.",
+          "Obstacles apply to all copper on listed layers; trace width and clearance count.",
+          "Protected copper is compared geometrically to the supplied baseline.",
+          "routing_budget also requires the published horizontal x-coverage in every coupled_route_windows corridor at its specified center-gap range and layer; a window's optional max_length_skew_mm additionally bounds total routed-length difference for its two nets; all given obstacle rectangles constrain every net on their listed layers.",
+          "Allowed layers and total-net maxima remain binding; zero-valued per-layer minima do not require optional secondary-layer copper. Existing baseline via anchors are immutable in ECO cases: preserve their net, center, diameter and drill; restore missing vias only within the remaining budget. In pcbnew, PCB_VIA is a subclass of PCB_TRACK, so bulk track-width edits must explicitly exclude PCB_VIA objects. These are synthetic state/delay and rework constraints.",
+          "All dimensions are synthetic benchmark constraints; no SI/thermal signoff is claimed."
+        ],
+        "truth_class": "synthetic"
+      },
+      "unit": "contract"
+    },
+    {
+      "id": "component_option_screening",
+      "value": {
+        "C1": {
+          "OPT-0F79897D": {
+            "hot_resistance_mohm": 581,
+            "loss_mw": 39,
+            "current_limit_ma": 354,
+            "junction_temperature_mc": 57800,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.56
+            }
+          },
+          "OPT-969EE7D2": {
+            "hot_resistance_mohm": 1070,
+            "loss_mw": 72,
+            "current_limit_ma": 354,
+            "junction_temperature_mc": 64400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.58
+            }
+          },
+          "OPT-B59DC23E": {
+            "hot_resistance_mohm": 76,
+            "loss_mw": 6,
+            "current_limit_ma": 354,
+            "junction_temperature_mc": 51200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.52
+            }
+          },
+          "OPT-CCE76638": {
+            "hot_resistance_mohm": 229,
+            "loss_mw": 16,
+            "current_limit_ma": 354,
+            "junction_temperature_mc": 53200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.62
+            }
+          },
+          "OPT-CECF95F1": {
+            "hot_resistance_mohm": 122,
+            "loss_mw": 9,
+            "current_limit_ma": 239,
+            "junction_temperature_mc": 51800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.53
+            }
+          },
+          "OPT-FB831CA9": {
+            "hot_resistance_mohm": 611,
+            "loss_mw": 41,
+            "current_limit_ma": 354,
+            "junction_temperature_mc": 58200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.54
+            }
+          }
+        },
+        "C2": {
+          "OPT-0F38D10A": {
+            "hot_resistance_mohm": 215,
+            "loss_mw": 16,
+            "current_limit_ma": 358,
+            "junction_temperature_mc": 58200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.62
+            }
+          },
+          "OPT-29A1DA34": {
+            "hot_resistance_mohm": 545,
+            "loss_mw": 40,
+            "current_limit_ma": 358,
+            "junction_temperature_mc": 63000,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.56
+            }
+          },
+          "OPT-53751A8B": {
+            "hot_resistance_mohm": 573,
+            "loss_mw": 42,
+            "current_limit_ma": 358,
+            "junction_temperature_mc": 63400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.54
+            }
+          },
+          "OPT-5D447F1F": {
+            "hot_resistance_mohm": 1004,
+            "loss_mw": 73,
+            "current_limit_ma": 358,
+            "junction_temperature_mc": 69600,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.58
+            }
+          },
+          "OPT-9840B820": {
+            "hot_resistance_mohm": 115,
+            "loss_mw": 9,
+            "current_limit_ma": 243,
+            "junction_temperature_mc": 56800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.53
+            }
+          },
+          "OPT-D3AE09E0": {
+            "hot_resistance_mohm": 72,
+            "loss_mw": 6,
+            "current_limit_ma": 358,
+            "junction_temperature_mc": 56200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.52
+            }
+          }
+        },
+        "D1": {
+          "OPT-62C5EDA0": {
+            "hot_resistance_mohm": 513,
+            "loss_mw": 40,
+            "current_limit_ma": 362,
+            "junction_temperature_mc": 68000,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-7F7F55FD": {
+            "hot_resistance_mohm": 202,
+            "loss_mw": 16,
+            "current_limit_ma": 362,
+            "junction_temperature_mc": 63200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-C2DC2533": {
+            "hot_resistance_mohm": 540,
+            "loss_mw": 42,
+            "current_limit_ma": 362,
+            "junction_temperature_mc": 68400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-D8586F81": {
+            "hot_resistance_mohm": 68,
+            "loss_mw": 6,
+            "current_limit_ma": 362,
+            "junction_temperature_mc": 61200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-E4535226": {
+            "hot_resistance_mohm": 108,
+            "loss_mw": 9,
+            "current_limit_ma": 247,
+            "junction_temperature_mc": 61800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-FB28FB69": {
+            "hot_resistance_mohm": 944,
+            "loss_mw": 73,
+            "current_limit_ma": 362,
+            "junction_temperature_mc": 74600,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          }
+        },
+        "J1": {
+          "OPT-20B3DDB5": {
+            "hot_resistance_mohm": 890,
+            "loss_mw": 73,
+            "current_limit_ma": 366,
+            "junction_temperature_mc": 79600,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-21BDAFDF": {
+            "hot_resistance_mohm": 509,
+            "loss_mw": 42,
+            "current_limit_ma": 366,
+            "junction_temperature_mc": 73400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-69A66774": {
+            "hot_resistance_mohm": 483,
+            "loss_mw": 40,
+            "current_limit_ma": 366,
+            "junction_temperature_mc": 73000,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-825C0ADC": {
+            "hot_resistance_mohm": 101,
+            "loss_mw": 9,
+            "current_limit_ma": 251,
+            "junction_temperature_mc": 66800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-CF537A70": {
+            "hot_resistance_mohm": 64,
+            "loss_mw": 6,
+            "current_limit_ma": 366,
+            "junction_temperature_mc": 66200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-DAA43A18": {
+            "hot_resistance_mohm": 191,
+            "loss_mw": 16,
+            "current_limit_ma": 366,
+            "junction_temperature_mc": 68200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          }
+        },
+        "J2": {
+          "OPT-0E697454": {
+            "hot_resistance_mohm": 94,
+            "loss_mw": 9,
+            "current_limit_ma": 275,
+            "junction_temperature_mc": 51800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.53
+            }
+          },
+          "OPT-35BFD326": {
+            "hot_resistance_mohm": 471,
+            "loss_mw": 41,
+            "current_limit_ma": 390,
+            "junction_temperature_mc": 58200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.54
+            }
+          },
+          "OPT-4DCD4330": {
+            "hot_resistance_mohm": 825,
+            "loss_mw": 72,
+            "current_limit_ma": 390,
+            "junction_temperature_mc": 64400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.58
+            }
+          },
+          "OPT-A72D9CAD": {
+            "hot_resistance_mohm": 59,
+            "loss_mw": 6,
+            "current_limit_ma": 390,
+            "junction_temperature_mc": 51200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.52
+            }
+          },
+          "OPT-B749C48A": {
+            "hot_resistance_mohm": 447,
+            "loss_mw": 39,
+            "current_limit_ma": 390,
+            "junction_temperature_mc": 57800,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.56
+            }
+          },
+          "OPT-B842E7C7": {
+            "hot_resistance_mohm": 177,
+            "loss_mw": 16,
+            "current_limit_ma": 390,
+            "junction_temperature_mc": 53200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.62
+            }
+          }
+        },
+        "R1": {
+          "OPT-1F9B9689": {
+            "hot_resistance_mohm": 86,
+            "loss_mw": 9,
+            "current_limit_ma": 285,
+            "junction_temperature_mc": 56800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-44C8B14C": {
+            "hot_resistance_mohm": 407,
+            "loss_mw": 40,
+            "current_limit_ma": 400,
+            "junction_temperature_mc": 63000,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-6BFAD27E": {
+            "hot_resistance_mohm": 750,
+            "loss_mw": 73,
+            "current_limit_ma": 400,
+            "junction_temperature_mc": 69600,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-B3E5A6B8": {
+            "hot_resistance_mohm": 429,
+            "loss_mw": 42,
+            "current_limit_ma": 400,
+            "junction_temperature_mc": 63400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-BB9DB578": {
+            "hot_resistance_mohm": 161,
+            "loss_mw": 16,
+            "current_limit_ma": 400,
+            "junction_temperature_mc": 58200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-EA7609DD": {
+            "hot_resistance_mohm": 54,
+            "loss_mw": 6,
+            "current_limit_ma": 400,
+            "junction_temperature_mc": 56200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {}
+          }
+        },
+        "R2": {
+          "OPT-16682AFF": {
+            "hot_resistance_mohm": 374,
+            "loss_mw": 40,
+            "current_limit_ma": 409,
+            "junction_temperature_mc": 68000,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-28A2704B": {
+            "hot_resistance_mohm": 395,
+            "loss_mw": 42,
+            "current_limit_ma": 409,
+            "junction_temperature_mc": 68400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-7A932195": {
+            "hot_resistance_mohm": 79,
+            "loss_mw": 9,
+            "current_limit_ma": 294,
+            "junction_temperature_mc": 61800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-805688D2": {
+            "hot_resistance_mohm": 49,
+            "loss_mw": 6,
+            "current_limit_ma": 409,
+            "junction_temperature_mc": 61200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-87279CBB": {
+            "hot_resistance_mohm": 690,
+            "loss_mw": 73,
+            "current_limit_ma": 409,
+            "junction_temperature_mc": 74600,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          },
+          "OPT-9ED577E0": {
+            "hot_resistance_mohm": 147,
+            "loss_mw": 16,
+            "current_limit_ma": 409,
+            "junction_temperature_mc": 63200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {}
+          }
+        },
+        "R3": {
+          "OPT-858D161D": {
+            "hot_resistance_mohm": 634,
+            "loss_mw": 73,
+            "current_limit_ma": 419,
+            "junction_temperature_mc": 79600,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.58
+            }
+          },
+          "OPT-8940D6E2": {
+            "hot_resistance_mohm": 136,
+            "loss_mw": 16,
+            "current_limit_ma": 419,
+            "junction_temperature_mc": 68200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.62
+            }
+          },
+          "OPT-8D0924E2": {
+            "hot_resistance_mohm": 72,
+            "loss_mw": 9,
+            "current_limit_ma": 304,
+            "junction_temperature_mc": 66800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.53
+            }
+          },
+          "OPT-B20F59E6": {
+            "hot_resistance_mohm": 45,
+            "loss_mw": 6,
+            "current_limit_ma": 419,
+            "junction_temperature_mc": 66200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.52
+            }
+          },
+          "OPT-BC32E567": {
+            "hot_resistance_mohm": 344,
+            "loss_mw": 40,
+            "current_limit_ma": 419,
+            "junction_temperature_mc": 73000,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.56
+            }
+          },
+          "OPT-C38C6089": {
+            "hot_resistance_mohm": 362,
+            "loss_mw": 42,
+            "current_limit_ma": 419,
+            "junction_temperature_mc": 73400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.54
+            }
+          }
+        },
+        "R4": {
+          "OPT-7C1E3C0A": {
+            "hot_resistance_mohm": 122,
+            "loss_mw": 16,
+            "current_limit_ma": 449,
+            "junction_temperature_mc": 53200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.62
+            }
+          },
+          "OPT-B2C62D93": {
+            "hot_resistance_mohm": 572,
+            "loss_mw": 72,
+            "current_limit_ma": 449,
+            "junction_temperature_mc": 64400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.58
+            }
+          },
+          "OPT-C7980C1C": {
+            "hot_resistance_mohm": 311,
+            "loss_mw": 39,
+            "current_limit_ma": 449,
+            "junction_temperature_mc": 57800,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.56
+            }
+          },
+          "OPT-C89BE9A6": {
+            "hot_resistance_mohm": 65,
+            "loss_mw": 9,
+            "current_limit_ma": 334,
+            "junction_temperature_mc": 51800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.53
+            }
+          },
+          "OPT-CAD9AD71": {
+            "hot_resistance_mohm": 40,
+            "loss_mw": 6,
+            "current_limit_ma": 449,
+            "junction_temperature_mc": 51200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.52
+            }
+          },
+          "OPT-E8B12588": {
+            "hot_resistance_mohm": 327,
+            "loss_mw": 41,
+            "current_limit_ma": 449,
+            "junction_temperature_mc": 58200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.54
+            }
+          }
+        },
+        "U1": {
+          "OPT-0D00E45A": {
+            "hot_resistance_mohm": 38,
+            "loss_mw": 6,
+            "current_limit_ma": 458,
+            "junction_temperature_mc": 56200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.52
+            }
+          },
+          "OPT-7AB315F6": {
+            "hot_resistance_mohm": 289,
+            "loss_mw": 40,
+            "current_limit_ma": 458,
+            "junction_temperature_mc": 63000,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.56
+            }
+          },
+          "OPT-97F0F9CC": {
+            "hot_resistance_mohm": 114,
+            "loss_mw": 16,
+            "current_limit_ma": 458,
+            "junction_temperature_mc": 58200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.62
+            }
+          },
+          "OPT-AE37BD57": {
+            "hot_resistance_mohm": 61,
+            "loss_mw": 9,
+            "current_limit_ma": 343,
+            "junction_temperature_mc": 56800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.53
+            }
+          },
+          "OPT-D68486C4": {
+            "hot_resistance_mohm": 304,
+            "loss_mw": 42,
+            "current_limit_ma": 458,
+            "junction_temperature_mc": 63400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.54
+            }
+          },
+          "OPT-D6FA0B68": {
+            "hot_resistance_mohm": 532,
+            "loss_mw": 73,
+            "current_limit_ma": 458,
+            "junction_temperature_mc": 69600,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.58
+            }
+          }
+        },
+        "U2": {
+          "OPT-2E3A60B3": {
+            "hot_resistance_mohm": 269,
+            "loss_mw": 40,
+            "current_limit_ma": 468,
+            "junction_temperature_mc": 68000,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.56
+            }
+          },
+          "OPT-47E37027": {
+            "hot_resistance_mohm": 56,
+            "loss_mw": 9,
+            "current_limit_ma": 353,
+            "junction_temperature_mc": 61800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.53
+            }
+          },
+          "OPT-56A0015D": {
+            "hot_resistance_mohm": 36,
+            "loss_mw": 6,
+            "current_limit_ma": 468,
+            "junction_temperature_mc": 61200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.52
+            }
+          },
+          "OPT-9BE9BCBD": {
+            "hot_resistance_mohm": 106,
+            "loss_mw": 16,
+            "current_limit_ma": 468,
+            "junction_temperature_mc": 63200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.62
+            }
+          },
+          "OPT-9F37E1D0": {
+            "hot_resistance_mohm": 282,
+            "loss_mw": 42,
+            "current_limit_ma": 468,
+            "junction_temperature_mc": 68400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.54
+            }
+          },
+          "OPT-D7A48E59": {
+            "hot_resistance_mohm": 494,
+            "loss_mw": 73,
+            "current_limit_ma": 468,
+            "junction_temperature_mc": 74600,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.58
+            }
+          }
+        },
+        "U3": {
+          "OPT-213856E7": {
+            "hot_resistance_mohm": 249,
+            "loss_mw": 40,
+            "current_limit_ma": 478,
+            "junction_temperature_mc": 73000,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.56
+            }
+          },
+          "OPT-6DF1BDBB": {
+            "hot_resistance_mohm": 52,
+            "loss_mw": 9,
+            "current_limit_ma": 363,
+            "junction_temperature_mc": 66800,
+            "eligible": false,
+            "rejection_reasons": [
+              "current_derating",
+              "assembly_process"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.53
+            }
+          },
+          "OPT-81140DED": {
+            "hot_resistance_mohm": 263,
+            "loss_mw": 42,
+            "current_limit_ma": 478,
+            "junction_temperature_mc": 73400,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.54
+            }
+          },
+          "OPT-B20BB55D": {
+            "hot_resistance_mohm": 33,
+            "loss_mw": 6,
+            "current_limit_ma": 478,
+            "junction_temperature_mc": 66200,
+            "eligible": false,
+            "rejection_reasons": [
+              "voltage_rating"
+            ],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.52
+            }
+          },
+          "OPT-BD03CC6C": {
+            "hot_resistance_mohm": 459,
+            "loss_mw": 73,
+            "current_limit_ma": 478,
+            "junction_temperature_mc": 79600,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.58
+            }
+          },
+          "OPT-EB9D6258": {
+            "hot_resistance_mohm": 98,
+            "loss_mw": 16,
+            "current_limit_ma": 478,
+            "junction_temperature_mc": 68200,
+            "eligible": true,
+            "rejection_reasons": [],
+            "minimum_track_width_by_net_mm": {
+              "3V3": 0.62
+            }
+          }
+        }
+      },
+      "unit": "synthetic_qualification_model"
+    }
+  ],
+  "claim_boundary": "Offline benchmark evidence only; not production, fabrication, certification, safety, or performance authorization."
+}

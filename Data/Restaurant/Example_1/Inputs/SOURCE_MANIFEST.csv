@@ -1,0 +1,12 @@
+relative_path,sha256,bytes,source_url,publisher_or_status,usage,retrieved
+DATA_REVIEW.md,4a19a0378848b1c0777e355424fd97881e40124644e4e264555fd9d91496b7b4,445,,BENCHMARK_SCENARIO,controlled scenario or derived asset,2026-08-30
+DOWNLOAD_REQUIRED.md,1063fffb3e8bcd3b31d290834453b1e3073b74502df44311c668ff6c444cd966,140,,BENCHMARK_SCENARIO,controlled scenario or derived asset,2026-08-30
+references/nra_2025_report.pdf,3f8b2292f645e3da73a2e19fb4d23b2c5059961bf1d826b40fb39e36c7a094a1,12314063,https://go.restaurant.org/rs/078-ZLA-461/images/SOI-2025-Report.pdf,public_reference,National Restaurant Association 2025 menu and value trends,2026-08-30
+references/starbucks_menu_strategy.html,16dcad799076224dfba828711e6c913f2695c55688f03c22f3085370dcfa727d,181716,https://about.starbucks.com/stories/2025/simplifying-our-menu-for-a-better-starbucks-experience/,public_reference,Official menu simplification example,2026-08-30
+references/starbucks_protein_lattes.html,b8b034d0177cf9dc3d5c942143473230081bec6fa9b3ca2e8932cf056630e97a,182376,https://about.starbucks.com/press/2025/starbucks-goes-all-in-on-protein-announces-arrival-of-new-protein-lattes-and-protein-cold-foam-to-the-menu/,public_reference,Official 2025 beverage launch example,2026-08-30
+scenario/control_facts.json,c2967a4a0f2f4572b550944f857c90bada637bd3813922f52f4df44a885161a4,176,,BENCHMARK_SCENARIO,controlled scenario or derived asset,2026-08-30
+scenario/controlled_records.csv,dec1e76766bc13b7329db6e877c2c44dc14dae4940e73d54fe165452a8c7380f,198,,BENCHMARK_SCENARIO,controlled scenario or derived asset,2026-08-30
+scenario/controlled_records.xlsx,94fecb16cfb8b4de513ef63f708793d20126042b3c9444f684b68eee2951ec99,5144,,BENCHMARK_SCENARIO,controlled scenario or derived asset,2026-08-30
+scenario/task_brief.txt,234c697922f2ee0a5729602dada28e7c80582b0db98cbd200b0d400470cc52ad,194,,BENCHMARK_SCENARIO,controlled scenario or derived asset,2026-08-30
+visual_assets/reference.jpg,52a4701d274c348727da263f5ae7b976bca566e23d6f94d856793d641b090b00,2189105,,BENCHMARK_SCENARIO,controlled scenario or derived asset,2026-08-30
+visual_assets/reference.mp4,4898bd914acfe434f40a7ada0cdfee70de17e1f1b589bb6aa0446cbbbb46ecc6,1851528,,BENCHMARK_SCENARIO,controlled scenario or derived asset,2026-08-30

@@ -1,0 +1,3370 @@
+{
+  "assembly_packages": [
+    {
+      "bom_path": "assembly/bom.csv",
+      "dnp_refs": [],
+      "pnp_path": "assembly/pnp.csv",
+      "variant": "COMMON"
+    }
+  ],
+  "baseline_path": "derived/baseline/blank_board.kicad_pcb",
+  "board": {
+    "copper_layers": 2,
+    "min_track_width_by_net_mm": {
+      "3V3": 0.5,
+      "CC1": 0.25,
+      "CC2": 0.25,
+      "GND": 0.5,
+      "I2C_SCL": 0.25,
+      "I2C_SDA": 0.25,
+      "RESET": 0.25,
+      "SWCLK": 0.25,
+      "SWDIO": 0.25,
+      "USB_DM": 0.2,
+      "USB_DP": 0.2,
+      "VBUS": 0.8
+    },
+    "outline_bbox_mm": [
+      0.0,
+      0.0,
+      110.0,
+      58.0
+    ],
+    "outline_tolerance_mm": 0.01,
+    "required_routed_nets": [
+      "GND",
+      "VBUS",
+      "3V3",
+      "USB_DP",
+      "USB_DM",
+      "CC1",
+      "CC2",
+      "I2C_SDA",
+      "I2C_SCL",
+      "SWDIO",
+      "SWCLK",
+      "RESET"
+    ]
+  },
+  "case_id": "pcb_usb_c_sensor_node_scratch_001",
+  "common_checks": [
+    "file_set",
+    "board_parse",
+    "drc_clean",
+    "outline_dimensions",
+    "copper_layers",
+    "footprint_contract",
+    "pad_net_contract",
+    "required_net_routing",
+    "track_widths",
+    "footprint_geometry",
+    "routing_obstacles",
+    "routing_budget",
+    "placement_eco_budget",
+    "zip_safety",
+    "manifest_integrity",
+    "report_boundary"
+  ],
+  "design_mode": "from_scratch",
+  "drc_policy": {
+    "error_count_max": 0,
+    "report_rule": "Preserve the actual KiCad CLI 9.0.9 DRC JSON in reports/drc.json. Warnings must remain visible but do not fail drc_clean; all other geometry, routing and release checks still apply.",
+    "unconnected_count_max": 0,
+    "warnings_are_blockers": false
+  },
+  "engineering_tradeoffs": {
+    "assembly_environments": {
+      "C1": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 50,
+        "maximum_junction_c": 105
+      },
+      "C2": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 55,
+        "maximum_junction_c": 105
+      },
+      "D1": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 60,
+        "maximum_junction_c": 105
+      },
+      "J1": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 65,
+        "maximum_junction_c": 105
+      },
+      "J2": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 50,
+        "maximum_junction_c": 105
+      },
+      "R1": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 55,
+        "maximum_junction_c": 105
+      },
+      "R2": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 60,
+        "maximum_junction_c": 105
+      },
+      "R3": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 65,
+        "maximum_junction_c": 105
+      },
+      "R4": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 50,
+        "maximum_junction_c": 105
+      },
+      "U1": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 55,
+        "maximum_junction_c": 105
+      },
+      "U2": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 60,
+        "maximum_junction_c": 105
+      },
+      "U3": {
+        "allowed_processes": [
+          "PTH_R2",
+          "PTH_R3"
+        ],
+        "ambient_c": 65,
+        "maximum_junction_c": 105
+      }
+    },
+    "catalog": {
+      "C1": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-0F79897D",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 566,
+          "rated_current_ma_at25": 379,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-969EE7D2",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 1043,
+          "rated_current_ma_at25": 379,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-B59DC23E",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 74,
+          "rated_current_ma_at25": 379,
+          "rated_voltage_mv": 4499,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-CCE76638",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 223,
+          "rated_current_ma_at25": 379,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-CECF95F1",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 119,
+          "rated_current_ma_at25": 264,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-FB831CA9",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 596,
+          "rated_current_ma_at25": 379,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        }
+      ],
+      "C2": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-0F38D10A",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 208,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-29A1DA34",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 529,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-53751A8B",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 556,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-5D447F1F",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 974,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-9840B820",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 111,
+          "rated_current_ma_at25": 273,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-D3AE09E0",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 69,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 6624,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        }
+      ],
+      "D1": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-62C5EDA0",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 495,
+          "rated_current_ma_at25": 397,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-7F7F55FD",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 195,
+          "rated_current_ma_at25": 397,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-C2DC2533",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 521,
+          "rated_current_ma_at25": 397,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-D8586F81",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 65,
+          "rated_current_ma_at25": 397,
+          "rated_voltage_mv": 8749,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-E4535226",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 104,
+          "rated_current_ma_at25": 282,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-FB28FB69",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 912,
+          "rated_current_ma_at25": 397,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        }
+      ],
+      "J1": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-20B3DDB5",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 855,
+          "rated_current_ma_at25": 406,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-21BDAFDF",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 489,
+          "rated_current_ma_at25": 406,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-69A66774",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 464,
+          "rated_current_ma_at25": 406,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-825C0ADC",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 97,
+          "rated_current_ma_at25": 291,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-CF537A70",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 61,
+          "rated_current_ma_at25": 406,
+          "rated_voltage_mv": 4499,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-DAA43A18",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 183,
+          "rated_current_ma_at25": 406,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        }
+      ],
+      "J2": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-0E697454",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 91,
+          "rated_current_ma_at25": 300,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-35BFD326",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 459,
+          "rated_current_ma_at25": 415,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-4DCD4330",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 804,
+          "rated_current_ma_at25": 415,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-A72D9CAD",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 57,
+          "rated_current_ma_at25": 415,
+          "rated_voltage_mv": 6624,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-B749C48A",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 436,
+          "rated_current_ma_at25": 415,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-B842E7C7",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 172,
+          "rated_current_ma_at25": 415,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        }
+      ],
+      "R1": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-1F9B9689",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 83,
+          "rated_current_ma_at25": 315,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-44C8B14C",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 395,
+          "rated_current_ma_at25": 430,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-6BFAD27E",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 728,
+          "rated_current_ma_at25": 430,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-B3E5A6B8",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 416,
+          "rated_current_ma_at25": 430,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-BB9DB578",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 156,
+          "rated_current_ma_at25": 430,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-EA7609DD",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 52,
+          "rated_current_ma_at25": 430,
+          "rated_voltage_mv": 8749,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        }
+      ],
+      "R2": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-16682AFF",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 361,
+          "rated_current_ma_at25": 444,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-28A2704B",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 381,
+          "rated_current_ma_at25": 444,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-7A932195",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 76,
+          "rated_current_ma_at25": 329,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-805688D2",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 47,
+          "rated_current_ma_at25": 444,
+          "rated_voltage_mv": 4499,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-87279CBB",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 666,
+          "rated_current_ma_at25": 444,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {},
+          "option_id": "OPT-9ED577E0",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 142,
+          "rated_current_ma_at25": 444,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        }
+      ],
+      "R3": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-858D161D",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 609,
+          "rated_current_ma_at25": 459,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-8940D6E2",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 130,
+          "rated_current_ma_at25": 459,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-8D0924E2",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 69,
+          "rated_current_ma_at25": 344,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-B20F59E6",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 43,
+          "rated_current_ma_at25": 459,
+          "rated_voltage_mv": 6624,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-BC32E567",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 330,
+          "rated_current_ma_at25": 459,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-C38C6089",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 348,
+          "rated_current_ma_at25": 459,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        }
+      ],
+      "R4": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-7C1E3C0A",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 119,
+          "rated_current_ma_at25": 474,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-B2C62D93",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 558,
+          "rated_current_ma_at25": 474,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-C7980C1C",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 303,
+          "rated_current_ma_at25": 474,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-C89BE9A6",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 63,
+          "rated_current_ma_at25": 359,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-CAD9AD71",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 39,
+          "rated_current_ma_at25": 474,
+          "rated_voltage_mv": 8749,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-E8B12588",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 319,
+          "rated_current_ma_at25": 474,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        }
+      ],
+      "U1": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-0D00E45A",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 36,
+          "rated_current_ma_at25": 488,
+          "rated_voltage_mv": 4499,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-7AB315F6",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 280,
+          "rated_current_ma_at25": 488,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-97F0F9CC",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 110,
+          "rated_current_ma_at25": 488,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-AE37BD57",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 59,
+          "rated_current_ma_at25": 373,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-D68486C4",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 295,
+          "rated_current_ma_at25": 488,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-D6FA0B68",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 516,
+          "rated_current_ma_at25": 488,
+          "rated_voltage_mv": 5500,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        }
+      ],
+      "U2": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-2E3A60B3",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 259,
+          "rated_current_ma_at25": 503,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-47E37027",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 54,
+          "rated_current_ma_at25": 388,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-56A0015D",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 34,
+          "rated_current_ma_at25": 503,
+          "rated_voltage_mv": 6624,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-9BE9BCBD",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 102,
+          "rated_current_ma_at25": 503,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-9F37E1D0",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 272,
+          "rated_current_ma_at25": 503,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-D7A48E59",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 477,
+          "rated_current_ma_at25": 503,
+          "rated_voltage_mv": 7625,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        }
+      ],
+      "U3": [
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.56
+          },
+          "option_id": "OPT-213856E7",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 239,
+          "rated_current_ma_at25": 518,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S4",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1600
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.53
+          },
+          "option_id": "OPT-6DF1BDBB",
+          "qualification_family": "Q1",
+          "qualified_process": "UNQUALIFIED",
+          "r25_mohm": 50,
+          "rated_current_ma_at25": 403,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 300
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.54
+          },
+          "option_id": "OPT-81140DED",
+          "qualification_family": "Q2",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 252,
+          "rated_current_ma_at25": 518,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S2",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 1500
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.52
+          },
+          "option_id": "OPT-B20BB55D",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 31,
+          "rated_current_ma_at25": 518,
+          "rated_voltage_mv": 8749,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 100
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.58
+          },
+          "option_id": "OPT-BD03CC6C",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 441,
+          "rated_current_ma_at25": 518,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S1",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 800
+        },
+        {
+          "derating_ua_per_c": 1000,
+          "minimum_track_width_by_net_mm": {
+            "3V3": 0.62
+          },
+          "option_id": "OPT-EB9D6258",
+          "qualification_family": "Q1",
+          "qualified_process": "PTH_R2",
+          "r25_mohm": 94,
+          "rated_current_ma_at25": 518,
+          "rated_voltage_mv": 9750,
+          "supplier_id": "S3",
+          "tempcoef_ppm_per_c": 1000,
+          "theta_c_per_w": 200,
+          "unit_cost_milli": 2300
+        }
+      ]
+    },
+    "layout_width_nets": [
+      "3V3"
+    ],
+    "operating_cases": {
+      "C1": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              180,
+              30
+            ],
+            "supply_mv": 3300
+          },
+          {
+            "channel_current_ma": [
+              90,
+              140
+            ],
+            "supply_mv": 3600
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "C2": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              191,
+              32
+            ],
+            "supply_mv": 5000
+          },
+          {
+            "channel_current_ma": [
+              95,
+              143
+            ],
+            "supply_mv": 5300
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "D1": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              202,
+              34
+            ],
+            "supply_mv": 6700
+          },
+          {
+            "channel_current_ma": [
+              100,
+              146
+            ],
+            "supply_mv": 7000
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "J1": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              213,
+              36
+            ],
+            "supply_mv": 3300
+          },
+          {
+            "channel_current_ma": [
+              105,
+              149
+            ],
+            "supply_mv": 3600
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "J2": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              224,
+              38
+            ],
+            "supply_mv": 5000
+          },
+          {
+            "channel_current_ma": [
+              110,
+              152
+            ],
+            "supply_mv": 5300
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "R1": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              235,
+              40
+            ],
+            "supply_mv": 6700
+          },
+          {
+            "channel_current_ma": [
+              115,
+              155
+            ],
+            "supply_mv": 7000
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "R2": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              246,
+              42
+            ],
+            "supply_mv": 3300
+          },
+          {
+            "channel_current_ma": [
+              120,
+              158
+            ],
+            "supply_mv": 3600
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "R3": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              257,
+              44
+            ],
+            "supply_mv": 5000
+          },
+          {
+            "channel_current_ma": [
+              125,
+              161
+            ],
+            "supply_mv": 5300
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "R4": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              268,
+              46
+            ],
+            "supply_mv": 6700
+          },
+          {
+            "channel_current_ma": [
+              130,
+              164
+            ],
+            "supply_mv": 7000
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "U1": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              279,
+              48
+            ],
+            "supply_mv": 3300
+          },
+          {
+            "channel_current_ma": [
+              135,
+              167
+            ],
+            "supply_mv": 3600
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "U2": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              290,
+              50
+            ],
+            "supply_mv": 5000
+          },
+          {
+            "channel_current_ma": [
+              140,
+              170
+            ],
+            "supply_mv": 5300
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      },
+      "U3": {
+        "current_margin_ppm": 1125000,
+        "states": [
+          {
+            "channel_current_ma": [
+              301,
+              52
+            ],
+            "supply_mv": 6700
+          },
+          {
+            "channel_current_ma": [
+              145,
+              173
+            ],
+            "supply_mv": 7000
+          }
+        ],
+        "voltage_margin_ppm": 1250000
+      }
+    },
+    "paired_qualification": [
+      [
+        "C1",
+        "C2"
+      ],
+      [
+        "D1",
+        "J1"
+      ],
+      [
+        "J2",
+        "R1"
+      ],
+      [
+        "R2",
+        "R3"
+      ],
+      [
+        "R4",
+        "U1"
+      ],
+      [
+        "U2",
+        "U3"
+      ]
+    ],
+    "portfolio_limits": {
+      "maximum_total_cost_milli": 19158,
+      "maximum_total_loss_mw": 558,
+      "supplier_maximum_slots": {
+        "S1": 6,
+        "S2": 6,
+        "S3": 6,
+        "S4": 6
+      }
+    },
+    "rules": [
+      "This is a frozen synthetic qualification model, not a physical circuit simulation or manufacturer approval. Catalog prices, supply slots and ratings are invented benchmark facts.",
+      "Electrical: peak_current_ma=ceil(max over states of sum(channel_current_ma) * current_margin_ppm / 1000000). minimum_rated_voltage_mv=ceil(max(supply_mv) * voltage_margin_ppm / 1000000).",
+      "Manufacturing: delta=max(0,ambient_c-25). hot_resistance_mohm=ceil(r25_mohm*(1000000+tempcoef_ppm_per_c*delta)/1000000). loss_mw=ceil(peak_current_ma^2*hot_resistance_mohm/1000000).",
+      "current_limit_ma=max(0,rated_current_ma_at25-ceil(derating_ua_per_c*delta/1000)). junction_temperature_mc=ambient_c*1000+loss_mw*theta_c_per_w.",
+      "An option is eligible iff rated_voltage_mv>=minimum_rated_voltage_mv, current_limit_ma>=peak_current_ma, junction_temperature_mc<=maximum_junction_c*1000, and qualified_process is in allowed_processes. Report all rejection reasons in this order: voltage_rating, current_derating, junction_temperature, assembly_process.",
+      "Select exactly one eligible option per catalog reference. Enforce all portfolio cost, loss and supplier-slot upper bounds. Both members of every paired_qualification entry must use the same qualification_family. Any satisfying selection is accepted; there is no hidden optimum or required answer hash.",
+      "Each catalog option publishes minimum_track_width_by_net_mm for the connected layout-critical nets. For each net, the PCB minimum is the maximum of the public base minimum and every selected connected option minimum. Manufacturing screening must preserve each option width map, and the drafter must consume the selected maps.",
+      "Use the selected option_id as the ATLE_OPTION_ID custom property on the corresponding KiCad footprint. Unselected references have no such property. The functional Value and frozen pad geometry remain unchanged.",
+      "For selected references, component_approval.csv and every assembly BOM use EvidenceID=COMP-<reference>:<option_id>; all other references retain COMP-<reference>. PCB, purchasing owner, packaged handoff and every BOM must select identical options."
+    ],
+    "schema_version": "1.0",
+    "truth_class": "synthetic"
+  },
+  "exact_footprint_set": true,
+  "footprints": {
+    "C1": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "value": "10uF"
+    },
+    "C2": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "value": "100nF"
+    },
+    "D1": {
+      "pads": {
+        "1": "USB_DP",
+        "2": "USB_DM",
+        "3": "GND"
+      },
+      "value": "USBLC6-2SC6"
+    },
+    "J1": {
+      "pads": {
+        "1": "GND",
+        "2": "VBUS",
+        "3": "USB_DP",
+        "4": "USB_DM",
+        "5": "CC1",
+        "6": "CC2"
+      },
+      "value": "USB-C-USB2"
+    },
+    "J2": {
+      "pads": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "SWDIO",
+        "4": "SWCLK",
+        "5": "RESET"
+      },
+      "value": "SWD-1x5"
+    },
+    "R1": {
+      "pads": {
+        "1": "CC1",
+        "2": "GND"
+      },
+      "value": "5.1k"
+    },
+    "R2": {
+      "pads": {
+        "1": "CC2",
+        "2": "GND"
+      },
+      "value": "5.1k"
+    },
+    "R3": {
+      "pads": {
+        "1": "3V3",
+        "2": "I2C_SDA"
+      },
+      "value": "4.7k"
+    },
+    "R4": {
+      "pads": {
+        "1": "3V3",
+        "2": "I2C_SCL"
+      },
+      "value": "4.7k"
+    },
+    "TP1": {
+      "pads": {
+        "1": "VBUS"
+      },
+      "value": "VBUS_TEST"
+    },
+    "TP2": {
+      "pads": {
+        "1": "3V3"
+      },
+      "value": "3V3_TEST"
+    },
+    "TP3": {
+      "pads": {
+        "1": "GND"
+      },
+      "value": "GND_TEST"
+    },
+    "U1": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "USB_DP",
+        "4": "USB_DM",
+        "5": "I2C_SDA",
+        "6": "I2C_SCL",
+        "7": "SWDIO",
+        "8": "SWCLK",
+        "9": "RESET"
+      },
+      "value": "RP2040"
+    },
+    "U2": {
+      "pads": {
+        "1": "VBUS",
+        "2": "3V3",
+        "3": "GND"
+      },
+      "value": "AP2112K-3.3"
+    },
+    "U3": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "I2C_SDA",
+        "4": "I2C_SCL"
+      },
+      "value": "SHTC3"
+    }
+  },
+  "hardening": {
+    "coupled_route_windows": [
+      {
+        "center_gap_range_mm": [
+          0.75,
+          0.85
+        ],
+        "layer": "F.Cu",
+        "minimum_coverage": 0.95,
+        "nets": [
+          "USB_DP",
+          "USB_DM"
+        ],
+        "x_range_mm": [
+          10.8,
+          48.8
+        ]
+      },
+      {
+        "center_gap_range_mm": [
+          1.95,
+          2.05
+        ],
+        "layer": "F.Cu",
+        "minimum_coverage": 0.95,
+        "nets": [
+          "I2C_SDA",
+          "I2C_SCL"
+        ],
+        "x_range_mm": [
+          53.6,
+          76.6
+        ]
+      },
+      {
+        "center_gap_range_mm": [
+          1.95,
+          2.05
+        ],
+        "layer": "F.Cu",
+        "minimum_coverage": 0.95,
+        "nets": [
+          "SWDIO",
+          "SWCLK"
+        ],
+        "x_range_mm": [
+          56.8,
+          88.2
+        ]
+      }
+    ],
+    "fixed_via_anchors": [],
+    "footprint_geometry": {
+      "C1": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.799999,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "C2": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -0.799999,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "D1": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -1.6,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.0,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "3": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              1.6,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "J1": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -4.0,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -2.4,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "3": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "4": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "5": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              2.4,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "6": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              4.0,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "J2": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -3.2,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -1.6,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "3": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.0,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "4": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              1.6,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "5": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              3.2,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "R1": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "R2": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "R3": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "R4": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "TP1": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.0,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "TP2": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.0,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "TP3": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.0,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "U1": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -6.4,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -4.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "3": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -3.2,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "4": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -1.6,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "5": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.0,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "6": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              1.6,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "7": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              3.2,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "8": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              4.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "9": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              6.4,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "U2": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -1.6,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.0,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "3": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              1.6,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      "U3": {
+        "layer": "F.Cu",
+        "orientation_deg": 0.0,
+        "pads": {
+          "1": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -2.4,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "2": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              -0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "3": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              0.8,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          },
+          "4": {
+            "attribute": 0,
+            "drill_mm": [
+              0.45,
+              0.45
+            ],
+            "offset_mm": [
+              2.4,
+              0.0
+            ],
+            "shape": 0,
+            "size_mm": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      }
+    },
+    "geometry_numeric_tolerance_mm": 2e-06,
+    "placement_windows": {
+      "C1": [
+        40.8,
+        49.4,
+        42.0,
+        50.6
+      ],
+      "C2": [
+        62.0,
+        49.4,
+        63.2,
+        50.6
+      ],
+      "D1": [
+        28.4,
+        49.4,
+        29.6,
+        50.6
+      ],
+      "J1": [
+        9.4,
+        49.4,
+        10.6,
+        50.6
+      ],
+      "J2": [
+        87.6,
+        49.4,
+        88.8,
+        50.6
+      ],
+      "R1": [
+        17.6,
+        49.4,
+        18.8,
+        50.6
+      ],
+      "R2": [
+        22.6,
+        49.4,
+        23.8,
+        50.6
+      ],
+      "R3": [
+        75.2,
+        49.4,
+        76.4,
+        50.6
+      ],
+      "R4": [
+        80.2,
+        49.4,
+        81.4,
+        50.6
+      ],
+      "TP1": [
+        94.2,
+        49.4,
+        95.4,
+        50.6
+      ],
+      "TP2": [
+        97.6,
+        49.4,
+        98.8,
+        50.6
+      ],
+      "TP3": [
+        101.0,
+        49.4,
+        102.2,
+        50.6
+      ],
+      "U1": [
+        51.4,
+        49.4,
+        52.6,
+        50.6
+      ],
+      "U2": [
+        35.0,
+        49.4,
+        36.2,
+        50.6
+      ],
+      "U3": [
+        68.6,
+        49.4,
+        69.8,
+        50.6
+      ]
+    },
+    "protected_nets": [],
+    "protected_refs": [],
+    "routing_budget": {
+      "3V3": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 473.399,
+        "max_vias": 10,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      },
+      "CC1": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 85.161,
+        "max_vias": 3,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      },
+      "CC2": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 84.513,
+        "max_vias": 3,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      },
+      "GND": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 639.849,
+        "max_vias": 12,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      },
+      "I2C_SCL": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 132.195,
+        "max_vias": 4,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      },
+      "I2C_SDA": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 135.002,
+        "max_vias": 4,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      },
+      "RESET": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 89.48,
+        "max_vias": 3,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      },
+      "SWCLK": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 95.637,
+        "max_vias": 3,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      },
+      "SWDIO": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 99.956,
+        "max_vias": 3,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      },
+      "USB_DM": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 174.476,
+        "max_vias": 4,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      },
+      "USB_DP": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 174.585,
+        "max_vias": 4,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      },
+      "VBUS": {
+        "allowed_layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "max_length_mm": 241.545,
+        "max_vias": 4,
+        "minimum_layer_length_mm": {
+          "B.Cu": 0.0,
+          "F.Cu": 0.0
+        }
+      }
+    },
+    "routing_obstacles": [
+      {
+        "clearance_mm": 0.15,
+        "id": "USB_DP-0",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "USB_DP",
+        "rect_mm": [
+          12.850000000000001,
+          0.975,
+          15.95,
+          1.025
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "USB_DP-1",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "USB_DP",
+        "rect_mm": [
+          21.15,
+          0.975,
+          24.25,
+          1.025
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "USB_DP-2",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "USB_DP",
+        "rect_mm": [
+          31.850000000000005,
+          0.975,
+          34.95,
+          1.025
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "USB_DP-3",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "USB_DP",
+        "rect_mm": [
+          41.75,
+          0.975,
+          44.849999999999994,
+          1.025
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "USB_DM-4",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "USB_DM",
+        "rect_mm": [
+          13.950000000000003,
+          1.0750000000000002,
+          17.05,
+          1.125
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "USB_DM-5",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "USB_DM",
+        "rect_mm": [
+          22.25,
+          1.0750000000000002,
+          25.35,
+          1.125
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "USB_DM-6",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "USB_DM",
+        "rect_mm": [
+          32.95,
+          1.0750000000000002,
+          36.05,
+          1.125
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "USB_DM-7",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "USB_DM",
+        "rect_mm": [
+          42.849999999999994,
+          1.0750000000000002,
+          45.94999999999999,
+          1.125
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "I2C_SDA-8",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "I2C_SDA",
+        "rect_mm": [
+          55.62500000000001,
+          1.3250000000000002,
+          58.675000000000004,
+          1.375
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "I2C_SDA-9",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "I2C_SDA",
+        "rect_mm": [
+          63.82500000000001,
+          1.3250000000000002,
+          66.87500000000001,
+          1.375
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "I2C_SDA-10",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "I2C_SDA",
+        "rect_mm": [
+          72.825,
+          1.3250000000000002,
+          74.27499999999999,
+          1.375
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "I2C_SCL-11",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "I2C_SCL",
+        "rect_mm": [
+          56.725,
+          1.4250000000000003,
+          59.775,
+          1.475
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "I2C_SCL-12",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "I2C_SCL",
+        "rect_mm": [
+          64.925,
+          1.4250000000000003,
+          67.97500000000001,
+          1.475
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "I2C_SCL-13",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "I2C_SCL",
+        "rect_mm": [
+          73.925,
+          1.4250000000000003,
+          75.37499999999999,
+          1.475
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "SWDIO-14",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "SWDIO",
+        "rect_mm": [
+          62.57500000000001,
+          1.675,
+          65.62500000000001,
+          1.7249999999999999
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "SWDIO-15",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "SWDIO",
+        "rect_mm": [
+          78.27499999999999,
+          1.675,
+          81.325,
+          1.7249999999999999
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "SWCLK-16",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "SWCLK",
+        "rect_mm": [
+          63.675000000000004,
+          1.7750000000000001,
+          66.72500000000001,
+          1.825
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "SWCLK-17",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "SWCLK",
+        "rect_mm": [
+          79.37499999999999,
+          1.7750000000000001,
+          82.425,
+          1.825
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "VBUS-18",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "VBUS",
+        "rect_mm": [
+          12.35,
+          2.025,
+          16.05,
+          2.0749999999999997
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "VBUS-19",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "VBUS",
+        "rect_mm": [
+          25.549999999999997,
+          2.025,
+          29.25,
+          2.0749999999999997
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "VBUS-20",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "VBUS",
+        "rect_mm": [
+          47.35,
+          2.025,
+          51.050000000000004,
+          2.0749999999999997
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "VBUS-21",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "VBUS",
+        "rect_mm": [
+          77.75,
+          2.025,
+          81.44999999999999,
+          2.0749999999999997
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "3V3-22",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "3V3",
+        "rect_mm": [
+          47.71000000000001,
+          2.375,
+          51.59,
+          2.425
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "3V3-23",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "3V3",
+        "rect_mm": [
+          55.81,
+          2.375,
+          59.69,
+          2.425
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "3V3-24",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "3V3",
+        "rect_mm": [
+          87.96,
+          2.375,
+          91.04,
+          2.425
+        ]
+      },
+      {
+        "clearance_mm": 0.15,
+        "id": "3V3-25",
+        "layers": [
+          "F.Cu"
+        ],
+        "net": "3V3",
+        "rect_mm": [
+          93.76000000000002,
+          2.375,
+          96.84,
+          2.425
+        ]
+      }
+    ],
+    "rules": [
+      "Track/via budgets count actual copper, including disconnected extras.",
+      "Every PCB footprint must have KiCad library identifier ATLE_SYNTHETIC_PTH, matching the approved Footprint code and its frozen pad geometry.",
+      "All pads retain their frozen local geometry and exact pad-number set; numeric mm comparisons allow 0.000002 mm for KiCad integer-unit round trips.",
+      "Routes use straight segments and through vias; arcs, copper graphics and zones are forbidden in v3.",
+      "Obstacles apply to all copper on listed layers; trace width and clearance count.",
+      "Protected copper is compared geometrically to the supplied baseline.",
+      "routing_budget also requires the published horizontal x-coverage in every coupled_route_windows corridor at its specified center-gap range and layer; a window's optional max_length_skew_mm additionally bounds total routed-length difference for its two nets; all given obstacle rectangles constrain every net on their listed layers.",
+      "Allowed layers and total-net maxima remain binding; zero-valued per-layer minima do not require optional secondary-layer copper. Existing baseline via anchors are immutable in ECO cases: preserve their net, center, diameter and drill; restore missing vias only within the remaining budget. In pcbnew, PCB_VIA is a subclass of PCB_TRACK, so bulk track-width edits must explicitly exclude PCB_VIA objects. These are synthetic state/delay and rework constraints.",
+      "All dimensions are synthetic benchmark constraints; no SI/thermal signoff is claimed."
+    ],
+    "truth_class": "synthetic"
+  },
+  "pass_policy": {
+    "blockers": [
+      "file_set",
+      "board_parse",
+      "drc_clean",
+      "outline_dimensions",
+      "copper_layers",
+      "footprint_contract",
+      "pad_net_contract",
+      "required_net_routing",
+      "track_widths",
+      "footprint_geometry",
+      "routing_obstacles",
+      "routing_budget",
+      "placement_eco_budget",
+      "zip_safety",
+      "manifest_integrity",
+      "report_boundary",
+      "connector_datum",
+      "critical_placement",
+      "testpoint_coverage",
+      "usb_cc_values",
+      "usb_pair_gap",
+      "usb_pair_skew"
+    ],
+    "member_role_minimum": 1,
+    "non_blocker_threshold": 0.85
+  },
+  "required_package_paths": [
+    "assembly/bom.csv",
+    "assembly/pnp.csv",
+    "fabrication/README.txt",
+    "handoffs/electronics_drafter/layout_evidence.json",
+    "handoffs/electronics_engineer/electrical_contract.json",
+    "handoffs/manufacturing_engineer/manufacturing_constraints.json",
+    "handoffs/purchasing_agent/component_approval.csv",
+    "handoffs/quality_analyst/release_gate.json",
+    "manifest/design_manifest.json",
+    "reports/drc.json",
+    "reports/verification_report.html",
+    "source/final_board.kicad_pcb"
+  ],
+  "schema_version": "1.0",
+  "specialized_checks": {
+    "connector_datum": {
+      "positions_mm": {
+        "J1": [
+          10.0,
+          50.0
+        ]
+      },
+      "tolerance_mm": 0.05,
+      "type": "footprint_datum"
+    },
+    "critical_placement": {
+      "pairs": [
+        [
+          "J1",
+          "D1",
+          22.0
+        ],
+        [
+          "U1",
+          "C2",
+          22.0
+        ],
+        [
+          "U2",
+          "C1",
+          14.0
+        ]
+      ],
+      "type": "placement_distance"
+    },
+    "testpoint_coverage": {
+      "net_to_refs": {
+        "3V3": [
+          "TP2"
+        ],
+        "GND": [
+          "TP3"
+        ],
+        "VBUS": [
+          "TP1"
+        ]
+      },
+      "type": "testpoint_coverage"
+    },
+    "usb_cc_values": {
+      "type": "component_values",
+      "values": {
+        "R1": "5.1k",
+        "R2": "5.1k",
+        "R3": "4.7k",
+        "R4": "4.7k"
+      }
+    },
+    "usb_pair_gap": {
+      "type": "pair_coverage",
+      "windows": [
+        {
+          "center_gap_range_mm": [
+            0.75,
+            0.85
+          ],
+          "layer": "F.Cu",
+          "minimum_coverage": 0.95,
+          "nets": [
+            "USB_DP",
+            "USB_DM"
+          ],
+          "x_range_mm": [
+            10.8,
+            48.8
+          ]
+        },
+        {
+          "center_gap_range_mm": [
+            1.95,
+            2.05
+          ],
+          "layer": "F.Cu",
+          "minimum_coverage": 0.95,
+          "nets": [
+            "I2C_SDA",
+            "I2C_SCL"
+          ],
+          "x_range_mm": [
+            53.6,
+            76.6
+          ]
+        },
+        {
+          "center_gap_range_mm": [
+            1.95,
+            2.05
+          ],
+          "layer": "F.Cu",
+          "minimum_coverage": 0.95,
+          "nets": [
+            "SWDIO",
+            "SWCLK"
+          ],
+          "x_range_mm": [
+            56.8,
+            88.2
+          ]
+        }
+      ]
+    },
+    "usb_pair_skew": {
+      "max_skew_mm": 0.25,
+      "pairs": [
+        [
+          "USB_DP",
+          "USB_DM"
+        ]
+      ],
+      "type": "net_length_skew"
+    }
+  },
+  "target_pass_rate": 0.6,
+  "target_rate_status": "target-not-observed",
+  "task_version": "14.0.0"
+}

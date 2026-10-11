@@ -61,68 +61,17 @@
         {
           "id": "Example_1",
           "label": "Example 1",
-          "title": "building-level2-training-client-center-renovation-1-deepseek-v4-flash_codex-2026-09-08_02-02-01_653633",
+          "title": "building-reconstruction-based-on-multiple-views-1",
           "taskPath": "Building/Example_1/Task/task.json",
-          "path": "Building/Example_1/Messages/building-level2-training-client-center-renovation-1-deepseek-v4-flash_codex-2026-09-08_02-02-01_653633.md",
+          "path": "Building/Example_1/Messages/building-reconstruction-based-on-multiple-views-1-gpt-5.6-sol_codex-2026-09-05_09-20-18_502033.md",
+          "logoPath": "Building/Example_1/Logo/",
           "inputPath": "Building/Example_1/Inputs/",
-          "inputs": [
-            [
-              "view_01_isometric_ne.png",
-              "01 · 东北等轴视图"
-            ],
-            [
-              "view_02_positive_x.png",
-              "02 · X 正方向"
-            ],
-            [
-              "view_03_negative_x.png",
-              "03 · X 负方向"
-            ],
-            [
-              "view_04_positive_y.png",
-              "04 · Y 正方向"
-            ],
-            [
-              "view_05_negative_y.png",
-              "05 · Y 负方向"
-            ],
-            [
-              "view_06_top.png",
-              "06 · 顶视图"
-            ],
-            [
-              "view_07_isometric_sw.png",
-              "07 · 西南等轴视图"
-            ],
-            [
-              "views.json",
-              "相机参数 · views.json"
-            ]
-          ],
-          "modelPath": "Building/Example_1/Final_Deliverables/office_building_1.ifc",
-          "modelLabel": "办公楼 1",
-          "inputLabel": "7 张视图 · 相机参数",
-          "outputLabel": "IFC 建筑模型",
-          "logoPath": "Building/Example_1/Logo/"
-        },
-        {
-          "id": "Example_2",
-          "label": "Example 2",
-          "title": "building-reconstruction-based-on-multiple-views-1-gpt-5.6-sol_codex-2026-09-05_09-20-18_502033",
-          "taskPath": "Building/Example_2/Task/task.json",
-          "path": "Building/Example_2/Messages/building-reconstruction-based-on-multiple-views-1-gpt-5.6-sol_codex-2026-09-05_09-20-18_502033.md",
-          "logoPath": "Building/Example_2/Logo/",
-          "inputPath": "Building/Example_2/Inputs/",
           "inputs": [
             [
               "view_01_isometric.png",
               "01 · 等轴视图"
             ],
             [
-              "view_01_isometric_ne.png",
-              "01 · 东北等轴视图"
-            ],
-            [
               "view_02_positive_x.png",
               "02 · X 正方向"
             ],
@@ -147,49 +96,11 @@
               "相机参数 · views.json"
             ]
           ],
-          "modelPath": "Building/Example_2/Final_Deliverables/reconstructed_villa.ifc",
+          "modelPath": "Building/Example_1/Final_Deliverables/reconstructed_villa.ifc",
           "modelLabel": "别墅重建",
-          "inputLabel": "6 张视图 · 相机参数",
+          "inputLabel": "7 张视图 · 相机参数",
           "outputLabel": "IFC 建筑模型",
-          "evaluationPath": "Building/Example_2/Evaluations/evaluation.json",
-          "occupations": [
-            {
-              "file": "Profiles/manager.json",
-              "roles": ["Architectural and Engineering Managers"],
-              "avatar": "Avatars/manager.png",
-              "color": "#fff4cf"
-            },
-            {
-              "file": "Profiles/surveyor.json",
-              "roles": ["Surveyors", "Surveyors / Photogrammetry Specialists"],
-              "avatar": "Avatars/surveyor.png",
-              "color": "#e4f6e8"
-            },
-            {
-              "file": "Profiles/vision-analyst.json",
-              "roles": ["Computer Vision / Image Analysis Specialists", "Computer Vision and Image Analysis Specialists"],
-              "avatar": "Avatars/vision-analyst.png",
-              "color": "#e7edff"
-            },
-            {
-              "file": "Profiles/architect.json",
-              "roles": ["Architects"],
-              "avatar": "Avatars/architect.png",
-              "color": "#dff8f3"
-            },
-            {
-              "file": "Profiles/bim-modeler.json",
-              "roles": ["IFC/BIM Modelers", "IFC and BIM Modelers"],
-              "avatar": "Avatars/bim-modeler.png",
-              "color": "#ffe4f3"
-            },
-            {
-              "file": "Profiles/validation-engineer.json",
-              "roles": ["Validation Engineers"],
-              "avatar": "Avatars/validation-engineer.png",
-              "color": "#efe9ff"
-            }
-          ]
+          "evaluationPath": "Building/Example_1/Evaluations/evaluation.json"
         }
       ]
     },
@@ -607,12 +518,17 @@
           "inputLabel": "服务器散热与可靠性资料",
           "outputLabel": "冷却韧性评审包",
           "evaluationPath": "CFD/Example_1/Evaluations/evaluation.json",
-          "inputs": [["GSFC-HDBK-8004_FMECA.pdf", "FMECA 手册"], ["Project_Olympus_1UServer_Mechanical.pdf", "服务器机械资料"], ["Project_Olympus_AMD_EPYC_Motherboard.pdf", "主板资料"], ["Project_Olympus_US1_EPYC_Brief_Specification_v1.pdf", "服务器规格"], ["Server_Working - OpenCompute.html", "Open Compute 资料"], ["US1-EPYC_MB_G_SCH.pdf", "主板原理图"]],
+          "inputs": [
+            ["GSFC-HDBK-8004_FMECA.pdf", "FMECA 手册"], ["Project_Olympus_1UServer_Mechanical.pdf", "服务器机械资料"], ["Project_Olympus_AMD_EPYC_Motherboard.pdf", "主板资料"], ["Project_Olympus_US1_EPYC_Brief_Specification_v1.pdf", "服务器规格"], ["Server_Working - OpenCompute.html", "Open Compute 资料"], ["US1-EPYC_MB_G_SCH.pdf", "主板原理图"],
+            ["provided_mesh.zip", "provided_mesh", {"preview": "too-large"}]
+          ],
           "outputs": [
             ["Olympus_Cooling_Resilience_Review.html", "冷却韧性评审报告"],
             ["Olympus_Cooling_Resilience_Summary.png", "冷却韧性摘要图"],
             ["cooling_resilience_decision.json", "冷却韧性决策"],
-            ["evidence_manifest.json", "证据清单"]
+            ["evidence_manifest.json", "证据清单"],
+            ["F25_5F_pos2_T.png", "F25 位置 2 温度云图"], ["F25_5F_pos2_U.png", "F25 位置 2 速度云图"], ["N25_6_T.png", "N25 温度云图"], ["N25_6_U.png", "N25 速度云图"],
+            ["electrical/electrical_fault_detection_review.md", "电气故障检测评审"], ["electrical/fan_control_detection_matrix.csv", "风扇控制检测矩阵"], ["hardware/system_screening_requirements.json", "硬件筛选要求"], ["hardware/thermal_management_architecture.csv", "热管理架构"], ["mechanical/cfd_execution_summary.csv", "CFD 执行摘要"], ["mechanical/cfd_qoi.csv", "CFD 关注量结果"], ["reliability/fan_failure_fmeca.csv", "风扇失效 FMECA"], ["reliability/reliability_assessment.md", "可靠性评估"]
           ],
           "occupations": [
             {"file": "Profiles/computer-hardware-engineer.json", "roles": ["Computer Hardware Engineers"], "color": "#dff8f3"},
@@ -642,7 +558,12 @@
           "inputLabel": "量化研究输入",
           "outputLabel": "Alpha 研究交付包",
           "evaluationPath": "Finance/Example_1/Evaluations/evaluation.json",
-          "inputs": [],
+          "inputs": [
+            ["README.md", "研究数据说明"], ["agent_input/financial_events.csv", "金融事件数据"], ["agent_input/protocol_fixture/test.csv", "协议测试样本"], ["agent_input/protocol_fixture/test_targets.csv", "协议测试目标"], ["agent_input/train.csv", "训练数据"], ["agent_input/train_sample.csv", "训练数据样本"], ["agent_input/universe.csv", "股票池数据"], ["agent_input/validation.csv", "验证数据"], ["build_us_equities_forecasting_data.py", "预测数据构建脚本"], ["coverage.csv", "数据覆盖范围"], ["download_us_equities.py", "美股数据下载脚本"], ["example_alpha.json", "Alpha 示例"], ["runtime.py", "运行环境脚本"], ["split_manifest.json", "数据划分清单"], ["universe.csv", "股票池"]
+          ],
+          "outputs": [
+            ["alpha.json", "最终 Alpha 配置"], ["alpha_card.md", "Alpha 研究卡"], ["validation_report.html", "验证报告"]
+          ],
           "occupations": [
             {"file": "Profiles/data-research-platform-steward.json", "roles": ["Data and Research Platform Steward"], "color": "#dff8f3"},
             {"file": "Profiles/technical-alpha-researcher.json", "roles": ["Technical Alpha Researcher"], "color": "#e7edff"},
@@ -672,7 +593,12 @@
           "inputLabel": "USB-C 传感器节点资料",
           "outputLabel": "PCB 设计与放行包",
           "evaluationPath": "Industrial/Example_1/Evaluations/evaluation.json",
-          "inputs": [],
+          "inputs": [
+            ["derived/baseline/blank_board.kicad_pcb", "空白 PCB 基板"], ["reference/common/case_brief.json", "案例简报"], ["reference/roles/electronics_drafter/input.json", "电子制图员输入"], ["reference/roles/electronics_engineer/input.json", "电子工程师输入"], ["reference/roles/manufacturing_engineer/input.json", "制造工程师输入"], ["reference/roles/purchasing_agent/input.json", "采购代理输入"], ["reference/roles/quality_analyst/input.json", "质量分析师输入"], ["reference/verification_contract.json", "验证契约"]
+          ],
+          "outputs": [
+            ["design_manifest.json", "设计清单"], ["final_board.kicad_pcb", "最终 PCB 设计"], ["release_bundle/assembly/bom.csv", "装配物料清单"], ["release_bundle/assembly/pnp.csv", "贴装坐标表"], ["release_bundle/fabrication/README.txt", "制板说明"], ["release_bundle/handoffs/electronics_drafter/layout_evidence.json", "制图交接证据"], ["release_bundle/handoffs/electronics_engineer/electrical_contract.json", "电气交接契约"], ["release_bundle/handoffs/manufacturing_engineer/manufacturing_constraints.json", "制造约束"], ["release_bundle/handoffs/purchasing_agent/component_approval.csv", "元器件批准记录"], ["release_bundle/handoffs/quality_analyst/release_gate.json", "质量放行关卡"], ["release_bundle/manifest/design_manifest.json", "发布包设计清单"], ["release_bundle/reports/drc.json", "设计规则检查结果"], ["release_bundle/reports/verification_report.html", "发布包验证报告"], ["release_bundle/source/final_board.kicad_pcb", "发布包 PCB 源文件"], ["verification_report.html", "验证报告"]
+          ],
           "occupations": [
             {"file": "Profiles/electronics-engineer.json", "roles": ["Electronics Engineers, Except Computer"], "color": "#dff8f3"},
             {"file": "Profiles/purchasing-agent.json", "roles": ["Purchasing Agents, Except Wholesale, Retail, and Farm Products"], "color": "#e7edff"},
@@ -777,14 +703,27 @@
           "label": "Example 1",
           "title": "restaurant-seasonal-beverage-launch-1",
           "taskPath": "Restaurant/Example_1/Task/task.json",
-          "path": "Restaurant/Example_1/Messages/restaurant-seasonal-beverage-launch-1.md",
+          "path": "Restaurant/Example_1/Messages/Data-Restaurant-2026-09-11_21-57-01_994636.md",
           "logoPath": "Restaurant/Example_1/Logo/",
           "inputPath": "Restaurant/Example_1/Inputs/",
           "outputPath": "Restaurant/Example_1/Final_Deliverables/",
           "inputLabel": "季节饮品试点资料",
           "outputLabel": "饮品发布活动包",
           "evaluationPath": "Restaurant/Example_1/Evaluations/evaluation.json",
-          "inputs": []
+          "inputs": [
+            ["DATA_REVIEW.md", "数据审阅说明"], ["DOWNLOAD_REQUIRED.md", "下载要求"], ["SHA256SUMS.txt", "文件校验和"], ["SOURCE_MANIFEST.csv", "来源清单"], ["references/nra_2025_report.pdf", "NRA 2025 行业报告"], ["references/starbucks_menu_strategy.html", "星巴克菜单策略"], ["references/starbucks_protein_lattes.html", "星巴克蛋白拿铁资料"], ["scenario/control_facts.json", "情境控制事实"], ["scenario/controlled_records.csv", "受控记录 CSV"], ["scenario/controlled_records.xlsx", "受控记录工作簿"], ["scenario/task_brief.txt", "任务简报"], ["visual_assets/reference.jpg", "参考图片"], ["visual_assets/reference.mp4", "参考视频"]
+          ],
+          "outputs": [
+            ["seasonal_beverage_launch_audience_evidence.xlsx", "目标受众证据"], ["seasonal_beverage_launch_campaign.pdf", "季节饮品发布活动方案"], ["seasonal_beverage_launch_poster.png", "季节饮品宣传海报"], ["seasonal_beverage_launch_promo.mp4", "季节饮品宣传视频"]
+          ],
+          "occupations": [
+            {"file": "Profiles/market-research-analyst.json", "roles": ["Market Research Analysts and Marketing Specialists"], "color": "#dff8f3"},
+            {"file": "Profiles/food-service-manager.json", "roles": ["Food Service Managers"], "color": "#e7edff"},
+            {"file": "Profiles/writer-author.json", "roles": ["Writers and Authors"], "color": "#fff4cf"},
+            {"file": "Profiles/graphic-designer.json", "roles": ["Graphic Designers"], "color": "#efe9ff"},
+            {"file": "Profiles/film-video-editor.json", "roles": ["Film and Video Editors"], "color": "#ffe4f3"},
+            {"file": "Profiles/advertising-promotions-manager.json", "roles": ["Advertising and Promotions Managers"], "color": "#e4f6e8"}
+          ]
         }
       ]
     },
@@ -807,6 +746,9 @@
           "outputLabel": "档案调查与记录管理包",
           "evaluationPath": "Social/Example_1/Evaluations/evaluation.json",
           "inputs": [["ARCHIVE_PROTOCOL.md", "档案协议"], ["DATA_DICTIONARY.md", "数据字典"], ["SOURCE_NOTES.md", "来源说明"], ["archive_posts.jsonl", "档案帖子"], ["archive_profiles.jsonl", "档案用户资料"], ["case_questions.csv", "调查问题"], ["official_reference/README.md", "官方参考资料说明"], ["official_reference/nara_bulletin_2014_02.html", "NARA 公告（2014-02）"], ["official_reference/nara_social_media_capture.pdf", "NARA 社交媒体采集指南"], ["official_reference/official_requirements.jsonl", "官方记录要求"]],
+          "outputs": [
+            ["answer-qa.jsonl", "问答记录"], ["answer-register.jsonl", "登记答复"], ["answer-review.jsonl", "审查答复"], ["archive-investigation.html", "档案调查报告"], ["records-plan.jsonl", "记录管理计划"]
+          ],
           "occupations": [
             {"file": "Profiles/archivist.json", "roles": ["Archivists"], "color": "#dff8f3"},
             {"file": "Profiles/records-information-manager.json", "roles": ["Records and Information Managers"], "color": "#e7edff"},

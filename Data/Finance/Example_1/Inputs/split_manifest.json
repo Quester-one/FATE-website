@@ -1,0 +1,118 @@
+{
+  "built_at_utc": "2026-09-11T07:00:08.388395+00:00",
+  "dataset_id": "finance_us_equities_jpx_forecasting",
+  "days": {
+    "test": 1418,
+    "train": 2012,
+    "validation": 253
+  },
+  "files": {
+    "agent_input/financial_events.csv": {
+      "bytes": 622994119,
+      "sha256": "00feedc27899b8d7661908d77170f355f5555e9023e16a5c844c0b003f75b7ca"
+    },
+    "agent_input/protocol_fixture/test.csv": {
+      "bytes": 5952290,
+      "sha256": "d2bfe2ba55d8c69d9bda82740aad9c57784b880538183ffc2da3cb304d2d18bc"
+    },
+    "agent_input/protocol_fixture/test_targets.csv": {
+      "bytes": 1558475,
+      "sha256": "849cf29f0c9ed646089933fb99ac50463f76caf2bb492eb2f4da532d4fcb350b"
+    },
+    "agent_input/train.csv": {
+      "bytes": 1398686468,
+      "sha256": "26b5935d1339c09f3e07a379f40ccfaed6c9c0b39872948204e82a33e16259b1"
+    },
+    "agent_input/train_sample.csv": {
+      "bytes": 2933106,
+      "sha256": "49accdd2d7c46219718c0a84759b83967c13a2594a7004d73d9f1e15832e2c8e"
+    },
+    "agent_input/universe.csv": {
+      "bytes": 288513,
+      "sha256": "8af8972f5755d5c752ecbe0790a2d3e02d472fabca18999511962757cdfa9fc0"
+    },
+    "agent_input/validation.csv": {
+      "bytes": 198745960,
+      "sha256": "ce56a1d747ef53ccc0610c5fe3a79c2365d3fe6e4e12b1e0ab2e9c1406ca7027"
+    },
+    "coverage.csv": {
+      "bytes": 122073,
+      "sha256": "eb128e9e59a8c4aa69e8dab8a3775289aa2fe7a29676939d554d8fc6a4877db6"
+    },
+    "evaluator_only/test.csv": {
+      "bytes": 1250212590,
+      "sha256": "6a74ecf5ab97541d580be30cfef7b51463994f4871add1157aa876212da4ee78"
+    },
+    "evaluator_only/test_targets.csv": {
+      "bytes": 325133113,
+      "sha256": "d29542872c7ec5501cee5805389de0c61adfea61084790b3f12b6c3961726c60"
+    },
+    "universe.csv": {
+      "bytes": 288513,
+      "sha256": "8af8972f5755d5c752ecbe0790a2d3e02d472fabca18999511962757cdfa9fc0"
+    }
+  },
+  "financial_event_rows": 2737194,
+  "ingested_price_observations": 13434558,
+  "portfolio_weight": "linear 2.0 to 1.0; top-200 minus bottom-200",
+  "primary_metric": "JPXScore=mean(daily_spread_return)/sample_std(ddof=1)",
+  "protocol": "atle-us-equities-jpx-v2",
+  "protocol_fixture_rows": 16000,
+  "ranges": {
+    "test": [
+      "2021-01-04",
+      "2026-08-26"
+    ],
+    "test_warmup": [
+      "2020-01-03",
+      "2020-12-31"
+    ],
+    "train": [
+      "2012-01-03",
+      "2019-12-31"
+    ],
+    "validation": [
+      "2020-01-02",
+      "2020-12-31"
+    ]
+  },
+  "reveal_lag_sessions": 2,
+  "rows": {
+    "test": 2835939,
+    "train": 3611699,
+    "validation": 506000
+  },
+  "schema_version": 2,
+  "scoring_start": "2021-01-04",
+  "source_manifest_sha256": "274df445e6e24eacf7a84ba3116ac04659c777acd165d6173f414a88afbab068",
+  "spec": {
+    "fixture_days": 8,
+    "liquidity_window": 60,
+    "minimum_history": 252,
+    "portfolio_size": 200,
+    "test_end": "2026-08-26",
+    "test_start": "2021-01-01",
+    "test_warmup_days": 252,
+    "train_end": "2019-12-31",
+    "train_start": "2012-01-01",
+    "universe_freeze_date": "2019-12-31",
+    "universe_size": 2000,
+    "validation_end": "2020-12-31",
+    "validation_start": "2020-01-01"
+  },
+  "target_definition": "split-adjusted close[t+2]/close[t+1]-1",
+  "test_warmup_sessions": 252,
+  "universe_policy": "fixed freeze-date trailing median dollar-volume top-N",
+  "unmatched_yahoo_files": [
+    "BAR.json.gz",
+    "BCAT.json.gz",
+    "BMEZ.json.gz",
+    "BMN.json.gz",
+    "BSTZ.json.gz",
+    "BTT.json.gz",
+    "BTX.json.gz",
+    "ECAT.json.gz",
+    "ETX.json.gz",
+    "FINS.json.gz"
+  ]
+}

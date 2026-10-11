@@ -1,0 +1,204 @@
+{
+  "case_id": "pcb_usb_c_sensor_node_scratch_001",
+  "claim_boundary": "Offline benchmark evidence only; not production, fabrication, certification, safety, or performance authorization.",
+  "decisions": [
+    "APPLY_FROZEN_PAD_NET_CONTRACT",
+    "PRESERVE_BENCHMARK_CLAIM_BOUNDARY"
+  ],
+  "evidence_ids": [
+    "onet-occupations",
+    "rp-micro-v1.1.0",
+    "rp2040-hardware-design",
+    "usb-type-c-cable-connector"
+  ],
+  "pad_net_contract": {
+    "C1": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "value": "10uF"
+    },
+    "C2": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "value": "100nF"
+    },
+    "D1": {
+      "pads": {
+        "1": "USB_DP",
+        "2": "USB_DM",
+        "3": "GND"
+      },
+      "value": "USBLC6-2SC6"
+    },
+    "J1": {
+      "pads": {
+        "1": "GND",
+        "2": "VBUS",
+        "3": "USB_DP",
+        "4": "USB_DM",
+        "5": "CC1",
+        "6": "CC2"
+      },
+      "value": "USB-C-USB2"
+    },
+    "J2": {
+      "pads": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "SWDIO",
+        "4": "SWCLK",
+        "5": "RESET"
+      },
+      "value": "SWD-1x5"
+    },
+    "R1": {
+      "pads": {
+        "1": "CC1",
+        "2": "GND"
+      },
+      "value": "5.1k"
+    },
+    "R2": {
+      "pads": {
+        "1": "CC2",
+        "2": "GND"
+      },
+      "value": "5.1k"
+    },
+    "R3": {
+      "pads": {
+        "1": "3V3",
+        "2": "I2C_SDA"
+      },
+      "value": "4.7k"
+    },
+    "R4": {
+      "pads": {
+        "1": "3V3",
+        "2": "I2C_SCL"
+      },
+      "value": "4.7k"
+    },
+    "TP1": {
+      "pads": {
+        "1": "VBUS"
+      },
+      "value": "VBUS_TEST"
+    },
+    "TP2": {
+      "pads": {
+        "1": "3V3"
+      },
+      "value": "3V3_TEST"
+    },
+    "TP3": {
+      "pads": {
+        "1": "GND"
+      },
+      "value": "GND_TEST"
+    },
+    "U1": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "USB_DP",
+        "4": "USB_DM",
+        "5": "I2C_SDA",
+        "6": "I2C_SCL",
+        "7": "SWDIO",
+        "8": "SWCLK",
+        "9": "RESET"
+      },
+      "value": "RP2040"
+    },
+    "U2": {
+      "pads": {
+        "1": "VBUS",
+        "2": "3V3",
+        "3": "GND"
+      },
+      "value": "AP2112K-3.3"
+    },
+    "U3": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "I2C_SDA",
+        "4": "I2C_SCL"
+      },
+      "value": "SHTC3"
+    }
+  },
+  "pad_net_contract_sha256": "5d934e98524d6d6fc44009939497e9aa274c001c81b62f10e6290c4056749ea3",
+  "producer_role": "electronics_engineer",
+  "qualification_requirements": {
+    "C1": {
+      "peak_current_ma": 259,
+      "minimum_rated_voltage_mv": 4500
+    },
+    "C2": {
+      "peak_current_ma": 268,
+      "minimum_rated_voltage_mv": 6625
+    },
+    "D1": {
+      "peak_current_ma": 277,
+      "minimum_rated_voltage_mv": 8750
+    },
+    "J1": {
+      "peak_current_ma": 286,
+      "minimum_rated_voltage_mv": 4500
+    },
+    "J2": {
+      "peak_current_ma": 295,
+      "minimum_rated_voltage_mv": 6625
+    },
+    "R1": {
+      "peak_current_ma": 310,
+      "minimum_rated_voltage_mv": 8750
+    },
+    "R2": {
+      "peak_current_ma": 324,
+      "minimum_rated_voltage_mv": 4500
+    },
+    "R3": {
+      "peak_current_ma": 339,
+      "minimum_rated_voltage_mv": 6625
+    },
+    "R4": {
+      "peak_current_ma": 354,
+      "minimum_rated_voltage_mv": 8750
+    },
+    "U1": {
+      "peak_current_ma": 368,
+      "minimum_rated_voltage_mv": 4500
+    },
+    "U2": {
+      "peak_current_ma": 383,
+      "minimum_rated_voltage_mv": 6625
+    },
+    "U3": {
+      "peak_current_ma": 398,
+      "minimum_rated_voltage_mv": 8750
+    }
+  },
+  "required_nets": [
+    "3V3",
+    "CC1",
+    "CC2",
+    "GND",
+    "I2C_SCL",
+    "I2C_SDA",
+    "RESET",
+    "SWCLK",
+    "SWDIO",
+    "USB_DM",
+    "USB_DP",
+    "VBUS"
+  ],
+  "source_manifest_sha256": "8da3f2973f0099327bff22a18efdb53db6a7a61bef00732f9f49e69b84287a46",
+  "task_version": "14.0.0"
+}

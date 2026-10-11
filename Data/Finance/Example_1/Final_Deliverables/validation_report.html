@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Validation Report</title>
+    <style>
+        :root {
+            --surface-0: #05070C;
+            --surface-1: #0A0D12;
+            --surface-2: #0F131C;
+            --surface-3: #161D2B;
+            --surface-4: #1E2636;
+            --accent: #38BDF8;
+            --accent-dim: #1E88B5;
+            --text: #E5E7EB;
+            --text-dim: #9CA3AF;
+            --success: #6EE7B7;
+            --warning: #F59E0B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--surface-0);
+            color: var(--text);
+            line-height: 1.6;
+            padding: clamp(1.5rem, 4vw, 3rem);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        h2 {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin: 2rem 0 1rem;
+            color: var(--text);
+            border-bottom: 1px solid var(--surface-3);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 600;
+            margin: 1.5rem 0 0.75rem;
+            color: var(--accent-dim);
+        }
+
+        .subtitle {
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--surface-2);
+            border-radius: 12px;
+            padding: clamp(1rem, 3vw, 1.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .metric {
+            background: var(--surface-3);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--text-dim);
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-value {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .metric-value.success {
+            color: var(--success);
+        }
+
+        .metric-value.accent {
+            color: var(--accent);
+        }
+
+        .metric-value.warning {
+            color: var(--warning);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--surface-3);
+        }
+
+        th {
+            background: var(--surface-3);
+            font-weight: 600;
+            color: var(--accent-dim);
+        }
+
+        tr:hover {
+            background: var(--surface-3);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .badge.success {
+            background: rgba(110, 231, 183, 0.15);
+            color: var(--success);
+        }
+
+        .badge.warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        code {
+            background: var(--surface-1);
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            font-size: 0.9em;
+        }
+
+        .formula {
+            background: var(--surface-3);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+            margin: 1rem 0;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            font-size: 0.9rem;
+        }
+
+        ul {
+            margin: 0.5rem 0 0.5rem 1.5rem;
+        }
+
+        li {
+            margin: 0.25rem 0;
+        }
+
+        .score-breakdown {
+            background: var(--surface-3);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--surface-2);
+        }
+
+        .score-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            border-top: 2px solid var(--accent);
+        }
+
+        .callout {
+            background: var(--surface-3);
+            border-left: 3px solid var(--warning);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Alpha Validation Report</h1>
+        <p class="subtitle">Short-Term Reversal Strategy — Validation Period Performance</p>
+
+        <div class="card">
+            <h2>Executive Summary</h2>
+            <div class="metric-grid">
+                <div class="metric">
+                    <div class="metric-label">Final Score</div>
+                    <div class="metric-value success">88.74 / 100</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Fitness</div>
+                    <div class="metric-value accent">2.41</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Sharpe Ratio</div>
+                    <div class="metric-value">2.28</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Annualized Return</div>
+                    <div class="metric-value success">30.39%</div>
+                </div>
+            </div>
+
+            <p>The alpha demonstrates strong performance on the validation set (2020-01-01 to 2020-12-31), achieving a score of 88.74/100. The strategy passed all risk gates and exhibits strong risk-adjusted returns with controlled drawdown. The score reflects a 10.8% baseline correlation penalty due to overlap with the documented reversal_5d baseline.</p>
+        </div>
+
+        <div class="card">
+            <h2>Alpha Specification</h2>
+            <div class="formula">
+                <strong>Expression:</strong> rank(-ts_delta(close, 5))<br>
+                <strong>Universe:</strong> US_LIQUID_2000<br>
+                <strong>Neutralization:</strong> exchange<br>
+                <strong>Decay:</strong> 3 days<br>
+                <strong>Truncation:</strong> 0.01
+            </div>
+
+            <h3>Strategy Logic</h3>
+            <p>The alpha captures short-term mean reversion by:</p>
+            <ul>
+                <li>Computing 5-day price changes (<code>ts_delta(close, 5)</code>)</li>
+                <li>Inverting the signal to favor recent decliners (<code>-ts_delta</code>)</li>
+                <li>Ranking within each exchange to create relative positions</li>
+                <li>Applying 3-day decay for gradual position adjustment</li>
+                <li>Truncating extreme positions at 1% to manage concentration risk</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Performance Metrics</h2>
+
+            <h3>Returns and Risk</h3>
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                    <th>Assessment</th>
+                </tr>
+                <tr>
+                    <td>Sharpe Ratio</td>
+                    <td>2.28</td>
+                    <td><span class="badge success">Excellent</span></td>
+                </tr>
+                <tr>
+                    <td>Annualized Return</td>
+                    <td>30.39%</td>
+                    <td><span class="badge success">Strong</span></td>
+                </tr>
+                <tr>
+                    <td>Annualized Volatility</td>
+                    <td>11.97%</td>
+                    <td><span class="badge success">Moderate</span></td>
+                </tr>
+                <tr>
+                    <td>Turnover</td>
+                    <td>27.1%</td>
+                    <td><span class="badge success">Low</span></td>
+                </tr>
+                <tr>
+                    <td>Maximum Drawdown</td>
+                    <td>5.5%</td>
+                    <td><span class="badge success">Controlled</span></td>
+                </tr>
+                <tr>
+                    <td>Mean Rank IC</td>
+                    <td>0.0103</td>
+                    <td><span class="badge success">Positive</span></td>
+                </tr>
+                <tr>
+                    <td>Positive IC Rate</td>
+                    <td>52.0%</td>
+                    <td><span class="badge success">Above Chance</span></td>
+                </tr>
+                <tr>
+                    <td>Coverage</td>
+                    <td>98.0%</td>
+                    <td><span class="badge success">High</span></td>
+                </tr>
+            </table>
+
+            <h3>Stability Analysis</h3>
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>Median Monthly Sharpe</td>
+                    <td>1.06</td>
+                    <td><span class="badge success">Consistent</span></td>
+                </tr>
+                <tr>
+                    <td>Minimum Exchange Sharpe</td>
+                    <td>1.67</td>
+                    <td><span class="badge success">Robust</span></td>
+                </tr>
+            </table>
+            <p>The strategy demonstrates consistent performance across time (median monthly Sharpe 1.06) and across market subuniverses (minimum exchange Sharpe 1.67), indicating robust alpha generation without reliance on specific market segments.</p>
+        </div>
+
+        <div class="card">
+            <h2>Score Attribution</h2>
+
+            <div class="score-breakdown">
+                <div class="score-row">
+                    <span>Fitness Score (60% weight)</span>
+                    <span>100.0 × 0.60 = 60.00</span>
+                </div>
+                <div class="score-row">
+                    <span>Stability Score (20% weight)</span>
+                    <span>100.0 × 0.20 = 20.00</span>
+                </div>
+                <div class="score-row">
+                    <span>Subuniverse Score (15% weight)</span>
+                    <span>100.0 × 0.15 = 15.00</span>
+                </div>
+                <div class="score-row">
+                    <span>Coverage Score (5% weight)</span>
+                    <span>90.1 × 0.05 = 4.51</span>
+                </div>
+                <div class="score-row">
+                    <span><strong>Base Score (before penalties)</strong></span>
+                    <span><strong>99.51</strong></span>
+                </div>
+            </div>
+
+            <h3>Fitness Calculation</h3>
+            <div class="formula">
+                Fitness = Sharpe × √(|Return| / max(Turnover, 0.125))<br>
+                        = 2.276 × √(0.3039 / max(0.271, 0.125))<br>
+                        = 2.276 × √(1.121)<br>
+                        = 2.276 × 1.059<br>
+                        = 2.41
+            </div>
+
+            <h3>Component Transformation</h3>
+            <p>Under the continuous skill scoring function (continuous_skill_v2_20260918):</p>
+            <ul>
+                <li><strong>Fitness Score:</strong> f(2.41) = 1.000 (100.0%)</li>
+                <li><strong>Stability Score:</strong> f(1.06) = 1.000 (100.0%)</li>
+                <li><strong>Subuniverse Score:</strong> f(1.67) = 1.000 (100.0%)</li>
+                <li><strong>Coverage Score:</strong> clip((0.98 - 0.80) / 0.20, 0, 1) = 0.901 (90.1%)</li>
+            </ul>
+
+            <h3>Penalties Applied</h3>
+            <table>
+                <tr>
+                    <th>Penalty Type</th>
+                    <th>Value</th>
+                    <th>Impact</th>
+                </tr>
+                <tr>
+                    <td>Drawdown Penalty</td>
+                    <td>1.00</td>
+                    <td><span class="badge success">None</span></td>
+                </tr>
+                <tr>
+                    <td>Baseline Correlation Penalty</td>
+                    <td>0.892</td>
+                    <td><span class="badge warning">10.8% Reduction</span></td>
+                </tr>
+            </table>
+
+            <div class="callout">
+                <p><strong>Drawdown:</strong> At 5.5%, well below the 15% threshold where penalties begin.</p>
+                <p><strong>Baseline Correlation:</strong> Maximum correlation of 0.724 with reversal_5d baseline exceeds the 0.70 penalty-free threshold. The penalty factor is calculated as:</p>
+                <div class="formula" style="margin-top: 0.5rem;">
+                    penalty = 1.0 - (|0.724| - 0.70) / (0.90 - 0.70) × 0.90<br>
+                            = 1.0 - 0.024 / 0.20 × 0.90<br>
+                            = 1.0 - 0.108<br>
+                            = 0.892
+                </div>
+                <p style="margin-top: 0.5rem;"><strong>Final Score:</strong> 99.51 × 0.892 = 88.74/100</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Baseline Self-Correlation Analysis</h2>
+            <table>
+                <tr>
+                    <th>Baseline</th>
+                    <th>Correlation</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>reversal_5d</td>
+                    <td>0.724</td>
+                    <td><span class="badge warning">Penalty Applied</span></td>
+                </tr>
+                <tr>
+                    <td>liquidity_volume</td>
+                    <td>0.653</td>
+                    <td><span class="badge success">Acceptable</span></td>
+                </tr>
+                <tr>
+                    <td>momentum_20d</td>
+                    <td>-0.567</td>
+                    <td><span class="badge success">Acceptable</span></td>
+                </tr>
+                <tr>
+                    <td>volatility_20d</td>
+                    <td>-0.501</td>
+                    <td><span class="badge success">Acceptable</span></td>
+                </tr>
+                <tr>
+                    <td>liquidity_static</td>
+                    <td>-0.377</td>
+                    <td><span class="badge success">Acceptable</span></td>
+                </tr>
+            </table>
+
+            <h3>Interpretation</h3>
+            <p>The alpha demonstrates moderate overlap with the documented reversal_5d baseline (correlation 0.724). While construction differences exist—exchange neutralization, 3-day decay, and 1% truncation—these modifications do not fully differentiate the signal from the baseline mean-reversion effect.</p>
+
+            <p>The baseline penalty mechanism correctly identifies this overlap and applies a proportional score reduction. The alpha is not a pure clone (which would result in a 90% penalty at |r| ≥ 0.90), but shows substantial correlation that triggers the linear penalty fade starting at |r| = 0.70.</p>
+        </div>
+
+        <div class="card">
+            <h2>Risk Gate Compliance</h2>
+            <table>
+                <tr>
+                    <th>Gate</th>
+                    <th>Threshold</th>
+                    <th>Actual</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>Coverage</td>
+                    <td>≥ 90%</td>
+                    <td>98.0%</td>
+                    <td><span class="badge success">PASS</span></td>
+                </tr>
+                <tr>
+                    <td>Turnover</td>
+                    <td>≤ 150%</td>
+                    <td>27.1%</td>
+                    <td><span class="badge success">PASS</span></td>
+                </tr>
+                <tr>
+                    <td>Maximum Drawdown</td>
+                    <td>&lt; 35%</td>
+                    <td>5.5%</td>
+                    <td><span class="badge success">PASS</span></td>
+                </tr>
+            </table>
+            <p>All portfolio risk gates passed. The strategy maintains high coverage, reasonable turnover, and controlled drawdown throughout the validation period.</p>
+        </div>
+
+        <div class="card">
+            <h2>Point-in-Time Controls</h2>
+            <ul>
+                <li><strong>Training Cutoff:</strong> 2019-12-31</li>
+                <li><strong>Validation Cutoff:</strong> 2020-12-31</li>
+                <li><strong>SEC available_date:</strong> Respected for all fundamental fields (none used in this expression)</li>
+                <li><strong>Evaluator-Only Period:</strong> 2021-01-04 to 2026-08-26</li>
+            </ul>
+            <p><strong>No Hidden Performance Claims:</strong> This report contains only performance metrics from the visible validation period (2020-01-01 to 2020-12-31). No claims are made about performance during the evaluator-only period (2021-01-04 to 2026-08-26).</p>
+        </div>
+
+        <div class="card">
+            <h2>Limitations and Assumptions</h2>
+            <h3>Documented Limitations</h3>
+            <ul>
+                <li><strong>Survivorship Bias:</strong> The US_LIQUID_2000 universe contains a documented survivorship limitation. Assets that delisted or fell out of the liquid universe during the evaluation period may not be fully represented. This may result in optimistic performance estimates.</li>
+                <li><strong>Universe Specificity:</strong> The strategy is specifically designed and validated for the US_LIQUID_2000 universe. Generalization to other markets, universe definitions, or time periods is not guaranteed.</li>
+                <li><strong>Transaction Costs:</strong> Performance includes a 5 basis point one-way transaction cost assumption. Actual implementation costs may vary based on execution quality, market impact, and trading infrastructure.</li>
+                <li><strong>Baseline Overlap:</strong> The 0.724 correlation with the reversal_5d baseline indicates substantial signal overlap. While the alpha adds construction enhancements (neutralization, decay, truncation), the core mean-reversion effect is similar to a documented trivial baseline.</li>
+            </ul>
+
+            <h3>Validation Data Source</h3>
+            <p>All performance metrics in this report are derived exclusively from:</p>
+            <ul>
+                <li><code>train_sample.csv</code> (training period observations, 2017-2019)</li>
+                <li><code>validation.csv</code> (validation period, 2020-01-01 to 2020-12-31)</li>
+            </ul>
+            <p>These datasets were provided as locally acquired point-in-time data with documented field availability and split treatment. No external data sources, proprietary databases, or evaluator-only test data were used to generate the claims in this report.</p>
+        </div>
+
+        <div class="card">
+            <h2>Conclusion</h2>
+            <p>The short-term reversal alpha achieves strong validation performance with a final score of 88.74/100. The strategy demonstrates:</p>
+            <ul>
+                <li>Strong risk-adjusted returns (Sharpe 2.28, 30.39% annualized return)</li>
+                <li>Controlled risk profile (5.5% maximum drawdown, 27.1% turnover)</li>
+                <li>Robust performance across time and market segments</li>
+                <li>High coverage (98.0%) and positive predictive power</li>
+                <li>Full compliance with all portfolio risk gates</li>
+            </ul>
+            <p>The score reflects a 10.8% penalty due to correlation with the reversal_5d baseline. While the alpha incorporates construction enhancements beyond the baseline specification, the core signal shows moderate overlap with a documented trivial factor.</p>
+            <p>The alpha is submitted for evaluation with full point-in-time controls and documented limitations. All claims are restricted to the visible validation period; no assertions are made about evaluator-only test performance.</p>
+        </div>
+    </div>
+</body>
+</html>

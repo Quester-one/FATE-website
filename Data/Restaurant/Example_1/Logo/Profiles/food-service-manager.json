@@ -1,0 +1,30 @@
+{
+  "role": "Food Service Managers",
+  "display_name": "餐饮服务经理",
+  "onet_code": "11-9051.00",
+  "onet_title": "Food Service Managers",
+  "summary": "规划、指导或协调餐饮机构的运营，兼顾产品、价格、服务流程与合规要求。",
+  "tasks": [
+    "审查产品、定价和门店执行约束",
+    "核对配方披露与消费沟通边界",
+    "明确需要验证的资料和审批环节",
+    "编制产品声明与禁止主张简报"
+  ],
+  "work_activities": [
+    "餐饮运营管理",
+    "质量与服务标准控制",
+    "人员与跨部门协调"
+  ],
+  "knowledge": [
+    "客户与个人服务", "食品生产", "行政与管理", "销售与营销"
+  ],
+  "avatar": "food-service-manager.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/11-9051.00",
+    "accessed": "2026-10-11",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；任务职责结合季节饮品试点场景。",
+    "mapping_note": "职业名称与 O*NET 条目直接对应。"
+  }
+}

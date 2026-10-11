@@ -1,6 +1,7 @@
 const response = await fetch(new URL('./config.json?v=taskview-4', import.meta.url), { cache: 'no-store' });
 if (!response.ok) throw new Error(`配置读取失败（HTTP ${response.status}）`);
 export const config = await response.json();
+config.domains.sort((left, right) => left.label.localeCompare(right.label, 'en', { sensitivity: 'base' }));
 const params = new URLSearchParams(globalThis.location?.search || '');
 export const domain = params.has('domain')
   ? config.domains.find(item => item.id === params.get('domain'))

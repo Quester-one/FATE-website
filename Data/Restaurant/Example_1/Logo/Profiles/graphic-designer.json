@@ -1,0 +1,28 @@
+{
+  "role": "Graphic Designers",
+  "display_name": "平面设计师",
+  "onet_code": "27-1024.00",
+  "onet_title": "Graphic Designers",
+  "summary": "通过版式、图像、色彩和文字构建视觉传达材料，使信息清晰、易读且符合项目约束。",
+  "tasks": [
+    "依据已批准文案制作原创活动海报",
+    "建立视觉层级、可读性和版式规范",
+    "记录设计决策和素材使用边界",
+    "避免将参考素材误作产品证据或复制品牌标识"
+  ],
+  "work_activities": [
+    "视觉设计", "图形制作", "与文案和营销团队协作"
+  ],
+  "knowledge": [
+    "设计", "传播与媒体", "计算机与电子", "英语"
+  ],
+  "avatar": "graphic-designer.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/27-1024.00",
+    "accessed": "2026-10-11",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；任务职责结合季节饮品试点场景。",
+    "mapping_note": "职业名称与 O*NET 条目直接对应。"
+  }
+}

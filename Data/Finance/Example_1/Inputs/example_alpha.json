@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "alpha": "group_neutralize(rank(ts_delta(close, 5)) - rank(ts_mean(volume, 20)), sic)",
+  "universe": "US_LIQUID_2000",
+  "delay": 1,
+  "neutralization": "sic",
+  "decay": 4,
+  "truncation": 0.08
+}

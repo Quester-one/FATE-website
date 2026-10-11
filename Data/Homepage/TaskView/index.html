@@ -207,7 +207,7 @@
       </div>
 
       <iframe
-        data-page="./inputs.html"
+        data-page="./inputs.html?v=inputs-7"
         data-assets-page="./business-assets.html?v=files-6"
         data-mode="inputs"
         title="输入图片与相机参数">
@@ -259,10 +259,11 @@
   <script type="module">
 (async () => {
   try {
-const { config, domain, task, viewerURL } = await import('./shared.mjs?v=taskview-6');
+const { config, domain, task, viewerURL } = await import('./shared.mjs?v=taskview-7');
 const domainSelect = document.getElementById('domain');
 const taskSelect = document.getElementById('task');
-domainSelect.replaceChildren(...config.domains.map(item => new Option(item.label, item.id)));
+const domains = [...config.domains].sort((left, right) => left.label.localeCompare(right.label, 'en', { sensitivity: 'base' }));
+domainSelect.replaceChildren(...domains.map(item => new Option(item.label, item.id)));
 taskSelect.replaceChildren(...domain.tasks.map(item => new Option(item.label, item.id)));
 domainSelect.value = domain.id;
 taskSelect.value = task.id;

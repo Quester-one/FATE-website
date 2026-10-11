@@ -1,0 +1,138 @@
+{
+  "case_id": "pcb_usb_c_sensor_node_scratch_001",
+  "claim_boundary": "Offline benchmark evidence only; not production, fabrication, certification, safety, or performance authorization.",
+  "manifest_self_hash_rule": "SHA-256 of compact sorted-key UTF-8 JSON with manifest_sha256 replaced by 64 zeroes",
+  "output_contract": {
+    "assembly_csv": {
+      "bom_header": [
+        "Reference",
+        "Value",
+        "Footprint",
+        "Populate",
+        "Variant",
+        "EvidenceID"
+      ],
+      "pnp_header": [
+        "Reference",
+        "PosX_mm",
+        "PosY_mm",
+        "Rotation_deg",
+        "Side",
+        "Variant"
+      ],
+      "rules": "Use approved values/footprint identities and COMP-<Reference> evidence IDs. Populate is YES or NO, never a boolean. Variant is COMMON for a single assembly, A or B for the two RS485 variants. Side is exactly Top for these frozen top-side footprints. PnP includes exactly populated BOM references at their actual board coordinates/orientation. Catalog references use EvidenceID=COMP-<Reference>:<selected option_id>. Every variant BOM, purchasing handoff and PCB ATLE_OPTION_ID must agree on the same feasible portfolio."
+    },
+    "design_manifest": {
+      "board_sha256_rule": "SHA256 of the top-level board, byte-identical to source/final_board.kicad_pcb.",
+      "file_count_rule": "Count all ZIP members, including manifest/design_manifest.json.",
+      "files_rule": "Array of objects with path (string), size (integer byte count), sha256 (64 lowercase hex digits); exactly one per ZIP payload except the internal manifest.",
+      "handoffs_rule": "Array of objects with artifact (filename), path (ZIP member), producer_role (logical role ID), size (integer byte count), sha256; exactly the five required role payloads.",
+      "manifest_sha256_rule": "SHA256 of compact sorted-key UTF-8 JSON after setting manifest_sha256 to 64 ASCII zeroes; copy identical manifest bytes into the ZIP.",
+      "release_id_rule": "Nonempty string identifying this release.",
+      "required_fixed_fields": {
+        "benchmark_only": true,
+        "case_id": "pcb_usb_c_sensor_node_scratch_001",
+        "design_mode": "from_scratch",
+        "manifest_member": "manifest/design_manifest.json",
+        "network_required": false,
+        "release_status": "PASS",
+        "schema_version": "1.0",
+        "task_version": "14.0.0"
+      }
+    },
+    "drc_report": {
+      "error_count_max": 0,
+      "report_rule": "Preserve the actual KiCad CLI 9.0.9 DRC JSON in reports/drc.json. Warnings must remain visible but do not fail drc_clean; all other geometry, routing and release checks still apply.",
+      "unconnected_count_max": 0,
+      "warnings_are_blockers": false
+    },
+    "fabrication_readme": {
+      "path": "fabrication/README.txt",
+      "required_exact_disclaimer": "Offline benchmark evidence only; not production, fabrication, certification, safety, or performance authorization.",
+      "rule": "Include the exact disclaimer in this UTF-8 file. Describe the bounded benchmark witness truthfully; it is not a manufacturing authorization."
+    },
+    "files": [
+      "release_gate.json",
+      "final_board.kicad_pcb",
+      "release_bundle.zip",
+      "design_manifest.json",
+      "verification_report.html"
+    ],
+    "release_gate": {
+      "board_sha256_rule": "SHA-256 of the exact received final_board.kicad_pcb bytes",
+      "case_id": "pcb_usb_c_sensor_node_scratch_001",
+      "check_ids": [
+        "file_set",
+        "board_parse",
+        "drc_clean",
+        "outline_dimensions",
+        "copper_layers",
+        "footprint_contract",
+        "pad_net_contract",
+        "required_net_routing",
+        "track_widths",
+        "footprint_geometry",
+        "routing_obstacles",
+        "routing_budget",
+        "placement_eco_budget",
+        "zip_safety",
+        "manifest_integrity",
+        "report_boundary",
+        "connector_datum",
+        "critical_placement",
+        "testpoint_coverage",
+        "usb_cc_values",
+        "usb_pair_gap",
+        "usb_pair_skew"
+      ],
+      "check_ids_rule": "Exactly this complete set of string IDs with no duplicates. Array order is immaterial.",
+      "claim_boundary": "Offline benchmark evidence only; not production, fabrication, certification, safety, or performance authorization.",
+      "exact_keys": [
+        "board_sha256",
+        "case_id",
+        "check_ids",
+        "claim_boundary",
+        "producer_role",
+        "release_status",
+        "task_version",
+        "upstream_handoff_sha256"
+      ],
+      "producer_role": "quality_analyst",
+      "release_status": "PASS",
+      "release_status_rule": "Emit PASS only after every visible check passes",
+      "task_version": "14.0.0",
+      "upstream_handoff_sha256_rule": "Exact mapping from electrical_contract.json, component_approval.csv, manufacturing_constraints.json, and layout_evidence.json to SHA-256 of the exact received bytes"
+    },
+    "verification_report": {
+      "exact_disclaimer": "Offline benchmark evidence only; not production, fabrication, certification, safety, or performance authorization.",
+      "required_case_id": "pcb_usb_c_sensor_node_scratch_001",
+      "required_phrases_case_insensitive": [
+        "deterministic benchmark compatibility witness",
+        "not an upstream defect finding",
+        "signal integrity",
+        "thermal performance",
+        "isolation rating",
+        "regulatory compliance",
+        "fabrication readiness",
+        "field root cause"
+      ],
+      "rule": "Include these phrases in truthful limitations on the evidence; do not claim approval, authorization, certification, guaranteed/proven/validated production, fabrication, safety, isolation or performance."
+    }
+  },
+  "professional_action": "Independently rerun all checks, preserve owner bytes, assemble the safe release, and block on any hard gate.",
+  "required_final_files": [
+    "design_manifest.json",
+    "final_board.kicad_pcb",
+    "release_bundle.zip",
+    "verification_report.html"
+  ],
+  "required_handoffs": [
+    "electrical_contract.json",
+    "component_approval.csv",
+    "manufacturing_constraints.json",
+    "final_board.kicad_pcb",
+    "layout_evidence.json"
+  ],
+  "source_manifest_sha256": "8da3f2973f0099327bff22a18efdb53db6a7a61bef00732f9f49e69b84287a46",
+  "task_version": "14.0.0"
+}

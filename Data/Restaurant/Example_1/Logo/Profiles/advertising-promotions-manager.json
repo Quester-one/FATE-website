@@ -1,0 +1,28 @@
+{
+  "role": "Advertising and Promotions Managers",
+  "display_name": "广告与促销经理",
+  "onet_code": "11-2011.00",
+  "onet_title": "Advertising and Promotions Managers",
+  "summary": "规划、指导或协调广告和促销活动，并将预算、日程、风险控制与审批要求整合为可执行方案。",
+  "tasks": [
+    "汇集各专业角色的交付物",
+    "制定活动目标、预算、日程和 KPI 定义",
+    "编制来源使用矩阵、风险控制和审批计划",
+    "完成最终活动发布方案"
+  ],
+  "work_activities": [
+    "广告活动规划", "预算与进度管理", "跨职能协调"
+  ],
+  "knowledge": [
+    "销售与营销", "行政与管理", "客户与个人服务", "传播与媒体"
+  ],
+  "avatar": "advertising-promotions-manager.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/11-2011.00",
+    "accessed": "2026-10-11",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；任务职责结合季节饮品试点场景。",
+    "mapping_note": "职业名称与 O*NET 条目直接对应。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "baseline_sha256": "f760a9e25e04299485f79d8d8a0ec8dab34a64c941ce3444ccfa13ccd07a16a6",
+  "board_sha256": "858ea35dbe5d3928bee03dce58677b6a749016f69036cf515afce78e37d29c1f",
+  "case_id": "pcb_usb_c_sensor_node_scratch_001",
+  "input_handoff_sha256": {
+    "component_approval.csv": "e526135cbe4026e524b4125f8921e5c6249be60cac045cf617e5421e3a536398",
+    "electrical_contract.json": "e7964d735b69d68867fb4ab6ab169cbc59109e22adb0d74f09c2d10995e3dfee",
+    "manufacturing_constraints.json": "5b61246c0cda0e1252da21ec9515cb1bbb991cfd8f67babda717ff946de26b97"
+  },
+  "producer_role": "electronics_drafter",
+  "task_version": "14.0.0",
+  "toolchain": "KiCad CLI 9.0.9"
+}

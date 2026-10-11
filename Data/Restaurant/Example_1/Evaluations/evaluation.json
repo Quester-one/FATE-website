@@ -1,0 +1,42 @@
+{
+  "source": "gpt-5.6-sol_codex/results_2026-09-11_21-57-01_994636.json",
+  "member": {
+    "label": "中间评估",
+    "average": 0.875,
+    "items": [
+      {"name": "Market Research Analysts and Marketing Specialists", "score": 1},
+      {"name": "Food Service Managers", "score": 1},
+      {"name": "Writers and Authors", "score": 1},
+      {"name": "Graphic Designers", "score": 1},
+      {"name": "Graphic Designers", "score": 1},
+      {"name": "Film and Video Editors", "score": 1},
+      {"name": "Film and Video Editors", "score": 0},
+      {"name": "Advertising and Promotions Managers", "score": 1}
+    ]
+  },
+  "final": {
+    "label": "最终评估",
+    "average": 0.8421052631578947,
+    "items": [
+      {"name": "Final evaluator 1", "score": 1},
+      {"name": "Final evaluator 2", "score": 1},
+      {"name": "Final evaluator 3", "score": 1},
+      {"name": "Final evaluator 4", "score": 1},
+      {"name": "Final evaluator 5", "score": 1},
+      {"name": "Final evaluator 6", "score": 0},
+      {"name": "Final evaluator 7", "score": 0},
+      {"name": "Final evaluator 8", "score": 0},
+      {"name": "Final evaluator 9", "score": 1},
+      {"name": "Final evaluator 10", "score": 1},
+      {"name": "Final evaluator 11", "score": 1},
+      {"name": "Final evaluator 12", "score": 1},
+      {"name": "Final evaluator 13", "score": 1},
+      {"name": "Final evaluator 14", "score": 1},
+      {"name": "Final evaluator 15", "score": 1},
+      {"name": "Final evaluator 16", "score": 1},
+      {"name": "Final evaluator 17", "score": 1},
+      {"name": "Final evaluator 18", "score": 1},
+      {"name": "Final evaluator 19", "score": 1}
+    ]
+  }
+}

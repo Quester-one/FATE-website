@@ -41,7 +41,11 @@ const json = document.getElementById('json');
 const status = document.getElementById('status');
 const thumbnails = document.getElementById('thumbnails');
 let version = 0;
-const urlFor = name => new URL(encodeURIComponent(name), dataURL(task.inputPath)).href;
+const urlFor = name => {
+  const url = new URL(encodeURIComponent(name), dataURL(task.inputPath));
+  url.searchParams.set('v', task.title || task.id);
+  return url.href;
+};
 if (!files.length) {
   status.textContent = '此示例的输入资料暂时缺失。';
   select.disabled = true;

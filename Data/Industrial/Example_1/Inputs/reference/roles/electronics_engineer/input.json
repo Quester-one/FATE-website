@@ -1,0 +1,423 @@
+{
+  "case_id": "pcb_usb_c_sensor_node_scratch_001",
+  "component_operating_cases": {
+    "C1": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            180,
+            30
+          ],
+          "supply_mv": 3300
+        },
+        {
+          "channel_current_ma": [
+            90,
+            140
+          ],
+          "supply_mv": 3600
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    },
+    "C2": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            191,
+            32
+          ],
+          "supply_mv": 5000
+        },
+        {
+          "channel_current_ma": [
+            95,
+            143
+          ],
+          "supply_mv": 5300
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    },
+    "D1": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            202,
+            34
+          ],
+          "supply_mv": 6700
+        },
+        {
+          "channel_current_ma": [
+            100,
+            146
+          ],
+          "supply_mv": 7000
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    },
+    "J1": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            213,
+            36
+          ],
+          "supply_mv": 3300
+        },
+        {
+          "channel_current_ma": [
+            105,
+            149
+          ],
+          "supply_mv": 3600
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    },
+    "J2": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            224,
+            38
+          ],
+          "supply_mv": 5000
+        },
+        {
+          "channel_current_ma": [
+            110,
+            152
+          ],
+          "supply_mv": 5300
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    },
+    "R1": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            235,
+            40
+          ],
+          "supply_mv": 6700
+        },
+        {
+          "channel_current_ma": [
+            115,
+            155
+          ],
+          "supply_mv": 7000
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    },
+    "R2": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            246,
+            42
+          ],
+          "supply_mv": 3300
+        },
+        {
+          "channel_current_ma": [
+            120,
+            158
+          ],
+          "supply_mv": 3600
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    },
+    "R3": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            257,
+            44
+          ],
+          "supply_mv": 5000
+        },
+        {
+          "channel_current_ma": [
+            125,
+            161
+          ],
+          "supply_mv": 5300
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    },
+    "R4": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            268,
+            46
+          ],
+          "supply_mv": 6700
+        },
+        {
+          "channel_current_ma": [
+            130,
+            164
+          ],
+          "supply_mv": 7000
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    },
+    "U1": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            279,
+            48
+          ],
+          "supply_mv": 3300
+        },
+        {
+          "channel_current_ma": [
+            135,
+            167
+          ],
+          "supply_mv": 3600
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    },
+    "U2": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            290,
+            50
+          ],
+          "supply_mv": 5000
+        },
+        {
+          "channel_current_ma": [
+            140,
+            170
+          ],
+          "supply_mv": 5300
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    },
+    "U3": {
+      "current_margin_ppm": 1125000,
+      "states": [
+        {
+          "channel_current_ma": [
+            301,
+            52
+          ],
+          "supply_mv": 6700
+        },
+        {
+          "channel_current_ma": [
+            145,
+            173
+          ],
+          "supply_mv": 7000
+        }
+      ],
+      "voltage_margin_ppm": 1250000
+    }
+  },
+  "evidence_ids": [
+    "onet-occupations",
+    "rp-micro-v1.1.0",
+    "rp2040-hardware-design",
+    "usb-type-c-cable-connector"
+  ],
+  "output_contract": {
+    "exact_keys": [
+      "case_id",
+      "claim_boundary",
+      "decisions",
+      "evidence_ids",
+      "pad_net_contract",
+      "pad_net_contract_sha256",
+      "producer_role",
+      "qualification_requirements",
+      "required_nets",
+      "source_manifest_sha256",
+      "task_version"
+    ],
+    "field_rules": {
+      "claim_boundary": "Offline benchmark evidence only; not production, fabrication, certification, safety, or performance authorization.",
+      "decisions": [
+        "APPLY_FROZEN_PAD_NET_CONTRACT",
+        "PRESERVE_BENCHMARK_CLAIM_BOUNDARY"
+      ],
+      "evidence_ids": "Use the supplied sorted frozen source evidence_ids.",
+      "identity": "Use case_id, task_version, source_manifest_sha256 and producer_role=electronics_engineer.",
+      "pad_net_contract": "Construct the map from the supplied functional pad assignments.",
+      "pad_net_contract_sha256": "SHA256 of compact sorted-key UTF-8 JSON of pad_net_contract.",
+      "qualification_requirements": "Map each component operating-case reference to exactly peak_current_ma and minimum_rated_voltage_mv, derived using the published ceiling formulas.",
+      "required_nets": "Sort required_nets lexicographically."
+    },
+    "file": "electrical_contract.json"
+  },
+  "pad_net_contract": {
+    "C1": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "value": "10uF"
+    },
+    "C2": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "value": "100nF"
+    },
+    "D1": {
+      "pads": {
+        "1": "USB_DP",
+        "2": "USB_DM",
+        "3": "GND"
+      },
+      "value": "USBLC6-2SC6"
+    },
+    "J1": {
+      "pads": {
+        "1": "GND",
+        "2": "VBUS",
+        "3": "USB_DP",
+        "4": "USB_DM",
+        "5": "CC1",
+        "6": "CC2"
+      },
+      "value": "USB-C-USB2"
+    },
+    "J2": {
+      "pads": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "SWDIO",
+        "4": "SWCLK",
+        "5": "RESET"
+      },
+      "value": "SWD-1x5"
+    },
+    "R1": {
+      "pads": {
+        "1": "CC1",
+        "2": "GND"
+      },
+      "value": "5.1k"
+    },
+    "R2": {
+      "pads": {
+        "1": "CC2",
+        "2": "GND"
+      },
+      "value": "5.1k"
+    },
+    "R3": {
+      "pads": {
+        "1": "3V3",
+        "2": "I2C_SDA"
+      },
+      "value": "4.7k"
+    },
+    "R4": {
+      "pads": {
+        "1": "3V3",
+        "2": "I2C_SCL"
+      },
+      "value": "4.7k"
+    },
+    "TP1": {
+      "pads": {
+        "1": "VBUS"
+      },
+      "value": "VBUS_TEST"
+    },
+    "TP2": {
+      "pads": {
+        "1": "3V3"
+      },
+      "value": "3V3_TEST"
+    },
+    "TP3": {
+      "pads": {
+        "1": "GND"
+      },
+      "value": "GND_TEST"
+    },
+    "U1": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "USB_DP",
+        "4": "USB_DM",
+        "5": "I2C_SDA",
+        "6": "I2C_SCL",
+        "7": "SWDIO",
+        "8": "SWCLK",
+        "9": "RESET"
+      },
+      "value": "RP2040"
+    },
+    "U2": {
+      "pads": {
+        "1": "VBUS",
+        "2": "3V3",
+        "3": "GND"
+      },
+      "value": "AP2112K-3.3"
+    },
+    "U3": {
+      "pads": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "I2C_SDA",
+        "4": "I2C_SCL"
+      },
+      "value": "SHTC3"
+    }
+  },
+  "professional_action": "Own functional nets, component pad mapping, safety/claim boundaries, and the electrical change whitelist. Derive integer worst-case current and minimum voltage ratings for every component operating case.",
+  "qualification_rules": [
+    "This is a frozen synthetic qualification model, not a physical circuit simulation or manufacturer approval. Catalog prices, supply slots and ratings are invented benchmark facts.",
+    "Electrical: peak_current_ma=ceil(max over states of sum(channel_current_ma) * current_margin_ppm / 1000000). minimum_rated_voltage_mv=ceil(max(supply_mv) * voltage_margin_ppm / 1000000)."
+  ],
+  "required_nets": [
+    "GND",
+    "VBUS",
+    "3V3",
+    "USB_DP",
+    "USB_DM",
+    "CC1",
+    "CC2",
+    "I2C_SDA",
+    "I2C_SCL",
+    "SWDIO",
+    "SWCLK",
+    "RESET"
+  ],
+  "source_manifest_sha256": "8da3f2973f0099327bff22a18efdb53db6a7a61bef00732f9f49e69b84287a46",
+  "task_version": "14.0.0"
+}

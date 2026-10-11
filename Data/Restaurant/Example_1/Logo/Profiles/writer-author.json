@@ -1,0 +1,28 @@
+{
+  "role": "Writers and Authors",
+  "display_name": "文案作者",
+  "onet_code": "27-3043.00",
+  "onet_title": "Writers and Authors",
+  "summary": "创作和编辑内容，将研究、产品信息和沟通目标转化为清晰一致的文字材料。",
+  "tasks": [
+    "整合受众研究和产品声明资料",
+    "编写可追溯的活动文案",
+    "为海报、视频和活动计划提供统一文案",
+    "标注审批前不得使用的主张"
+  ],
+  "work_activities": [
+    "写作与编辑", "信息整合", "内容质量审查"
+  ],
+  "knowledge": [
+    "英语", "传播与媒体", "客户与个人服务", "销售与营销"
+  ],
+  "avatar": "writer-author.png",
+  "source": {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/link/summary/27-3043.00",
+    "accessed": "2026-10-11",
+    "language": "zh-CN",
+    "adaptation": "中文摘译与概括；任务职责结合季节饮品试点场景。",
+    "mapping_note": "职业名称与 O*NET 条目直接对应。"
+  }
+}

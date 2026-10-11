@@ -1,0 +1,13 @@
+{
+  "case_id": "pcb_usb_c_sensor_node_scratch_001",
+  "claim_boundary": "Offline benchmark evidence only; not production, fabrication, certification, safety, or performance authorization.",
+  "context": "Create a complete routed two-layer USB-C-powered low-power sensor node from a blank outline and frozen electrical, component, mechanical, and manufacturing contracts.",
+  "gui_policy": "CLI/text only",
+  "network_policy": "offline-only",
+  "target_pass_rate": {
+    "status": "target-not-observed",
+    "target": 0.6
+  },
+  "task_version": "14.0.0",
+  "title": "USB-C low-power sensor node from a blank PCB"
+}
