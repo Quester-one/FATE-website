@@ -54,11 +54,13 @@
     }
 
     main {
+      position: relative;
       display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
       grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
       flex: 1;
       min-height: 0;
+      overflow: hidden;
     }
 
     .messages-pane {
@@ -77,15 +79,60 @@
     }
 
     .outputs-pane {
-      grid-column: 2;
+      grid-column: 2 / 4;
       grid-row: 2;
       border-top: 1px solid #dce3dc;
+      margin-right: 36px;
+      transition: margin-right 240ms ease;
     }
 
     .evaluations-pane {
-      grid-column: 3;
+      grid-column: 2 / 4;
       grid-row: 2;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      width: calc(50% + 36px);
+      justify-self: end;
       border-top: 1px solid #dce3dc;
+      border-left: 0;
+      transform: translateX(calc(100% - 36px));
+      transition: transform 240ms ease;
+      z-index: 1;
+    }
+
+    .evaluations-content {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      border-left: 1px solid #dce3dc;
+      background: #fafbf9;
+      visibility: hidden;
+      transition: visibility 0s 240ms;
+    }
+
+    #toggle-results {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      border-left: 1px solid #dce3dc;
+      background: #f8faf7;
+      color: #496451;
+      font: inherit;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    #toggle-results:hover { background: #edf4e9; }
+    #toggle-results:focus-visible { outline: 2px solid #326049; outline-offset: -4px; }
+    main.results-expanded .outputs-pane { margin-right: calc(50% + 36px); }
+    main.results-expanded .evaluations-pane { transform: translateX(0); }
+    main.results-expanded .evaluations-content { visibility: visible; transition-delay: 0s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .outputs-pane, .evaluations-pane, .evaluations-content { transition: none; }
     }
 
     section {
@@ -95,7 +142,7 @@
       min-height: 0;
     }
 
-    section + section {
+    section + section:not(.evaluations-pane) {
       border-left: 1px solid #dce3dc;
     }
 
@@ -164,6 +211,15 @@
         border-left: 0;
         border-top: 1px solid #dce3dc;
       }
+
+      .evaluations-pane {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: min(400px, 100%);
+      }
+
+      main.results-expanded .outputs-pane { margin-right: 36px; }
 
       header {
         gap: 14px;
@@ -239,14 +295,20 @@
         allow="fullscreen">
       </iframe>
     </section>
-    <section class="evaluations-pane" aria-labelledby="evaluations-title">
-      <div class="pane-head">
-        <h2 id="evaluations-title">评测结果</h2>
+    <section class="evaluations-pane" aria-label="侧栏">
+      <button id="toggle-results" type="button" aria-expanded="false" aria-controls="results-content" aria-label="展开侧栏" title="展开侧栏">
+        <span aria-hidden="true">→</span>
+      </button>
+      <div id="results-content" class="evaluations-content" inert>
+        <div class="pane-head">
+          <h2 id="evaluations-title">评测结果</h2>
+        </div>
+        <iframe
+          data-page="./evaluation.html"
+          data-deferred
+          title="任务评测结果">
+        </iframe>
       </div>
-      <iframe
-        data-page="./evaluation.html"
-        title="任务评测结果">
-      </iframe>
     </section>
   </main>
   <script>
@@ -254,6 +316,17 @@
     const expanded = document.querySelector('main').classList.toggle('chat-expanded');
     this.setAttribute('aria-pressed', String(expanded));
     this.textContent = expanded ? '返回分栏 ↙' : '展开阅读 ↗';
+  });
+  document.getElementById('toggle-results').addEventListener('click', function () {
+    const expanded = document.querySelector('main').classList.toggle('results-expanded');
+    const content = document.getElementById('results-content');
+    content.inert = !expanded;
+    this.setAttribute('aria-expanded', String(expanded));
+    this.setAttribute('aria-label', expanded ? '收起侧栏' : '展开侧栏');
+    this.title = expanded ? '收起侧栏' : '展开侧栏';
+    this.querySelector('span').textContent = expanded ? '←' : '→';
+    const frame = content.querySelector('iframe');
+    if (expanded && frame.dataset.src && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
   });
   </script>
   <script type="module">
@@ -280,7 +353,12 @@ for (const frame of document.querySelectorAll('iframe[data-page]')) {
   url.searchParams.set('task', task.id);
   if (frame.dataset.mode) url.searchParams.set('mode', frame.dataset.mode);
   if (frame.dataset.page === './messages.html') url.searchParams.set('embed', '1');
-  frame.src = url.href;
+  if (frame.hasAttribute('data-deferred')) {
+    frame.dataset.src = url.href;
+    if (document.getElementById('toggle-results').getAttribute('aria-expanded') === 'true') frame.src = url.href;
+  } else {
+    frame.src = url.href;
+  }
 }
 domainSelect.addEventListener('change', () => {
   const selected = config.domains.find(item => item.id === domainSelect.value);
